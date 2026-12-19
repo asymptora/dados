@@ -1,0 +1,92 @@
+"""Linha de comando da coleta.
+
+    python -m coletor coletar                 # rotina: mês corrente e anterior
+    python -m coletor coletar --carga-inicial # todo o histórico de cada conjunto
+    python -m coletor coletar --somente cmo-semi-horario
+    python -m coletor fichas [--conferir]       # fichas de dados de cada série
+
+Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
+não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
+3 arquivo fora do esquema (nada gravado); 4 fonte fora do ar (nada gravado).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import estado, fichas
+from .baixar import ErroDeRede
+from .coleta import coletar
+from .esquema import ErroDeEsquema
+
+EM_DIA, ESQUEMA, REDE, ATRASADO = 0, 3, 4, 10
+
+
+def _resumo_de_erro(raiz: Path, agora: datetime, tipo: str, mensagem: str) -> None:
+    """Resumo para o workflow quando a coleta para: tipo, mensagem e tentativa."""
+    dia, rotulo, tentativa = estado.janela(agora)
+    resumo = {
+        "janela": rotulo,
+        "data": dia.isoformat(),
+        "tentativa": tentativa,
+        "ultima_tentativa": tentativa >= estado.TENTATIVAS,
+        "mudou": False,
+        "erro": {"tipo": tipo, "mensagem": mensagem},
+    }
+    destino = raiz / ".bruto" / "resumo.json"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="coletor")
+    comandos = parser.add_subparsers(dest="comando", required=True)
+    cmd = comandos.add_parser("coletar")
+    cmd.add_argument("--raiz", type=Path, default=Path("."))
+    cmd.add_argument("--carga-inicial", action="store_true")
+    cmd.add_argument("--somente", nargs="*", default=[])
+    cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    fichas_cmd = comandos.add_parser("fichas", help="gera as fichas de dados (README.md de cada série)")
+    fichas_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    fichas_cmd.add_argument("--conferir", action="store_true", help="só confere; falha se alguma estiver desatualizada")
+    args = parser.parse_args(argv)
+
+    if args.comando == "fichas":
+        if args.conferir:
+            faltam = fichas.desatualizadas(args.raiz)
+            for pasta in faltam:
+                print(f"Ficha desatualizada: {pasta}/README.md (rode python -m coletor fichas)", file=sys.stderr)
+            return 1 if faltam else 0
+        for arquivo in fichas.gerar(args.raiz):
+            print(f"Gravada: {arquivo}")
+        return 0
+
+    agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
+    raiz = args.raiz.resolve()
+    try:
+        resultado = coletar(raiz, agora, args.carga_inicial, tuple(args.somente))
+    except ErroDeEsquema as erro:
+        _resumo_de_erro(raiz, agora, "esquema", str(erro))
+        print(f"Arquivo da fonte fora do esquema; nada foi gravado.\n{erro}", file=sys.stderr)
+        return ESQUEMA
+    except ErroDeRede as erro:
+        _resumo_de_erro(raiz, agora, "rede", str(erro))
+        print(f"Fonte fora do ar; nada foi gravado.\n{erro}", file=sys.stderr)
+        return REDE
+
+    print(
+        f"Coleta {resultado.data} {resultado.janela}, tentativa {resultado.tentativa}: "
+        f"{len(resultado.gravados)} arquivos gravados, {len(resultado.anexos)} brutos novos."
+    )
+    if resultado.atrasados:
+        print("Ainda sem o dia esperado: " + ", ".join(resultado.atrasados))
+        return ATRASADO
+    return EM_DIA
+
+
+if __name__ == "__main__":
+    sys.exit(main())
