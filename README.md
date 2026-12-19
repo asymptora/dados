@@ -1,8 +1,81 @@
 # Asymptora: dados
 
-Public data of the Brazilian power sector collected for
-[www.asymptora.com](https://www.asymptora.com): collectors, collected series
-and a data sheet per series.
+Dados públicos do setor elétrico brasileiro coletados para o
+[www.asymptora.com](https://www.asymptora.com): os coletores, as séries
+coletadas e uma ficha de dados por série.
 
-The collector code is under the MIT License (`LICENSE`). The data is not:
-each folder and each data file states its own license and attribution.
+Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
+
+## Licenças
+
+O código é MIT. Os dados não: cada pasta tem a sua licença, e cada arquivo de
+dados traz a licença e a atribuição dentro dele (linhas de comentário no topo
+do CSV, metadados chave-valor no Parquet).
+
+| Pasta | Conteúdo | Licença |
+|---|---|---|
+| `coletor/`, `testes/`, `.github/` | Código dos coletores e da automação | MIT (`LICENSE`) |
+| `series/ons/` (exceto `carga-liquida-horaria/`) | Séries do ONS agregadas por subsistema e hora (ou dia) e cortes por usina e dia | A da fonte: Creative Commons Atribuição (CC BY), ONS |
+| `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
+| `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
+| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
+
+As séries derivadas de dados da ANEEL, quando existirem, serão publicadas sob a
+Open Database License (ODbL), com atribuição à ANEEL.
+
+## O que tem aqui
+
+| Pasta | Série | Fonte (ONS) |
+|---|---|---|
+| [`series/ons/cmo-horario/`](series/ons/cmo-horario/) | CMO horário por subsistema | `cmo-semi-horario` |
+| [`series/ons/carga-horaria/`](series/ons/carga-horaria/) | Carga horária por subsistema | `curva-carga` |
+| [`series/ons/geracao-horaria/`](series/ons/geracao-horaria/) | Geração horária por subsistema e fonte | `geracao-usina-2` |
+| [`series/ons/carga-liquida-horaria/`](series/ons/carga-liquida-horaria/) | Carga líquida e rampa por subsistema e no SIN | `curva-carga`, `geracao-usina-2` |
+| [`series/ons/cortes-usina-diario/`](series/ons/cortes-usina-diario/) | Cortes eólicos e solares por usina e dia | `restricao_coff_eolica_usi`, `restricao_coff_fotovoltaica` |
+| [`series/ons/cortes-horario/`](series/ons/cortes-horario/) | Cortes por subsistema, hora e razão | os mesmos |
+| [`series/ons/ear-diario/`](series/ons/ear-diario/) | Energia armazenada diária por subsistema | `ear-diario-por-subsistema` |
+| [`series/ons/ena-diario/`](series/ons/ena-diario/) | Energia natural afluente diária por subsistema | `ena-diario-por-subsistema` |
+| [`series/ons/intercambio-horario/`](series/ons/intercambio-horario/) | Intercâmbio horário entre subsistemas | `intercambio-nacional` |
+
+Cada série tem um arquivo por ano, em CSV e em Parquet, e uma ficha de dados
+(`README.md` da pasta) com a fonte, a licença, as colunas e o método. Os
+horários são de Brasília (UTC-03:00).
+
+Valores sujeitos a revisão pela fonte: o ONS revisa dados já publicados. O
+histórico de cada valor é o histórico do git deste repositório.
+
+## Como os dados chegam aqui
+
+- **Agendamento.** A coleta roda nos runners do GitHub às 13h e às 21h30 de
+  Brasília. Se a fonte ainda não publicou o dia esperado, tenta de novo uma
+  hora depois, até três vezes.
+- **Só agregados no git.** Os arquivos por usina do ONS têm dezenas de MB por
+  mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
+  no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
+  bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
+  só quando o hash muda.
+- **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
+  Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
+  que se fecha sozinha quando uma coleta volta a passar.
+- **Gravação.** Só o workflow de coleta grava no `main`, com o GitHub App
+  `asymptora-dados`, e só quando algo mudou. O resto entra por pull request.
+- **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
+  última coleta e até que dia cada conjunto está coberto; o site usa esse
+  arquivo para o indicador de frescor.
+- **Publicação.** Depois de cada coleta com novidade, o GitHub App
+  `asymptora-publicacao` inicia o deploy do site, que publica a partir do
+  `main` do site e lê os dados deste repositório. Duas horas depois de cada
+  janela, outro workflow confere se o site mostra a última coleta.
+- **Credenciais.** Os dois Apps e a troca das chaves estão descritos em
+  [`docs/runbooks/github-apps.md`](docs/runbooks/github-apps.md).
+
+## Rodar localmente
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install --require-hashes -r requirements.txt
+.venv/bin/python -m unittest discover -s testes -t .
+.venv/bin/python -m coletor coletar           # mês corrente e anterior
+.venv/bin/python -m coletor coletar --carga-inicial
+.venv/bin/python -m coletor fichas            # regera as fichas de dados
+```

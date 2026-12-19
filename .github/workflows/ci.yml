@@ -1,0 +1,36 @@
+# Testes dos coletores em cada pull request e em cada push no main.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Testes
+        run: python -m unittest discover -s testes -t . -v
+
+      # As fichas de dados são geradas das definições das séries.
+      - name: Fichas de dados em dia
+        run: python -m coletor fichas --conferir

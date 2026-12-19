@@ -1,0 +1,119 @@
+"""Validação de esquema dos arquivos da fonte.
+
+Um arquivo passa só quando todas as colunas declaradas existem com um tipo
+aceito, todos os valores se leem e as colunas codificadas trazem códigos
+conhecidos. O primeiro problema levanta ErroDeEsquema, e a coleta não grava nada.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+
+import pyarrow as pa
+
+from .fontes import DATA, INSTANTE, INTEIRO, NUMERO, TEXTO, Conjunto
+
+
+class ErroDeEsquema(Exception):
+    """Um arquivo da fonte não corresponde ao esquema declarado."""
+
+
+def _texto_arrow(tipo: pa.DataType) -> bool:
+    return pa.types.is_string(tipo) or pa.types.is_large_string(tipo)
+
+
+def _aceita(logico: str, tipo: pa.DataType) -> bool:
+    if logico == TEXTO:
+        return _texto_arrow(tipo) or pa.types.is_null(tipo)
+    if logico == NUMERO:
+        return (
+            pa.types.is_floating(tipo)
+            or pa.types.is_integer(tipo)
+            or pa.types.is_decimal(tipo)
+            or _texto_arrow(tipo)
+            or pa.types.is_null(tipo)
+        )
+    if logico == INTEIRO:
+        return pa.types.is_integer(tipo) or pa.types.is_floating(tipo) or pa.types.is_null(tipo)
+    if logico in (INSTANTE, DATA):
+        return pa.types.is_timestamp(tipo) or pa.types.is_date(tipo) or _texto_arrow(tipo)
+    raise ValueError(f"tipo lógico desconhecido: {logico}")
+
+
+def ler_numero(valor: object) -> float | None:
+    if valor is None:
+        return None
+    if isinstance(valor, (int, float)):
+        return float(valor)
+    texto = str(valor).strip()
+    if texto == "":
+        return None
+    # Alguns arquivos do ONS usam vírgula decimal.
+    if "," in texto and "." not in texto:
+        texto = texto.replace(",", ".")
+    return float(texto)
+
+
+def ler_instante(valor: object) -> datetime:
+    if isinstance(valor, datetime):
+        return valor.replace(tzinfo=None)
+    if isinstance(valor, date):
+        return datetime(valor.year, valor.month, valor.day)
+    texto = str(valor).strip().replace("T", " ")
+    for formato in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(texto, formato)
+        except ValueError:
+            continue
+    raise ValueError(f"não é data e hora: {valor!r}")
+
+
+def ler_data(valor: object) -> date:
+    return ler_instante(valor).date()
+
+
+def ler_texto(valor: object) -> str:
+    return "" if valor is None else str(valor).strip()
+
+
+def ler_inteiro(valor: object) -> int | None:
+    return None if valor is None else int(valor)
+
+
+_LEITORES = {
+    TEXTO: ler_texto,
+    NUMERO: ler_numero,
+    INTEIRO: ler_inteiro,
+    INSTANTE: ler_instante,
+    DATA: ler_data,
+}
+
+
+def validar(conjunto: Conjunto, tabela: pa.Table, origem: str) -> list[dict]:
+    """Devolve as linhas das colunas declaradas, já lidas; senão, levanta ErroDeEsquema."""
+    nomes = set(tabela.column_names)
+    ausentes = [c for c in conjunto.colunas if c not in nomes]
+    if ausentes:
+        raise ErroDeEsquema(f"{origem}: colunas ausentes {ausentes}; encontradas {sorted(nomes)}")
+    for coluna, logico in conjunto.colunas.items():
+        tipo = tabela.schema.field(coluna).type
+        if not _aceita(logico, tipo):
+            raise ErroDeEsquema(f"{origem}: a coluna {coluna} tem tipo {tipo}; esperado: {logico}")
+    if tabela.num_rows == 0:
+        raise ErroDeEsquema(f"{origem}: arquivo sem linhas")
+
+    linhas: list[dict] = []
+    for indice, bruta in enumerate(tabela.select(list(conjunto.colunas)).to_pylist()):
+        linha = {}
+        for coluna, logico in conjunto.colunas.items():
+            try:
+                linha[coluna] = _LEITORES[logico](bruta[coluna])
+            except (TypeError, ValueError) as erro:
+                raise ErroDeEsquema(f"{origem}: linha {indice}, coluna {coluna}: {erro}") from None
+        for coluna, permitidos in conjunto.codigos.items():
+            if linha[coluna] not in permitidos:
+                raise ErroDeEsquema(
+                    f"{origem}: linha {indice}, coluna {coluna} com código desconhecido {linha[coluna]!r}"
+                )
+        linhas.append(linha)
+    return linhas

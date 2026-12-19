@@ -1,0 +1,245 @@
+# Coleta agendada dos dados do ONS (RFC 0001 do site, Operação; ADR 0013 e 0014).
+#
+# Janelas às 13h e às 21h30 de Brasília (16h e 0h30 UTC). Cada janela roda
+# quatro vezes, uma por hora: a coleta e até três novas tentativas enquanto a
+# fonte não publicou o dia esperado. Uma rodada sem novidade não grava nada.
+#
+# Só este workflow grava no main, com o GitHub App asymptora-dados (Contents:
+# write, instalado só neste repositório), a única exceção da proteção do main;
+# todo o resto entra por pull request. O rebuild do site usa o outro App,
+# asymptora-publicacao (Actions: write, só no asymptora/site). As chaves dos
+# dois ficam no ambiente "coleta", que só o main usa. Troca de chave:
+# docs/runbooks/github-apps.md.
+name: coleta
+
+on:
+  schedule:
+    - cron: "0 16,17,18,19 * * *"
+    - cron: "30 0,1,2,3 * * *"
+  workflow_dispatch:
+    inputs:
+      carga_inicial:
+        description: "Carga inicial: todo o histórico de cada conjunto"
+        type: boolean
+        default: false
+
+permissions: {}
+
+# Uma coleta por vez, em ordem; uma coleta em andamento nunca é cancelada.
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: coleta
+    permissions:
+      contents: write # commit dos dados e anexos da release mensal
+      issues: write # issues automáticas de falha
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Coletar
+        id: coleta
+        env:
+          CARGA_INICIAL: ${{ inputs.carga_inicial && '--carga-inicial' || '' }}
+        run: |
+          set +e
+          python -m coletor coletar $CARGA_INICIAL 2> >(tee .bruto-erro.txt >&2)
+          codigo=$?
+          set -e
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          # Sem resumo (o coletor quebrou antes de gravá-lo), os avisos ainda
+          # abrem a issue, com o fim do erro.
+          if [ ! -f .bruto/resumo.json ]; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+            echo "rotulo=de $(date -u +%Y-%m-%dT%H:%MZ)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "mudou=$(jq -r '.mudou' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+          echo "release=$(jq -r '.release // ""' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+          echo "ultima=$(jq -r '.ultima_tentativa' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+          echo "rotulo=$(jq -r '"\(.data) \(.janela), tentativa \(.tentativa)"' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+
+      # Os brutos vão para a release antes do commit: o manifesto nunca aponta
+      # para um anexo que não existe.
+      - name: Enviar brutos para a release mensal
+        id: release
+        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
+        env:
+          TAG: ${{ steps.coleta.outputs.release }}
+        run: |
+          if [ -z "$(ls -A ".bruto/$TAG" 2>/dev/null)" ]; then exit 0; fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Brutos de ${TAG#dados-}" \
+              --notes "Arquivos da fonte coletados em ${TAG#dados-}, em Parquet (zstd), guardados quando o SHA-256 mudou. O manifesto de cada conjunto (manifesto/ons/) diz de onde veio cada um. Licença: a da fonte."
+          fi
+          existentes=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          for arquivo in ".bruto/$TAG"/*.parquet; do
+            nome=$(basename "$arquivo")
+            if ! grep -qxF "$nome" <<< "$existentes"; then
+              gh release upload "$TAG" "$arquivo"
+            fi
+          done
+
+      # O token vale 1 h e é pedido só agora, depois da coleta, com Contents:
+      # write neste repositório e nada mais. Sem o App configurado, o commit sai
+      # com o token do Actions, o que só funciona enquanto o main não estiver
+      # protegido.
+      - name: Token do App asymptora-dados
+        id: dados
+        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10') && vars.DADOS_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DADOS_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: dados
+          permission-contents: write
+
+      - name: Commit dos dados
+        id: commit
+        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
+        env:
+          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          TOKEN: ${{ steps.dados.outputs.token || github.token }}
+          SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
+        run: |
+          id=$(GH_TOKEN="$TOKEN" gh api "/users/${SLUG}%5Bbot%5D" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git add -A series manifesto estado
+          if git diff --cached --quiet; then
+            echo "enviado=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(data): collect $ROTULO"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "enviado=true" >> "$GITHUB_OUTPUT"
+
+      # O site se reconstrói sozinho com a coleta nova. O token vem do App
+      # asymptora-publicacao, instalado só no asymptora/site, com Actions: write:
+      # inicia o deploy do main e não altera código.
+      - name: Token do App asymptora-publicacao
+        id: app
+        if: steps.commit.outputs.enviado == 'true' && vars.PUBLICACAO_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PUBLICACAO_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLICACAO_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: site
+          permission-actions: write
+
+      - name: Reconstruir o site
+        if: steps.app.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
+
+      - name: Avisos
+        if: always() && steps.coleta.outcome == 'success'
+        env:
+          CODIGO: ${{ steps.coleta.outputs.codigo }}
+          GRAVACAO: ${{ (steps.release.outcome == 'failure' || steps.dados.outcome == 'failure' || steps.commit.outcome == 'failure') && 'falhou' || 'ok' }}
+          ULTIMA: ${{ steps.coleta.outputs.ultima }}
+          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          avisos=.github/scripts/avisos.sh
+          corpo=$(mktemp)
+          erro=$(jq -r '.erro.mensagem // ""' .bruto/resumo.json 2>/dev/null || true)
+          if [ "$GRAVACAO" = falhou ]; then
+            {
+              echo "A coleta $ROTULO baixou e validou os dados, mas não conseguiu gravá-los (release mensal ou commit no main). O site segue com a última coleta; a próxima rodada tenta de novo."
+              echo
+              echo "Execução: $EXECUCAO"
+            } > "$corpo"
+            "$avisos" abrir coleta "Coleta interrompida: falha ao gravar os dados" "$corpo"
+            exit 0
+          fi
+          case "$CODIGO" in
+            0|10)
+              "$avisos" fechar coleta "A coleta voltou a passar ($ROTULO): $EXECUCAO"
+              if [ "$CODIGO" = 0 ]; then
+                "$avisos" fechar fonte-atrasada "Os conjuntos chegaram ao dia esperado ($ROTULO): $EXECUCAO"
+              elif [ "$ULTIMA" = true ]; then
+                {
+                  echo "Depois da última tentativa ($ROTULO), estes conjuntos ainda não chegaram ao dia esperado:"
+                  echo
+                  jq -r '.atrasados[] | "- `\(.)`"' .bruto/resumo.json
+                  echo
+                  echo "O site segue com a última coleta e mostra o indicador de frescor. A próxima janela tenta de novo. Execução: $EXECUCAO"
+                } > "$corpo"
+                "$avisos" abrir fonte-atrasada "Fonte atrasada: dados do ONS sem o dia esperado" "$corpo"
+              fi
+              ;;
+            3)
+              {
+                echo "A coleta $ROTULO parou porque um arquivo do ONS não corresponde ao esquema. Nada foi gravado; o site segue com a última coleta."
+                echo
+                echo '```'
+                echo "$erro"
+                echo '```'
+                echo
+                echo "Execução: $EXECUCAO"
+              } > "$corpo"
+              "$avisos" abrir coleta "Coleta interrompida: arquivo do ONS fora do esquema" "$corpo"
+              ;;
+            4)
+              if [ "$ULTIMA" = true ]; then
+                {
+                  echo "Depois da última tentativa ($ROTULO), a fonte não respondeu. Nada foi gravado; o site segue com a última coleta."
+                  echo
+                  echo '```'
+                  echo "$erro"
+                  echo '```'
+                  echo
+                  echo "Execução: $EXECUCAO"
+                } > "$corpo"
+                "$avisos" abrir coleta "Coleta interrompida: fonte do ONS fora do ar" "$corpo"
+              fi
+              ;;
+            *)
+              {
+                echo "A coleta $ROTULO falhou com o código $CODIGO. Nada foi gravado; o site segue com a última coleta."
+                echo
+                echo '```'
+                tail -n 40 .bruto-erro.txt
+                echo '```'
+                echo
+                echo "Execução: $EXECUCAO"
+              } > "$corpo"
+              "$avisos" abrir coleta "Coleta interrompida: erro no coletor" "$corpo"
+              ;;
+          esac
+
+      # Uma falha fica vermelha no Actions, além da issue.
+      - name: Resultado
+        env:
+          CODIGO: ${{ steps.coleta.outputs.codigo }}
+        run: |
+          case "$CODIGO" in
+            0|10) exit 0 ;;
+            *) echo "Coleta interrompida com o código $CODIGO." >&2; exit 1 ;;
+          esac

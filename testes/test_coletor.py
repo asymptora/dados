@@ -1,0 +1,253 @@
+"""Testes dos coletores com dados de exemplo em memória (sem rede)."""
+
+from __future__ import annotations
+
+import io
+import json
+import tempfile
+import unittest
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from coletor import agregacao as ag
+from coletor import baixar, estado, saida
+from coletor import fontes as f
+from coletor import series as s
+from coletor.coleta import coletar
+from coletor.esquema import ErroDeEsquema, validar
+
+
+def _parquet(tabela: pa.Table) -> bytes:
+    destino = io.BytesIO()
+    pq.write_table(tabela, destino)
+    return destino.getvalue()
+
+
+def _tabela_cmo(dia: str = "2026-12-19", valor: str = "100.0") -> pa.Table:
+    instantes, subs, valores = [], [], []
+    for sub in f.SUBSISTEMAS:
+        for hora in range(24):
+            for minuto in (0, 30):
+                instantes.append(datetime.fromisoformat(f"{dia} {hora:02d}:{minuto:02d}:00"))
+                subs.append(sub + (" " if sub == "S" else ""))  # o ONS às vezes deixa espaço
+                valores.append(valor)
+    return pa.table(
+        {
+            "id_subsistema": subs,
+            "nom_subsistema": ["x"] * len(subs),
+            "din_instante": pa.array(instantes, pa.timestamp("ns")),
+            "val_cmo": valores,
+        }
+    )
+
+
+class Esquema(unittest.TestCase):
+    def test_tabela_valida_passa_e_limpa_codigos(self):
+        linhas = validar(f.CMO, _tabela_cmo(), "teste")
+        self.assertEqual(len(linhas), 4 * 48)
+        self.assertEqual({l["id_subsistema"] for l in linhas}, set(f.SUBSISTEMAS))
+        self.assertEqual(linhas[0]["val_cmo"], 100.0)
+
+    def test_coluna_ausente(self):
+        with self.assertRaisesRegex(ErroDeEsquema, "colunas ausentes"):
+            validar(f.CMO, _tabela_cmo().drop_columns(["val_cmo"]), "teste")
+
+    def test_tipo_inesperado(self):
+        tabela = _tabela_cmo().set_column(2, "din_instante", pa.array([1] * (4 * 48), pa.int64()))
+        with self.assertRaisesRegex(ErroDeEsquema, "tem tipo"):
+            validar(f.CMO, tabela, "teste")
+
+    def test_codigo_desconhecido(self):
+        tabela = _tabela_cmo().set_column(0, "id_subsistema", pa.array(["XX"] * (4 * 48)))
+        with self.assertRaisesRegex(ErroDeEsquema, "código desconhecido"):
+            validar(f.CMO, tabela, "teste")
+
+    def test_valor_ilegivel(self):
+        with self.assertRaisesRegex(ErroDeEsquema, "val_cmo"):
+            validar(f.CMO, _tabela_cmo(valor="abc"), "teste")
+
+    def test_virgula_decimal(self):
+        linhas = validar(f.CMO, _tabela_cmo(valor="12,5"), "teste")
+        self.assertEqual(linhas[0]["val_cmo"], 12.5)
+
+
+class Agregacao(unittest.TestCase):
+    def test_cmo_horario_media_das_meias_horas(self):
+        linhas = [
+            {"din_instante": datetime(2026, 1, 1, 10, 0), "id_subsistema": "SE", "val_cmo": 100.0},
+            {"din_instante": datetime(2026, 1, 1, 10, 30), "id_subsistema": "SE", "val_cmo": 200.0},
+            {"din_instante": datetime(2026, 1, 1, 11, 0), "id_subsistema": "SE", "val_cmo": 50.0},
+        ]
+        horas = {l["instante"].hour: l for l in ag.cmo_horario(linhas)}
+        self.assertEqual(horas[10]["cmo_rs_mwh"], 150.0)
+        self.assertEqual(horas[10]["meias_horas"], 2)
+        self.assertEqual(horas[11]["meias_horas"], 1)
+
+    def test_fonte_da_usina(self):
+        base = {"cod_modalidadeoperacao": "TIPO I", "nom_tipousina": "FOTOVOLTAICA"}
+        self.assertEqual(ag.fonte_da_usina(base), "solar")
+        self.assertEqual(ag.fonte_da_usina({**base, "cod_modalidadeoperacao": "Pequenas Usinas (MMGD)"}), "mmgd")
+        self.assertEqual(ag.fonte_da_usina({**base, "nom_tipousina": "EOLIELÉTRICA"}), "eolica")
+
+    def test_cortes_meia_hora_vira_mwh_e_ignora_sem_razao(self):
+        base = {
+            "id_subsistema": "NE", "id_estado": "BA", "nom_usina": "U", "id_ons": "X", "ceg": "-",
+            "cod_origemrestricao": "SIS", "num_minutos_restricao": 30,
+        }
+        linhas = [
+            {**base, "din_instante": datetime(2026, 1, 1, 10, 0), "cod_razaorestricao": "ENE", "val_geracaonaorealizadaapurada": 40.0},
+            {**base, "din_instante": datetime(2026, 1, 1, 10, 30), "cod_razaorestricao": "ENE", "val_geracaonaorealizadaapurada": 20.0},
+            {**base, "din_instante": datetime(2026, 1, 1, 11, 0), "cod_razaorestricao": "", "val_geracaonaorealizadaapurada": 99.0},
+        ]
+        diario = ag.cortes_usina_diario(linhas, "eolica")
+        self.assertEqual(len(diario), 1)
+        self.assertEqual(diario[0]["energia_nao_gerada_mwh"], 30.0)
+        self.assertEqual(diario[0]["minutos_restricao"], 60)
+        horario = ag.cortes_horario(linhas, "eolica")
+        self.assertEqual([(l["instante"].hour, l["energia_nao_gerada_mwh"]) for l in horario], [(10, 30.0)])
+
+    def test_carga_liquida_sin_e_rampa(self):
+        carga, geracao = [], []
+        for hora, valor in ((10, 100.0), (11, 130.0)):
+            instante = datetime(2026, 1, 1, hora)
+            for sub in f.SUBSISTEMAS:
+                carga.append({"instante": instante, "subsistema": sub, "carga_mwmed": valor})
+                geracao.append({"instante": instante, "subsistema": sub, "fonte": "eolica", "geracao_mwmed": 10.0})
+                geracao.append({"instante": instante, "subsistema": sub, "fonte": "mmgd", "geracao_mwmed": 5.0})
+                geracao.append({"instante": instante, "subsistema": sub, "fonte": "hidraulica", "geracao_mwmed": 50.0})
+        linhas = {(l["instante"].hour, l["subsistema"]): l for l in ag.carga_liquida(carga, geracao)}
+        self.assertEqual(linhas[(10, "SE")]["carga_liquida_mwmed"], 85.0)
+        self.assertIsNone(linhas[(10, "SE")]["rampa_mw_h"])
+        self.assertEqual(linhas[(11, "SE")]["rampa_mw_h"], 30.0)
+        self.assertEqual(linhas[(11, "SIN")]["carga_liquida_mwmed"], 4 * 115.0)
+        self.assertEqual(linhas[(11, "SIN")]["rampa_mw_h"], 120.0)
+
+    def test_carga_liquida_so_a_partir_de_29_04_2023(self):
+        instante = datetime(2023, 4, 28, 12)
+        carga = [{"instante": instante, "subsistema": "SE", "carga_mwmed": 1.0}]
+        geracao = [{"instante": instante, "subsistema": "SE", "fonte": "eolica", "geracao_mwmed": 1.0}]
+        self.assertEqual(ag.carga_liquida(carga, geracao), [])
+
+
+class Saida(unittest.TestCase):
+    def setUp(self):
+        self.raiz = Path(tempfile.mkdtemp())
+
+    def _linhas(self, mes: int, valor: float):
+        return [{"data": date(2026, mes, d), "subsistema": "SE", "ear_max_mwmes": 1.0, "ear_mwmes": valor, "ear_percentual": 50.0} for d in (1, 2)]
+
+    def test_licenca_e_atribuicao_dentro_dos_arquivos(self):
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0))
+        texto = (self.raiz / "series/ons/ear-diario/2026.csv").read_text(encoding="utf-8")
+        self.assertIn("# Licença: Creative Commons Atribuição", texto)
+        self.assertIn("# Atribuição: Fonte: ONS", texto)
+        self.assertIn("Valores sujeitos a revisão pela fonte", texto)
+        metadados = pq.read_schema(self.raiz / "series/ons/ear-diario/2026.parquet").metadata
+        self.assertIn("ONS", metadados[b"atribuicao"].decode("utf-8"))
+
+    def test_nao_regrava_sem_mudanca(self):
+        self.assertTrue(saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0)))
+        self.assertEqual(saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0)), [])
+
+    def test_substitui_so_o_periodo(self):
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0) + self._linhas(2, 1.0))
+        saida.substituir_periodo(self.raiz, s.EAR_DIARIO, datetime(2026, 2, 1), datetime(2026, 3, 1), self._linhas(2, 9.0))
+        valores = {(l["data"].month, l["ear_mwmes"]) for l in saida.ler(self.raiz, s.EAR_DIARIO, 2026)}
+        self.assertEqual(valores, {(1, 1.0), (2, 9.0)})
+
+    def test_escopo_preserva_a_outra_fonte(self):
+        def linha(fonte, valor):
+            return {"instante": datetime(2026, 1, 1, 10), "subsistema": "NE", "fonte": fonte, "razao": "ENE", "energia_nao_gerada_mwh": valor}
+        saida.gravar(self.raiz, s.CORTES_HORARIO, 2026, [linha("eolica", 1.0), linha("solar", 2.0)])
+        saida.substituir_periodo(
+            self.raiz, s.CORTES_HORARIO, datetime(2026, 1, 1), datetime(2026, 2, 1), [linha("eolica", 5.0)], {"fonte": "eolica"}
+        )
+        valores = {(l["fonte"], l["energia_nao_gerada_mwh"]) for l in saida.ler(self.raiz, s.CORTES_HORARIO, 2026)}
+        self.assertEqual(valores, {("eolica", 5.0), ("solar", 2.0)})
+
+
+class Estado(unittest.TestCase):
+    def test_janelas(self):
+        utc = timezone.utc
+        self.assertEqual(estado.janela(datetime(2026, 12, 19, 16, 5, tzinfo=utc)), (date(2026, 12, 19), "13h", 1))
+        self.assertEqual(estado.janela(datetime(2026, 12, 19, 19, 0, tzinfo=utc)), (date(2026, 12, 19), "13h", 4))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 0, 30, tzinfo=utc)), (date(2026, 12, 19), "21h30", 1))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 3, 31, tzinfo=utc)), (date(2026, 12, 19), "21h30", 4))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 12, 0, tzinfo=utc)), (date(2026, 12, 19), "21h30", 12))
+
+    def test_ultimo_dia_completo(self):
+        meia = [datetime(2026, 12, 19, 23, 30)]
+        self.assertEqual(estado.ultimo_dia_completo(meia, 30), date(2026, 12, 19))
+        self.assertEqual(estado.ultimo_dia_completo([datetime(2026, 12, 19, 22)], 60), date(2026, 12, 18))
+        self.assertEqual(estado.ultimo_dia_completo([datetime(2026, 12, 18)], 1440), date(2026, 12, 18))
+
+
+class Catalogo(unittest.TestCase):
+    def test_periodos(self):
+        self.assertEqual(baixar.periodo("X_2026_12.parquet"), (datetime(2026, 12, 1), datetime(2027, 1, 1)))
+        self.assertEqual(baixar.periodo("X_2025.parquet"), (datetime(2025, 1, 1), datetime(2026, 1, 1)))
+        self.assertIsNone(baixar.periodo("Dicionario.pdf"))
+
+    def test_mensais_substituem_o_anual_do_mesmo_ano(self):
+        recursos = [
+            {"format": "PARQUET", "url": "https://h/d/X_2022.parquet"},
+            {"format": "PARQUET", "url": "https://h/d/X_2022_01.parquet"},
+            {"format": "PARQUET", "url": "https://h/d/X_2021.parquet"},
+            {"format": "CSV", "url": "https://h/d/X_2023.csv"},
+        ]
+        self.assertEqual([a.nome for a in baixar.arquivos_do_catalogo(recursos)], ["X_2021.parquet", "X_2022_01.parquet"])
+
+
+class Coleta(unittest.TestCase):
+    """Coleta completa com uma fonte simulada só de CMO."""
+
+    def setUp(self):
+        self.raiz = Path(tempfile.mkdtemp())
+        self.agora = datetime(2026, 12, 19, 16, 10, tzinfo=timezone.utc)
+        self.conteudo = {"https://h/CMO_SEMIHORARIO_2026.parquet": _parquet(_tabela_cmo())}
+
+    def _coletar(self):
+        arquivo = baixar.ArquivoFonte("CMO_SEMIHORARIO_2026.parquet", "https://h/CMO_SEMIHORARIO_2026.parquet", datetime(2026, 1, 1), datetime(2027, 1, 1))
+        return coletar(
+            self.raiz, self.agora, somente=(f.CMO.id,),
+            obter=lambda url: self.conteudo[url], listar=lambda c: [arquivo],
+        )
+
+    def _arquivos(self):
+        return sorted(p.relative_to(self.raiz).as_posix() for p in self.raiz.rglob("*") if p.is_file() and ".bruto" not in p.parts)
+
+    def test_grava_series_manifesto_estado_e_bruto(self):
+        resultado = self._coletar()
+        self.assertTrue(resultado.mudou)
+        self.assertIn("series/ons/cmo-horario/2026.csv", self._arquivos())
+        manif = json.loads((self.raiz / "manifesto/ons/cmo-semi-horario.json").read_text(encoding="utf-8"))
+        entrada = manif["arquivos"]["CMO_SEMIHORARIO_2026.parquet"]
+        self.assertEqual(entrada["cobre_ate"], "2026-12-19")
+        self.assertEqual(entrada["release"], "dados-2026-12")
+        bruto = pq.read_metadata(self.raiz / ".bruto" / "dados-2026-12" / entrada["anexo"])
+        self.assertEqual(bruto.row_group(0).column(0).compression, "ZSTD")
+        situacao = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))
+        self.assertTrue(situacao["conjuntos"]["cmo-semi-horario"]["em_dia"])
+
+    def test_sem_novidade_nao_grava(self):
+        self._coletar()
+        antes = {p: (self.raiz / p).read_bytes() for p in self._arquivos()}
+        self.assertFalse(self._coletar().mudou)
+        self.assertEqual(antes, {p: (self.raiz / p).read_bytes() for p in self._arquivos()})
+
+    def test_esquema_errado_nao_grava_nada(self):
+        self.conteudo["https://h/CMO_SEMIHORARIO_2026.parquet"] = _parquet(_tabela_cmo().drop_columns(["val_cmo"]))
+        with self.assertRaises(ErroDeEsquema):
+            self._coletar()
+        self.assertEqual(self._arquivos(), [])
+
+    def test_fonte_atrasada(self):
+        self.conteudo["https://h/CMO_SEMIHORARIO_2026.parquet"] = _parquet(_tabela_cmo(dia="2026-12-18"))
+        self.assertIn(f.CMO.id, self._coletar().atrasados)
+
+
+if __name__ == "__main__":
+    unittest.main()
