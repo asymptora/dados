@@ -1,0 +1,98 @@
+# Verificação da publicação, 2 h depois de cada janela de coleta (ADR 0013).
+#
+# Pede um rebuild do site, para que o indicador de frescor ande mesmo sem
+# coleta nova, e confere se www.asymptora.com/dados/coleta.json mostra a
+# última coleta deste repositório. Se não mostrar em 20 minutos, abre uma
+# issue com o rótulo "publicacao", fechada quando o site alcança a coleta.
+name: verifica-publicacao
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 2 h depois das 13h de Brasília
+    - cron: "30 2 * * *" # 2 h depois das 21h30 de Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: verifica-publicacao
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CARIMBO: https://www.asymptora.com/dados/coleta.json
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Token do GitHub App
+        id: app
+        if: vars.SITE_APP_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.SITE_APP_ID }}
+          private-key: ${{ secrets.SITE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: site
+
+      - name: Reconstruir o site
+        if: steps.app.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
+
+      - name: Conferir o site
+        id: conferir
+        run: |
+          if [ ! -f estado/coleta.json ]; then
+            echo "Ainda não há coleta neste repositório; nada a conferir."
+            echo "situacao=sem-coleta" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          esperada=$(jq -r '.coleta.concluida_em' estado/coleta.json)
+          echo "Coleta esperada no site: $esperada"
+          for tentativa in $(seq 1 20); do
+            publicada=$(curl -fsS --max-time 30 "$CARIMBO" | jq -r '.coleta.concluida_em // ""' || true)
+            if [ "$publicada" = "$esperada" ]; then
+              echo "O site mostra a coleta de $esperada."
+              echo "situacao=ok" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "O site mostra a coleta '${publicada:-nenhuma}', não a de $esperada."
+          echo "situacao=divergente" >> "$GITHUB_OUTPUT"
+          echo "esperada=$esperada" >> "$GITHUB_OUTPUT"
+          echo "publicada=${publicada:-nenhuma}" >> "$GITHUB_OUTPUT"
+
+      - name: Avisos
+        if: steps.conferir.outputs.situacao == 'ok' || steps.conferir.outputs.situacao == 'divergente'
+        env:
+          SITUACAO: ${{ steps.conferir.outputs.situacao }}
+          ESPERADA: ${{ steps.conferir.outputs.esperada }}
+          PUBLICADA: ${{ steps.conferir.outputs.publicada }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$SITUACAO" = ok ]; then
+            .github/scripts/avisos.sh fechar publicacao "O site voltou a mostrar a última coleta: $EXECUCAO"
+            exit 0
+          fi
+          corpo=$(mktemp)
+          {
+            echo "Depois de 20 minutos, $CARIMBO mostra a coleta de \`$PUBLICADA\`, mas a última coleta deste repositório é de \`$ESPERADA\`."
+            echo
+            echo "O site segue no ar com a coleta anterior. Vale olhar o workflow de deploy do site e a instalação do GitHub App. Execução: $EXECUCAO"
+          } > "$corpo"
+          .github/scripts/avisos.sh abrir publicacao "Publicação atrasada: o site não mostra a última coleta" "$corpo"
+          exit 1
