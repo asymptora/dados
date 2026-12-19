@@ -4,8 +4,12 @@
 # quatro vezes, uma por hora: a coleta e até três novas tentativas enquanto a
 # fonte não publicou o dia esperado. Uma rodada sem novidade não grava nada.
 #
-# Só este workflow grava no main, como o bot do GitHub Actions; todo o resto
-# entra por pull request.
+# Só este workflow grava no main, com o GitHub App asymptora-dados (Contents:
+# write, instalado só neste repositório), a única exceção da proteção do main;
+# todo o resto entra por pull request. O rebuild do site usa o outro App,
+# asymptora-publicacao (Actions: write, só no asymptora/site). As chaves dos
+# dois ficam no ambiente "coleta", que só o main usa. Troca de chave:
+# docs/runbooks/github-apps.md.
 name: coleta
 
 on:
@@ -30,6 +34,7 @@ jobs:
   coletar:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    environment: coleta
     permissions:
       contents: write # commit dos dados e anexos da release mensal
       issues: write # issues automáticas de falha
@@ -41,6 +46,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          persist-credentials: false
 
       - name: Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -93,14 +99,34 @@ jobs:
             fi
           done
 
+      # O token vale 1 h e é pedido só agora, depois da coleta, com Contents:
+      # write neste repositório e nada mais. Sem o App configurado, o commit sai
+      # com o token do Actions, o que só funciona enquanto o main não estiver
+      # protegido.
+      - name: Token do App asymptora-dados
+        id: dados
+        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10') && vars.DADOS_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DADOS_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: dados
+          permission-contents: write
+
       - name: Commit dos dados
         id: commit
         if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
         env:
           ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          TOKEN: ${{ steps.dados.outputs.token || github.token }}
+          SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          id=$(GH_TOKEN="$TOKEN" gh api "/users/${SLUG}%5Bbot%5D" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           git add -A series manifesto estado
           if git diff --cached --quiet; then
             echo "enviado=false" >> "$GITHUB_OUTPUT"
@@ -111,17 +137,19 @@ jobs:
           git push origin HEAD:main
           echo "enviado=true" >> "$GITHUB_OUTPUT"
 
-      # O site se reconstrói sozinho com a coleta nova. O token vem do GitHub
-      # App da organização, instalado só no asymptora/site, com Actions: write.
-      - name: Token do GitHub App
+      # O site se reconstrói sozinho com a coleta nova. O token vem do App
+      # asymptora-publicacao, instalado só no asymptora/site, com Actions: write:
+      # inicia o deploy do main e não altera código.
+      - name: Token do App asymptora-publicacao
         id: app
-        if: steps.commit.outputs.enviado == 'true' && vars.SITE_APP_ID != ''
+        if: steps.commit.outputs.enviado == 'true' && vars.PUBLICACAO_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app-id: ${{ vars.SITE_APP_ID }}
-          private-key: ${{ secrets.SITE_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.PUBLICACAO_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLICACAO_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: site
+          permission-actions: write
 
       - name: Reconstruir o site
         if: steps.app.outcome == 'success'
@@ -133,7 +161,7 @@ jobs:
         if: always() && steps.coleta.outcome == 'success'
         env:
           CODIGO: ${{ steps.coleta.outputs.codigo }}
-          GRAVACAO: ${{ (steps.release.outcome == 'failure' || steps.commit.outcome == 'failure') && 'falhou' || 'ok' }}
+          GRAVACAO: ${{ (steps.release.outcome == 'failure' || steps.dados.outcome == 'failure' || steps.commit.outcome == 'failure') && 'falhou' || 'ok' }}
           ULTIMA: ${{ steps.coleta.outputs.ultima }}
           ROTULO: ${{ steps.coleta.outputs.rotulo }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
