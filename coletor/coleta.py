@@ -164,7 +164,7 @@ def coletar(
             if atual.get("sha256") == sha:
                 continue
             tabela = pq.read_table(io.BytesIO(conteudo))
-            yield arquivo, conteudo, sha, tabela, validar(conjunto, tabela, arquivo.nome)
+            yield arquivo, conteudo, sha, tabela, validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date())
 
     def aplicar(conjunto, arquivo, conteudo, sha, tabela, linhas):
         _processar(raiz, conjunto, arquivo, conteudo, sha, tabela, linhas, manifestos[conjunto.id], agora, resultado)
