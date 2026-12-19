@@ -50,7 +50,7 @@ PRODUTOS: dict[str, list[tuple[s.Serie, Agregador, dict | None]]] = {
 class Resultado:
     janela: str
     data: str
-    tentativa: int
+    tentativa: int | None
     release: str
     gravados: list[str] = field(default_factory=list)
     anexos: list[str] = field(default_factory=list)
@@ -67,7 +67,8 @@ class Resultado:
             "janela": self.janela,
             "data": self.data,
             "tentativa": self.tentativa,
-            "ultima_tentativa": self.tentativa >= estado.TENTATIVAS,
+            "ultima_tentativa": self.tentativa == estado.TENTATIVAS,
+            "rotulo": estado.rotulo(date.fromisoformat(self.data), self.janela, self.tentativa),
             "release": self.release,
             "mudou": self.mudou,
             "gravados": self.gravados,
@@ -148,8 +149,9 @@ def coletar(
     somente: tuple[str, ...] = (),
     obter: Callable[[str], bytes] = baixar.obter,
     listar: Callable[[f.Conjunto], list[baixar.ArquivoFonte]] = baixar.listar,
+    tentativa: int | None = None,
 ) -> Resultado:
-    dia, rotulo, tentativa = estado.janela(agora)
+    dia, rotulo = estado.janela(agora)
     local = agora.astimezone(estado.BRASILIA)
     resultado = Resultado(rotulo, dia.isoformat(), tentativa, f"dados-{local:%Y-%m}")
     conjuntos = [c for c in f.CONJUNTOS if not somente or c.id in somente]

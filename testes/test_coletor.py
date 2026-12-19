@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tempfile
 import unittest
 from datetime import date, datetime, timezone
@@ -196,11 +197,30 @@ class Saida(unittest.TestCase):
 class Estado(unittest.TestCase):
     def test_janelas(self):
         utc = timezone.utc
-        self.assertEqual(estado.janela(datetime(2026, 12, 19, 16, 5, tzinfo=utc)), (date(2026, 12, 19), "13h", 1))
-        self.assertEqual(estado.janela(datetime(2026, 12, 19, 19, 0, tzinfo=utc)), (date(2026, 12, 19), "13h", 4))
-        self.assertEqual(estado.janela(datetime(2026, 12, 20, 0, 30, tzinfo=utc)), (date(2026, 12, 19), "21h30", 1))
-        self.assertEqual(estado.janela(datetime(2026, 12, 20, 3, 31, tzinfo=utc)), (date(2026, 12, 19), "21h30", 4))
-        self.assertEqual(estado.janela(datetime(2026, 12, 20, 12, 0, tzinfo=utc)), (date(2026, 12, 19), "21h30", 12))
+        self.assertEqual(estado.janela(datetime(2026, 12, 19, 16, 5, tzinfo=utc)), (date(2026, 12, 19), "13h"))
+        self.assertEqual(estado.janela(datetime(2026, 12, 19, 19, 0, tzinfo=utc)), (date(2026, 12, 19), "13h"))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 0, 30, tzinfo=utc)), (date(2026, 12, 19), "21h30"))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 3, 31, tzinfo=utc)), (date(2026, 12, 19), "21h30"))
+        self.assertEqual(estado.janela(datetime(2026, 12, 20, 12, 0, tzinfo=utc)), (date(2026, 12, 19), "21h30"))
+
+    def test_tentativa_vem_do_cron(self):
+        self.assertEqual(estado.tentativa("0 16 * * *"), 1)
+        self.assertEqual(estado.tentativa("0 19 * * *"), 4)
+        self.assertEqual(estado.tentativa("30 2 * * *"), 3)
+        self.assertIsNone(estado.tentativa(""))
+        with self.assertRaises(ValueError):
+            estado.tentativa("0 20 * * *")
+
+    def test_rotulo_da_coleta(self):
+        dia = date(2026, 12, 19)
+        self.assertEqual(estado.rotulo(dia, "13h", 1), "coleta 2026-12-19 13h")
+        self.assertEqual(estado.rotulo(dia, "21h30", 3), "coleta 2026-12-19 21h30, tentativa 3")
+        self.assertEqual(estado.rotulo(dia, "13h", None), "coleta 2026-12-19 13h, execução manual")
+
+    def test_crons_do_workflow(self):
+        texto = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "coleta.yml").read_text(encoding="utf-8")
+        crons = re.findall(r'- cron: "([^"]+)"', texto)
+        self.assertEqual(sorted(crons), sorted(estado.AGENDAMENTOS))
 
     def test_ultimo_dia_completo(self):
         meia = [datetime(2026, 12, 19, 23, 30)]
@@ -233,12 +253,19 @@ class Coleta(unittest.TestCase):
         self.agora = datetime(2026, 12, 19, 16, 10, tzinfo=timezone.utc)
         self.conteudo = {"https://h/CMO_SEMIHORARIO_2026.parquet": _parquet(_tabela_cmo())}
 
-    def _coletar(self):
+    def _coletar(self, tentativa=1):
         arquivo = baixar.ArquivoFonte("CMO_SEMIHORARIO_2026.parquet", "https://h/CMO_SEMIHORARIO_2026.parquet", datetime(2026, 1, 1), datetime(2027, 1, 1))
         return coletar(
             self.raiz, self.agora, somente=(f.CMO.id,),
             obter=lambda url: self.conteudo[url], listar=lambda c: [arquivo],
+            tentativa=tentativa,
         )
+
+    def test_ultima_tentativa_e_rotulo(self):
+        self.assertTrue(self._coletar(tentativa=4).como_dict()["ultima_tentativa"])
+        manual = self._coletar(tentativa=None).como_dict()
+        self.assertFalse(manual["ultima_tentativa"])
+        self.assertEqual(manual["rotulo"], "coleta 2026-12-19 13h, execução manual")
 
     def _arquivos(self):
         return sorted(p.relative_to(self.raiz).as_posix() for p in self.raiz.rglob("*") if p.is_file() and ".bruto" not in p.parts)
