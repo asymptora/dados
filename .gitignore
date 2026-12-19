@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# Arquivos brutos da fonte convertidos para a release mensal, enviados pelo
+# workflow de coleta e nunca versionados.
+.bruto/
+.bruto-erro.txt
