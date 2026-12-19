@@ -1,0 +1,89 @@
+{
+  "coleta": {
+    "concluida_em": "2026-12-19T19:23:13-03:00",
+    "janela": "13h",
+    "data": "2026-12-19",
+    "tentativa": 7
+  },
+  "agendamento_utc": [
+    "0 16 * * *",
+    "30 0 * * *"
+  ],
+  "novas_tentativas": "até 3, uma por hora, enquanto a fonte não publicar",
+  "defasagem_esperada": {
+    "cmo-semi-horario": {
+      "13h": 0,
+      "21h30": 0
+    },
+    "curva-carga": {
+      "13h": 2,
+      "21h30": 2
+    },
+    "ear-diario-por-subsistema": {
+      "13h": 1,
+      "21h30": 1
+    },
+    "ena-diario-por-subsistema": {
+      "13h": 1,
+      "21h30": 1
+    },
+    "geracao-usina-2": {
+      "13h": 1,
+      "21h30": 1
+    },
+    "intercambio-nacional": {
+      "13h": 1,
+      "21h30": 1
+    },
+    "restricao_coff_eolica_usi": {
+      "13h": 1,
+      "21h30": 1
+    },
+    "restricao_coff_fotovoltaica": {
+      "13h": 1,
+      "21h30": 1
+    }
+  },
+  "conjuntos": {
+    "cmo-semi-horario": {
+      "cobre_ate": "2026-12-20",
+      "esperado_ate": "2026-12-19",
+      "em_dia": true
+    },
+    "curva-carga": {
+      "cobre_ate": "2026-12-17",
+      "esperado_ate": "2026-12-17",
+      "em_dia": true
+    },
+    "ear-diario-por-subsistema": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    },
+    "ena-diario-por-subsistema": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    },
+    "geracao-usina-2": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    },
+    "intercambio-nacional": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    },
+    "restricao_coff_eolica_usi": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    },
+    "restricao_coff_fotovoltaica": {
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
+      "em_dia": true
+    }
+  }
+}

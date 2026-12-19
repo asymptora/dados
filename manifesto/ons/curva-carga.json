@@ -1,0 +1,92 @@
+{
+  "conjunto": "curva-carga",
+  "titulo": "Curva de carga horária por subsistema",
+  "pagina": "https://dados.ons.org.br/dataset/curva-carga",
+  "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS",
+  "arquivos": {
+    "CURVA_CARGA_2020.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2020.parquet",
+      "sha256": "f911806f72a6300939607b6a57c3be158c4fb3ffa50c5cd1ad132a869b2a692a",
+      "bytes": 492028,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2020-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2020.f911806f72a6.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2021.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2021.parquet",
+      "sha256": "016ed285452ca0554c6d99ea29230830818c6216813013edddef116502afec57",
+      "bytes": 492643,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2021-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2021.016ed285452c.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2022.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2022.parquet",
+      "sha256": "670962bf091bc5e102cd21213808673f3d2002f7db62a91743eae3da4bbefd78",
+      "bytes": 498130,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2022-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2022.670962bf091b.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2023.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2023.parquet",
+      "sha256": "d6f60c6c7b9df1440f2e1077ad9b171831f9bfd2bb3f95ed3d8c2c6881460e94",
+      "bytes": 492541,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2023.d6f60c6c7b9d.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2024.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2024.parquet",
+      "sha256": "aa1a74db69e3639160604105a8fb28b483571fa6aec1324963a8adafb285fdb2",
+      "bytes": 489394,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2024.aa1a74db69e3.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2025.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2025.parquet",
+      "sha256": "e317f4c1a4b82f04b62546702301ce35b91cf483a61ae29125d19af8b0240583",
+      "bytes": 383346,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-12-31",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2025.e317f4c1a4b8.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    },
+    "CURVA_CARGA_2026.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2026.parquet",
+      "sha256": "c47e373097f81cf7712e941b8c3dee53e37a72ec6cb1952bb653b1961411d0fd",
+      "bytes": 379269,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-12-17",
+      "release": "dados-2026-12",
+      "anexo": "CURVA_CARGA_2026.c47e373097f8.parquet",
+      "series": [
+        "carga-horaria"
+      ]
+    }
+  }
+}

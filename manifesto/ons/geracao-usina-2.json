@@ -1,0 +1,548 @@
+{
+  "conjunto": "geracao-usina-2",
+  "titulo": "Geração horária por usina",
+  "pagina": "https://dados.ons.org.br/dataset/geracao-usina-2",
+  "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS",
+  "arquivos": {
+    "GERACAO_USINA-2_2023_04.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_04.parquet",
+      "sha256": "25725e7df41cdcec7e4575ba96303c05b3fe88d4db4e97311d8624ea3c853335",
+      "bytes": 4133338,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-04-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_04.25725e7df41c.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_05.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_05.parquet",
+      "sha256": "9b4cfa2b49939f068235da595f4556a4905a4fd3cffbcbe0b7f9704d24ccce3e",
+      "bytes": 4523333,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-05-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_05.9b4cfa2b4993.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_06.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_06.parquet",
+      "sha256": "7efde756927a2389371ee21d9560ee9da36103d056eaa00f7c931dacbbde214f",
+      "bytes": 4447402,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-06-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_06.7efde756927a.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_07.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_07.parquet",
+      "sha256": "dbcd2a8d5f35dcdd2efb8736ec28e0c5d09bcd9bb6b5dfcb7f81afc2318d9258",
+      "bytes": 4623986,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-07-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_07.dbcd2a8d5f35.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_08.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_08.parquet",
+      "sha256": "801659872cdcbb63c41f90953a65f666cc932a13d1482099fec38eb533c38f54",
+      "bytes": 4688054,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-08-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_08.801659872cdc.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_09.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_09.parquet",
+      "sha256": "74b20157e5bde74c5226722f1f9ce1dbb8bc7d791966907859b6ce00fedf9354",
+      "bytes": 4523477,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-09-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_09.74b20157e5bd.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_10.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_10.parquet",
+      "sha256": "c6356cd99988eec69b2db80ef547911aa6620b3b57800e6fa3b2df7fae73702e",
+      "bytes": 4727903,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-10-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_10.c6356cd99988.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_11.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_11.parquet",
+      "sha256": "15aba654bbec7b26ad8c3622f07e137e4774d68c56b3287df901b12be5fa2f9f",
+      "bytes": 4591625,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-11-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_11.15aba654bbec.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2023_12.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2023_12.parquet",
+      "sha256": "d2c2bd4812f50ceadc202a9e10758af08dbb5cc0d99cd2ca7f3ccde3eafe547e",
+      "bytes": 4756830,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-12-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2023_12.d2c2bd4812f5.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_01.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_01.parquet",
+      "sha256": "588e00c7cd7417ad02edd641896de5c23eb9ab8826282f6fa33c78199f29b7c0",
+      "bytes": 4603601,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-01-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_01.588e00c7cd74.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_02.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_02.parquet",
+      "sha256": "9418eb58c46d2c7d134044cacc675c62dfec3d741546acf5426ee02796218daa",
+      "bytes": 4352075,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-02-29",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_02.9418eb58c46d.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_03.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_03.parquet",
+      "sha256": "2c2738398ff4ec846398cded775fb9d5b13e9f2056c99e01708a754c49c42e02",
+      "bytes": 4636616,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-03-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_03.2c2738398ff4.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_04.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_04.parquet",
+      "sha256": "7b43f2e0308dafa690d2591724ffe2c70b11957bb9f635bd0c6ac3c63100cb53",
+      "bytes": 4492664,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-04-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_04.7b43f2e0308d.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_05.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_05.parquet",
+      "sha256": "76269fd59fb9cac17aaed3b2131064491691957b32c92c4a5ed02dcc6bd15254",
+      "bytes": 4720627,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-05-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_05.76269fd59fb9.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_06.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_06.parquet",
+      "sha256": "8ec145eee3642bcbff1f15be9a11c83183558b3546032a6615106fbce836af86",
+      "bytes": 4599837,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-06-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_06.8ec145eee364.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_07.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_07.parquet",
+      "sha256": "301e74528c41ede326b9e89ba333e6c5a63585651315bd64f5e54b085ecdb305",
+      "bytes": 4804834,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-07-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_07.301e74528c41.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_08.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_08.parquet",
+      "sha256": "d362b458887fb009cebb567f00425f86c4767aaea790cb3c44321d7c58e9138d",
+      "bytes": 4852960,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-08-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_08.d362b458887f.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_09.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_09.parquet",
+      "sha256": "6f63e1d4c0f2b17b25eb26e5afb2a8b48397e0008215a3be3f8c9e88578a1831",
+      "bytes": 4720204,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-09-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_09.6f63e1d4c0f2.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_10.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_10.parquet",
+      "sha256": "37349104ba47464edd7b444673a12d2f012ef3b9fcf8941beae370de5368a380",
+      "bytes": 4838031,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-10-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_10.37349104ba47.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_11.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_11.parquet",
+      "sha256": "0d2ef26719106eaef64275fd5b03cf3827ea1bb8023e0cf7cf6b3db18dcbe053",
+      "bytes": 4663755,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-11-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_11.0d2ef2671910.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2024_12.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2024_12.parquet",
+      "sha256": "72ad2602a8b34ecc050811bfcf5bce6301d46e179cf411bb6688c9490d43872f",
+      "bytes": 4740038,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-12-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2024_12.72ad2602a8b3.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_01.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_01.parquet",
+      "sha256": "e2fc1e1d7dbd061198f63348c424b99e03620ef261813b199a1d0c012fd7f0ac",
+      "bytes": 4619062,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-01-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_01.e2fc1e1d7dbd.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_02.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_02.parquet",
+      "sha256": "60eb1f50f67a8a531423d0c9a2b2f19f2658d444a1c71946f42d5f8ece62c55c",
+      "bytes": 4146821,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-02-28",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_02.60eb1f50f67a.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_03.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_03.parquet",
+      "sha256": "feaa7532d387395cd55616f16b51c970efe71b69f7e9826dc3bcdb7faeebfb7f",
+      "bytes": 4629214,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-03-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_03.feaa7532d387.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_04.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_04.parquet",
+      "sha256": "c673855b8f510ce470497b2322a02ec9a9d4cb62cf065e3ddb33069b24934fa1",
+      "bytes": 4547817,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-04-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_04.c673855b8f51.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_05.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_05.parquet",
+      "sha256": "306994d883b8e118aedc51839fd7d9b5cac4f2bda7ba89c7ab1bc5f0415c839f",
+      "bytes": 4674960,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-05-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_05.306994d883b8.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_06.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_06.parquet",
+      "sha256": "c4bcd99ecb240cd6394f01428c4747e29c7ab204342db883d58b75d4308e6811",
+      "bytes": 4604885,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-06-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_06.c4bcd99ecb24.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_07.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_07.parquet",
+      "sha256": "7968c094da67469ae748d417da8028cc516c0183e850a3804861247ad7e01957",
+      "bytes": 4800798,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-07-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_07.7968c094da67.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_08.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_08.parquet",
+      "sha256": "105e14fc913b51b0aced08e5c8062147c0a41d0d2c9cd43ba1b43df747dd3abc",
+      "bytes": 4824077,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-08-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_08.105e14fc913b.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_09.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_09.parquet",
+      "sha256": "adc987c963829d622290fadc2b62a0688ed2cc6f88c91c8ad9c34113e75056af",
+      "bytes": 4506677,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-09-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_09.adc987c96382.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_10.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_10.parquet",
+      "sha256": "108482042cc2de3a817cdc9e3e87edb5ecf437af2d6a77529e22b712e3c45577",
+      "bytes": 4470658,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-10-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_10.108482042cc2.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_11.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_11.parquet",
+      "sha256": "84790f2d84d96267921d800c2af6959d287ea94748e400f2f41e95885518e465",
+      "bytes": 4347750,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-11-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_11.84790f2d84d9.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2025_12.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2025_12.parquet",
+      "sha256": "6eab1db070c3ea962a65bee8f18b53409ec0909e49d43ff4fb19e270099d1be7",
+      "bytes": 4483220,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-12-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2025_12.6eab1db070c3.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_01.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_01.parquet",
+      "sha256": "57db2a68425f74fd51f13dc5bacb8271f53618d86f94461ffd0e2223915a282b",
+      "bytes": 4514617,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-01-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_01.57db2a68425f.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_02.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_02.parquet",
+      "sha256": "a0995f815a5a503cc7677e3b772f18bebb9f77eb3684c6dd2eaf9d8218b05aa0",
+      "bytes": 4113547,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-02-28",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_02.a0995f815a5a.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_03.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_03.parquet",
+      "sha256": "082a67b10a69b74cce27107ebbcea4fd36a2adc85cfa0be810c48fdb4b760f87",
+      "bytes": 4431724,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-03-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_03.082a67b10a69.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_04.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_04.parquet",
+      "sha256": "bc6c339cc135fd91f3587ce745abc75fc8e5566f191094b729a61be123c67236",
+      "bytes": 4239276,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-04-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_04.bc6c339cc135.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_05.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_05.parquet",
+      "sha256": "c90f2bed4471381a23a971e61ce3e93046555adabe1dfa5cafa5db87b074ddf5",
+      "bytes": 4497694,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-05-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_05.c90f2bed4471.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_06.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_06.parquet",
+      "sha256": "0787fe30e3c9ade5c8914ce846a41b23748866c6378fefae010205e39caea205",
+      "bytes": 4403679,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-06-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_06.0787fe30e3c9.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_07.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_07.parquet",
+      "sha256": "b5a385e25ea3f09b5a6016d94aa558c000ce54c9445def5ec74d27d5eb750ce6",
+      "bytes": 4559494,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-07-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_07.b5a385e25ea3.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_08.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_08.parquet",
+      "sha256": "3fda1f68650edc9c4a2ceae9a53e4591c1422c201bd119fed1828bcdd33059bc",
+      "bytes": 4610599,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-08-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_08.3fda1f68650e.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_09.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_09.parquet",
+      "sha256": "de289d8c8d8db65b98b4fd99f0a77d5dd809029a34e85b368895815885f83d90",
+      "bytes": 4476385,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-09-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_09.de289d8c8d8d.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_10.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_10.parquet",
+      "sha256": "62f525c8f3200fa9c1788c3b577ff4b3599e25a304545ec9436531e7975e1184",
+      "bytes": 4629287,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-10-31",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_10.62f525c8f320.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_11.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.parquet",
+      "sha256": "163c9a77c77d8cf02f3ba7dc759f3dc222e4b0b8c60d3a4a0cbe4eac91a199fc",
+      "bytes": 4479959,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-11-30",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_11.163c9a77c77d.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    },
+    "GERACAO_USINA-2_2026_12.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
+      "sha256": "8d174fc36cdbe71b662531e930b6694c89a9ba23275e5346904f9489ae197a90",
+      "bytes": 2780049,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-12-18",
+      "release": "dados-2026-12",
+      "anexo": "GERACAO_USINA-2_2026_12.8d174fc36cdb.parquet",
+      "series": [
+        "geracao-horaria"
+      ]
+    }
+  }
+}

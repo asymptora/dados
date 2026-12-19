@@ -1,0 +1,56 @@
+{
+  "conjunto": "intercambio-nacional",
+  "titulo": "Intercâmbio horário entre subsistemas",
+  "pagina": "https://dados.ons.org.br/dataset/intercambio-nacional",
+  "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS",
+  "arquivos": {
+    "INTERCAMBIO_NACIONAL_2023.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2023.parquet",
+      "sha256": "82bc8b81467395bb610cf1204d6e995ec472fb3254e9b840c8a430be9e1b85ff",
+      "bytes": 377008,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2023-12-31",
+      "release": "dados-2026-12",
+      "anexo": "INTERCAMBIO_NACIONAL_2023.82bc8b814673.parquet",
+      "series": [
+        "intercambio-horario"
+      ]
+    },
+    "INTERCAMBIO_NACIONAL_2024.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2024.parquet",
+      "sha256": "c420eb392e7314e44578b0ebf58ee55515a8bd48e92e2bd7e7001344faeca14a",
+      "bytes": 377408,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2024-12-31",
+      "release": "dados-2026-12",
+      "anexo": "INTERCAMBIO_NACIONAL_2024.c420eb392e73.parquet",
+      "series": [
+        "intercambio-horario"
+      ]
+    },
+    "INTERCAMBIO_NACIONAL_2025.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2025.parquet",
+      "sha256": "ff7343de6f03768fe6fd1538d5d22da00610eb81e155a1496cee264ee934fb6f",
+      "bytes": 377333,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2025-12-31",
+      "release": "dados-2026-12",
+      "anexo": "INTERCAMBIO_NACIONAL_2025.ff7343de6f03.parquet",
+      "series": [
+        "intercambio-horario"
+      ]
+    },
+    "INTERCAMBIO_NACIONAL_2026.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2026.parquet",
+      "sha256": "af32dcd87a5e3d9eacc423b71ebeadd0c0409b30c0a5a791a501964ae2b41c9f",
+      "bytes": 728667,
+      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "cobre_ate": "2026-12-18",
+      "release": "dados-2026-12",
+      "anexo": "INTERCAMBIO_NACIONAL_2026.af32dcd87a5e.parquet",
+      "series": [
+        "intercambio-horario"
+      ]
+    }
+  }
+}
