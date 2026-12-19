@@ -1,0 +1,81 @@
+"""Janelas de coleta, cobertura esperada e o estado publicado (estado/coleta.json).
+
+As coletas agendadas são às 13h e às 21h30 de Brasília (16h e 0h30 UTC), com
+até três novas tentativas, uma por hora. O estado diz ao site quando foi a
+última coleta e se cada conjunto está em dia.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .fontes import DEFASAGEM_ESPERADA
+
+BRASILIA = timezone(timedelta(hours=-3))
+AGENDAMENTO_UTC = ("0 16 * * *", "30 0 * * *")
+HORARIOS = (("13h", 13, 0), ("21h30", 21, 30))
+TENTATIVAS = 4  # a coleta e até três novas tentativas
+
+
+def janela(agora: datetime) -> tuple[date, str, int]:
+    """Última janela agendada até agora: (data em Brasília, rótulo, tentativa 1 a 4 ou mais)."""
+    local = agora.astimezone(BRASILIA)
+    candidatos = []
+    for dias in (0, 1):
+        dia = (local - timedelta(days=dias)).date()
+        for rotulo, hora, minuto in HORARIOS:
+            inicio = datetime(dia.year, dia.month, dia.day, hora, minuto, tzinfo=BRASILIA)
+            if inicio <= local:
+                candidatos.append((inicio, dia, rotulo))
+    inicio, dia, rotulo = max(candidatos)
+    tentativa = int((local - inicio).total_seconds() // 3600) + 1
+    return dia, rotulo, tentativa
+
+
+def esperado(conjunto_id: str, dia: date, rotulo: str) -> date:
+    return dia - timedelta(days=DEFASAGEM_ESPERADA[conjunto_id][rotulo])
+
+
+def ultimo_dia_completo(instantes: list[datetime], passo_minutos: int) -> date | None:
+    """Último dia com o último intervalo presente (23h30, 23h ou o próprio dia)."""
+    if not instantes:
+        return None
+    ultimo = max(instantes)
+    if passo_minutos >= 1440:
+        return ultimo.date()
+    fim_do_dia = datetime(ultimo.year, ultimo.month, ultimo.day) + timedelta(days=1) - timedelta(minutes=passo_minutos)
+    return ultimo.date() if ultimo >= fim_do_dia else ultimo.date() - timedelta(days=1)
+
+
+def montar(agora: datetime, dia: date, rotulo: str, tentativa: int, coberturas: dict[str, str | None]) -> dict:
+    conjuntos = {}
+    for conjunto_id, cobre_ate in sorted(coberturas.items()):
+        meta = esperado(conjunto_id, dia, rotulo).isoformat()
+        conjuntos[conjunto_id] = {
+            "cobre_ate": cobre_ate,
+            "esperado_ate": meta,
+            "em_dia": cobre_ate is not None and cobre_ate >= meta,
+        }
+    return {
+        "coleta": {
+            "concluida_em": agora.astimezone(BRASILIA).isoformat(timespec="seconds"),
+            "janela": rotulo,
+            "data": dia.isoformat(),
+            "tentativa": tentativa,
+        },
+        "agendamento_utc": list(AGENDAMENTO_UTC),
+        "novas_tentativas": "até 3, uma por hora, enquanto a fonte não publicar",
+        # Dias antes da data da coleta que cada conjunto deve cobrir em cada
+        # janela; o site usa esta tabela para o indicador de frescor.
+        "defasagem_esperada": {c: dict(v) for c, v in sorted(DEFASAGEM_ESPERADA.items())},
+        "conjuntos": conjuntos,
+    }
+
+
+def salvar(raiz: Path, estado: dict) -> Path:
+    arquivo = raiz / "estado" / "coleta.json"
+    arquivo.parent.mkdir(parents=True, exist_ok=True)
+    arquivo.write_text(json.dumps(estado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return arquivo
