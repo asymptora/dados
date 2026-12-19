@@ -1,0 +1,213 @@
+"""Conjuntos de dados do ONS coletados pela Asymptora e o esquema de cada um.
+
+Todo arquivo da fonte é conferido contra o seu esquema antes de qualquer
+gravação. Uma coluna ausente, de tipo inesperado, um valor que não se lê ou um
+código fora da lista interrompem a coleta (ver esquema.py).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+
+LICENCA_ONS = "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS"
+ATRIBUICAO_ONS = "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+NOTA_REVISAO = (
+    "Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por "
+    "consistência recorrente e podem ser atualizados após a publicação."
+)
+
+SUBSISTEMAS = ("SE", "S", "NE", "N")
+
+# Tipos lógicos de coluna. Uma coluna passa quando o tipo Arrow é aceito para
+# o tipo lógico e todos os valores se leem (ver esquema.py).
+INSTANTE = "instante"
+DATA = "data"
+NUMERO = "numero"
+INTEIRO = "inteiro"
+TEXTO = "texto"
+
+
+@dataclass(frozen=True)
+class Conjunto:
+    """Um conjunto do portal de dados abertos do ONS (id no CKAN) e o seu esquema."""
+
+    id: str
+    titulo: str
+    # Primeiro dia da carga inicial. Os arquivos da fonte são anuais ou
+    # mensais; alguns conjuntos passam de anuais a mensais, e os dois servem.
+    inicio: date
+    colunas: dict[str, str]
+    # Colunas cujos valores, sem espaços nas pontas, pertencem a uma lista fechada.
+    codigos: dict[str, frozenset[str]] = field(default_factory=dict)
+    # Coluna que data cada linha, usada para a cobertura da fonte.
+    coluna_tempo: str = "din_instante"
+    # Intervalo entre linhas, em minutos (1440 para dados diários).
+    passo_minutos: int = 60
+
+    @property
+    def pagina(self) -> str:
+        return f"https://dados.ons.org.br/dataset/{self.id}"
+
+
+_SUB = frozenset(SUBSISTEMAS)
+
+CMO = Conjunto(
+    id="cmo-semi-horario",
+    titulo="CMO semi-horário por subsistema",
+    inicio=date(2020, 1, 1),
+    colunas={
+        "id_subsistema": TEXTO,
+        "din_instante": INSTANTE,
+        "val_cmo": NUMERO,
+    },
+    codigos={"id_subsistema": _SUB},
+    passo_minutos=30,
+)
+
+CARGA = Conjunto(
+    id="curva-carga",
+    titulo="Curva de carga horária por subsistema",
+    inicio=date(2020, 1, 1),
+    colunas={
+        "id_subsistema": TEXTO,
+        "din_instante": INSTANTE,
+        "val_cargaenergiahomwmed": NUMERO,
+    },
+    codigos={"id_subsistema": _SUB},
+)
+
+GERACAO = Conjunto(
+    id="geracao-usina-2",
+    titulo="Geração horária por usina",
+    inicio=date(2023, 4, 1),
+    colunas={
+        "din_instante": INSTANTE,
+        "id_subsistema": TEXTO,
+        "id_estado": TEXTO,
+        "cod_modalidadeoperacao": TEXTO,
+        "nom_tipousina": TEXTO,
+        "nom_usina": TEXTO,
+        "val_geracao": NUMERO,
+    },
+    codigos={
+        "id_subsistema": _SUB,
+        "nom_tipousina": frozenset(
+            {"HIDROELÉTRICA", "TÉRMICA", "EOLIELÉTRICA", "FOTOVOLTAICA", "NUCLEAR"}
+        ),
+    },
+)
+
+# Restrições por constrained-off, uma linha por usina (ou conjunto de usinas)
+# e meia hora, para usinas das modalidades Tipo I, Tipo II-B e Tipo II-C.
+_COLUNAS_CORTE = {
+    "id_subsistema": TEXTO,
+    "id_estado": TEXTO,
+    "nom_usina": TEXTO,
+    "id_ons": TEXTO,
+    "ceg": TEXTO,
+    "din_instante": INSTANTE,
+    "cod_razaorestricao": TEXTO,
+    "cod_origemrestricao": TEXTO,
+    "val_geracaonaorealizadaapurada": NUMERO,
+    "num_minutos_restricao": INTEIRO,
+}
+_CODIGOS_CORTE = {
+    "id_subsistema": _SUB,
+    # REL: indisponibilidade externa (elétrica); CNF: confiabilidade;
+    # ENE: razão energética; PAR: parecer de acesso. Vazio: sem restrição.
+    "cod_razaorestricao": frozenset({"", "REL", "CNF", "ENE", "PAR"}),
+    "cod_origemrestricao": frozenset({"", "LOC", "SIS"}),
+}
+
+CORTE_EOLICA = Conjunto(
+    id="restricao_coff_eolica_usi",
+    titulo="Restrição de operação por constrained-off de usinas eólicas",
+    inicio=date(2021, 10, 1),
+    colunas=_COLUNAS_CORTE,
+    codigos=_CODIGOS_CORTE,
+    passo_minutos=30,
+)
+
+CORTE_SOLAR = Conjunto(
+    id="restricao_coff_fotovoltaica",
+    titulo="Restrição de operação por constrained-off de usinas fotovoltaicas",
+    inicio=date(2024, 4, 1),
+    colunas=_COLUNAS_CORTE,
+    codigos=_CODIGOS_CORTE,
+    passo_minutos=30,
+)
+
+EAR = Conjunto(
+    id="ear-diario-por-subsistema",
+    titulo="Energia armazenada (EAR) diária por subsistema",
+    inicio=date(2000, 1, 1),
+    colunas={
+        "id_subsistema": TEXTO,
+        "ear_data": DATA,
+        "ear_max_subsistema": NUMERO,
+        "ear_verif_subsistema_mwmes": NUMERO,
+        "ear_verif_subsistema_percentual": NUMERO,
+    },
+    codigos={"id_subsistema": _SUB},
+    coluna_tempo="ear_data",
+    passo_minutos=1440,
+)
+
+ENA = Conjunto(
+    id="ena-diario-por-subsistema",
+    titulo="Energia natural afluente (ENA) diária por subsistema",
+    inicio=date(2000, 1, 1),
+    colunas={
+        "id_subsistema": TEXTO,
+        "ena_data": DATA,
+        "ena_bruta_regiao_mwmed": NUMERO,
+        "ena_bruta_regiao_percentualmlt": NUMERO,
+        "ena_armazenavel_regiao_mwmed": NUMERO,
+        "ena_armazenavel_regiao_percentualmlt": NUMERO,
+    },
+    codigos={"id_subsistema": _SUB},
+    coluna_tempo="ena_data",
+    passo_minutos=1440,
+)
+
+INTERCAMBIO = Conjunto(
+    id="intercambio-nacional",
+    titulo="Intercâmbio horário entre subsistemas",
+    inicio=date(2020, 1, 1),
+    colunas={
+        "din_instante": INSTANTE,
+        "id_subsistema_origem": TEXTO,
+        "id_subsistema_destino": TEXTO,
+        "val_intercambiomwmed": NUMERO,
+        "val_intercambioprogmwmed": NUMERO,
+    },
+    codigos={"id_subsistema_origem": _SUB, "id_subsistema_destino": _SUB},
+)
+
+CONJUNTOS: tuple[Conjunto, ...] = (
+    CMO,
+    CARGA,
+    GERACAO,
+    CORTE_EOLICA,
+    CORTE_SOLAR,
+    EAR,
+    ENA,
+    INTERCAMBIO,
+)
+POR_ID = {c.id: c for c in CONJUNTOS}
+
+# Dia que cada conjunto deve cobrir em cada coleta agendada, em dias antes da
+# data da coleta (horário de Brasília). Observado em 19/12/2026 na publicação
+# das 12h: o CMO vai até 23h30 do mesmo dia; a curva de carga, até anteontem;
+# as demais séries, até ontem.
+DEFASAGEM_ESPERADA: dict[str, dict[str, int]] = {
+    CMO.id: {"13h": 0, "21h30": 0},
+    CARGA.id: {"13h": 2, "21h30": 2},
+    GERACAO.id: {"13h": 1, "21h30": 1},
+    CORTE_EOLICA.id: {"13h": 1, "21h30": 1},
+    CORTE_SOLAR.id: {"13h": 1, "21h30": 1},
+    EAR.id: {"13h": 1, "21h30": 1},
+    ENA.id: {"13h": 1, "21h30": 1},
+    INTERCAMBIO.id: {"13h": 1, "21h30": 1},
+}
