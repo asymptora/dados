@@ -57,13 +57,17 @@ histórico de cada valor é o histórico do git deste repositório.
 - **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
   Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
   que se fecha sozinha quando uma coleta volta a passar.
-- **Gravação.** Só o workflow de coleta grava no `main`, como o bot do GitHub
-  Actions, e só quando algo mudou. O resto entra por pull request.
+- **Gravação.** Só o workflow de coleta grava no `main`, com o GitHub App
+  `asymptora-dados`, e só quando algo mudou. O resto entra por pull request.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta e até que dia cada conjunto está coberto; o site usa esse
   arquivo para o indicador de frescor.
-- **Publicação.** Depois de cada coleta com novidade, o site se reconstrói
-  sozinho.
+- **Publicação.** Depois de cada coleta com novidade, o GitHub App
+  `asymptora-publicacao` inicia o deploy do site, que publica a partir do
+  `main` do site e lê os dados deste repositório. Duas horas depois de cada
+  janela, outro workflow confere se o site mostra a última coleta.
+- **Credenciais.** Os dois Apps e a troca das chaves estão descritos em
+  [`docs/runbooks/github-apps.md`](docs/runbooks/github-apps.md).
 
 ## Rodar localmente
 
