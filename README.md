@@ -58,7 +58,9 @@ histórico de cada valor é o histórico do git deste repositório.
   Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
   que se fecha sozinha quando uma coleta volta a passar.
 - **Gravação.** Só o workflow de coleta grava no `main`, com o GitHub App
-  `asymptora-dados`, e só quando algo mudou. O resto entra por pull request.
+  `asymptora-dados`, e só quando algo mudou, com a mensagem
+  "coleta AAAA-MM-DD 13h" (ou 21h30) e ", tentativa N" numa nova tentativa.
+  O resto entra por pull request.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta e até que dia cada conjunto está coberto; o site usa esse
   arquivo para o indicador de frescor.

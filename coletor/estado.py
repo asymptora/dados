@@ -18,9 +18,41 @@ AGENDAMENTO_UTC = ("0 16 * * *", "30 0 * * *")
 HORARIOS = (("13h", 13, 0), ("21h30", 21, 30))
 TENTATIVAS = 4  # a coleta e até três novas tentativas
 
+# Um cron por tentativa, igual aos do workflow de coleta (o teste confere):
+# a tentativa vem do cron que disparou, não do relógio, porque o GitHub
+# atrasa execuções agendadas e uma execução atrasada não é a tentativa
+# seguinte. Execução manual não é tentativa.
+AGENDAMENTOS = {
+    "0 16 * * *": ("13h", 1),
+    "0 17 * * *": ("13h", 2),
+    "0 18 * * *": ("13h", 3),
+    "0 19 * * *": ("13h", 4),
+    "30 0 * * *": ("21h30", 1),
+    "30 1 * * *": ("21h30", 2),
+    "30 2 * * *": ("21h30", 3),
+    "30 3 * * *": ("21h30", 4),
+}
 
-def janela(agora: datetime) -> tuple[date, str, int]:
-    """Última janela agendada até agora: (data em Brasília, rótulo, tentativa 1 a 4 ou mais)."""
+
+def tentativa(agendamento: str | None) -> int | None:
+    """Tentativa (1 a 4) do cron que disparou a coleta; None numa execução manual."""
+    if not agendamento:
+        return None
+    if agendamento not in AGENDAMENTOS:
+        raise ValueError(f"agendamento desconhecido: {agendamento!r}")
+    return AGENDAMENTOS[agendamento][1]
+
+
+def rotulo(dia: date, janela: str, tentativa: int | None) -> str:
+    """"coleta 2026-12-19 13h", com ", tentativa N" nas novas tentativas e ", execução manual" fora do agendamento."""
+    base = f"coleta {dia.isoformat()} {janela}"
+    if tentativa is None:
+        return f"{base}, execução manual"
+    return base if tentativa == 1 else f"{base}, tentativa {tentativa}"
+
+
+def janela(agora: datetime) -> tuple[date, str]:
+    """Última janela agendada até agora: (data em Brasília, rótulo da janela)."""
     local = agora.astimezone(BRASILIA)
     candidatos = []
     for dias in (0, 1):
@@ -29,9 +61,8 @@ def janela(agora: datetime) -> tuple[date, str, int]:
             inicio = datetime(dia.year, dia.month, dia.day, hora, minuto, tzinfo=BRASILIA)
             if inicio <= local:
                 candidatos.append((inicio, dia, rotulo))
-    inicio, dia, rotulo = max(candidatos)
-    tentativa = int((local - inicio).total_seconds() // 3600) + 1
-    return dia, rotulo, tentativa
+    _, dia, nome = max(candidatos)
+    return dia, nome
 
 
 def esperado(conjunto_id: str, dia: date, rotulo: str) -> date:
@@ -49,7 +80,7 @@ def ultimo_dia_completo(instantes: list[datetime], passo_minutos: int) -> date |
     return ultimo.date() if ultimo >= fim_do_dia else ultimo.date() - timedelta(days=1)
 
 
-def montar(agora: datetime, dia: date, rotulo: str, tentativa: int, coberturas: dict[str, str | None]) -> dict:
+def montar(agora: datetime, dia: date, rotulo: str, tentativa: int | None, coberturas: dict[str, str | None]) -> dict:
     conjuntos = {}
     for conjunto_id, cobre_ate in sorted(coberturas.items()):
         meta = esperado(conjunto_id, dia, rotulo).isoformat()

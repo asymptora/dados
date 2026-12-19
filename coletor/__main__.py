@@ -26,14 +26,15 @@ from .esquema import ErroDeEsquema
 EM_DIA, ESQUEMA, REDE, ATRASADO = 0, 3, 4, 10
 
 
-def _resumo_de_erro(raiz: Path, agora: datetime, tipo: str, mensagem: str) -> None:
+def _resumo_de_erro(raiz: Path, agora: datetime, tentativa: int | None, tipo: str, mensagem: str) -> None:
     """Resumo para o workflow quando a coleta para: tipo, mensagem e tentativa."""
-    dia, rotulo, tentativa = estado.janela(agora)
+    dia, janela = estado.janela(agora)
     resumo = {
-        "janela": rotulo,
+        "janela": janela,
         "data": dia.isoformat(),
         "tentativa": tentativa,
-        "ultima_tentativa": tentativa >= estado.TENTATIVAS,
+        "ultima_tentativa": tentativa == estado.TENTATIVAS,
+        "rotulo": estado.rotulo(dia, janela, tentativa),
         "mudou": False,
         "erro": {"tipo": tipo, "mensagem": mensagem},
     }
@@ -50,6 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     cmd.add_argument("--carga-inicial", action="store_true")
     cmd.add_argument("--somente", nargs="*", default=[])
     cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    cmd.add_argument(
+        "--agendamento",
+        default="",
+        help="cron que disparou a coleta (github.event.schedule); vazio numa execução manual",
+    )
     fichas_cmd = comandos.add_parser("fichas", help="gera as fichas de dados (README.md de cada série)")
     fichas_cmd.add_argument("--raiz", type=Path, default=Path("."))
     fichas_cmd.add_argument("--conferir", action="store_true", help="só confere; falha se alguma estiver desatualizada")
@@ -67,19 +73,20 @@ def main(argv: list[str] | None = None) -> int:
 
     agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
     raiz = args.raiz.resolve()
+    tentativa = estado.tentativa(args.agendamento)
     try:
-        resultado = coletar(raiz, agora, args.carga_inicial, tuple(args.somente))
+        resultado = coletar(raiz, agora, args.carga_inicial, tuple(args.somente), tentativa=tentativa)
     except ErroDeEsquema as erro:
-        _resumo_de_erro(raiz, agora, "esquema", str(erro))
+        _resumo_de_erro(raiz, agora, tentativa, "esquema", str(erro))
         print(f"Arquivo da fonte fora do esquema; nada foi gravado.\n{erro}", file=sys.stderr)
         return ESQUEMA
     except ErroDeRede as erro:
-        _resumo_de_erro(raiz, agora, "rede", str(erro))
+        _resumo_de_erro(raiz, agora, tentativa, "rede", str(erro))
         print(f"Fonte fora do ar; nada foi gravado.\n{erro}", file=sys.stderr)
         return REDE
 
     print(
-        f"Coleta {resultado.data} {resultado.janela}, tentativa {resultado.tentativa}: "
+        f"{resultado.como_dict()['rotulo'].capitalize()}: "
         f"{len(resultado.gravados)} arquivos gravados, {len(resultado.anexos)} brutos novos."
     )
     if resultado.atrasados:
