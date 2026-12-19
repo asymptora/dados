@@ -211,6 +211,7 @@ INTERCAMBIO_HORARIO = _ons(
     [f.INTERCAMBIO.id],
     [
         "Valores do ONS (intercambio-nacional), sem alteração: soma das medidas de fluxo de potência ativa nas linhas de fronteira entre os subsistemas, no sentido origem → destino.",
+        "O programado fica vazio antes de 2026: os arquivos do ONS de 2023 a 2025 trazem só o verificado.",
     ],
 )
 

@@ -6,7 +6,7 @@ traz o mesmo nos metadados.
 
 ## Fonte
 
-- ONS, Intercâmbio horário entre subsistemas: [intercambio-nacional](https://dados.ons.org.br/dataset/intercambio-nacional), coletado desde 01/2020
+- ONS, Intercâmbio horário entre subsistemas: [intercambio-nacional](https://dados.ons.org.br/dataset/intercambio-nacional), coletado desde 01/2023
 
 Manifesto dos arquivos da fonte (URL, SHA-256, data e hora da coleta e o
 anexo com o bruto na release mensal): [`manifesto/ons/intercambio-nacional.json`](../../../manifesto/ons/intercambio-nacional.json).
@@ -32,6 +32,7 @@ Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 ## Método
 
 - Valores do ONS (intercambio-nacional), sem alteração: soma das medidas de fluxo de potência ativa nas linhas de fronteira entre os subsistemas, no sentido origem → destino.
+- O programado fica vazio antes de 2026: os arquivos do ONS de 2023 a 2025 trazem só o verificado.
 
 ## Revisões
 

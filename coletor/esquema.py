@@ -89,13 +89,24 @@ _LEITORES = {
 }
 
 
-def validar(conjunto: Conjunto, tabela: pa.Table, origem: str) -> list[dict]:
-    """Devolve as linhas das colunas declaradas, já lidas; senão, levanta ErroDeEsquema."""
+def validar(conjunto: Conjunto, tabela: pa.Table, origem: str, inicio: date | None = None) -> list[dict]:
+    """Devolve as linhas das colunas declaradas, já lidas; senão, levanta ErroDeEsquema.
+
+    `inicio` é o primeiro dia coberto pelo arquivo: decide se uma coluna de
+    `opcionais_ate` pode faltar.
+    """
     nomes = set(tabela.column_names)
-    ausentes = [c for c in conjunto.colunas if c not in nomes]
+    vazias = {
+        c
+        for c, desde in conjunto.opcionais_ate.items()
+        if c not in nomes and inicio is not None and inicio < desde
+    }
+    ausentes = [c for c in conjunto.colunas if c not in nomes and c not in vazias]
     if ausentes:
         raise ErroDeEsquema(f"{origem}: colunas ausentes {ausentes}; encontradas {sorted(nomes)}")
-    for coluna, logico in conjunto.colunas.items():
+    presentes = [c for c in conjunto.colunas if c not in vazias]
+    for coluna in presentes:
+        logico = conjunto.colunas[coluna]
         tipo = tabela.schema.field(coluna).type
         if not _aceita(logico, tipo):
             raise ErroDeEsquema(f"{origem}: a coluna {coluna} tem tipo {tipo}; esperado: {logico}")
@@ -103,9 +114,10 @@ def validar(conjunto: Conjunto, tabela: pa.Table, origem: str) -> list[dict]:
         raise ErroDeEsquema(f"{origem}: arquivo sem linhas")
 
     linhas: list[dict] = []
-    for indice, bruta in enumerate(tabela.select(list(conjunto.colunas)).to_pylist()):
-        linha = {}
-        for coluna, logico in conjunto.colunas.items():
+    for indice, bruta in enumerate(tabela.select(presentes).to_pylist()):
+        linha = dict.fromkeys(vazias)
+        for coluna in presentes:
+            logico = conjunto.colunas[coluna]
             try:
                 linha[coluna] = _LEITORES[logico](bruta[coluna])
             except (TypeError, ValueError) as erro:

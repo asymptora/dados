@@ -69,6 +69,30 @@ class Esquema(unittest.TestCase):
         with self.assertRaisesRegex(ErroDeEsquema, "val_cmo"):
             validar(f.CMO, _tabela_cmo(valor="abc"), "teste")
 
+    def _intercambio(self, com_programado: bool) -> pa.Table:
+        colunas = {
+            "din_instante": pa.array([datetime(2025, 6, 1, 0, 0)]),
+            "id_subsistema_origem": pa.array(["N"]),
+            "id_subsistema_destino": pa.array(["NE"]),
+            "val_intercambiomwmed": pa.array(["1234.5"]),
+        }
+        if com_programado:
+            colunas["val_intercambioprogmwmed"] = pa.array(["1200.0"])
+        return pa.table(colunas)
+
+    def test_coluna_opcional_em_arquivo_antigo_fica_vazia(self):
+        linhas = validar(f.INTERCAMBIO, self._intercambio(False), "teste", date(2025, 1, 1))
+        self.assertIsNone(linhas[0]["val_intercambioprogmwmed"])
+        self.assertEqual(linhas[0]["val_intercambiomwmed"], 1234.5)
+
+    def test_coluna_opcional_falta_em_arquivo_novo(self):
+        with self.assertRaisesRegex(ErroDeEsquema, "colunas ausentes"):
+            validar(f.INTERCAMBIO, self._intercambio(False), "teste", date(2026, 1, 1))
+
+    def test_coluna_opcional_presente_e_lida(self):
+        linhas = validar(f.INTERCAMBIO, self._intercambio(True), "teste", date(2025, 1, 1))
+        self.assertEqual(linhas[0]["val_intercambioprogmwmed"], 1200.0)
+
     def test_virgula_decimal(self):
         linhas = validar(f.CMO, _tabela_cmo(valor="12,5"), "teste")
         self.assertEqual(linhas[0]["val_cmo"], 12.5)

@@ -44,6 +44,10 @@ class Conjunto:
     coluna_tempo: str = "din_instante"
     # Intervalo entre linhas, em minutos (1440 para dados diários).
     passo_minutos: int = 60
+    # Colunas que a fonte só passou a publicar numa data: podem faltar, e
+    # ficam vazias, apenas em arquivos que começam antes dela. Num arquivo
+    # mais novo, a falta continua sendo erro de esquema.
+    opcionais_ate: dict[str, date] = field(default_factory=dict)
 
     @property
     def pagina(self) -> str:
@@ -174,7 +178,7 @@ ENA = Conjunto(
 INTERCAMBIO = Conjunto(
     id="intercambio-nacional",
     titulo="Intercâmbio horário entre subsistemas",
-    inicio=date(2020, 1, 1),
+    inicio=date(2023, 1, 1),
     colunas={
         "din_instante": INSTANTE,
         "id_subsistema_origem": TEXTO,
@@ -183,6 +187,8 @@ INTERCAMBIO = Conjunto(
         "val_intercambioprogmwmed": NUMERO,
     },
     codigos={"id_subsistema_origem": _SUB, "id_subsistema_destino": _SUB},
+    # O programado só aparece nos arquivos a partir de 2026.
+    opcionais_ate={"val_intercambioprogmwmed": date(2026, 1, 1)},
 )
 
 CONJUNTOS: tuple[Conjunto, ...] = (
