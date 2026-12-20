@@ -127,7 +127,7 @@ def montar(agora: datetime, resultados: dict[str, str], anterior: dict | None, t
 
 
 def proxima_tentativa(instante: datetime) -> datetime:
-    """Próxima tentativa agendada depois do instante, pelos crons do workflow
+    """Próxima tentativa agendada depois do instante, pelos crons das tentativas
     (estado.AGENDAMENTOS), em Brasília: 13h07, 14h07, 15h07, 16h07, 21h37,
     22h37, 23h37 e 0h37."""
     utc = instante.astimezone(timezone.utc)
@@ -204,3 +204,30 @@ def resultados_da_janela(raiz: Path, codigo_ons: str | None) -> dict[str, str]:
         "CCEE": resultado_ccee(_ler(bruto / "ccee.json")),
         "ANEEL": resultado_aneel(_ler(bruto / "aneel.json")),
     }
+
+
+# O vigia do agendador: o Worker asymptora-agenda (ADR 0025 do site) dispara
+# cada tentativa da coleta. Nas horas em que verifica-publicacao roda (21h23 e
+# 5h53 UTC), a última tentativa disparada tem cerca de 2 h; com mais de 8 h, o
+# Worker parou (segredo errado, chave revogada, gatilho removido).
+AGENDADOR = "asymptora-agenda[bot]"
+AGENDADOR_LIMITE = timedelta(hours=8)
+
+
+def agendador_parado(execucoes: list[dict], agora: datetime) -> str | None:
+    """Motivo, se a última coleta disparada pelo Worker tem mais de 8 h; None se está em dia.
+
+    `execucoes` são os `workflow_runs` da API do GitHub para coleta.yml."""
+    disparos = [
+        datetime.fromisoformat(execucao["created_at"].replace("Z", "+00:00"))
+        for execucao in execucoes
+        if execucao.get("event") == "workflow_dispatch"
+        and (execucao.get("triggering_actor") or {}).get("login") == AGENDADOR
+    ]
+    if not disparos:
+        return f"nenhuma coleta disparada por {AGENDADOR} nas últimas execuções"
+    ultimo = max(disparos)
+    if agora - ultimo > AGENDADOR_LIMITE:
+        horas = int((agora - ultimo).total_seconds() // 3600)
+        return f"a última coleta disparada por {AGENDADOR} foi em {ultimo.isoformat()}, há {horas} h (limite: 8 h)"
+    return None
