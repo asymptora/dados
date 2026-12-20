@@ -43,9 +43,10 @@ empreendimento é identificado.
 | [`series/aneel/gd-uf-fonte/`](series/aneel/gd-uf-fonte/) | Geração distribuída por estado e fonte, por mês de referência | ANEEL, relação de empreendimentos de GD |
 | [`series/ccee/pld-horario/`](series/ccee/pld-horario/) | PLD horário por submercado (CCEE, desde 2021) | CCEE, `pld_horario` |
 
-Cada série tem um arquivo por ano, em CSV e em Parquet, e uma ficha de dados
-(`README.md` da pasta) com a fonte, a licença, as colunas e o método. Os
-horários são de Brasília (UTC-03:00).
+Cada série tem um arquivo por ano e uma ficha de dados (`README.md` da pasta)
+com a fonte, a licença, as colunas e o método. As séries do ONS
+(`series/ons/`) vêm em CSV e em Parquet; as da ANEEL (`series/aneel/`) e a da
+CCEE (`series/ccee/`), só em CSV. Os horários são de Brasília (UTC-03:00).
 
 Valores sujeitos a revisão pela fonte: o ONS revisa dados já publicados. O
 histórico de cada valor é o histórico do git deste repositório.
