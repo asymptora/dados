@@ -1,0 +1,58 @@
+"""Coletores da ANEEL para Distribuição: agregados por estado ponderados por
+consumidores, limites, meses incompletos de fora e GD por estado e fonte."""
+
+import unittest
+
+from coletor import distribuicao as d
+
+
+def tabela(linhas):
+    cols = ["IdeConjUndConsumidoras", "NumCNPJ", "SigIndicador", "AnoIndice", "NumPeriodoIndice", "VlrIndiceEnviado"]
+    return {c: [l[i] for l in linhas] for i, c in enumerate(cols)}
+
+
+def mes(conj, cnpj, ano, m, dec, fec, n):
+    return [(conj, cnpj, "DEC", ano, m, dec), (conj, cnpj, "FEC", ano, m, fec), (conj, cnpj, "NumCon", ano, m, n)]
+
+
+class Distribuicao(unittest.TestCase):
+    def setUp(self):
+        linhas = []
+        for m in range(1, 13):
+            linhas += mes(1, 10, 2025, m, 1.0, 0.5, 100)  # SP, 12 h no ano, acima do limite 10
+            linhas += mes(2, 10, 2025, m, 0.5, 0.2, 300)  # SP, 6 h no ano, abaixo do limite 10
+            linhas += mes(3, 20, 2025, m, 2.0, 1.0, 50)  # BA
+        linhas += mes(1, 10, 2026, 1, 1.0, 0.5, 100)  # mês incompleto: falta a BA
+        self.ind = tabela(linhas)
+        self.lim = {(1, 2025, "DEC"): 10.0, (1, 2025, "FEC"): 8.0, (2, 2025, "DEC"): 10.0, (2, 2025, "FEC"): 8.0}
+        self.linhas = d.continuidade(self.ind, self.lim, {10: "SP", 20: "BA"}, {})
+
+    def linha(self, periodo, uf):
+        return next(l for l in self.linhas if l[0] == periodo and l[1] == uf)
+
+    def test_mes_incompleto_fica_de_fora(self):
+        self.assertFalse(any(l[0].startswith("2026") for l in self.linhas))
+
+    def test_anual_ponderado_por_consumidores(self):
+        sp = self.linha("2025", "SP")
+        # (12 x 100 + 6 x 300) / 400 = 7,5 horas; limite 10; 100 consumidores acima.
+        self.assertEqual(sp[4], 400)
+        self.assertAlmostEqual(sp[5], 7.5)
+        self.assertAlmostEqual(sp[7], 10.0)
+        self.assertEqual(sp[9], 100)
+        self.assertEqual(self.linha("2025", "BA")[7], "")
+
+    def test_doze_meses(self):
+        self.assertAlmostEqual(self.linha("2025-01/2025-12", "SP")[5], 7.5)
+
+    def test_gd_por_estado_e_fonte(self):
+        gd = {"AnmPeriodoReferencia": ["12/2026"] * 3, "SigUF": ["SP", "SP", "BA"], "SigTipoGeracao": ["UFV", "UFV", "EOL"], "MdaPotenciaInstaladaKW": [5.0, 3.0, 10.0], "QtdUCRecebeCredito": [1, 2, 1]}
+        self.assertEqual(d.geracao_distribuida(gd), [["2026-12", "BA", "Nordeste", "eolica", 1, 10.0, 1], ["2026-12", "SP", "Sudeste", "solar", 2, 8.0, 3]])
+
+    def test_links_da_pagina(self):
+        pagina = '<a href="https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet">'
+        self.assertEqual(d.links(pagina), {"a.parquet": "https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet"})
+
+
+if __name__ == "__main__":
+    unittest.main()

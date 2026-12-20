@@ -6,6 +6,7 @@
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
     python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
+    python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
@@ -20,7 +21,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, estado, fichas
+from . import aneel, ccee, distribuicao, estado, fichas
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -67,7 +68,17 @@ def main(argv: list[str] | None = None) -> int:
     ccee_cmd = comandos.add_parser("ccee", help="coleta o PLD horário da CCEE")
     ccee_cmd.add_argument("--raiz", type=Path, default=Path("."))
     ccee_cmd.add_argument("--carga-inicial", action="store_true")
+    dist_cmd = comandos.add_parser("distribuicao", help="coleta DEC, FEC e geração distribuída da ANEEL")
+    dist_cmd.add_argument("--raiz", type=Path, default=Path("."))
     args = parser.parse_args(argv)
+
+    if args.comando == "distribuicao":
+        raiz = args.raiz.resolve()
+        resumo = distribuicao.coletar(raiz, datetime.now(timezone.utc))
+        (raiz / ".bruto").mkdir(exist_ok=True)
+        (raiz / ".bruto" / "distribuicao.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(resumo, ensure_ascii=False))
+        return 0
 
     if args.comando == "ccee":
         raiz = args.raiz.resolve()
