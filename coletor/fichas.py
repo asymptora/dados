@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .fontes import NOTA_REVISAO, POR_ID
-from .series import DESCRICOES, FUSO, SERIES, Serie
+from .series import FUSO, SERIES, Serie
 
 
 def ficha(serie: Serie) -> str:
@@ -17,7 +17,7 @@ def ficha(serie: Serie) -> str:
         f"- ONS, {POR_ID[c].titulo}: [{c}]({POR_ID[c].pagina}), coletado desde {POR_ID[c].inicio:%m/%Y}"
         for c in serie.conjuntos
     )
-    colunas = "\n".join(f"| `{c.nome}` | {DESCRICOES[c.nome]} |" for c in serie.colunas)
+    colunas = "\n".join(f"| `{c.nome}` | {serie.descricao(c.nome)} |" for c in serie.colunas)
     metodo = "\n".join(f"- {m}" for m in serie.metodo)
     manifestos = ", ".join(f"[`manifesto/ons/{c}.json`](../../../manifesto/ons/{c}.json)" for c in serie.conjuntos)
     return f"""# {serie.titulo}

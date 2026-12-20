@@ -39,6 +39,10 @@ class Serie:
     licenca: str
     atribuicao: str
     metodo: tuple[str, ...]
+    #: Descrições de coluna próprias da série, (coluna, descrição), que valem
+    #: no lugar das de DESCRICOES. Só vão para a ficha; o cabeçalho dos
+    #: arquivos não muda.
+    descricoes: tuple[tuple[str, str], ...] = ()
 
     @property
     def pasta(self) -> str:
@@ -47,9 +51,15 @@ class Serie:
     def nomes(self) -> list[str]:
         return [c.nome for c in self.colunas]
 
+    def descricao(self, coluna: str) -> str:
+        """A descrição da coluna nesta série: a própria, se houver, ou a geral."""
+        return dict(self.descricoes).get(coluna) or DESCRICOES[coluna]
 
-def _ons(slug, titulo, colunas, chaves, tempo, conjuntos, metodo) -> Serie:
-    return Serie(slug, titulo, tuple(colunas), tuple(chaves), tempo, tuple(conjuntos), f.LICENCA_ONS, f.ATRIBUICAO_ONS, tuple(metodo))
+
+def _ons(slug, titulo, colunas, chaves, tempo, conjuntos, metodo, descricoes=()) -> Serie:
+    return Serie(
+        slug, titulo, tuple(colunas), tuple(chaves), tempo, tuple(conjuntos), f.LICENCA_ONS, f.ATRIBUICAO_ONS, tuple(metodo), tuple(descricoes)
+    )
 
 
 CMO_HORARIO = _ons(
