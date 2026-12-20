@@ -219,10 +219,26 @@ class Estado(unittest.TestCase):
         self.assertEqual(estado.rotulo(dia, "21h30", 3), "coleta 2026-12-19 21h30, tentativa 3")
         self.assertEqual(estado.rotulo(dia, "13h", None), "coleta 2026-12-19 13h, execução manual")
 
-    def test_crons_do_workflow(self):
-        texto = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "coleta.yml").read_text(encoding="utf-8")
-        crons = re.findall(r'- cron: "([^"]+)"', texto)
-        self.assertEqual(sorted(crons), sorted(estado.AGENDAMENTOS))
+    def test_agendamentos_dos_workflows(self):
+        # coleta e distribuicao são disparadas pelo Worker asymptora-agenda:
+        # um schedule aqui rodaria cada tentativa duas vezes. verifica-publicacao,
+        # o vigia do Worker, fica no agendamento do GitHub, depois dos prazos.
+        pasta = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+        for nome in ("coleta.yml", "distribuicao.yml"):
+            texto = (pasta / nome).read_text(encoding="utf-8")
+            self.assertNotRegex(texto, r"(?m)^\s*schedule:", nome)
+            self.assertIn("workflow_dispatch:", texto, nome)
+        vigia = (pasta / "verifica-publicacao.yml").read_text(encoding="utf-8")
+        self.assertRegex(vigia, r"(?m)^\s*schedule:")
+        self.assertEqual(re.findall(r'- cron: "([^"]+)"', vigia), ["23 21 * * *", "53 5 * * *"])
+        coleta = (pasta / "coleta.yml").read_text(encoding="utf-8")
+        self.assertIn("agendamento:", coleta)
+        self.assertNotIn("github.event.schedule", coleta)
+
+    def test_agendamentos_das_janelas(self):
+        # Os crons que o Worker envia: 16h07 a 19h07 e 0h37 a 3h37 UTC.
+        esperados = [f"7 {h} * * *" for h in range(16, 20)] + [f"37 {h} * * *" for h in range(0, 4)]
+        self.assertEqual(sorted(estado.AGENDAMENTOS), sorted(esperados))
 
     def test_ultimo_dia_completo(self):
         meia = [datetime(2026, 12, 19, 23, 30)]

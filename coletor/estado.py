@@ -21,10 +21,10 @@ AGENDAMENTO_UTC = ("7 16 * * *", "37 0 * * *")
 HORARIOS = (("13h", 13, 0), ("21h30", 21, 30))
 TENTATIVAS = 4  # a coleta e até três novas tentativas
 
-# Um cron por tentativa, igual aos do workflow de coleta (o teste confere):
-# a tentativa vem do cron que disparou, não do relógio, porque o GitHub
-# atrasa execuções agendadas e uma execução atrasada não é a tentativa
-# seguinte. Execução manual não é tentativa.
+# Um cron por tentativa, o mesmo que o Worker asymptora-agenda envia na
+# entrada "agendamento" (ADR 0025 do site): a tentativa vem do cron, não do
+# relógio, porque uma execução atrasada não é a tentativa seguinte. Execução
+# manual não é tentativa.
 AGENDAMENTOS = {
     "7 16 * * *": ("13h", 1),
     "7 17 * * *": ("13h", 2),

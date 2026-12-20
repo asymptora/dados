@@ -3,16 +3,19 @@
 # Pede um rebuild do site e confere se www.asymptora.com/dados/coleta.json
 # mostra a última verificação gravada neste repositório (verificada_em; numa
 # coleta antiga, concluida_em). Se não mostrar em 20 minutos, abre uma issue
-# com o rótulo "publicacao", fechada quando o site alcança a coleta. Fora da
-# hora cheia, como a coleta.
+# com o rótulo "publicacao", fechada quando o site alcança a coleta.
+#
+# Fica no agendamento do próprio GitHub, e não no Worker asymptora-agenda que
+# dispara a coleta (ADR 0025 do site): um atraso do GitHub aqui só adia o
+# aviso.
 name: verifica-publicacao
 
 on:
   schedule:
-    # Depois do prazo de cada janela (última tentativa às 19h07 e às 03h37
+    # Depois do prazo de cada janela (última tentativa às 19h07 e às 3h37
     # UTC, mais 1 h), fora da hora cheia.
-    - cron: "23 20 * * *" # janela das 13h07 de Brasília: prazo às 20h07 UTC
-    - cron: "53 4 * * *" # janela das 21h37 de Brasília: prazo às 04h37 UTC
+    - cron: "23 21 * * *" # 18h23 de Brasília; prazo da janela das 13h07 às 20h07 UTC
+    - cron: "53 5 * * *" # 2h53 de Brasília; prazo da janela das 21h37 às 4h37 UTC
   workflow_dispatch:
 
 permissions: {}
@@ -85,8 +88,8 @@ jobs:
           echo "publicada=${publicada:-nenhuma}" >> "$GITHUB_OUTPUT"
 
       # Prazo de cada janela: a última tentativa agendada (19h07 e 03h37 UTC)
-      # mais 1 h. Passado o prazo, uma janela sem verificação (o GitHub pode
-      # descartar agendamentos) ou com a verificação em falha abre a issue
+      # mais 1 h. Passado o prazo, uma janela sem verificação ou com a
+      # verificação em falha abre a issue
       # "coleta-atrasada"; o último dado novo com mais de 36 horas também.
       # Mesma regra do coletor (coletor/verificacao.py, atrasada), sem
       # dependências; fecha a issue quando tudo normaliza.

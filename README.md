@@ -53,9 +53,11 @@ histórico de cada valor é o histórico do git deste repositório.
 ## Como os dados chegam aqui
 
 - **Agendamento.** A coleta roda nos runners do GitHub nas janelas de 13h e
-  de 21h30 de Brasília, às 13h07 e às 21h37: fora da hora cheia, quando o
-  GitHub mais atrasa e descarta agendamentos. Se a fonte ainda não publicou o
-  dia esperado, tenta de novo uma hora depois, até três vezes.
+  de 21h30 de Brasília, às 13h07 e às 21h37. Quem dispara cada tentativa é um
+  Worker da Cloudflare, por `workflow_dispatch`, porque o agendamento do
+  próprio GitHub não entregou as execuções deste repositório. Se a fonte
+  ainda não publicou o dia esperado, tenta de novo uma hora depois, até três
+  vezes.
 - **Só agregados no git.** Os arquivos por usina do ONS têm dezenas de MB por
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
