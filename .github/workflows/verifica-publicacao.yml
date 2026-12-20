@@ -1,4 +1,4 @@
-# Verificação da publicação, 2 h depois de cada janela de coleta (ADR 0013).
+# Verificação da publicação, depois do prazo de cada janela de coleta (ADR 0013).
 #
 # Pede um rebuild do site e confere se www.asymptora.com/dados/coleta.json
 # mostra a última verificação gravada neste repositório (verificada_em; numa
@@ -9,8 +9,10 @@ name: verifica-publicacao
 
 on:
   schedule:
-    - cron: "23 18 * * *" # cerca de 2 h depois da janela das 13h de Brasília
-    - cron: "53 2 * * *" # cerca de 2 h depois da janela das 21h30 de Brasília
+    # Depois do prazo de cada janela (última tentativa às 19h07 e às 03h37
+    # UTC, mais 1 h), fora da hora cheia.
+    - cron: "23 20 * * *" # janela das 13h07 de Brasília: prazo às 20h07 UTC
+    - cron: "53 4 * * *" # janela das 21h37 de Brasília: prazo às 04h37 UTC
   workflow_dispatch:
 
 permissions: {}
@@ -82,28 +84,37 @@ jobs:
           echo "esperada=$esperada" >> "$GITHUB_OUTPUT"
           echo "publicada=${publicada:-nenhuma}" >> "$GITHUB_OUTPUT"
 
-      # Uma janela que nem rodou (o GitHub descartou os agendamentos) não deixa
-      # registro: se a última verificação é anterior à janela prevista mais
-      # recente (13h07 ou 21h37 de Brasília) com 1 h de tolerância, abre a
-      # issue "coleta-atrasada".
-      - name: Janela sem verificação
+      # Prazo de cada janela: a última tentativa agendada (19h07 e 03h37 UTC)
+      # mais 1 h. Passado o prazo, uma janela sem verificação (o GitHub pode
+      # descartar agendamentos) ou com a verificação em falha abre a issue
+      # "coleta-atrasada"; o último dado novo com mais de 36 horas também.
+      # Mesma regra do coletor (coletor/verificacao.py, atrasada), sem
+      # dependências; fecha a issue quando tudo normaliza.
+      - name: Coleta atrasada
         if: always()
         env:
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -f estado/verificacao.json ] || exit 0
-          ultima=$(jq -r .verificada_em estado/verificacao.json)
-          prevista=$(python3 -c "
-          from datetime import datetime, timedelta, timezone
-          br = timezone(timedelta(hours=-3)); agora = datetime.now(br)
-          janelas = [datetime(d.year, d.month, d.day, h, m, tzinfo=br) for d in (agora - timedelta(days=1), agora) for h, m in ((13, 7), (21, 37))]
-          print(max(j for j in janelas if j + timedelta(hours=1) <= agora).isoformat())")
-          if [ "$(date -d "$ultima" +%s)" -ge "$(date -d "$prevista" +%s)" ]; then
-            echo "A janela de $prevista foi verificada em $ultima."
+          motivos=$(python3 -I -c "
+          import json, sys
+          from datetime import datetime, timezone
+          sys.path.insert(0, '.')
+          from coletor import verificacao
+          registro = json.load(open('estado/verificacao.json', encoding='utf-8'))
+          print('\n'.join(verificacao.atrasada(registro, datetime.now(timezone.utc))))")
+          if [ -z "$motivos" ]; then
+            .github/scripts/avisos.sh fechar coleta-atrasada "Coleta normalizada no prazo da janela: $EXECUCAO"
             exit 0
           fi
           corpo=$(mktemp)
-          echo "Nenhuma verificação desde a janela prevista de $prevista (a última foi em $ultima): o agendamento do GitHub pode ter sido descartado. A próxima janela tenta de novo; esta issue se fecha sozinha quando uma verificação passar. Execução: $EXECUCAO" > "$corpo"
+          {
+            echo "Passado o prazo da janela (última tentativa agendada mais 1 h):"
+            echo
+            sed 's/^/- /' <<< "$motivos"
+            echo
+            echo "A próxima janela tenta de novo; esta issue se fecha sozinha quando normalizar. Execução: $EXECUCAO"
+          } > "$corpo"
           .github/scripts/avisos.sh abrir coleta-atrasada "Coleta atrasada" "$corpo"
 
       - name: Avisos
