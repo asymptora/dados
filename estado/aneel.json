@@ -1,0 +1,17 @@
+{
+  "portal": "https://dadosabertos.aneel.gov.br",
+  "no_ar": true,
+  "desde": "2026-12-20T15:09:05-03:00",
+  "falhando_desde": null,
+  "erro": null,
+  "conjuntos": {
+    "indicadores-coletivos-de-continuidade-dec-e-fec": {
+      "ok": true,
+      "recursos": 17
+    },
+    "relacao-de-empreendimentos-de-geracao-distribuida": {
+      "ok": true,
+      "recursos": 12
+    }
+  }
+}

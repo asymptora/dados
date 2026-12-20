@@ -1,13 +1,15 @@
 {
   "coleta": {
-    "concluida_em": "2026-12-19T19:23:13-03:00",
+    "concluida_em": "2026-12-20T15:07:36-03:00",
+    "verificada_em": "2026-12-20T15:07:36-03:00",
+    "novidade": true,
     "janela": "13h",
-    "data": "2026-12-19",
-    "tentativa": 7
+    "data": "2026-12-20",
+    "tentativa": 3
   },
   "agendamento_utc": [
-    "0 16 * * *",
-    "30 0 * * *"
+    "7 16 * * *",
+    "37 0 * * *"
   ],
   "novas_tentativas": "até 3, uma por hora, enquanto a fonte não publicar",
   "defasagem_esperada": {
@@ -47,42 +49,42 @@
   "conjuntos": {
     "cmo-semi-horario": {
       "cobre_ate": "2026-12-20",
-      "esperado_ate": "2026-12-19",
+      "esperado_ate": "2026-12-20",
       "em_dia": true
     },
     "curva-carga": {
-      "cobre_ate": "2026-12-17",
-      "esperado_ate": "2026-12-17",
+      "cobre_ate": "2026-12-18",
+      "esperado_ate": "2026-12-18",
       "em_dia": true
     },
     "ear-diario-por-subsistema": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     },
     "ena-diario-por-subsistema": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     },
     "geracao-usina-2": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     },
     "intercambio-nacional": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     },
     "restricao_coff_eolica_usi": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     },
     "restricao_coff_fotovoltaica": {
-      "cobre_ate": "2026-12-18",
-      "esperado_ate": "2026-12-18",
+      "cobre_ate": "2026-12-19",
+      "esperado_ate": "2026-12-19",
       "em_dia": true
     }
   }
