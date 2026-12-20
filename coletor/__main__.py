@@ -4,6 +4,7 @@
     python -m coletor coletar --carga-inicial # todo o histórico de cada conjunto
     python -m coletor coletar --somente cmo-semi-horario
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
+    python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
@@ -18,7 +19,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import estado, fichas
+from . import aneel, estado, fichas
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -59,7 +60,23 @@ def main(argv: list[str] | None = None) -> int:
     fichas_cmd = comandos.add_parser("fichas", help="gera as fichas de dados (README.md de cada série)")
     fichas_cmd.add_argument("--raiz", type=Path, default=Path("."))
     fichas_cmd.add_argument("--conferir", action="store_true", help="só confere; falha se alguma estiver desatualizada")
+    aneel_cmd = comandos.add_parser("aneel", help="verifica o portal de dados abertos da ANEEL")
+    aneel_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    aneel_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
     args = parser.parse_args(argv)
+
+    if args.comando == "aneel":
+        agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
+        raiz = args.raiz.resolve()
+        resumo = aneel.verificar(raiz, agora)
+        (raiz / ".bruto").mkdir(exist_ok=True)
+        (raiz / ".bruto" / "aneel.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if resumo["no_ar"]:
+            print("Portal da ANEEL no ar.")
+        else:
+            print(f"Portal da ANEEL fora do ar há {resumo['horas_fora']} h: {resumo['erro']}")
+        # Nunca falha: o portal fora do ar não interrompe a coleta do ONS.
+        return 0
 
     if args.comando == "fichas":
         if args.conferir:
