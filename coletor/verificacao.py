@@ -9,15 +9,16 @@ resultado de cada fonte:
 - "falha": a fonte não respondeu, mandou arquivo fora do esquema ou a coleta
   quebrou.
 
-O site lê este arquivo para a barra de status e o indicador de frescor; o
-workflow abre a issue "coleta-atrasada" quando o último dado novo passa de
-36 horas ou quando uma janela prevista falha.
+O site lê este arquivo para a barra de status e o indicador de frescor. A
+issue "coleta-atrasada" abre quando o último dado novo passa de 36 horas, ou
+quando o prazo de uma janela (última tentativa agendada mais 1 h) passa com a
+janela sem verificação ou com a verificação em falha.
 """
 
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from . import estado
@@ -25,6 +26,32 @@ from . import estado
 DADO_NOVO, SEM_ATUALIZACAO, FALHA = "dado novo", "fonte sem atualização", "falha"
 FONTES = ("ONS", "CCEE", "ANEEL")
 LIMITE_SEM_DADO_NOVO = timedelta(hours=36)
+
+# Prazo de cada janela: a última tentativa agendada (três horas depois da
+# primeira: 16h07 e 00h37 de Brasília, 19h07 e 03h37 UTC) mais 1 h de
+# tolerância. Antes do prazo, uma falha ou uma janela sem verificação ainda
+# pode se resolver numa nova tentativa.
+INICIOS = {"13h": (13, 7), "21h30": (21, 37)}
+ULTIMA_TENTATIVA = timedelta(hours=3)
+TOLERANCIA = timedelta(hours=1)
+
+
+def inicio(dia: date, janela: str) -> datetime:
+    """Primeira tentativa agendada da janela, em Brasília."""
+    hora, minuto = INICIOS[janela]
+    return datetime(dia.year, dia.month, dia.day, hora, minuto, tzinfo=estado.BRASILIA)
+
+
+def prazo(inicio_da_janela: datetime) -> datetime:
+    """Última tentativa agendada da janela mais a tolerância."""
+    return inicio_da_janela + ULTIMA_TENTATIVA + TOLERANCIA
+
+
+def janela_vencida(agora: datetime) -> datetime:
+    """Início da janela mais recente cujo prazo já passou."""
+    hoje = agora.astimezone(estado.BRASILIA).date()
+    inicios = [inicio(hoje - timedelta(days=d), j) for d in (0, 1, 2) for j in INICIOS]
+    return max(i for i in inicios if prazo(i) <= agora)
 
 
 def _ler(caminho: Path) -> dict | None:
@@ -98,11 +125,28 @@ def montar(agora: datetime, resultados: dict[str, str], anterior: dict | None, t
 
 
 def atrasada(registro: dict, agora: datetime) -> list[str]:
-    """Motivos para a issue "coleta-atrasada"; lista vazia quando está tudo normal."""
+    """Motivos para a issue "coleta-atrasada"; lista vazia quando está tudo normal.
+
+    Uma janela sem verificação e uma verificação que falhou só contam depois do
+    prazo da janela (última tentativa agendada mais 1 h); o último dado novo
+    com mais de 36 horas conta a qualquer momento.
+    """
     motivos = []
+    verificada = datetime.fromisoformat(registro["verificada_em"])
+    vencida = janela_vencida(agora)
+    if verificada < vencida:
+        motivos.append(
+            f"nenhuma verificação da janela de {vencida.isoformat()} até o prazo de {prazo(vencida).isoformat()} "
+            "(última tentativa agendada mais 1 h)"
+        )
     if registro.get("resultado") == FALHA:
-        falhas = [n for n, f in registro["fontes"].items() if f.get("resultado") == FALHA and f.get("verificada_em") == registro["verificada_em"]]
-        motivos.append(f"a verificação de {registro['verificada_em']} falhou em: {', '.join(falhas)}")
+        janela = inicio(date.fromisoformat(registro["data"]), registro["janela"])
+        if agora >= prazo(janela):
+            falhas = [n for n, f in registro["fontes"].items() if f.get("resultado") == FALHA and f.get("verificada_em") == registro["verificada_em"]]
+            motivos.append(
+                f"a verificação de {registro['verificada_em']} falhou em {', '.join(falhas)}, e o prazo da janela "
+                f"({prazo(janela).isoformat()}) passou sem nova verificação"
+            )
     ultimo = registro.get("ultimo_dado_novo_em")
     if ultimo is None or agora - datetime.fromisoformat(ultimo) > LIMITE_SEM_DADO_NOVO:
         motivos.append(f"o último dado novo ({ultimo or 'nenhum'}) passou de 36 horas")
