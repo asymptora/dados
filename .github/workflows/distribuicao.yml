@@ -40,7 +40,10 @@ jobs:
         id: coleta
         run: |
           python -m coletor distribuicao
-          echo "mudou=$(jq -r '.mudou // false' .bruto/distribuicao.json)" >> "$GITHUB_OUTPUT"
+          mudou=$(jq -r '.mudou // false' .bruto/distribuicao.json)
+          echo "mudou=$mudou" >> "$GITHUB_OUTPUT"
+          # Dado novo da ANEEL entra no registro de verificações (estado/verificacao.json).
+          if [ "$mudou" = true ]; then python -m coletor verificacao --somente-aneel; fi
 
       - name: Token do App asymptora-dados
         id: dados
@@ -65,7 +68,7 @@ jobs:
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
           git config http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git add -A series/aneel estado/distribuicao.json
+          git add -A series/aneel estado/distribuicao.json estado/verificacao.json
           if git diff --cached --quiet; then
             echo "enviado=false" >> "$GITHUB_OUTPUT"
             exit 0
