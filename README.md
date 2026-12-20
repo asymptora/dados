@@ -21,8 +21,10 @@ do CSV, metadados chave-valor no Parquet).
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
 | Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
 
-As séries derivadas de dados da ANEEL, quando existirem, serão publicadas sob a
-Open Database License (ODbL), com atribuição à ANEEL.
+As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
+Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
+de cada arquivo. Só agregados por estado: nenhuma distribuidora, pessoa ou
+empreendimento é identificado.
 
 ## O que tem aqui
 
@@ -37,6 +39,8 @@ Open Database License (ODbL), com atribuição à ANEEL.
 | [`series/ons/ear-diario/`](series/ons/ear-diario/) | Energia armazenada diária por subsistema | `ear-diario-por-subsistema` |
 | [`series/ons/ena-diario/`](series/ons/ena-diario/) | Energia natural afluente diária por subsistema | `ena-diario-por-subsistema` |
 | [`series/ons/intercambio-horario/`](series/ons/intercambio-horario/) | Intercâmbio horário entre subsistemas | `intercambio-nacional` |
+| [`series/aneel/continuidade-uf/`](series/aneel/continuidade-uf/) | DEC e FEC por estado, apurados e limites, ponderados por consumidores | ANEEL, indicadores coletivos de continuidade |
+| [`series/aneel/gd-uf-fonte/`](series/aneel/gd-uf-fonte/) | Geração distribuída por estado e fonte, por mês de referência | ANEEL, relação de empreendimentos de GD |
 | [`series/ccee/pld-horario/`](series/ccee/pld-horario/) | PLD horário por submercado (CCEE, desde 2021) | CCEE, `pld_horario` |
 
 Cada série tem um arquivo por ano, em CSV e em Parquet, e uma ficha de dados
@@ -74,8 +78,13 @@ histórico de cada valor é o histórico do git deste repositório.
   segundos entre pedidos: o coletor lê os links na página pública do conjunto,
   espera 10 segundos entre um pedido e outro e se identifica pelo User-Agent
   `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit.
-- **ANEEL.** A cada janela, a coleta também consulta o catálogo do portal de
-  dados abertos da ANEEL, de que dependem os coletores do par 2 (#33).
+- **ANEEL, Distribuição.** Uma vez por semana (`distribuicao.yml`),
+  `python -m coletor distribuicao` baixa DEC, FEC, limites e a relação de
+  empreendimentos de geração distribuída, pelos links da página pública de
+  cada conjunto (o robots.txt do portal proíbe `/api/`), com 10 segundos entre
+  pedidos, e grava só agregados por estado.
+- **ANEEL.** A cada janela, a coleta também consulta a página pública dos conjuntos
+  no portal de dados abertos da ANEEL, de que dependem os coletores do par 2 (#33).
   [`estado/aneel.json`](estado/aneel.json) diz se o portal está no ar e desde
   quando, e só muda quando ele cai ou volta. Com 48 horas fora do ar, abre-se
   uma issue com o rótulo `fonte-aneel` e o erro; ela se fecha quando o portal
