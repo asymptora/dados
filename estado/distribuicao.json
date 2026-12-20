@@ -1,0 +1,20 @@
+{
+  "arquivos": {
+    "empreendimento-geracao-distribuida.parquet": {
+      "coletado_em": "2026-12-20T09:00:00-03:00",
+      "sha256": "07ca2af209a2318555b16ab321689fe0fafde128474838acd14760687ebb5fe9"
+    },
+    "indicadores-continuidade-coletivos-2020-2029.parquet": {
+      "coletado_em": "2026-12-20T09:00:00-03:00",
+      "sha256": "834d3679f589b7072469d5799657d4d7ba02585d42b372f1dc102762ea1cfedb"
+    },
+    "indicadores-continuidade-coletivos-limite.csv": {
+      "coletado_em": "2026-12-20T09:00:00-03:00",
+      "sha256": "b04c7f4579870443b70b2a3c016d88baad9d77d9c686ce079cd1d31daedfa80a"
+    }
+  },
+  "continuidade_ate": "2026-07",
+  "fonte": "ANEEL, dadosabertos.aneel.gov.br",
+  "gd_referencia": "2026-12",
+  "licenca": "ODbL 1.0"
+}
