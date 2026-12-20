@@ -8,6 +8,7 @@
     python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
     python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal)
     python -m coletor verificacao --codigo-ons N # registra a verificação (sempre sai com 0)
+    python -m coletor conferencia [--desde AAAA-MM-DD] [--json arquivo]  # dias suspeitos (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
@@ -19,10 +20,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, distribuicao, estado, fichas, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, fichas, verificacao
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -77,7 +78,25 @@ def main(argv: list[str] | None = None) -> int:
     ver_cmd.add_argument("--codigo-ons", default=None, help="código de saída da coleta do ONS")
     ver_cmd.add_argument("--agendamento", default="", help="cron que disparou a coleta")
     ver_cmd.add_argument("--somente-aneel", action="store_true", help="só a ANEEL, a partir da coleta semanal (.bruto/distribuicao.json)")
+    conf_cmd = comandos.add_parser("conferencia", help="lista os dias em que uma fonte do ONS veio incompleta (só lê)")
+    conf_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    conf_cmd.add_argument("--desde", type=date.fromisoformat, default=None, help="primeiro dia conferido, AAAA-MM-DD")
+    conf_cmd.add_argument("--json", type=Path, default=None, help="grava o relatório neste arquivo, fora do repositório")
     args = parser.parse_args(argv)
+
+    if args.comando == "conferencia":
+        raiz = args.raiz.resolve()
+        rel = conferencia.relatorio(raiz, args.desde)
+        print(conferencia.texto(rel))
+        if args.json:
+            destino = args.json.resolve()
+            if destino.is_relative_to(raiz):
+                print(f"Relatório não gravado: {destino} fica dentro do repositório.", file=sys.stderr)
+            else:
+                conferencia.gravar_json(rel, destino)
+                print(f"Relatório gravado em {destino}")
+        # Nunca falha: a conferência é para leitura, não interrompe nada.
+        return 0
 
     if args.comando == "verificacao":
         agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)

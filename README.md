@@ -123,4 +123,8 @@ python3.12 -m venv .venv
 .venv/bin/python -m coletor coletar           # mês corrente e anterior
 .venv/bin/python -m coletor coletar --carga-inicial
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
+.venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
+
+A regra da conferência e o que ela encontrou no histórico estão em
+[`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
