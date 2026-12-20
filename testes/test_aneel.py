@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 import urllib.error
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -12,7 +13,8 @@ from coletor import aneel
 
 
 def no_ar(url: str) -> bytes:
-    return json.dumps({"success": True, "result": {"metadata_modified": "2026-12-01T00:00:00", "resources": [{}, {}]}}).encode()
+    assert "/api/" not in url, "o robots.txt do portal proíbe /api/"
+    return b'<a href="https://dadosabertos.aneel.gov.br/dataset/x/resource/a/download/a.csv"> <a href="https://dadosabertos.aneel.gov.br/dataset/x/resource/b/download/b.csv">'
 
 
 def fora(url: str) -> bytes:
@@ -24,6 +26,9 @@ class Aneel(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self._tmp.name)
         self.t0 = datetime(2026, 12, 20, 16, 7, tzinfo=timezone.utc)
+        espera = mock.patch.object(aneel, "INTERVALO", 0)
+        espera.start()
+        self.addCleanup(espera.stop)
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -61,10 +66,10 @@ class Aneel(unittest.TestCase):
         self.assertIsNone(self.estado()["falhando_desde"])
         self.assertIsNone(self.estado()["erro"])
 
-    def test_resposta_sem_sucesso_e_falha(self):
-        resumo = aneel.verificar(self.raiz, self.t0, lambda url: b'{"success": false, "error": {"message": "Not found"}}')
+    def test_pagina_sem_links_e_falha(self):
+        resumo = aneel.verificar(self.raiz, self.t0, lambda url: b"<html>manutencao</html>")
         self.assertFalse(resumo["no_ar"])
-        self.assertIn("sem sucesso", resumo["erro"])
+        self.assertIn("sem nenhum link", resumo["erro"])
 
     def test_um_conjunto_fora_basta(self):
         def metade(url: str) -> bytes:
