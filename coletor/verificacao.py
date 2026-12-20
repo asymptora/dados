@@ -109,9 +109,26 @@ def atrasada(registro: dict, agora: datetime) -> list[str]:
     return motivos
 
 
+def _maior_coletado_em(estado_fonte: dict | None) -> str | None:
+    datas = [a.get("coletado_em") for a in ((estado_fonte or {}).get("arquivos") or {}).values() if a.get("coletado_em")]
+    return max(datas) if datas else None
+
+
+def semente(raiz: Path) -> dict:
+    """Registro anterior a partir dos estados que já existem, para o primeiro
+    registro não dar o último dado novo como ausente."""
+    coleta = (estado.carregar(raiz) or {}).get("coleta") or {}
+    ultimos = {
+        "ONS": coleta.get("concluida_em"),
+        "CCEE": _maior_coletado_em(_ler(raiz / "estado" / "ccee.json")),
+        "ANEEL": _maior_coletado_em(_ler(raiz / "estado" / "distribuicao.json")),
+    }
+    return {"fontes": {nome: {"ultimo_dado_novo_em": em} for nome, em in ultimos.items() if em}}
+
+
 def registrar(raiz: Path, agora: datetime, resultados: dict[str, str], tentativa: int | None) -> dict:
     caminho = raiz / "estado" / "verificacao.json"
-    registro = montar(agora, resultados, _ler(caminho), tentativa)
+    registro = montar(agora, resultados, _ler(caminho) or semente(raiz), tentativa)
     caminho.parent.mkdir(parents=True, exist_ok=True)
     caminho.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return registro

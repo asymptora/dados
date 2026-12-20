@@ -52,6 +52,19 @@ class TestRegistro(unittest.TestCase):
             self.assertEqual(r3["fontes"]["ONS"], r2["fontes"]["ONS"])
             self.assertEqual(r3["fontes"]["ANEEL"]["resultado"], v.DADO_NOVO)
 
+    def test_semente_dos_estados_existentes(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            (raiz / "estado").mkdir()
+            (raiz / "estado" / "coleta.json").write_text(json.dumps({"coleta": {"concluida_em": "2026-12-19T19:23:13-03:00"}}), encoding="utf-8")
+            (raiz / "estado" / "ccee.json").write_text(json.dumps({"arquivos": {"a": {"coletado_em": "2026-12-20T08:48:13-03:00"}, "b": {"coletado_em": "2026-12-18T08:00:00-03:00"}}}), encoding="utf-8")
+            r = v.registrar(raiz, AGORA, {"ONS": v.SEM_ATUALIZACAO, "CCEE": v.SEM_ATUALIZACAO, "ANEEL": v.SEM_ATUALIZACAO}, 1)
+            self.assertEqual(r["fontes"]["ONS"]["ultimo_dado_novo_em"], "2026-12-19T19:23:13-03:00")
+            self.assertEqual(r["fontes"]["CCEE"]["ultimo_dado_novo_em"], "2026-12-20T08:48:13-03:00")
+            self.assertIsNone(r["fontes"]["ANEEL"]["ultimo_dado_novo_em"])
+            self.assertEqual(r["ultimo_dado_novo_em"], "2026-12-20T08:48:13-03:00")
+            self.assertEqual(v.atrasada(r, AGORA), [])
+
     def test_atrasada(self):
         normal = v.montar(AGORA, {"ONS": v.DADO_NOVO}, None, 1)
         self.assertEqual(v.atrasada(normal, AGORA), [])
