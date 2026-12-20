@@ -1,0 +1,37 @@
+{
+  "arquivos": {
+    "pld_horario_2021": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "e7c2c4a16d4cde691553b31200116feea77d173690d559df48c711331a9e4625",
+      "url": "https://pda-download.ccee.org.br/SMpDR_R7SCOOj6pMbk1BJg/content"
+    },
+    "pld_horario_2022": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "ecc77391aa5e0310c82eae3698369b48e132bdc4fd3c767ce31776f3b185a8df",
+      "url": "https://pda-download.ccee.org.br/0YTnGY1jRb-tarnKnSNT9g/content"
+    },
+    "pld_horario_2023": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "ab74d01e232202acfd477bf08cc69c46cc372cfedfa73fdf352fedfacecd676b",
+      "url": "https://pda-download.ccee.org.br/HH4Xegm7R56M_H4qPNOvaw/content"
+    },
+    "pld_horario_2024": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "fb53ba53068cf388ae8bfea0a64da16f56d2bb56f8012fcafe05a6dcab05c3e4",
+      "url": "https://pda-download.ccee.org.br/rMsBwN6TT-WUW2_LbGUvkw/content"
+    },
+    "pld_horario_2025": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "a329d0dcedf6c2f55c9e29b616cf5e008541ccea9db318781dc6d731672cfa6e",
+      "url": "https://pda-download.ccee.org.br/korJMXwpSLGyVlpRMQWduA/content"
+    },
+    "pld_horario_2026": {
+      "coletado_em": "2026-12-20T08:48:13-03:00",
+      "sha256": "6d179ccc0cd6d3791a93f24dfc3a95e4cdbb348f6f0fba2c4a30993832e14609",
+      "url": "https://pda-download.ccee.org.br/6A5wq97KTCWv_bvs3CqsQQ/content"
+    }
+  },
+  "cobre_ate": "2026-12-20",
+  "fonte": "https://dadosabertos.ccee.org.br/dataset/pld_horario",
+  "licenca": "CC BY 4.0"
+}
