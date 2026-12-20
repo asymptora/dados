@@ -1,8 +1,9 @@
 # Coleta agendada dos dados do ONS (RFC 0001 do site, Operação; ADR 0013 e 0014).
 #
-# Janelas de 13h e de 21h30 de Brasília, com os agendamentos aos 7 e aos 37
-# minutos (16h07 e 0h37 UTC): fora da hora cheia, quando o GitHub mais atrasa
-# e descarta agendamentos. Cada janela roda quatro vezes, uma por hora: a
+# Janelas de 13h e de 21h30 de Brasília, com as tentativas aos 7 e aos 37
+# minutos (16h07 e 0h37 UTC). Quem dispara é o Worker asymptora-agenda, na
+# Cloudflare (ADR 0025 do site): o agendamento do próprio GitHub não entregou
+# os eventos deste repositório. Cada janela roda quatro vezes, uma por hora: a
 # coleta e até três novas tentativas enquanto a fonte não publicou o dia
 # esperado. A mensagem do commit é "coleta AAAA-MM-DD 13h" (ou 21h30), com
 # ", tentativa N" numa nova tentativa. Toda execução, com ou sem dado novo,
@@ -22,22 +23,10 @@
 name: coleta
 
 on:
-  schedule:
-    # Um cron por tentativa: o coletor sabe a tentativa pelo cron que
-    # disparou (coletor/estado.py, AGENDAMENTOS; o teste confere que são os
-    # mesmos). Execução manual não é tentativa.
-    - cron: "7 16 * * *"
-    - cron: "7 17 * * *"
-    - cron: "7 18 * * *"
-    - cron: "7 19 * * *"
-    - cron: "37 0 * * *"
-    - cron: "37 1 * * *"
-    - cron: "37 2 * * *"
-    - cron: "37 3 * * *"
-  # O Worker asymptora-agenda, na Cloudflare, dispara cada tentativa por aqui
-  # e passa o cron dela em "agendamento" (ADR 0025 do site): o agendamento do
-  # próprio GitHub não entregou os eventos deste repositório. Sem
-  # "agendamento", é uma execução manual, que não conta como tentativa.
+  # O Worker asymptora-agenda dispara cada tentativa por aqui e passa o cron
+  # dela em "agendamento" (um dos coletor/estado.py AGENDAMENTOS): o coletor
+  # sabe a tentativa por ele. Sem "agendamento", é uma execução manual, que
+  # não conta como tentativa.
   workflow_dispatch:
     inputs:
       carga_inicial:
@@ -86,7 +75,7 @@ jobs:
         id: coleta
         env:
           CARGA_INICIAL: ${{ inputs.carga_inicial && '--carga-inicial' || '' }}
-          AGENDAMENTO: ${{ inputs.agendamento || github.event.schedule }}
+          AGENDAMENTO: ${{ inputs.agendamento }}
         run: |
           set +e
           python -m coletor coletar $CARGA_INICIAL --agendamento "$AGENDAMENTO" 2> >(tee .bruto-erro.txt >&2)
@@ -133,7 +122,7 @@ jobs:
         if: always()
         env:
           CODIGO: ${{ steps.coleta.outputs.codigo }}
-          AGENDAMENTO: ${{ inputs.agendamento || github.event.schedule }}
+          AGENDAMENTO: ${{ inputs.agendamento }}
         run: |
           python -m coletor verificacao --codigo-ons "$CODIGO" --agendamento "$AGENDAMENTO" || true
           echo "resultado=$(jq -r '.resultado // "falha"' .bruto/verificacao.json 2>/dev/null || echo falha)" >> "$GITHUB_OUTPUT"

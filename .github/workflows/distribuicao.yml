@@ -2,10 +2,9 @@ name: distribuicao
 
 # Coletores da ANEEL (DEC e FEC, geração distribuída) para o painel de
 # Distribuição do site. Os arquivos somam cerca de 280 MB e mudam no máximo uma
-# vez por mês: uma execução por semana, às segundas, 13h30 de Brasília.
+# vez por mês: uma execução por semana, às segundas, 13h30 de Brasília,
+# disparada pelo Worker asymptora-agenda (ADR 0025 do site).
 on:
-  schedule:
-    - cron: "30 16 * * 1"
   workflow_dispatch:
 
 permissions: {}

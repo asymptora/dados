@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     cmd.add_argument(
         "--agendamento",
         default="",
-        help="cron que disparou a coleta (github.event.schedule); vazio numa execução manual",
+        help="cron da tentativa, enviado pelo Worker asymptora-agenda; vazio numa execução manual",
     )
     fichas_cmd = comandos.add_parser("fichas", help="gera as fichas de dados (README.md de cada série)")
     fichas_cmd.add_argument("--raiz", type=Path, default=Path("."))

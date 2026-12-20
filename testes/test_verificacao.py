@@ -128,3 +128,35 @@ class TestRegistro(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def execucao(quando, ator="asymptora-agenda[bot]", evento="workflow_dispatch"):
+    return {
+        "created_at": quando.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "event": evento,
+        "triggering_actor": {"login": ator},
+    }
+
+
+class TestAgendador(unittest.TestCase):
+    def test_em_dia_as_18h23_e_as_2h53(self):
+        # A última tentativa de cada janela, 16h07 e 0h37, vista 2h16 depois.
+        self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 20, 16, 7))], br(2026, 12, 20, 18, 23)))
+        self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 21, 0, 37))], br(2026, 12, 21, 2, 53)))
+
+    def test_parado_com_mais_de_8_h(self):
+        # Às 18h23 (21h23 UTC), a última foi a 0h37 (3h37 UTC): o Worker parou.
+        motivo = v.agendador_parado([execucao(br(2026, 12, 20, 0, 37))], br(2026, 12, 20, 18, 23))
+        self.assertIn("há 17 h", motivo)
+
+    def test_so_conta_o_worker(self):
+        outras = [
+            execucao(br(2026, 12, 20, 16, 7), ator="higorcazuza81"),
+            execucao(br(2026, 12, 20, 16, 7), evento="schedule"),
+        ]
+        self.assertIn("nenhuma coleta", v.agendador_parado(outras, br(2026, 12, 20, 18, 23)))
+        self.assertIn("nenhuma coleta", v.agendador_parado([], br(2026, 12, 20, 18, 23)))
+
+    def test_vale_a_mais_recente(self):
+        execucoes = [execucao(br(2026, 12, 19, 16, 7)), execucao(br(2026, 12, 20, 15, 7))]
+        self.assertIsNone(v.agendador_parado(execucoes, br(2026, 12, 20, 18, 23)))
