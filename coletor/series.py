@@ -99,6 +99,7 @@ GERACAO_HORARIA = _ons(
         "fonte: hidraulica, termica, nuclear, eolica, solar (centralizada) e mmgd.",
         "mmgd: modalidade 'Pequenas Usinas (MMGD)', estimada pelo ONS a partir de dados meteorológicos de previsão; não é medida.",
     ],
+    [("fonte", "Fonte de geração: hidraulica, termica, nuclear, eolica, solar (centralizada) ou mmgd (estimativa do ONS)")],
 )
 
 CARGA_LIQUIDA_HORARIA = Serie(
@@ -124,6 +125,12 @@ CARGA_LIQUIDA_HORARIA = Serie(
         "rampa(h) = carga líquida(h) − carga líquida(h − 1), em MW/h; vazia quando falta a hora anterior.",
         "A MMGD é subtraída porque a carga a inclui desde 29/04/2023. A MMGD é estimada pelo ONS com dados meteorológicos de previsão, não medida; a carga líquida e as rampas herdam essa incerteza.",
         "SIN: soma dos quatro subsistemas, só nas horas em que os quatro estão presentes.",
+    ),
+    (
+        (
+            "subsistema",
+            "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro, só nas horas em que os quatro estão presentes)",
+        ),
     ),
 )
 
@@ -152,6 +159,11 @@ CORTES_USINA_DIARIO = _ons(
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).",
         "Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.",
     ],
+    [
+        ("fonte", "Fonte da usina com restrição: eolica ou solar"),
+        ("origem", "Origem da restrição: LOC (local) ou SIS (sistêmica)"),
+        ("energia_nao_gerada_mwh", "Energia não gerada por restrição no dia, em MWh"),
+    ],
 )
 
 CORTES_HORARIO = _ons(
@@ -170,6 +182,10 @@ CORTES_HORARIO = _ons(
     [
         "Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.",
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).",
+    ],
+    [
+        ("fonte", "Fonte da usina com restrição: eolica ou solar"),
+        ("energia_nao_gerada_mwh", "Energia não gerada por restrição na hora, em MWh"),
     ],
 )
 
@@ -223,6 +239,25 @@ INTERCAMBIO_HORARIO = _ons(
         "Valores do ONS (intercambio-nacional), sem alteração: soma das medidas de fluxo de potência ativa nas linhas de fronteira entre os subsistemas, no sentido origem → destino.",
         "O programado fica vazio antes de 2026: os arquivos do ONS de 2023 a 2025 trazem só o verificado.",
     ],
+    [
+        (
+            "origem",
+            "Subsistema de origem da linha. De 2023 a 2025, cada hora tem quatro pares fixos (N → NE, N → SE, NE → SE e SE → S) "
+            "e o sentido do fluxo vem do sinal de verificado_mwmed; a partir de 2026, o par segue o sentido do fluxo verificado: "
+            "a origem exporta",
+        ),
+        ("destino", "Subsistema de destino da linha; a convenção de cada período está em origem"),
+        (
+            "verificado_mwmed",
+            "Intercâmbio verificado, em MWmed. De 2023 a 2025, com sinal: positivo no sentido origem → destino, "
+            "negativo no sentido contrário; a partir de 2026, sempre positivo, no sentido origem → destino",
+        ),
+        (
+            "programado_mwmed",
+            "Intercâmbio programado, em MWmed, só a partir de 2026: positivo no sentido origem → destino da linha, "
+            "negativo quando o programado era no sentido contrário ao verificado",
+        ),
+    ],
 )
 
 SERIES: tuple[Serie, ...] = (
@@ -240,7 +275,7 @@ SERIES: tuple[Serie, ...] = (
 DESCRICOES = {
     "instante": "Início do intervalo, em horário de Brasília (UTC-03:00)",
     "data": "Dia de referência",
-    "subsistema": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro)",
+    "subsistema": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
     "cmo_rs_mwh": "Custo marginal de operação, em R$/MWh",
     "meias_horas": "Quantos valores semi-horários entraram na média da hora",
     "carga_mwmed": "Carga, em MWmed",
@@ -256,7 +291,6 @@ DESCRICOES = {
     "id_ons": "Identificador da usina ou do conjunto no ONS",
     "ceg": "Código Único do Empreendimento de Geração (ANEEL); '-' para conjuntos",
     "razao": "Razão da restrição: REL, CNF, ENE ou PAR",
-    "origem": "Origem da restrição (LOC, local, ou SIS, sistêmica) ou, no intercâmbio, subsistema de origem do fluxo",
     "energia_nao_gerada_mwh": "Energia não gerada por restrição, em MWh",
     "minutos_restricao": "Minutos com restrição no dia",
     "ear_max_mwmes": "EAR máxima do subsistema, em MWmês",

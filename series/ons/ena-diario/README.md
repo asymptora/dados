@@ -22,7 +22,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `data` | Dia de referência |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `ena_bruta_mwmed` | ENA bruta, em MWmed |
 | `ena_bruta_percentual_mlt` | ENA bruta, em % da MLT |
 | `ena_armazenavel_mwmed` | ENA armazenável, em MWmed |

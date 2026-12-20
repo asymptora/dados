@@ -22,7 +22,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `data` | Dia de referência |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `ear_max_mwmes` | EAR máxima do subsistema, em MWmês |
 | `ear_mwmes` | EAR verificada, em MWmês |
 | `ear_percentual` | EAR verificada, em % da máxima |

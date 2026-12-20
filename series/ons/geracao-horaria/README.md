@@ -22,8 +22,8 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `instante` | Início do intervalo, em horário de Brasília (UTC-03:00) |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
-| `fonte` | Fonte de geração |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
+| `fonte` | Fonte de geração: hidraulica, termica, nuclear, eolica, solar (centralizada) ou mmgd (estimativa do ONS) |
 | `geracao_mwmed` | Geração, em MWmed |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.

@@ -23,15 +23,15 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `data` | Dia de referência |
-| `fonte` | Fonte de geração |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
+| `fonte` | Fonte da usina com restrição: eolica ou solar |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `uf` | Sigla do estado |
 | `usina` | Nome da usina ou do conjunto de usinas no ONS |
 | `id_ons` | Identificador da usina ou do conjunto no ONS |
 | `ceg` | Código Único do Empreendimento de Geração (ANEEL); '-' para conjuntos |
 | `razao` | Razão da restrição: REL, CNF, ENE ou PAR |
-| `origem` | Origem da restrição (LOC, local, ou SIS, sistêmica) ou, no intercâmbio, subsistema de origem do fluxo |
-| `energia_nao_gerada_mwh` | Energia não gerada por restrição, em MWh |
+| `origem` | Origem da restrição: LOC (local) ou SIS (sistêmica) |
+| `energia_nao_gerada_mwh` | Energia não gerada por restrição no dia, em MWh |
 | `minutos_restricao` | Minutos com restrição no dia |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
