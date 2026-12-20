@@ -61,6 +61,10 @@ histórico de cada valor é o histórico do git deste repositório.
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
   bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
   só quando o hash muda.
+- **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
+  `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
+  leem os links dos arquivos na página pública de cada conjunto, nunca na API,
+  e esperam 10 segundos entre uma página e outra.
 - **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
   Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
   que se fecha sozinha quando uma coleta volta a passar.

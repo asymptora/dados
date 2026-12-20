@@ -246,6 +246,17 @@ class Catalogo(unittest.TestCase):
         ]
         self.assertEqual([a.nome for a in baixar.arquivos_do_catalogo(recursos)], ["X_2021.parquet", "X_2022_01.parquet"])
 
+    def test_links_da_pagina_publica(self):
+        # O robots.txt do portal do ONS proíbe /api/: os links vêm da página do conjunto.
+        pagina = (
+            '<a href="https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/x/X_2021.parquet">'
+            '<a href="https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/x/X_2021.parquet">'
+            '<a href="https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/x/X_2021.csv">'
+        )
+        recursos = baixar.links_da_pagina(pagina)
+        self.assertEqual([a.nome for a in baixar.arquivos_do_catalogo(recursos)], ["X_2021.parquet"])
+        self.assertNotIn("/api/", baixar.PAGINA)
+
 
 class Coleta(unittest.TestCase):
     """Coleta completa com uma fonte simulada só de CMO."""
