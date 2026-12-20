@@ -96,6 +96,15 @@ jobs:
           echo "gravar=$(jq -r '.gravar // false' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
           echo "mensagem=$(jq -r '.mensagem // .rotulo' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
 
+      # O portal da ANEEL (par 2 do site, #33) é verificado a cada janela;
+      # estado/aneel.json só muda quando ele cai ou volta. Nunca falha.
+      - name: Verificar a ANEEL
+        id: aneel
+        if: always()
+        run: |
+          python -m coletor aneel || true
+          echo "mudou=$(jq -r '.mudou // false' .bruto/aneel.json 2>/dev/null || echo false)" >> "$GITHUB_OUTPUT"
+
       # Os brutos vão para a release antes do commit: o manifesto nunca aponta
       # para um anexo que não existe.
       - name: Enviar brutos para a release mensal
@@ -123,7 +132,7 @@ jobs:
       # protegido.
       - name: Token do App asymptora-dados
         id: dados
-        if: steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10') && vars.DADOS_APP_CLIENT_ID != ''
+        if: ((steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true') && vars.DADOS_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
@@ -134,9 +143,10 @@ jobs:
 
       - name: Commit dos dados
         id: commit
-        if: steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
+        if: (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true'
         env:
-          MENSAGEM: ${{ steps.coleta.outputs.mensagem }}
+          # Sem gravação do ONS, o commit leva só o estado da ANEEL.
+          MENSAGEM: ${{ (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) && steps.coleta.outputs.mensagem || format('{0}, estado da ANEEL', steps.coleta.outputs.rotulo) }}
           TOKEN: ${{ steps.dados.outputs.token || github.token }}
           SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
         run: |
@@ -174,6 +184,33 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
+
+      # 48 horas de portal da ANEEL fora do ar abrem uma issue (uma só, sem
+      # comentar a cada janela); ela se fecha quando o portal volta.
+      - name: Avisos da ANEEL
+        if: always() && steps.aneel.outcome == 'success'
+        env:
+          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f .bruto/aneel.json ] || exit 0
+          if [ "$(jq -r .no_ar .bruto/aneel.json)" = true ]; then
+            .github/scripts/avisos.sh fechar fonte-aneel "O portal da ANEEL voltou a responder ($ROTULO): $EXECUCAO"
+            exit 0
+          fi
+          [ "$(jq -r .avisar .bruto/aneel.json)" = true ] || exit 0
+          if [ -n "$(gh issue list --label fonte-aneel --state open --json number --jq '.[].number' 2>/dev/null)" ]; then exit 0; fi
+          corpo=$(mktemp)
+          {
+            echo "O portal de dados abertos da ANEEL (https://dadosabertos.aneel.gov.br) recusa as consultas desde $(jq -r .falhando_desde .bruto/aneel.json), há $(jq -r .horas_fora .bruto/aneel.json) horas. Os coletores do par 2 (#33) dependem dele."
+            echo
+            echo '```'
+            jq -r .erro .bruto/aneel.json
+            echo '```'
+            echo
+            echo "Cada janela de coleta tenta de novo; esta issue se fecha quando o portal voltar a responder. Execução: $EXECUCAO"
+          } > "$corpo"
+          .github/scripts/avisos.sh abrir fonte-aneel "Fonte fora do ar: portal de dados abertos da ANEEL há 48 horas" "$corpo"
 
       - name: Avisos
         if: always() && steps.coleta.outcome == 'success'

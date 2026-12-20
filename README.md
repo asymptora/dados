@@ -67,6 +67,12 @@ histórico de cada valor é o histórico do git deste repositório.
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
   coberto; o site mostra os dois horários e calcula o frescor no navegador.
+- **ANEEL.** A cada janela, a coleta também consulta o catálogo do portal de
+  dados abertos da ANEEL, de que dependem os coletores do par 2 (#33).
+  [`estado/aneel.json`](estado/aneel.json) diz se o portal está no ar e desde
+  quando, e só muda quando ele cai ou volta. Com 48 horas fora do ar, abre-se
+  uma issue com o rótulo `fonte-aneel` e o erro; ela se fecha quando o portal
+  volta a responder. O portal fora do ar nunca interrompe a coleta do ONS.
 - **Publicação.** Depois de cada gravação (coleta com novidade ou verificação da janela), o GitHub App
   `asymptora-publicacao` inicia o deploy do site, que publica a partir do
   `main` do site e lê os dados deste repositório. Duas horas depois de cada
