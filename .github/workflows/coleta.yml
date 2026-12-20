@@ -34,12 +34,20 @@ on:
     - cron: "37 1 * * *"
     - cron: "37 2 * * *"
     - cron: "37 3 * * *"
+  # O Worker asymptora-agenda, na Cloudflare, dispara cada tentativa por aqui
+  # e passa o cron dela em "agendamento" (ADR 0025 do site): o agendamento do
+  # próprio GitHub não entregou os eventos deste repositório. Sem
+  # "agendamento", é uma execução manual, que não conta como tentativa.
   workflow_dispatch:
     inputs:
       carga_inicial:
         description: "Carga inicial: todo o histórico de cada conjunto"
         type: boolean
         default: false
+      agendamento:
+        description: "Cron da tentativa (ex.: 7 16 * * *), enviado pelo Worker asymptora-agenda; vazio numa execução manual"
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -78,7 +86,7 @@ jobs:
         id: coleta
         env:
           CARGA_INICIAL: ${{ inputs.carga_inicial && '--carga-inicial' || '' }}
-          AGENDAMENTO: ${{ github.event.schedule }}
+          AGENDAMENTO: ${{ inputs.agendamento || github.event.schedule }}
         run: |
           set +e
           python -m coletor coletar $CARGA_INICIAL --agendamento "$AGENDAMENTO" 2> >(tee .bruto-erro.txt >&2)
@@ -125,7 +133,7 @@ jobs:
         if: always()
         env:
           CODIGO: ${{ steps.coleta.outputs.codigo }}
-          AGENDAMENTO: ${{ github.event.schedule }}
+          AGENDAMENTO: ${{ inputs.agendamento || github.event.schedule }}
         run: |
           python -m coletor verificacao --codigo-ons "$CODIGO" --agendamento "$AGENDAMENTO" || true
           echo "resultado=$(jq -r '.resultado // "falha"' .bruto/verificacao.json 2>/dev/null || echo falha)" >> "$GITHUB_OUTPUT"
