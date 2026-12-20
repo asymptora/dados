@@ -7,6 +7,7 @@
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
     python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
     python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal)
+    python -m coletor verificacao --codigo-ons N # registra a verificação (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
@@ -21,7 +22,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, distribuicao, estado, fichas
+from . import aneel, ccee, distribuicao, estado, fichas, verificacao
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -70,7 +71,28 @@ def main(argv: list[str] | None = None) -> int:
     ccee_cmd.add_argument("--carga-inicial", action="store_true")
     dist_cmd = comandos.add_parser("distribuicao", help="coleta DEC, FEC e geração distribuída da ANEEL")
     dist_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    ver_cmd = comandos.add_parser("verificacao", help="registra o resultado de cada fonte nesta verificação")
+    ver_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    ver_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    ver_cmd.add_argument("--codigo-ons", default=None, help="código de saída da coleta do ONS")
+    ver_cmd.add_argument("--agendamento", default="", help="cron que disparou a coleta")
+    ver_cmd.add_argument("--somente-aneel", action="store_true", help="só a ANEEL, a partir da coleta semanal (.bruto/distribuicao.json)")
     args = parser.parse_args(argv)
+
+    if args.comando == "verificacao":
+        agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
+        raiz = args.raiz.resolve()
+        if args.somente_aneel:
+            dist = verificacao._ler(raiz / ".bruto" / "distribuicao.json") or {"erro": "sem resumo da coleta semanal"}
+            resultados = {"ANEEL": verificacao.resultado_aneel(None, dist)}
+        else:
+            resultados = verificacao.resultados_da_janela(raiz, args.codigo_ons)
+        registro = verificacao.registrar(raiz, agora, resultados, estado.tentativa(args.agendamento) if args.agendamento else None)
+        motivos = verificacao.atrasada(registro, agora)
+        (raiz / ".bruto").mkdir(exist_ok=True)
+        (raiz / ".bruto" / "verificacao.json").write_text(json.dumps({"atrasada": motivos, **registro}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({n: f["resultado"] for n, f in registro["fontes"].items()}, ensure_ascii=False))
+        return 0
 
     if args.comando == "distribuicao":
         raiz = args.raiz.resolve()
