@@ -1,8 +1,11 @@
 """Janelas de coleta, cobertura esperada e o estado publicado (estado/coleta.json).
 
-As coletas agendadas são às 13h e às 21h30 de Brasília (16h e 0h30 UTC), com
+As coletas agendadas rodam às 13h07 e às 21h37 de Brasília (16h07 e 0h37 UTC),
+fora da hora cheia, quando o GitHub mais atrasa e descarta agendamentos, com
 até três novas tentativas, uma por hora. O estado diz ao site quando foi a
-última coleta e se cada conjunto está em dia.
+última coleta com dados novos, quando foi a última verificação da fonte e se
+cada conjunto está em dia; é gravado ao menos uma vez por janela, mesmo sem
+novidade na fonte.
 """
 
 from __future__ import annotations
@@ -14,7 +17,7 @@ from pathlib import Path
 from .fontes import DEFASAGEM_ESPERADA
 
 BRASILIA = timezone(timedelta(hours=-3))
-AGENDAMENTO_UTC = ("0 16 * * *", "30 0 * * *")
+AGENDAMENTO_UTC = ("7 16 * * *", "37 0 * * *")
 HORARIOS = (("13h", 13, 0), ("21h30", 21, 30))
 TENTATIVAS = 4  # a coleta e até três novas tentativas
 
@@ -23,14 +26,14 @@ TENTATIVAS = 4  # a coleta e até três novas tentativas
 # atrasa execuções agendadas e uma execução atrasada não é a tentativa
 # seguinte. Execução manual não é tentativa.
 AGENDAMENTOS = {
-    "0 16 * * *": ("13h", 1),
-    "0 17 * * *": ("13h", 2),
-    "0 18 * * *": ("13h", 3),
-    "0 19 * * *": ("13h", 4),
-    "30 0 * * *": ("21h30", 1),
-    "30 1 * * *": ("21h30", 2),
-    "30 2 * * *": ("21h30", 3),
-    "30 3 * * *": ("21h30", 4),
+    "7 16 * * *": ("13h", 1),
+    "7 17 * * *": ("13h", 2),
+    "7 18 * * *": ("13h", 3),
+    "7 19 * * *": ("13h", 4),
+    "37 0 * * *": ("21h30", 1),
+    "37 1 * * *": ("21h30", 2),
+    "37 2 * * *": ("21h30", 3),
+    "37 3 * * *": ("21h30", 4),
 }
 
 
@@ -80,7 +83,20 @@ def ultimo_dia_completo(instantes: list[datetime], passo_minutos: int) -> date |
     return ultimo.date() if ultimo >= fim_do_dia else ultimo.date() - timedelta(days=1)
 
 
-def montar(agora: datetime, dia: date, rotulo: str, tentativa: int | None, coberturas: dict[str, str | None]) -> dict:
+def montar(
+    agora: datetime,
+    dia: date,
+    rotulo: str,
+    tentativa: int | None,
+    coberturas: dict[str, str | None],
+    novidade: bool = True,
+    anterior: dict | None = None,
+) -> dict:
+    """Estado da coleta: `concluida_em` é a última coleta com dados novos (a
+    anterior, quando esta não trouxe novidade); `verificada_em`, esta
+    verificação da fonte."""
+    agora_local = agora.astimezone(BRASILIA).isoformat(timespec="seconds")
+    anterior_em = ((anterior or {}).get("coleta") or {}).get("concluida_em")
     conjuntos = {}
     for conjunto_id, cobre_ate in sorted(coberturas.items()):
         meta = esperado(conjunto_id, dia, rotulo).isoformat()
@@ -91,7 +107,9 @@ def montar(agora: datetime, dia: date, rotulo: str, tentativa: int | None, cober
         }
     return {
         "coleta": {
-            "concluida_em": agora.astimezone(BRASILIA).isoformat(timespec="seconds"),
+            "concluida_em": agora_local if novidade or not anterior_em else anterior_em,
+            "verificada_em": agora_local,
+            "novidade": novidade,
             "janela": rotulo,
             "data": dia.isoformat(),
             "tentativa": tentativa,
@@ -103,6 +121,19 @@ def montar(agora: datetime, dia: date, rotulo: str, tentativa: int | None, cober
         "defasagem_esperada": {c: dict(v) for c, v in sorted(DEFASAGEM_ESPERADA.items())},
         "conjuntos": conjuntos,
     }
+
+
+def carregar(raiz: Path) -> dict | None:
+    arquivo = raiz / "estado" / "coleta.json"
+    if not arquivo.exists():
+        return None
+    return json.loads(arquivo.read_text(encoding="utf-8"))
+
+
+def nova_janela(anterior: dict | None, dia: date, rotulo: str) -> bool:
+    """Verdadeiro na primeira verificação gravada da janela: o estado anterior é de outra janela ou não tem verificação."""
+    coleta = (anterior or {}).get("coleta") or {}
+    return not coleta.get("verificada_em") or (coleta.get("data"), coleta.get("janela")) != (dia.isoformat(), rotulo)
 
 
 def salvar(raiz: Path, estado: dict) -> Path:

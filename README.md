@@ -46,9 +46,10 @@ histórico de cada valor é o histórico do git deste repositório.
 
 ## Como os dados chegam aqui
 
-- **Agendamento.** A coleta roda nos runners do GitHub às 13h e às 21h30 de
-  Brasília. Se a fonte ainda não publicou o dia esperado, tenta de novo uma
-  hora depois, até três vezes.
+- **Agendamento.** A coleta roda nos runners do GitHub nas janelas de 13h e
+  de 21h30 de Brasília, às 13h07 e às 21h37: fora da hora cheia, quando o
+  GitHub mais atrasa e descarta agendamentos. Se a fonte ainda não publicou o
+  dia esperado, tenta de novo uma hora depois, até três vezes.
 - **Só agregados no git.** Os arquivos por usina do ONS têm dezenas de MB por
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
@@ -58,16 +59,19 @@ histórico de cada valor é o histórico do git deste repositório.
   Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
   que se fecha sozinha quando uma coleta volta a passar.
 - **Gravação.** Só o workflow de coleta grava no `main`, com o GitHub App
-  `asymptora-dados`, e só quando algo mudou, com a mensagem
-  "coleta AAAA-MM-DD 13h" (ou 21h30) e ", tentativa N" numa nova tentativa.
-  O resto entra por pull request.
+  `asymptora-dados`, com a mensagem "coleta AAAA-MM-DD 13h" (ou 21h30) e
+  ", tentativa N" numa nova tentativa: quando a fonte trouxe dados novos e,
+  sem novidade, uma vez por janela, só com o estado ("..., sem novidade na
+  fonte"). O resto entra por pull request.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
-  última coleta e até que dia cada conjunto está coberto; o site usa esse
-  arquivo para o indicador de frescor.
-- **Publicação.** Depois de cada coleta com novidade, o GitHub App
+  última coleta com dados novos (`concluida_em`), quando foi a última
+  verificação da fonte (`verificada_em`) e até que dia cada conjunto está
+  coberto; o site mostra os dois horários e calcula o frescor no navegador.
+- **Publicação.** Depois de cada gravação (coleta com novidade ou verificação da janela), o GitHub App
   `asymptora-publicacao` inicia o deploy do site, que publica a partir do
   `main` do site e lê os dados deste repositório. Duas horas depois de cada
-  janela, outro workflow confere se o site mostra a última coleta.
+  janela, outro workflow confere se o site mostra a última verificação e abre
+  uma issue quando não mostra.
 - **Credenciais.** Os dois Apps e a troca das chaves estão descritos em
   [`docs/runbooks/github-apps.md`](docs/runbooks/github-apps.md).
 

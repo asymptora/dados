@@ -7,7 +7,7 @@ import json
 import re
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import timedelta, date, datetime, timezone
 from pathlib import Path
 
 import pyarrow as pa
@@ -204,9 +204,11 @@ class Estado(unittest.TestCase):
         self.assertEqual(estado.janela(datetime(2026, 12, 20, 12, 0, tzinfo=utc)), (date(2026, 12, 19), "21h30"))
 
     def test_tentativa_vem_do_cron(self):
-        self.assertEqual(estado.tentativa("0 16 * * *"), 1)
-        self.assertEqual(estado.tentativa("0 19 * * *"), 4)
-        self.assertEqual(estado.tentativa("30 2 * * *"), 3)
+        self.assertEqual(estado.tentativa("7 16 * * *"), 1)
+        self.assertEqual(estado.tentativa("7 19 * * *"), 4)
+        self.assertEqual(estado.tentativa("37 2 * * *"), 3)
+        with self.assertRaises(ValueError):
+            estado.tentativa("0 16 * * *")
         self.assertIsNone(estado.tentativa(""))
         with self.assertRaises(ValueError):
             estado.tentativa("0 20 * * *")
@@ -283,11 +285,40 @@ class Coleta(unittest.TestCase):
         situacao = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))
         self.assertTrue(situacao["conjuntos"]["cmo-semi-horario"]["em_dia"])
 
-    def test_sem_novidade_nao_grava(self):
+    def test_sem_novidade_na_mesma_janela_nao_grava(self):
         self._coletar()
         antes = {p: (self.raiz / p).read_bytes() for p in self._arquivos()}
-        self.assertFalse(self._coletar().mudou)
+        self.agora = self.agora + timedelta(hours=1)
+        resultado = self._coletar(tentativa=2)
+        self.assertFalse(resultado.mudou)
+        self.assertFalse(resultado.gravar)
         self.assertEqual(antes, {p: (self.raiz / p).read_bytes() for p in self._arquivos()})
+
+    def test_sem_novidade_em_nova_janela_grava_so_o_estado(self):
+        self._coletar()
+        primeira = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))["coleta"]
+        manifesto_antes = (self.raiz / "manifesto/ons/cmo-semi-horario.json").read_bytes()
+        # A janela das 21h30: a fonte não mudou.
+        self.agora = datetime(2026, 12, 20, 0, 37, tzinfo=timezone.utc)
+        resultado = self._coletar()
+        self.assertFalse(resultado.mudou, (resultado.gravados, resultado.anexos))
+        self.assertTrue(resultado.gravar)
+        self.assertEqual(resultado.gravados, ["estado/coleta.json"])
+        self.assertEqual(resultado.mensagem, "coleta 2026-12-19 21h30, sem novidade na fonte")
+        coleta = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))["coleta"]
+        self.assertEqual(coleta["concluida_em"], primeira["concluida_em"], "a última coleta com dados novos continua a anterior")
+        self.assertEqual(coleta["verificada_em"], "2026-12-19T21:37:00-03:00")
+        self.assertFalse(coleta["novidade"])
+        self.assertEqual((coleta["janela"], coleta["data"]), ("21h30", "2026-12-19"))
+        self.assertEqual(manifesto_antes, (self.raiz / "manifesto/ons/cmo-semi-horario.json").read_bytes())
+
+    def test_com_novidade_a_coleta_e_a_verificacao_coincidem(self):
+        resultado = self._coletar()
+        self.assertTrue(resultado.gravar)
+        self.assertEqual(resultado.mensagem, "coleta 2026-12-19 13h")
+        coleta = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))["coleta"]
+        self.assertEqual(coleta["concluida_em"], coleta["verificada_em"])
+        self.assertTrue(coleta["novidade"])
 
     def test_esquema_errado_nao_grava_nada(self):
         self.conteudo["https://h/CMO_SEMIHORARIO_2026.parquet"] = _parquet(_tabela_cmo().drop_columns(["val_cmo"]))

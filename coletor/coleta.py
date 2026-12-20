@@ -55,12 +55,26 @@ class Resultado:
     gravados: list[str] = field(default_factory=list)
     anexos: list[str] = field(default_factory=list)
     atrasados: list[str] = field(default_factory=list)
+    #: O estado foi gravado: com dados novos ou na primeira verificação da janela.
+    gravar: bool = False
+
+    #: Dados novos na fonte, fixado antes de gravar o estado.
+    novidade: bool | None = None
 
     @property
     def mudou(self) -> bool:
         # Um bruto novo também é mudança: o manifesto registra o novo hash,
-        # mesmo quando as séries agregadas ficam iguais.
+        # mesmo quando as séries agregadas ficam iguais. O estado gravado
+        # sozinho, sem novidade, não é mudança de dados.
+        if self.novidade is not None:
+            return self.novidade
         return bool(self.gravados or self.anexos)
+
+    @property
+    def mensagem(self) -> str:
+        """Mensagem do commit: o rótulo, e "sem novidade na fonte" quando só o estado muda."""
+        base = estado.rotulo(date.fromisoformat(self.data), self.janela, self.tentativa)
+        return base if self.mudou else f"{base}, sem novidade na fonte"
 
     def como_dict(self) -> dict:
         return {
@@ -74,6 +88,8 @@ class Resultado:
             "gravados": self.gravados,
             "anexos": self.anexos,
             "atrasados": self.atrasados,
+            "gravar": self.gravar,
+            "mensagem": self.mensagem,
         }
 
 
@@ -190,12 +206,18 @@ def coletar(
     for conjunto in f.CONJUNTOS:
         manif = manifestos.get(conjunto.id) or manifesto.carregar(raiz, conjunto)
         coberturas[conjunto.id] = manifesto.cobertura(manif)
-    situacao = estado.montar(agora, dia, rotulo, tentativa, coberturas)
+    resultado.novidade = bool(resultado.gravados or resultado.anexos)
+    anterior = estado.carregar(raiz)
+    situacao = estado.montar(agora, dia, rotulo, tentativa, coberturas, novidade=resultado.mudou, anterior=anterior)
     resultado.atrasados = [cid for cid, v in situacao["conjuntos"].items() if not v["em_dia"]]
 
     if resultado.mudou:
         for conjunto in conjuntos:
             resultado.gravados.append(str(manifesto.salvar(raiz, conjunto, manifestos[conjunto.id]).relative_to(raiz)))
+    # Sem novidade, o estado ainda é gravado uma vez por janela, para que o
+    # site mostre a verificação e nunca pareça parado.
+    if resultado.mudou or estado.nova_janela(anterior, dia, rotulo):
+        resultado.gravar = True
         resultado.gravados.append(str(estado.salvar(raiz, situacao).relative_to(raiz)))
 
     resultado.gravados = sorted(set(resultado.gravados))

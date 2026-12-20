@@ -1,9 +1,13 @@
 # Coleta agendada dos dados do ONS (RFC 0001 do site, Operação; ADR 0013 e 0014).
 #
-# Janelas às 13h e às 21h30 de Brasília (16h e 0h30 UTC). Cada janela roda
-# quatro vezes, uma por hora: a coleta e até três novas tentativas enquanto a
-# fonte não publicou o dia esperado. A mensagem do commit de dados é
-# "coleta AAAA-MM-DD 13h" (ou 21h30), com ", tentativa N" numa nova tentativa. Uma rodada sem novidade não grava nada.
+# Janelas de 13h e de 21h30 de Brasília, com os agendamentos aos 7 e aos 37
+# minutos (16h07 e 0h37 UTC): fora da hora cheia, quando o GitHub mais atrasa
+# e descarta agendamentos. Cada janela roda quatro vezes, uma por hora: a
+# coleta e até três novas tentativas enquanto a fonte não publicou o dia
+# esperado. A mensagem do commit é "coleta AAAA-MM-DD 13h" (ou 21h30), com
+# ", tentativa N" numa nova tentativa. Sem novidade na fonte, a primeira
+# verificação da janela ainda grava o estado ("..., sem novidade na fonte") e
+# reconstrói o site, que mostra a hora da verificação; as demais não gravam.
 #
 # Só este workflow grava no main, com o GitHub App asymptora-dados (Contents:
 # write, instalado só neste repositório), a única exceção da proteção do main;
@@ -18,14 +22,14 @@ on:
     # Um cron por tentativa: o coletor sabe a tentativa pelo cron que
     # disparou (coletor/estado.py, AGENDAMENTOS; o teste confere que são os
     # mesmos). Execução manual não é tentativa.
-    - cron: "0 16 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 18 * * *"
-    - cron: "0 19 * * *"
-    - cron: "30 0 * * *"
-    - cron: "30 1 * * *"
-    - cron: "30 2 * * *"
-    - cron: "30 3 * * *"
+    - cron: "7 16 * * *"
+    - cron: "7 17 * * *"
+    - cron: "7 18 * * *"
+    - cron: "7 19 * * *"
+    - cron: "37 0 * * *"
+    - cron: "37 1 * * *"
+    - cron: "37 2 * * *"
+    - cron: "37 3 * * *"
   workflow_dispatch:
     inputs:
       carga_inicial:
@@ -81,6 +85,7 @@ jobs:
           # abrem a issue, com o fim do erro.
           if [ ! -f .bruto/resumo.json ]; then
             echo "mudou=false" >> "$GITHUB_OUTPUT"
+            echo "gravar=false" >> "$GITHUB_OUTPUT"
             echo "rotulo=coleta de $(date -u +%Y-%m-%dT%H:%MZ)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -88,6 +93,8 @@ jobs:
           echo "release=$(jq -r '.release // ""' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
           echo "ultima=$(jq -r '.ultima_tentativa' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
           echo "rotulo=$(jq -r '.rotulo' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+          echo "gravar=$(jq -r '.gravar // false' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
+          echo "mensagem=$(jq -r '.mensagem // .rotulo' .bruto/resumo.json)" >> "$GITHUB_OUTPUT"
 
       # Os brutos vão para a release antes do commit: o manifesto nunca aponta
       # para um anexo que não existe.
@@ -116,7 +123,7 @@ jobs:
       # protegido.
       - name: Token do App asymptora-dados
         id: dados
-        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10') && vars.DADOS_APP_CLIENT_ID != ''
+        if: steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10') && vars.DADOS_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
@@ -127,9 +134,9 @@ jobs:
 
       - name: Commit dos dados
         id: commit
-        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
+        if: steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
         env:
-          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          MENSAGEM: ${{ steps.coleta.outputs.mensagem }}
           TOKEN: ${{ steps.dados.outputs.token || github.token }}
           SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
         run: |
@@ -143,12 +150,12 @@ jobs:
             echo "enviado=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "$ROTULO"
+          git commit -m "$MENSAGEM"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "enviado=true" >> "$GITHUB_OUTPUT"
 
-      # O site se reconstrói sozinho com a coleta nova. O token vem do App
+      # O site se reconstrói sozinho com a coleta nova ou a verificação da janela. O token vem do App
       # asymptora-publicacao, instalado só no asymptora/site, com Actions: write:
       # inicia o deploy do main e não altera código.
       - name: Token do App asymptora-publicacao
