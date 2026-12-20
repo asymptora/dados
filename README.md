@@ -17,6 +17,7 @@ do CSV, metadados chave-valor no Parquet).
 | `coletor/`, `testes/`, `.github/` | Código dos coletores e da automação | MIT (`LICENSE`) |
 | `series/ons/` (exceto `carga-liquida-horaria/`) | Séries do ONS agregadas por subsistema e hora (ou dia) e cortes por usina e dia | A da fonte: Creative Commons Atribuição (CC BY), ONS |
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
+| `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
 | Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
 
@@ -36,6 +37,7 @@ Open Database License (ODbL), com atribuição à ANEEL.
 | [`series/ons/ear-diario/`](series/ons/ear-diario/) | Energia armazenada diária por subsistema | `ear-diario-por-subsistema` |
 | [`series/ons/ena-diario/`](series/ons/ena-diario/) | Energia natural afluente diária por subsistema | `ena-diario-por-subsistema` |
 | [`series/ons/intercambio-horario/`](series/ons/intercambio-horario/) | Intercâmbio horário entre subsistemas | `intercambio-nacional` |
+| [`series/ccee/pld-horario/`](series/ccee/pld-horario/) | PLD horário por submercado (CCEE, desde 2021) | CCEE, `pld_horario` |
 
 Cada série tem um arquivo por ano, em CSV e em Parquet, e uma ficha de dados
 (`README.md` da pasta) com a fonte, a licença, as colunas e o método. Os
@@ -67,6 +69,11 @@ histórico de cada valor é o histórico do git deste repositório.
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
   coberto; o site mostra os dois horários e calcula o frescor no navegador.
+- **CCEE.** A cada janela, `python -m coletor ccee` baixa o arquivo do ano do
+  conjunto `pld_horario`. O robots.txt do portal proíbe `/api/` e pede 10
+  segundos entre pedidos: o coletor lê os links na página pública do conjunto,
+  espera 10 segundos entre um pedido e outro e se identifica pelo User-Agent
+  `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit.
 - **ANEEL.** A cada janela, a coleta também consulta o catálogo do portal de
   dados abertos da ANEEL, de que dependem os coletores do par 2 (#33).
   [`estado/aneel.json`](estado/aneel.json) diz se o portal está no ar e desde
