@@ -9,8 +9,9 @@
 # grava estado/verificacao.json (horário da verificação e resultado de ONS,
 # CCEE e ANEEL: "dado novo", "fonte sem atualização" ou "falha") e reconstrói
 # o site, que mostra a verificação real. A issue "coleta-atrasada" abre quando
-# o último dado novo passa de 36 horas ou uma verificação falha, e fecha
-# sozinha quando normaliza.
+# o último dado novo passa de 36 horas, ou quando o prazo de uma janela
+# (última tentativa agendada mais 1 h) passa sem verificação ou com falha; o
+# prazo é conferido pelo workflow verifica-publicacao. Fecha sozinha.
 #
 # Só este workflow grava no main, com o GitHub App asymptora-dados (Contents:
 # write, instalado só neste repositório), a única exceção da proteção do main;
@@ -211,8 +212,10 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
 
-      # Uma issue "coleta-atrasada" (uma só) quando o último dado novo passa de
-      # 36 horas ou a verificação falha; fecha sozinha quando normaliza.
+      # Uma issue "coleta-atrasada" (uma só) pela regra de
+      # coletor/verificacao.py: 36 horas sem dado novo, ou prazo da janela
+      # (última tentativa mais 1 h) vencido sem verificação ou com falha.
+      # Fecha sozinha quando normaliza.
       - name: Coleta atrasada
         if: always() && steps.verificacao.outcome == 'success'
         env:

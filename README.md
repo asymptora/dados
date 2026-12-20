@@ -79,9 +79,11 @@ histórico de cada valor é o histórico do git deste repositório.
   [`estado/verificacao.json`](estado/verificacao.json) guarda o horário da
   última verificação e o resultado de cada fonte (ONS, CCEE e ANEEL): "dado
   novo", "fonte sem atualização" ou "falha", e quando chegou o último dado novo
-  de cada uma. Quando o último dado novo passa de 36 horas, uma verificação
-  falha ou uma janela prevista fica sem verificação, abre a issue
-  `coleta-atrasada` (uma só), que se fecha sozinha quando normaliza.
+  de cada uma. O prazo de cada janela é a última tentativa agendada mais
+  1 h: 17h07 para a janela das 13h07 e 1h37 para a das 21h37 (20h07 e 4h37
+  UTC). Quando o prazo passa com a janela sem verificação ou com a
+  verificação em falha, ou quando o último dado novo passa de 36 horas, abre
+  a issue `coleta-atrasada` (uma só), que se fecha sozinha quando normaliza.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
