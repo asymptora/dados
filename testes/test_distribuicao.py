@@ -49,6 +49,13 @@ class Distribuicao(unittest.TestCase):
         gd = {"AnmPeriodoReferencia": ["12/2026"] * 3, "SigUF": ["SP", "SP", "BA"], "SigTipoGeracao": ["UFV", "UFV", "EOL"], "MdaPotenciaInstaladaKW": [5.0, 3.0, 10.0], "QtdUCRecebeCredito": [1, 2, 1]}
         self.assertEqual(d.geracao_distribuida(gd), [["2026-12", "BA", "Nordeste", "eolica", 1, 10.0, 1], ["2026-12", "SP", "Sudeste", "solar", 2, 8.0, 3]])
 
+    def test_novo_mes_em(self):
+        # Mês novo: a data da coleta; mesmo mês: a data em que ele apareceu.
+        self.assertEqual(d.novo_mes_em({}, "2026-07", "2026-12-20T09:00:00-03:00"), "2026-12-20T09:00:00-03:00")
+        anterior = {"continuidade_ate": "2026-07", "novo_mes_em": "2026-12-20T09:00:00-03:00"}
+        self.assertEqual(d.novo_mes_em(anterior, "2026-07", "2026-12-28T09:00:00-03:00"), "2026-12-20T09:00:00-03:00")
+        self.assertEqual(d.novo_mes_em(anterior, "2026-08", "2026-12-28T09:00:00-03:00"), "2026-12-28T09:00:00-03:00")
+
     def test_links_da_pagina(self):
         pagina = '<a href="https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet">'
         self.assertEqual(d.links(pagina), {"a.parquet": "https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet"})

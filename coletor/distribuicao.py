@@ -232,6 +232,17 @@ def _gravar(destino: Path, cabecalho: list[str], colunas: list[str], linhas: Ite
     destino.write_text("\n".join(cabecalho) + "\n" + corpo.getvalue(), encoding="utf-8")
 
 
+def novo_mes_em(anterior: dict, continuidade_ate: str, agora: str) -> str:
+    """Quando o último mês completo de DEC e FEC mudou pela última vez.
+
+    Guarda a data da coleta em que o mês apareceu; sem mudança, mantém a anterior.
+    O site usa essa data para dizer, em "O que mudou", que saiu mês novo da ANEEL.
+    """
+    if anterior.get("continuidade_ate") == continuidade_ate and anterior.get("novo_mes_em"):
+        return anterior["novo_mes_em"]
+    return agora
+
+
 def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, esperar: Callable[[float], None] = time.sleep) -> dict:
     """Baixa os arquivos, agrega e grava as séries; só regrava o que mudou na fonte."""
     import pyarrow.parquet as pq
@@ -274,12 +285,14 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
         _gravar(destino, CAB_GD, COL_GD, sorted(antigos + [l for l in gd_linhas if l[0].startswith(ano)], key=lambda r: (r[0], r[1], r[3])))
 
     local = agora.astimezone(BRASILIA).isoformat(timespec="seconds")
+    continuidade_ate = max(l[0] for l in linhas if len(l[0]) == 7)
     estado = {
         "arquivos": {n: {"sha256": s, "coletado_em": local} for n, s in shas.items()},
         "fonte": "ANEEL, dadosabertos.aneel.gov.br",
         "licenca": "ODbL 1.0",
-        "continuidade_ate": max(l[0] for l in linhas if len(l[0]) == 7),
+        "continuidade_ate": continuidade_ate,
         "gd_referencia": max(l[0] for l in gd_linhas),
+        "novo_mes_em": novo_mes_em(estado, continuidade_ate, local),
     }
     caminho_estado.parent.mkdir(exist_ok=True)
     caminho_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
