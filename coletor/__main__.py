@@ -5,6 +5,7 @@
     python -m coletor coletar --somente cmo-semi-horario
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
+    python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
@@ -19,7 +20,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import aneel, estado, fichas
+from . import aneel, ccee, estado, fichas
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -63,7 +64,21 @@ def main(argv: list[str] | None = None) -> int:
     aneel_cmd = comandos.add_parser("aneel", help="verifica o portal de dados abertos da ANEEL")
     aneel_cmd.add_argument("--raiz", type=Path, default=Path("."))
     aneel_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    ccee_cmd = comandos.add_parser("ccee", help="coleta o PLD horário da CCEE")
+    ccee_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    ccee_cmd.add_argument("--carga-inicial", action="store_true")
     args = parser.parse_args(argv)
+
+    if args.comando == "ccee":
+        raiz = args.raiz.resolve()
+        try:
+            resumo = ccee.coletar(raiz, datetime.now(timezone.utc), args.carga_inicial)
+        except Exception as erro:  # a CCEE fora do ar não interrompe a coleta do ONS
+            resumo = {"mudou": False, "erro": f"{type(erro).__name__}: {erro}"}
+        (raiz / ".bruto").mkdir(exist_ok=True)
+        (raiz / ".bruto" / "ccee.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(resumo, ensure_ascii=False))
+        return 0
 
     if args.comando == "aneel":
         agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
