@@ -23,7 +23,7 @@ Atribuição: Asymptora, a partir de dados do ONS (curva-carga e geracao-usina-2
 | Coluna | Descrição |
 |---|---|
 | `instante` | Início do intervalo, em horário de Brasília (UTC-03:00) |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro, só nas horas em que os quatro estão presentes) |
 | `carga_mwmed` | Carga, em MWmed |
 | `eolica_mwmed` | Geração eólica, em MWmed |
 | `solar_mwmed` | Geração solar centralizada, em MWmed |

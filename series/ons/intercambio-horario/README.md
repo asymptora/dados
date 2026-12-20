@@ -22,10 +22,10 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `instante` | Início do intervalo, em horário de Brasília (UTC-03:00) |
-| `origem` | Origem da restrição (LOC, local, ou SIS, sistêmica) ou, no intercâmbio, subsistema de origem do fluxo |
-| `destino` | Subsistema de destino do fluxo |
-| `verificado_mwmed` | Intercâmbio verificado, em MWmed |
-| `programado_mwmed` | Intercâmbio programado, em MWmed |
+| `origem` | Subsistema de origem da linha. De 2023 a 2025, cada hora tem quatro pares fixos (N → NE, N → SE, NE → SE e SE → S) e o sentido do fluxo vem do sinal de verificado_mwmed; a partir de 2026, o par segue o sentido do fluxo verificado: a origem exporta |
+| `destino` | Subsistema de destino da linha; a convenção de cada período está em origem |
+| `verificado_mwmed` | Intercâmbio verificado, em MWmed. De 2023 a 2025, com sinal: positivo no sentido origem → destino, negativo no sentido contrário; a partir de 2026, sempre positivo, no sentido origem → destino |
+| `programado_mwmed` | Intercâmbio programado, em MWmed, só a partir de 2026: positivo no sentido origem → destino da linha, negativo quando o programado era no sentido contrário ao verificado |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 

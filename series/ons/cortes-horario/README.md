@@ -23,10 +23,10 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `instante` | Início do intervalo, em horário de Brasília (UTC-03:00) |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
-| `fonte` | Fonte de geração |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
+| `fonte` | Fonte da usina com restrição: eolica ou solar |
 | `razao` | Razão da restrição: REL, CNF, ENE ou PAR |
-| `energia_nao_gerada_mwh` | Energia não gerada por restrição, em MWh |
+| `energia_nao_gerada_mwh` | Energia não gerada por restrição na hora, em MWh |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 

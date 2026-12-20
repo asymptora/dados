@@ -22,7 +22,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | Coluna | Descrição |
 |---|---|
 | `instante` | Início do intervalo, em horário de Brasília (UTC-03:00) |
-| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro) |
+| `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `cmo_rs_mwh` | Custo marginal de operação, em R$/MWh |
 | `meias_horas` | Quantos valores semi-horários entraram na média da hora |
 
