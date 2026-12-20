@@ -64,10 +64,12 @@ jobs:
             echo "situacao=sem-coleta" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          esperada=$(jq -r '.coleta.verificada_em // .coleta.concluida_em' estado/coleta.json)
+          # A verificação mais recente (estado/verificacao.json, gravada em toda
+          # execução da coleta); sem ela, a do estado da coleta.
+          esperada=$(jq -r '.verificada_em' estado/verificacao.json 2>/dev/null || jq -r '.coleta.verificada_em // .coleta.concluida_em' estado/coleta.json)
           echo "Coleta esperada no site: $esperada"
           for tentativa in $(seq 1 20); do
-            publicada=$(curl -fsS --max-time 30 "$CARIMBO" | jq -r '.coleta.verificada_em // .coleta.concluida_em // ""' || true)
+            publicada=$(curl -fsS --max-time 30 "$CARIMBO" | jq -r '.verificacao.verificada_em // .coleta.verificada_em // .coleta.concluida_em // ""' || true)
             if [ "$publicada" = "$esperada" ]; then
               echo "O site mostra a coleta de $esperada."
               echo "situacao=ok" >> "$GITHUB_OUTPUT"
@@ -79,6 +81,30 @@ jobs:
           echo "situacao=divergente" >> "$GITHUB_OUTPUT"
           echo "esperada=$esperada" >> "$GITHUB_OUTPUT"
           echo "publicada=${publicada:-nenhuma}" >> "$GITHUB_OUTPUT"
+
+      # Uma janela que nem rodou (o GitHub descartou os agendamentos) não deixa
+      # registro: se a última verificação é anterior à janela prevista mais
+      # recente (13h07 ou 21h37 de Brasília) com 1 h de tolerância, abre a
+      # issue "coleta-atrasada".
+      - name: Janela sem verificação
+        if: always()
+        env:
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -f estado/verificacao.json ] || exit 0
+          ultima=$(jq -r .verificada_em estado/verificacao.json)
+          prevista=$(python3 -c "
+          from datetime import datetime, timedelta, timezone
+          br = timezone(timedelta(hours=-3)); agora = datetime.now(br)
+          janelas = [datetime(d.year, d.month, d.day, h, m, tzinfo=br) for d in (agora - timedelta(days=1), agora) for h, m in ((13, 7), (21, 37))]
+          print(max(j for j in janelas if j + timedelta(hours=1) <= agora).isoformat())")
+          if [ "$(date -d "$ultima" +%s)" -ge "$(date -d "$prevista" +%s)" ]; then
+            echo "A janela de $prevista foi verificada em $ultima."
+            exit 0
+          fi
+          corpo=$(mktemp)
+          echo "Nenhuma verificação desde a janela prevista de $prevista (a última foi em $ultima): o agendamento do GitHub pode ter sido descartado. A próxima janela tenta de novo; esta issue se fecha sozinha quando uma verificação passar. Execução: $EXECUCAO" > "$corpo"
+          .github/scripts/avisos.sh abrir coleta-atrasada "Coleta atrasada" "$corpo"
 
       - name: Avisos
         if: steps.conferir.outputs.situacao == 'ok' || steps.conferir.outputs.situacao == 'divergente'

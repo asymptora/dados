@@ -68,11 +68,20 @@ histórico de cada valor é o histórico do git deste repositório.
 - **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
   Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
   que se fecha sozinha quando uma coleta volta a passar.
-- **Gravação.** Só o workflow de coleta grava no `main`, com o GitHub App
+- **Gravação.** Só os workflows de coleta gravam no `main`, com o GitHub App
   `asymptora-dados`, com a mensagem "coleta AAAA-MM-DD 13h" (ou 21h30) e
-  ", tentativa N" numa nova tentativa: quando a fonte trouxe dados novos e,
-  sem novidade, uma vez por janela, só com o estado ("..., sem novidade na
-  fonte"). O resto entra por pull request.
+  ", tentativa N" numa nova tentativa. Toda execução grava, com ou sem dado
+  novo: sem dado novo, a mensagem traz o resultado ("coleta ... (fonte sem
+  atualização)"). Cada gravação reconstrói o site. O resto entra por pull
+  request.
+- **Verificação.** As fontes são verificadas duas vezes por dia, às 13h07 e às
+  21h37 de Brasília, com até três novas tentativas, uma por hora.
+  [`estado/verificacao.json`](estado/verificacao.json) guarda o horário da
+  última verificação e o resultado de cada fonte (ONS, CCEE e ANEEL): "dado
+  novo", "fonte sem atualização" ou "falha", e quando chegou o último dado novo
+  de cada uma. Quando o último dado novo passa de 36 horas, uma verificação
+  falha ou uma janela prevista fica sem verificação, abre a issue
+  `coleta-atrasada` (uma só), que se fecha sozinha quando normaliza.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
