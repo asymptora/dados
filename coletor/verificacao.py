@@ -18,7 +18,7 @@ janela sem verificação ou com a verificação em falha.
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import estado
@@ -119,9 +119,27 @@ def montar(agora: datetime, resultados: dict[str, str], anterior: dict | None, t
         "tentativa": tentativa,
         "resultado": geral({n: f["resultado"] for n, f in fontes.items() if n in resultados}),
         "ultimo_dado_novo_em": max(ultimos) if ultimos else None,
+        # Próxima tentativa agendada: a barra do site a mostra quando esta verificação falhou.
+        "proxima_tentativa_em": proxima_tentativa(agora).isoformat(timespec="seconds"),
         "horarios": ["13h07", "21h37"],
         "fontes": fontes,
     }
+
+
+def proxima_tentativa(instante: datetime) -> datetime:
+    """Próxima tentativa agendada depois do instante, pelos crons do workflow
+    (estado.AGENDAMENTOS), em Brasília: 13h07, 14h07, 15h07, 16h07, 21h37,
+    22h37, 23h37 e 0h37."""
+    utc = instante.astimezone(timezone.utc)
+    candidatos = []
+    for cron in estado.AGENDAMENTOS:
+        minuto, hora = (int(campo) for campo in cron.split()[:2])
+        for dias in (0, 1):
+            dia = utc.date() + timedelta(days=dias)
+            agendada = datetime(dia.year, dia.month, dia.day, hora, minuto, tzinfo=timezone.utc)
+            if agendada > utc:
+                candidatos.append(agendada)
+    return min(candidatos).astimezone(estado.BRASILIA)
 
 
 def atrasada(registro: dict, agora: datetime) -> list[str]:

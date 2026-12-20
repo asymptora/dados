@@ -1,12 +1,20 @@
 import json
 import tempfile
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from coletor import verificacao as v
 
-AGORA = datetime(2026, 12, 20, 16, 9, tzinfo=timezone.utc)  # 13h09 de Brasília
+# Todos os instantes em horário de Brasília (UTC-3); o UTC vai entre parênteses nos comentários.
+BR = timezone(timedelta(hours=-3))
+
+
+def br(ano, mes, dia, hora, minuto):
+    return datetime(ano, mes, dia, hora, minuto, tzinfo=BR)
+
+
+AGORA = br(2026, 12, 20, 13, 9)  # 13h09 (16h09 UTC)
 
 
 class TestResultados(unittest.TestCase):
@@ -37,8 +45,8 @@ class TestRegistro(unittest.TestCase):
             self.assertEqual(r1["janela"], "13h")
             self.assertEqual(r1["verificada_em"], "2026-12-20T13:09:00-03:00")
             self.assertEqual(r1["ultimo_dado_novo_em"], "2026-12-20T13:09:00-03:00")
-            # Janela das 21h37 sem novidade: grava a verificação e mantém o último dado novo.
-            depois = datetime(2026, 12, 21, 0, 40, tzinfo=timezone.utc)
+            # Janela das 21h37 (00h37 UTC) sem novidade: grava a verificação e mantém o último dado novo.
+            depois = br(2026, 12, 20, 21, 40)
             r2 = v.registrar(raiz, depois, {"ONS": v.SEM_ATUALIZACAO, "CCEE": v.SEM_ATUALIZACAO, "ANEEL": v.SEM_ATUALIZACAO}, 1)
             self.assertEqual(r2["janela"], "21h30")
             self.assertEqual(r2["resultado"], v.SEM_ATUALIZACAO)
@@ -65,42 +73,53 @@ class TestRegistro(unittest.TestCase):
             self.assertEqual(r["ultimo_dado_novo_em"], "2026-12-20T08:48:13-03:00")
             self.assertEqual(v.atrasada(r, AGORA), [])
 
-    def test_prazo_da_janela(self):
-        # Última tentativa agendada mais 1 h: 19h07 + 1 h e 03h37 + 1 h, em UTC.
-        self.assertEqual(v.prazo(v.inicio(date(2026, 12, 20), "13h")), datetime(2026, 12, 20, 20, 7, tzinfo=timezone.utc))
-        self.assertEqual(v.prazo(v.inicio(date(2026, 12, 20), "21h30")), datetime(2026, 12, 21, 4, 37, tzinfo=timezone.utc))
-        # Antes de 20h07 UTC, a janela das 13h07 ainda está no prazo: a vencida é a das 21h37 da véspera.
-        self.assertEqual(v.janela_vencida(datetime(2026, 12, 20, 20, 6, tzinfo=timezone.utc)), datetime(2026, 12, 20, 0, 37, tzinfo=timezone.utc))
-        self.assertEqual(v.janela_vencida(datetime(2026, 12, 20, 20, 7, tzinfo=timezone.utc)), datetime(2026, 12, 20, 16, 7, tzinfo=timezone.utc))
-        self.assertEqual(v.janela_vencida(datetime(2026, 12, 21, 4, 36, tzinfo=timezone.utc)), datetime(2026, 12, 20, 16, 7, tzinfo=timezone.utc))
-        self.assertEqual(v.janela_vencida(datetime(2026, 12, 21, 4, 37, tzinfo=timezone.utc)), datetime(2026, 12, 21, 0, 37, tzinfo=timezone.utc))
+    def test_prazo_17h07_e_1h37(self):
+        # Prazo: última tentativa agendada mais 1 h. Janela das 13h07: 16h07 + 1 h = 17h07 (20h07 UTC).
+        # Janela das 21h37: 0h37 + 1 h = 1h37 (04h37 UTC).
+        self.assertEqual(v.prazo(v.inicio(date(2026, 12, 20), "13h")), br(2026, 12, 20, 17, 7))
+        self.assertEqual(v.prazo(v.inicio(date(2026, 12, 20), "21h30")), br(2026, 12, 21, 1, 37))
+        # Até 17h06 (20h06 UTC), a janela das 13h07 ainda está no prazo: a vencida é a das 21h37 da véspera.
+        self.assertEqual(v.janela_vencida(br(2026, 12, 20, 17, 6)), br(2026, 12, 19, 21, 37))
+        self.assertEqual(v.janela_vencida(br(2026, 12, 20, 17, 7)), br(2026, 12, 20, 13, 7))
+        self.assertEqual(v.janela_vencida(br(2026, 12, 21, 1, 36)), br(2026, 12, 20, 13, 7))
+        self.assertEqual(v.janela_vencida(br(2026, 12, 21, 1, 37)), br(2026, 12, 20, 21, 37))
 
-    def test_falha_so_conta_depois_do_prazo(self):
+    def test_falha_so_conta_depois_de_17h07_ou_1h37(self):
         antes = {"fontes": {"ONS": {"ultimo_dado_novo_em": "2026-12-20T09:00:00-03:00"}}}
-        # Falha na primeira tentativa (13h09): as tentativas de 14h07, 15h07 e 16h07 ainda podem passar.
+        # Falha na primeira tentativa, 13h09 (16h09 UTC): as de 14h07, 15h07 e 16h07 ainda podem passar.
         falha = v.montar(AGORA, {"ONS": v.FALHA, "CCEE": v.SEM_ATUALIZACAO}, antes, 1)
         self.assertEqual(v.atrasada(falha, AGORA), [])
-        self.assertEqual(v.atrasada(falha, datetime(2026, 12, 20, 20, 6, tzinfo=timezone.utc)), [])
-        depois = v.atrasada(falha, datetime(2026, 12, 20, 20, 7, tzinfo=timezone.utc))
+        self.assertEqual(v.atrasada(falha, br(2026, 12, 20, 17, 6)), [])
+        depois = v.atrasada(falha, br(2026, 12, 20, 17, 7))
         self.assertEqual(len(depois), 1)
         self.assertIn("ONS", depois[0])
-        # A última tentativa (16h07) também falhou: conta no mesmo prazo, 20h07 UTC.
-        ultima = v.montar(datetime(2026, 12, 20, 19, 9, tzinfo=timezone.utc), {"ONS": v.FALHA}, antes, 4)
-        self.assertEqual(v.atrasada(ultima, datetime(2026, 12, 20, 19, 10, tzinfo=timezone.utc)), [])
-        self.assertEqual(len(v.atrasada(ultima, datetime(2026, 12, 20, 20, 8, tzinfo=timezone.utc))), 1)
-        # Na janela das 21h37, a última tentativa é às 03h37 UTC: prazo às 04h37 UTC.
-        noite = v.montar(datetime(2026, 12, 21, 0, 39, tzinfo=timezone.utc), {"ONS": v.FALHA}, antes, 1)
+        # Falha na última tentativa, 16h09 (19h09 UTC): conta no mesmo prazo, 17h07 (20h07 UTC).
+        ultima = v.montar(br(2026, 12, 20, 16, 9), {"ONS": v.FALHA}, antes, 4)
+        self.assertEqual(v.atrasada(ultima, br(2026, 12, 20, 16, 10)), [])
+        self.assertEqual(len(v.atrasada(ultima, br(2026, 12, 20, 17, 8))), 1)
+        # Janela das 21h37: última tentativa à 0h37 (03h37 UTC), prazo à 1h37 (04h37 UTC).
+        noite = v.montar(br(2026, 12, 20, 21, 39), {"ONS": v.FALHA}, antes, 1)
         self.assertEqual(noite["janela"], "21h30")
-        self.assertEqual(v.atrasada(noite, datetime(2026, 12, 21, 4, 36, tzinfo=timezone.utc)), [])
-        self.assertEqual(len(v.atrasada(noite, datetime(2026, 12, 21, 4, 37, tzinfo=timezone.utc))), 1)
+        self.assertEqual(v.atrasada(noite, br(2026, 12, 21, 1, 36)), [])
+        self.assertEqual(len(v.atrasada(noite, br(2026, 12, 21, 1, 37))), 1)
 
-    def test_janela_sem_verificacao_so_conta_depois_do_prazo(self):
-        # Última verificação às 13h09 de 20/12; a janela das 21h37 não rodou.
+    def test_janela_das_21h37_sem_verificacao_so_conta_a_partir_de_1h37(self):
+        # Última verificação às 13h09 de 20/12 (16h09 UTC); a janela das 21h37 não rodou.
         registro = v.montar(AGORA, {"ONS": v.DADO_NOVO}, None, 1)
-        self.assertEqual(v.atrasada(registro, datetime(2026, 12, 21, 4, 36, tzinfo=timezone.utc)), [])
-        motivos = v.atrasada(registro, datetime(2026, 12, 21, 4, 37, tzinfo=timezone.utc))
+        self.assertEqual(v.atrasada(registro, br(2026, 12, 21, 1, 36)), [])
+        motivos = v.atrasada(registro, br(2026, 12, 21, 1, 37))
         self.assertEqual(len(motivos), 1)
         self.assertIn("nenhuma verificação da janela de 2026-12-20T21:37:00-03:00", motivos[0])
+
+    def test_proxima_tentativa_agendada(self):
+        # 13h09 → 14h07; 16h09, depois da última tentativa da tarde → 21h37; 21h39 → 22h37;
+        # 0h39, depois da última da noite → 13h07 do mesmo dia.
+        self.assertEqual(v.proxima_tentativa(br(2026, 12, 20, 13, 9)), br(2026, 12, 20, 14, 7))
+        self.assertEqual(v.proxima_tentativa(br(2026, 12, 20, 16, 9)), br(2026, 12, 20, 21, 37))
+        self.assertEqual(v.proxima_tentativa(br(2026, 12, 20, 21, 39)), br(2026, 12, 20, 22, 37))
+        self.assertEqual(v.proxima_tentativa(br(2026, 12, 21, 0, 39)), br(2026, 12, 21, 13, 7))
+        registro = v.montar(AGORA, {"ONS": v.FALHA}, None, 1)
+        self.assertEqual(registro["proxima_tentativa_em"], "2026-12-20T14:07:00-03:00")
 
     def test_36_horas_sem_dado_novo(self):
         velho = v.montar(AGORA, {"ONS": v.SEM_ATUALIZACAO}, {"fontes": {"ONS": {"ultimo_dado_novo_em": "2026-12-18T21:00:00-03:00"}}}, 1)
