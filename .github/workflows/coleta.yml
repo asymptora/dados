@@ -105,6 +105,15 @@ jobs:
           python -m coletor aneel || true
           echo "mudou=$(jq -r '.mudou // false' .bruto/aneel.json 2>/dev/null || echo false)" >> "$GITHUB_OUTPUT"
 
+      # PLD horário da CCEE (#10): lê a página pública do conjunto, nunca a
+      # API (proibida no robots.txt), com 10 s entre pedidos. Nunca falha.
+      - name: Coletar o PLD da CCEE
+        id: ccee
+        if: always()
+        run: |
+          python -m coletor ccee || true
+          echo "mudou=$(jq -r '.mudou // false' .bruto/ccee.json 2>/dev/null || echo false)" >> "$GITHUB_OUTPUT"
+
       # Os brutos vão para a release antes do commit: o manifesto nunca aponta
       # para um anexo que não existe.
       - name: Enviar brutos para a release mensal
@@ -132,7 +141,7 @@ jobs:
       # protegido.
       - name: Token do App asymptora-dados
         id: dados
-        if: ((steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true') && vars.DADOS_APP_CLIENT_ID != ''
+        if: ((steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true' || steps.ccee.outputs.mudou == 'true') && vars.DADOS_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
@@ -143,10 +152,10 @@ jobs:
 
       - name: Commit dos dados
         id: commit
-        if: (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true'
+        if: (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) || steps.aneel.outputs.mudou == 'true' || steps.ccee.outputs.mudou == 'true'
         env:
           # Sem gravação do ONS, o commit leva só o estado da ANEEL.
-          MENSAGEM: ${{ (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) && steps.coleta.outputs.mensagem || format('{0}, estado da ANEEL', steps.coleta.outputs.rotulo) }}
+          MENSAGEM: ${{ (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) && steps.coleta.outputs.mensagem || format('{0}, PLD da CCEE e estado da ANEEL', steps.coleta.outputs.rotulo) }}
           TOKEN: ${{ steps.dados.outputs.token || github.token }}
           SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
         run: |
