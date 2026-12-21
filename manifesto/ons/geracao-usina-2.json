@@ -522,24 +522,24 @@
     },
     "GERACAO_USINA-2_2026_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.parquet",
-      "sha256": "b6db73bacd315f0ce83fea94164f6c3ae3273bca8fecfc54ec646128e7982b6a",
-      "bytes": 4475689,
-      "coletado_em": "2026-12-20T15:07:36-03:00",
+      "sha256": "ab224963e2340aadeff4e4b213d6dadcaffb6c07a3912528fdfbd5af7ea56de7",
+      "bytes": 4478006,
+      "coletado_em": "2026-12-20T21:38:15-03:00",
       "cobre_ate": "2026-11-30",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_11.b6db73bacd31.parquet",
+      "anexo": "GERACAO_USINA-2_2026_11.ab224963e234.parquet",
       "series": [
         "geracao-horaria"
       ]
     },
     "GERACAO_USINA-2_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
-      "sha256": "71df06f18dd999157e9658e6d72685fb6aaffda1d3780a669380fc8c0bc4380d",
-      "bytes": 2919523,
-      "coletado_em": "2026-12-20T15:07:36-03:00",
+      "sha256": "a08d575aebef7bcd6fe8ba58d87bb8a6d66dc012cd47b673ecefb90a7992c27b",
+      "bytes": 2927936,
+      "coletado_em": "2026-12-20T21:38:15-03:00",
       "cobre_ate": "2026-12-19",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_12.71df06f18dd9.parquet",
+      "anexo": "GERACAO_USINA-2_2026_12.a08d575aebef.parquet",
       "series": [
         "geracao-horaria"
       ]

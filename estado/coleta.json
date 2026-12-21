@@ -1,11 +1,11 @@
 {
   "coleta": {
-    "concluida_em": "2026-12-20T15:07:36-03:00",
-    "verificada_em": "2026-12-20T15:07:36-03:00",
+    "concluida_em": "2026-12-20T21:38:15-03:00",
+    "verificada_em": "2026-12-20T21:38:15-03:00",
     "novidade": true,
-    "janela": "13h",
+    "janela": "21h30",
     "data": "2026-12-20",
-    "tentativa": 3
+    "tentativa": 1
   },
   "agendamento_utc": [
     "7 16 * * *",
@@ -48,7 +48,7 @@
   },
   "conjuntos": {
     "cmo-semi-horario": {
-      "cobre_ate": "2026-12-20",
+      "cobre_ate": "2026-12-21",
       "esperado_ate": "2026-12-20",
       "em_dia": true
     },

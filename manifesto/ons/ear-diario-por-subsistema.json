@@ -318,12 +318,12 @@
     },
     "EAR_DIARIO_SUBSISTEMA_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2026.parquet",
-      "sha256": "9e95a88ff5f0d53f62f381634fd9213eeca3d7dd4ca527250b7a4783435c258d",
+      "sha256": "c5dfd4daae5df75fe469d48d48b83d0bffcb16ee44519360c4f63d65e92be2d5",
       "bytes": 30376,
-      "coletado_em": "2026-12-20T15:07:36-03:00",
+      "coletado_em": "2026-12-20T21:38:15-03:00",
       "cobre_ate": "2026-12-19",
       "release": "dados-2026-12",
-      "anexo": "EAR_DIARIO_SUBSISTEMA_2026.9e95a88ff5f0.parquet",
+      "anexo": "EAR_DIARIO_SUBSISTEMA_2026.c5dfd4daae5d.parquet",
       "series": [
         "ear-diario"
       ]
