@@ -1,17 +1,17 @@
 {
   "portal": "https://dadosabertos.aneel.gov.br",
-  "no_ar": false,
-  "desde": "2026-12-20T23:39:29-03:00",
-  "falhando_desde": "2026-12-20T23:39:29-03:00",
-  "erro": "indicadores-coletivos-de-continuidade-dec-e-fec: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+  "no_ar": true,
+  "desde": "2026-12-21T01:01:28-03:00",
+  "falhando_desde": null,
+  "erro": null,
   "conjuntos": {
     "indicadores-coletivos-de-continuidade-dec-e-fec": {
-      "ok": false,
-      "erro": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+      "ok": true,
+      "recursos": 17
     },
     "relacao-de-empreendimentos-de-geracao-distribuida": {
-      "ok": false,
-      "erro": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+      "ok": true,
+      "recursos": 12
     }
   }
 }
