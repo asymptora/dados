@@ -96172,12 +96172,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-14,solar,NE,BA,Conj. Babilônia Centro,CJU_BA4FBBC,-,ENE,SIS,48.155,188
 2026-12-14,solar,NE,BA,Conj. Babilônia Sul,CJU_BA4FBBS,-,ENE,SIS,43.332,188
 2026-12-14,solar,NE,BA,Conj. Brotas de Macaúbas 230 kV,CJU_BA4FBMC,-,ENE,SIS,36.042,182
-2026-12-14,solar,NE,BA,Conj. Juazeiro II 230 kV,CJU_BA4FJZD,-,ENE,SIS,0.000,189
+2026-12-14,solar,NE,BA,Conj. Juazeiro II 230 kV,CJU_BA4FJZD,-,ENE,SIS,9.533,189
 2026-12-14,solar,NE,BA,Conj. BJL,CJU_BABJL,-,ENE,SIS,18.075,187
 2026-12-14,solar,NE,BA,Conj. Bom Jesus,CJU_BABJU,-,ENE,SIS,0.000,183
 2026-12-14,solar,NE,BA,Conj. Barreiras II 500 kV,CJU_BABRD,-,ENE,SIS,92.091,189
 2026-12-14,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,57.464,189
-2026-12-14,solar,NE,BA,Conj. Horizonte,CJU_BAHZT,-,ENE,SIS,24.559,187
+2026-12-14,solar,NE,BA,Conj. Horizonte,CJU_BAHZT,-,ENE,SIS,24.378,187
 2026-12-14,solar,NE,BA,Conj. Lapa,CJU_BALAP,-,ENE,SIS,5.096,183
 2026-12-14,solar,NE,BA,Conj. São Pedro,CJU_BASPD,-,ENE,SIS,4.959,182
 2026-12-14,solar,NE,BA,Conj. Sertão Solar Barreiras,CJU_BASSB,-,ENE,SIS,10.108,188
@@ -96199,15 +96199,15 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-14,solar,NE,CE,Conj. Alex,CJU_CEUFAL,-,ENE,SIS,36.606,182
 2026-12-14,solar,NE,PB,Conj. Luzia,CJU_PBLZA,-,ENE,SIS,15.254,187
 2026-12-14,solar,NE,PB,Conj. Rio Alto,CJU_PBRAL,-,ENE,SIS,69.336,187
-2026-12-14,solar,NE,PB,Conj. Santa Luzia II 500 kV,CJU_PBSLDF5,-,ENE,SIS,28.541,182
+2026-12-14,solar,NE,PB,Conj. Santa Luzia II 500 kV,CJU_PBSLDF5,-,ENE,SIS,65.784,182
 2026-12-14,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,61.312,181
 2026-12-14,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,1.165,180
 2026-12-14,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,29.278,182
-2026-12-14,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,13.332,189
+2026-12-14,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,13.097,189
 2026-12-14,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,5.518,182
 2026-12-14,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,41.156,182
 2026-12-14,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,ENE,SIS,73.047,182
-2026-12-14,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,0.000,187
+2026-12-14,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,309.450,187
 2026-12-14,solar,NE,PI,Conj. Ribeiro Gonçalves 500 kV,CJU_PI5FRGV,-,ENE,SIS,90.416,189
 2026-12-14,solar,NE,PI,Conj. Marangatu,CJU_PIFMRG,-,ENE,SIS,160.560,187
 2026-12-14,solar,NE,PI,Conj. São Basílio,CJU_PIFSBA,-,ENE,SIS,4.842,182
@@ -96219,8 +96219,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-14,solar,NE,RN,Conj. Floresta,CJU_RNFLO,-,ENE,SIS,0.000,187
 2026-12-14,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,CNF,LOC,0.000,310
 2026-12-14,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,ENE,SIS,0.000,175
-2026-12-14,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,CNF,LOC,0.000,309
-2026-12-14,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,ENE,SIS,0.000,182
+2026-12-14,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,CNF,LOC,96.281,309
+2026-12-14,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,ENE,SIS,50.207,182
 2026-12-14,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,78.084,182
 2026-12-14,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,CNF,LOC,46.675,310
 2026-12-14,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,ENE,SIS,17.713,182
@@ -96239,7 +96239,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-14,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,331.472,232
 2026-12-14,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,10.017,233
 2026-12-14,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,635.746,232
-2026-12-14,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,90.500,232
+2026-12-14,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,89.924,232
 2026-12-14,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,104.663,233
 2026-12-14,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,0.000,232
 2026-12-14,solar,SE,MG,Conj. Paracatu,CJU_MGUFPU,-,ENE,SIS,148.781,233
@@ -96248,11 +96248,11 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-14,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,65.220,232
 2026-12-14,solar,SE,MG,Conj. Varzea da Palma 7,CJU_MGVZP,-,ENE,SIS,4.921,231
 2026-12-14,solar,SE,MG,Conj. Helio Valgas,CJU_MGVZPQ,-,ENE,SIS,490.169,229
-2026-12-14,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,0.000,182
-2026-12-14,solar,SE,MS,Conj. Rio Brilhante 230 kV,CJU_MS4FRBE,-,ENE,SIS,0.000,182
-2026-12-14,solar,SE,SP,Conj. Castilho,CJU_SPCST3,-,ENE,SIS,138.590,222
+2026-12-14,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,276.161,182
+2026-12-14,solar,SE,MS,Conj. Rio Brilhante 230 kV,CJU_MS4FRBE,-,ENE,SIS,40.175,182
+2026-12-14,solar,SE,SP,Conj. Castilho,CJU_SPCST3,-,ENE,SIS,191.807,222
 2026-12-14,solar,SE,SP,Conj. Guaimbê,CJU_SPCUFG,-,ENE,SIS,86.868,232
-2026-12-14,solar,SE,SP,Conj. Pereira Barreto,CJU_SPPB,-,ENE,SIS,0.000,233
+2026-12-14,solar,SE,SP,Conj. Pereira Barreto,CJU_SPPB,-,ENE,SIS,347.812,233
 2026-12-14,solar,SE,SP,Conj. Pedranópolis,CJU_SPPED,-,ENE,SIS,57.473,232
 2026-12-14,solar,SE,SP,Conj. Boa Hora,CJU_SPUFBH,-,ENE,SIS,100.326,232
 2026-12-14,solar,SE,SP,Conj. Dracena,CJU_SPUFD,-,ENE,SIS,17.059,231
@@ -96306,13 +96306,13 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-15,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,65.804,402
 2026-12-15,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,CNF,LOC,78.959,145
 2026-12-15,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,CNF,LOC,0.000,145
-2026-12-15,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,CNF,LOC,0.000,145
+2026-12-15,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,CNF,LOC,0.783,145
 2026-12-15,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,CNF,LOC,24.218,145
-2026-12-15,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,CNF,LOC,2.217,145
+2026-12-15,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,CNF,LOC,11.865,145
 2026-12-15,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,CNF,LOC,62.258,146
 2026-12-16,eolica,N,MA,Conj. Paulino Neves,CJU_MAPLN,-,ENE,SIS,193.963,175
 2026-12-16,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,253
-2026-12-16,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,0.000,253
+2026-12-16,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,2.811,253
 2026-12-16,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,35.741,253
 2026-12-16,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,73.417,253
 2026-12-16,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,17.733,263
@@ -96328,7 +96328,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,8.361,263
 2026-12-16,eolica,NE,BA,Conj. Canudos I,CJU_BACAN,-,ENE,SIS,9.381,252
 2026-12-16,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,24.854,261
-2026-12-16,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,0.000,264
+2026-12-16,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,3.709,264
 2026-12-16,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,4.074,261
 2026-12-16,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,27.850,252
 2026-12-16,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,12.437,263
@@ -96372,7 +96372,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,ENE,SIS,26.750,253
 2026-12-16,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,92.823,254
 2026-12-16,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,16.402,254
-2026-12-16,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,69.632,253
+2026-12-16,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,72.284,253
 2026-12-16,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,31.606,254
 2026-12-16,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,87.429,253
 2026-12-16,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,70.084,263
@@ -96382,7 +96382,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,eolica,NE,PB,Conj. Campina Grande III 500 kV,CJU_PBSDP,-,ENE,SIS,7.706,263
 2026-12-16,eolica,NE,PE,Conj. Tacaratu 230 kV,CJU_PE4ETAT,-,ENE,SIS,16.106,251
 2026-12-16,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,23.159,261
-2026-12-16,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,49.802,259
+2026-12-16,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,49.264,259
 2026-12-16,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,24.650,260
 2026-12-16,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,80.843,250
 2026-12-16,eolica,NE,PI,Conj. Curral Novo do Piaui II 500 kV,CJU_PIARP,-,ENE,SIS,40.956,249
@@ -96394,10 +96394,10 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,105.274,249
 2026-12-16,eolica,NE,PI,Conj. São Basílio,CJU_PISBAE,-,ENE,SIS,28.394,250
 2026-12-16,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,100.856,262
-2026-12-16,eolica,NE,RN,Conj. Serra de Santana,CJU_RN2ESSA,-,ENE,SIS,30.757,263
+2026-12-16,eolica,NE,RN,Conj. Serra de Santana,CJU_RN2ESSA,-,ENE,SIS,30.552,263
 2026-12-16,eolica,NE,RN,Conj. Mossoró II,CJU_RN4EMSD,-,ENE,SIS,200.096,253
 2026-12-16,eolica,NE,RN,Conj. Serra do Mel A,CJU_RN5ESMA,-,ENE,SIS,118.413,258
-2026-12-16,eolica,NE,RN,Conj. Serra do Mel B,CJU_RN5ESMB,-,ENE,SIS,148.246,257
+2026-12-16,eolica,NE,RN,Conj. Serra do Mel B,CJU_RN5ESMB,-,ENE,SIS,123.870,257
 2026-12-16,eolica,NE,PB,Conj. Serra do Tigre,CJU_RN5ETGS,-,ENE,SIS,421.902,264
 2026-12-16,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,0.000,254
 2026-12-16,eolica,NE,RN,Conj. Acauã,CJU_RNACA,-,ENE,SIS,24.431,264
@@ -96529,7 +96529,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,solar,NE,PB,Conj. Santa Luzia II 500 kV,CJU_PBSLDF5,-,ENE,SIS,0.000,207
 2026-12-16,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,41.445,208
 2026-12-16,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,37.603,208
-2026-12-16,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,0.000,208
+2026-12-16,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,16.448,208
 2026-12-16,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,12.013,206
 2026-12-16,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,26.210,208
 2026-12-16,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,1.255,209
@@ -96539,7 +96539,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,solar,NE,PI,Conj. Marangatu,CJU_PIFMRG,-,ENE,SIS,165.002,208
 2026-12-16,solar,NE,PI,Conj. São Basílio,CJU_PIFSBA,-,ENE,SIS,0.000,208
 2026-12-16,solar,NE,PI,Conj. Nova Olinda,CJU_PINVO,-,ENE,SIS,48.184,208
-2026-12-16,solar,NE,PI,Conj. Ribeiro Gonçalves,CJU_PIRG3,-,ENE,SIS,66.531,207
+2026-12-16,solar,NE,PI,Conj. Ribeiro Gonçalves,CJU_PIRG3,-,ENE,SIS,53.507,207
 2026-12-16,solar,NE,PI,Conj. SJP,CJU_PISJP,-,ENE,SIS,57.644,208
 2026-12-16,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,CNF,LOC,54.300,209
 2026-12-16,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,ENE,SIS,0.000,208
@@ -96556,22 +96556,22 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,ENE,SIS,3.110,208
 2026-12-16,solar,NE,RN,Solar Mundo Novo,RNSMN1,UFV.RS.RN.051691-0.02,ENE,SIS,0.000,208
 2026-12-16,solar,SE,GO,Conj. Barro Alto 230 kV,CJU_GOCFVB,-,ENE,SIS,85.959,135
-2026-12-16,solar,SE,MG,Conj. Arinos 2 500 kV,CJU_MGARN,-,ENE,SIS,0.000,198
+2026-12-16,solar,SE,MG,Conj. Arinos 2 500 kV,CJU_MGARN,-,ENE,SIS,49.631,198
 2026-12-16,solar,SE,MG,Conj. Araxá,CJU_MGARX,-,ENE,SIS,25.795,198
 2026-12-16,solar,SE,MG,Conj. Pirapora 2,CJU_MGCPIR,-,ENE,SIS,30.115,198
-2026-12-16,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,0.000,198
+2026-12-16,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,9.196,198
 2026-12-16,solar,SE,MG,Conj. Francisco Sá,CJU_MGFSA,-,ENE,SIS,6.423,200
 2026-12-16,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,7.311,198
 2026-12-16,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,5.083,199
 2026-12-16,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,4.317,198
-2026-12-16,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,260.172,198
-2026-12-16,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,0.000,198
+2026-12-16,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,304.698,198
+2026-12-16,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,2.322,198
 2026-12-16,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,4.256,198
-2026-12-16,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,0.000,198
+2026-12-16,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,17.262,198
 2026-12-16,solar,SE,MG,Conj. Paracatu,CJU_MGUFPU,-,ENE,SIS,11.161,148
 2026-12-16,solar,SE,MG,Conj. Urucuia 2 (Distribuição),CJU_MGUFUR,-,ENE,SIS,0.000,149
 2026-12-16,solar,SE,MG,Conj. Jaíba 4 (Distribuição),CJU_MGUJAI,-,ENE,SIS,0.000,201
-2026-12-16,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,81.076,198
+2026-12-16,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,118.585,198
 2026-12-16,solar,SE,MG,Conj. Varzea da Palma 7,CJU_MGVZP,-,ENE,SIS,4.893,149
 2026-12-16,solar,SE,MG,Conj. Helio Valgas,CJU_MGVZPQ,-,ENE,SIS,0.981,197
 2026-12-16,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,104.816,217
@@ -96583,17 +96583,17 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-16,solar,SE,SP,Conj. Dracena,CJU_SPUFD,-,ENE,SIS,0.000,198
 2026-12-17,eolica,N,MA,Conj. Paulino Neves,CJU_MAPLN,-,ENE,SIS,433.288,193
 2026-12-17,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,547
-2026-12-17,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,16.242,542
+2026-12-17,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,17.040,542
 2026-12-17,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,32.679,547
 2026-12-17,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,47.557,403
-2026-12-17,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,70.595,547
-2026-12-17,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,144.492,547
+2026-12-17,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,68.491,547
+2026-12-17,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,208.923,547
 2026-12-17,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,59.874,403
 2026-12-17,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,602.146,547
 2026-12-17,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,97.317,430
 2026-12-17,eolica,NE,BA,Conj. Babilônia Centro,CJU_BABBC,-,ENE,SIS,202.275,437
 2026-12-17,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,125.403,429
-2026-12-17,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,134.042,547
+2026-12-17,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,220.060,547
 2026-12-17,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,12.939,547
 2026-12-17,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,17.572,547
 2026-12-17,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,22.061,547
@@ -96613,7 +96613,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,BA,Conj. Folha Larga Sul,CJU_BAFLS,-,ENE,SIS,128.980,547
 2026-12-17,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,ENE,SIS,154.058,547
 2026-12-17,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,ENE,SIS,31.786,546
-2026-12-17,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,89.795,429
+2026-12-17,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,86.878,429
 2026-12-17,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,147.526,547
 2026-12-17,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,252.088,547
 2026-12-17,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,13.499,430
@@ -96625,15 +96625,15 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,95.655,546
 2026-12-17,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,227.569,545
 2026-12-17,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,ENE,SIS,182.803,547
-2026-12-17,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,45.114,547
+2026-12-17,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,79.428,547
 2026-12-17,eolica,NE,BA,Conj. Tanque Novo,CJU_BATQN,-,ENE,SIS,63.556,438
 2026-12-17,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,51.383,438
 2026-12-17,eolica,NE,BA,Conj. Ventos da Bahia,CJU_BAVBA,-,ENE,SIS,265.235,547
 2026-12-17,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,149.376,547
-2026-12-17,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,0.000,548
+2026-12-17,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,1.183,548
 2026-12-17,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,87.384,542
 2026-12-17,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,33.079,438
-2026-12-17,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,28.494,547
+2026-12-17,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,94.811,547
 2026-12-17,eolica,NE,CE,Conj. Serrote,CJU_CEESER,-,ENE,SIS,37.803,536
 2026-12-17,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,112.159,546
 2026-12-17,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,133.780,547
@@ -96681,21 +96681,21 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,224.447,363
 2026-12-17,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,CNF,LOC,8.167,232
 2026-12-17,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,175.340,363
-2026-12-17,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,CNF,LOC,3.616,232
-2026-12-17,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,125.515,363
+2026-12-17,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,CNF,LOC,65.618,232
+2026-12-17,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,111.368,363
 2026-12-17,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,91.225,547
 2026-12-17,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,50.542,542
 2026-12-17,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,261.883,542
 2026-12-17,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,0.000,232
 2026-12-17,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,418.175,363
-2026-12-17,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,13.048,232
-2026-12-17,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,100.825,363
+2026-12-17,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,20.294,232
+2026-12-17,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,105.303,363
 2026-12-17,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,43.058,232
 2026-12-17,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,230.016,363
 2026-12-17,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,146.786,541
 2026-12-17,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,CNF,LOC,7.470,232
 2026-12-17,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,132.667,363
-2026-12-17,eolica,NE,PB,Conj. Oeste Seridó,CJU_RNCSER,-,ENE,SIS,411.230,541
+2026-12-17,eolica,NE,PB,Conj. Oeste Seridó,CJU_RNCSER,-,ENE,SIS,406.615,541
 2026-12-17,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,199.119,547
 2026-12-17,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,CNF,LOC,363.198,232
 2026-12-17,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,ENE,SIS,748.875,363
@@ -96707,7 +96707,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,CNF,LOC,99.082,232
 2026-12-17,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,349.092,186
 2026-12-17,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,0.000,232
-2026-12-17,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,24.056,363
+2026-12-17,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,25.250,363
 2026-12-17,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,CNF,LOC,19.208,232
 2026-12-17,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,273.229,363
 2026-12-17,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,ENE,SIS,113.673,542
@@ -96716,7 +96716,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,CNF,LOC,23.161,232
 2026-12-17,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,297.407,363
 2026-12-17,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,0.000,233
-2026-12-17,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,52.297,363
+2026-12-17,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,96.331,363
 2026-12-17,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,CNF,LOC,0.000,232
 2026-12-17,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,6.351,363
 2026-12-17,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,CNF,LOC,10.256,232
@@ -96724,8 +96724,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,RN,Conj. Pedra de Amolar,CJU_RNPAM,-,CNF,LOC,26.390,232
 2026-12-17,eolica,NE,RN,Conj. Pedra de Amolar,CJU_RNPAM,-,ENE,SIS,125.584,362
 2026-12-17,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,1022.378,547
-2026-12-17,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,CNF,LOC,21.855,232
-2026-12-17,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,157.800,362
+2026-12-17,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,CNF,LOC,21.318,232
+2026-12-17,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,162.589,362
 2026-12-17,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,LOC,5.987,232
 2026-12-17,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,67.501,363
 2026-12-17,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,188.849,547
@@ -96754,7 +96754,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,159.643,363
 2026-12-17,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,13.803,232
 2026-12-17,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,173.804,363
-2026-12-17,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,8.283,202
+2026-12-17,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,32.242,202
 2026-12-17,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,ENE,SIS,24.810,201
 2026-12-17,eolica,S,RS,Conj. Livramento 3,CJU_RSCNG,-,ENE,SIS,0.000,201
 2026-12-17,eolica,S,RS,Conj. Lagoa dos Barros,CJU_RSLBA,-,ENE,SIS,19.971,201
@@ -96762,7 +96762,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,eolica,S,RS,Conj. Quinta 138 kV,CJU_RSQ138,-,ENE,SIS,8.733,201
 2026-12-17,eolica,S,RS,Conj. Quinta 69 kV,CJU_RSQ69,-,ENE,SIS,50.889,202
 2026-12-17,eolica,S,RS,Conj. Santa Vitória do Palmar,CJU_RSSVPA,-,ENE,SIS,8.324,202
-2026-12-17,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,4.420,201
+2026-12-17,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,6.624,201
 2026-12-17,eolica,S,SC,Conj. Água Doce,CJU_SCCEAD,-,ENE,SIS,63.576,201
 2026-12-17,eolica,S,SC,Conj. Bom Jardim,CJU_SCCEBJ,-,ENE,SIS,15.620,201
 2026-12-17,eolica,S,RS,Elebrás Cidreira 1,RSUECI,EOL.CV.RS.028712-1.01,ENE,SIS,9.841,201
@@ -96793,8 +96793,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,solar,NE,CE,Conj. Jaguaruana II 230 kV,CJU_CEAPA,-,ENE,SIS,175.230,321
 2026-12-17,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.000,321
 2026-12-17,solar,NE,CE,Conj. Serra do Mato,CJU_CEFSEM,-,ENE,SIS,1.213,298
-2026-12-17,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,0.000,322
-2026-12-17,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,28.789,305
+2026-12-17,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,266.776,322
+2026-12-17,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,29.464,305
 2026-12-17,solar,NE,CE,Conj. Mauriti,CJU_CEMTD,-,ENE,SIS,10.977,261
 2026-12-17,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,ENE,SIS,361.263,322
 2026-12-17,solar,NE,CE,Conj. Sol do Futuro,CJU_CESDF,-,ENE,SIS,22.966,321
@@ -96803,15 +96803,15 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,solar,NE,PB,Conj. Rio Alto,CJU_PBRAL,-,ENE,SIS,0.000,322
 2026-12-17,solar,NE,PB,Conj. Santa Luzia II 500 kV,CJU_PBSLDF5,-,ENE,SIS,0.000,322
 2026-12-17,solar,NE,PE,Conj. Garanhuns II 69 kV,CJU_PE2FGRD,-,ENE,SIS,0.000,328
-2026-12-17,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,55.365,261
+2026-12-17,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,52.162,261
 2026-12-17,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,1.132,320
-2026-12-17,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,0.000,322
+2026-12-17,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,2.725,322
 2026-12-17,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,20.367,321
 2026-12-17,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,9.746,244
 2026-12-17,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,184.866,323
 2026-12-17,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,ENE,SIS,60.484,322
 2026-12-17,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,33.083,321
-2026-12-17,solar,NE,PI,Conj. Ribeiro Gonçalves 500 kV,CJU_PI5FRGV,-,ENE,SIS,177.689,322
+2026-12-17,solar,NE,PI,Conj. Ribeiro Gonçalves 500 kV,CJU_PI5FRGV,-,ENE,SIS,218.170,322
 2026-12-17,solar,NE,PI,Conj. Marangatu,CJU_PIFMRG,-,ENE,SIS,243.334,322
 2026-12-17,solar,NE,PI,Conj. São Basílio,CJU_PIFSBA,-,ENE,SIS,2.730,322
 2026-12-17,solar,NE,PI,Conj. Nova Olinda,CJU_PINVO,-,ENE,SIS,43.034,323
@@ -96824,7 +96824,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,ENE,SIS,136.725,322
 2026-12-17,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,CNF,LOC,12.011,106
 2026-12-17,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,ENE,SIS,83.648,323
-2026-12-17,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,12.901,304
+2026-12-17,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,8.575,304
 2026-12-17,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,CNF,LOC,0.155,106
 2026-12-17,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,ENE,SIS,38.238,322
 2026-12-17,solar,NE,PI,Sol do Piauí,PISDP1,UFV.RS.PI.046552-6.01,ENE,SIS,53.245,323
@@ -96832,23 +96832,23 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-17,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,CNF,LOC,3.352,106
 2026-12-17,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,ENE,SIS,26.770,322
 2026-12-17,solar,NE,RN,Solar Mundo Novo,RNSMN1,UFV.RS.RN.051691-0.02,ENE,SIS,0.000,305
-2026-12-17,solar,SE,GO,Conj. Barro Alto 230 kV,CJU_GOCFVB,-,ENE,SIS,178.886,193
+2026-12-17,solar,SE,GO,Conj. Barro Alto 230 kV,CJU_GOCFVB,-,ENE,SIS,178.183,193
 2026-12-17,solar,SE,MG,Conj. Arinos 2 500 kV,CJU_MGARN,-,ENE,SIS,71.799,317
 2026-12-17,solar,SE,MG,Conj. Araxá,CJU_MGARX,-,ENE,SIS,138.831,317
 2026-12-17,solar,SE,MG,Conj. Pirapora 2,CJU_MGCPIR,-,ENE,SIS,559.183,317
 2026-12-17,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,0.000,317
 2026-12-17,solar,SE,MG,Conj. Francisco Sá,CJU_MGFSA,-,ENE,SIS,0.000,317
-2026-12-17,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,1.936,317
+2026-12-17,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,46.824,317
 2026-12-17,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,0.000,317
 2026-12-17,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,92.980,317
 2026-12-17,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,204.884,317
-2026-12-17,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,46.128,317
+2026-12-17,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,115.109,317
 2026-12-17,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,91.664,317
 2026-12-17,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,126.328,317
 2026-12-17,solar,SE,MG,Conj. Paracatu,CJU_MGUFPU,-,ENE,SIS,0.000,317
 2026-12-17,solar,SE,MG,Conj. Urucuia 2 (Distribuição),CJU_MGUFUR,-,ENE,SIS,0.000,317
 2026-12-17,solar,SE,MG,Conj. Jaíba 4 (Distribuição),CJU_MGUJAI,-,ENE,SIS,0.000,317
-2026-12-17,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,110.619,317
+2026-12-17,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,359.315,317
 2026-12-17,solar,SE,MG,Conj. Varzea da Palma 7,CJU_MGVZP,-,ENE,SIS,60.099,318
 2026-12-17,solar,SE,MG,Conj. Helio Valgas,CJU_MGVZPQ,-,ENE,SIS,113.123,318
 2026-12-17,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,0.000,201
@@ -96863,15 +96863,15 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,389
 2026-12-18,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,9.226,500
 2026-12-18,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,85.599,495
-2026-12-18,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,152.350,493
-2026-12-18,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,73.735,496
-2026-12-18,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,137.743,389
-2026-12-18,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,1.718,500
+2026-12-18,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,183.274,493
+2026-12-18,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,72.301,496
+2026-12-18,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,369.160,389
+2026-12-18,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,137.440,500
 2026-12-18,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,695.689,495
 2026-12-18,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,152.481,494
 2026-12-18,eolica,NE,BA,Conj. Babilônia Centro,CJU_BABBC,-,ENE,SIS,764.612,494
 2026-12-18,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,378.681,494
-2026-12-18,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,109.866,494
+2026-12-18,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,201.671,494
 2026-12-18,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,4.536,501
 2026-12-18,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,11.909,501
 2026-12-18,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,10.161,498
@@ -96880,12 +96880,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,7.346,498
 2026-12-18,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,35.029,496
 2026-12-18,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,0.000,1
-2026-12-18,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,78.060,496
-2026-12-18,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,25.629,390
-2026-12-18,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,0.000,496
+2026-12-18,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,80.133,496
+2026-12-18,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,24.636,390
+2026-12-18,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,75.381,496
 2026-12-18,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,9.829,493
 2026-12-18,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,388.211,496
-2026-12-18,eolica,NE,BA,Conj. Campo Largo 230 kV,CJU_BAECLA,-,ENE,SIS,1252.592,494
+2026-12-18,eolica,NE,BA,Conj. Campo Largo 230 kV,CJU_BAECLA,-,ENE,SIS,1652.157,494
 2026-12-18,eolica,NE,BA,Conj. Morro do Chapéu Sul II,CJU_BAEMS2,-,ENE,SIS,214.397,496
 2026-12-18,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,ENE,SIS,354.494,496
 2026-12-18,eolica,NE,BA,Conj. Folha Larga Sul,CJU_BAFLS,-,ENE,SIS,176.726,496
@@ -96894,48 +96894,48 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,285.245,496
 2026-12-18,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,500
 2026-12-18,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,540.574,493
-2026-12-18,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,61.426,500
+2026-12-18,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,61.876,500
 2026-12-18,eolica,NE,BA,Conj. Novo Horizonte,CJU_BANHZ,-,ENE,SIS,346.220,493
 2026-12-18,eolica,NE,BA,Conj. Ourolândia II,CJU_BAOUR,-,ENE,SIS,551.201,493
 2026-12-18,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,215.644,499
-2026-12-18,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,54.539,496
-2026-12-18,eolica,NE,BA,Conj. Serra do Assuruá,CJU_BASAR,-,ENE,SIS,652.595,496
+2026-12-18,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,54.538,496
+2026-12-18,eolica,NE,BA,Conj. Serra do Assuruá,CJU_BASAR,-,ENE,SIS,783.804,496
 2026-12-18,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,170.671,500
 2026-12-18,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,504.859,498
 2026-12-18,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,ENE,SIS,309.439,502
-2026-12-18,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,55.978,389
+2026-12-18,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,111.599,389
 2026-12-18,eolica,NE,BA,Conj. Tanque Novo,CJU_BATQN,-,ENE,SIS,223.852,494
-2026-12-18,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,216.304,494
+2026-12-18,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,211.337,494
 2026-12-18,eolica,NE,BA,Conj. Ventos da Bahia,CJU_BAVBA,-,ENE,SIS,0.000,498
 2026-12-18,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,265.125,494
-2026-12-18,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,14.412,500
-2026-12-18,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,177.862,494
+2026-12-18,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,275.299,500
+2026-12-18,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,177.062,494
 2026-12-18,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,0.000,500
-2026-12-18,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,109.834,495
+2026-12-18,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,226.679,495
 2026-12-18,eolica,NE,CE,Conj. Serrote,CJU_CEESER,-,ENE,SIS,485.469,497
 2026-12-18,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,141.972,496
-2026-12-18,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,239.141,500
+2026-12-18,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,236.661,500
 2026-12-18,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,358.940,496
-2026-12-18,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,389.487,494
+2026-12-18,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,394.604,494
 2026-12-18,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,ENE,SIS,188.351,500
 2026-12-18,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,ENE,SIS,95.344,495
 2026-12-18,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,178.800,496
-2026-12-18,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,40.515,496
+2026-12-18,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,184.783,496
 2026-12-18,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,85.862,501
 2026-12-18,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,131.389,496
-2026-12-18,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,474.711,496
+2026-12-18,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,566.164,496
 2026-12-18,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,171.738,498
 2026-12-18,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,143.570,496
 2026-12-18,eolica,NE,PB,Conj. Chafariz Sul II,CJU_PBCHSD,-,ENE,SIS,149.456,498
 2026-12-18,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,458.662,498
 2026-12-18,eolica,NE,PB,Conj. Campina Grande III 500 kV,CJU_PBSDP,-,ENE,SIS,611.854,494
 2026-12-18,eolica,NE,PE,Conj. Tacaratu 230 kV,CJU_PE4ETAT,-,ENE,SIS,328.345,494
-2026-12-18,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,298.354,490
+2026-12-18,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,290.778,490
 2026-12-18,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,408.918,494
 2026-12-18,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,62.957,493
-2026-12-18,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2224.303,498
+2026-12-18,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2156.379,498
 2026-12-18,eolica,NE,PI,Conj. Curral Novo do Piaui II 500 kV,CJU_PIARP,-,ENE,SIS,156.563,501
-2026-12-18,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,223.222,390
+2026-12-18,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,223.983,390
 2026-12-18,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,89.215,501
 2026-12-18,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,141.729,500
 2026-12-18,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILBI,-,ENE,SIS,630.742,502
@@ -96948,7 +96948,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Serra do Mel A,CJU_RN5ESMA,-,ENE,SIS,784.679,494
 2026-12-18,eolica,NE,RN,Conj. Serra do Mel B,CJU_RN5ESMB,-,ENE,SIS,1213.572,494
 2026-12-18,eolica,NE,PB,Conj. Serra do Tigre,CJU_RN5ETGS,-,ENE,SIS,1135.641,494
-2026-12-18,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,25.363,494
+2026-12-18,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,25.793,494
 2026-12-18,eolica,NE,RN,Conj. Acauã,CJU_RNACA,-,ENE,SIS,71.115,495
 2026-12-18,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,CNF,LOC,464.314,550
 2026-12-18,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,39.617,293
@@ -96959,13 +96959,13 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,299.865,294
 2026-12-18,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,CNF,LOC,200.044,552
 2026-12-18,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,264.490,294
-2026-12-18,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,CNF,LOC,45.276,552
-2026-12-18,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,131.761,294
+2026-12-18,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,CNF,LOC,41.168,552
+2026-12-18,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,132.245,294
 2026-12-18,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,114.032,494
 2026-12-18,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,39.904,496
 2026-12-18,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,340.976,494
-2026-12-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,246.730,552
-2026-12-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,369.619,294
+2026-12-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,599.852,552
+2026-12-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,518.481,294
 2026-12-18,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,86.122,552
 2026-12-18,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,161.347,294
 2026-12-18,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,300.541,552
@@ -96974,7 +96974,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,30.015,496
 2026-12-18,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,CNF,LOC,161.149,552
 2026-12-18,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,200.859,294
-2026-12-18,eolica,NE,PB,Conj. Oeste Seridó,CJU_RNCSER,-,ENE,SIS,495.185,494
+2026-12-18,eolica,NE,PB,Conj. Oeste Seridó,CJU_RNCSER,-,ENE,SIS,541.917,494
 2026-12-18,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,CNF,LOC,8.647,106
 2026-12-18,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,312.245,497
 2026-12-18,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,CNF,LOC,816.003,552
@@ -96983,12 +96983,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,24.643,497
 2026-12-18,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,CNF,LOC,141.276,552
 2026-12-18,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,136.634,294
-2026-12-18,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,LOC,314.247,552
-2026-12-18,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,212.026,293
+2026-12-18,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,LOC,307.124,552
+2026-12-18,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,209.728,293
 2026-12-18,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,CNF,LOC,457.368,552
 2026-12-18,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,232.632,294
-2026-12-18,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,3.178,552
-2026-12-18,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,29.672,293
+2026-12-18,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,22.646,552
+2026-12-18,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,26.915,293
 2026-12-18,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,CNF,LOC,169.141,552
 2026-12-18,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,299.456,294
 2026-12-18,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,CNF,LOC,0.265,106
@@ -96997,8 +96997,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,20.107,293
 2026-12-18,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,CNF,LOC,198.018,550
 2026-12-18,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,191.382,294
-2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,19.478,552
-2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,115.200,293
+2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,16.361,552
+2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,135.430,293
 2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,CNF,LOC,1.851,552
 2026-12-18,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,12.599,293
 2026-12-18,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,CNF,LOC,107.744,552
@@ -97017,8 +97017,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Conj. Rio do Vento Expansão,CJU_RNRVE,-,ENE,SIS,801.619,496
 2026-12-18,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,CNF,LOC,172.844,553
 2026-12-18,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,ENE,SIS,227.353,294
-2026-12-18,eolica,NE,RN,Conj. Santo Agostinho,CJU_RNSAG,-,CNF,LOC,894.478,552
-2026-12-18,eolica,NE,RN,Conj. Santo Agostinho,CJU_RNSAG,-,ENE,SIS,574.413,294
+2026-12-18,eolica,NE,RN,Conj. Santo Agostinho,CJU_RNSAG,-,CNF,LOC,1202.944,552
+2026-12-18,eolica,NE,RN,Conj. Santo Agostinho,CJU_RNSAG,-,ENE,SIS,612.149,294
 2026-12-18,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,CNF,LOC,65.198,552
 2026-12-18,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,56.904,294
 2026-12-18,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,165.870,494
@@ -97033,28 +97033,28 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,294
 2026-12-18,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,CNF,LOC,0.000,550
 2026-12-18,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,294
-2026-12-18,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,CNF,LOC,144.894,550
-2026-12-18,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,176.664,294
-2026-12-18,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,CNF,LOC,194.182,550
-2026-12-18,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,222.796,294
-2026-12-18,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,180.472,550
-2026-12-18,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,149.322,294
-2026-12-18,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,3.563,101
+2026-12-18,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,CNF,LOC,146.419,550
+2026-12-18,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,178.232,294
+2026-12-18,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,CNF,LOC,182.608,550
+2026-12-18,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,221.759,294
+2026-12-18,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,177.134,550
+2026-12-18,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,147.292,294
+2026-12-18,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,15.556,101
 2026-12-18,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,ENE,SIS,8.992,100
 2026-12-18,eolica,S,RS,Conj. Livramento 3,CJU_RSCNG,-,ENE,SIS,0.000,100
 2026-12-18,eolica,S,RS,Conj. Lagoa dos Barros,CJU_RSLBA,-,ENE,SIS,10.878,102
 2026-12-18,eolica,S,RS,Conj. Marmeleiro 2,CJU_RSMRO2,-,ENE,SIS,14.547,102
 2026-12-18,eolica,S,RS,Conj. Quinta 138 kV,CJU_RSQ138,-,ENE,SIS,9.348,102
-2026-12-18,eolica,S,RS,Conj. Quinta 69 kV,CJU_RSQ69,-,ENE,SIS,7.806,102
+2026-12-18,eolica,S,RS,Conj. Quinta 69 kV,CJU_RSQ69,-,ENE,SIS,7.562,102
 2026-12-18,eolica,S,RS,Conj. Santa Vitória do Palmar,CJU_RSSVPA,-,ENE,SIS,0.000,87
-2026-12-18,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,0.919,102
+2026-12-18,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,2.331,102
 2026-12-18,eolica,S,SC,Conj. Água Doce,CJU_SCCEAD,-,ENE,SIS,54.228,102
 2026-12-18,eolica,S,SC,Conj. Bom Jardim,CJU_SCCEBJ,-,ENE,SIS,25.179,102
 2026-12-18,eolica,S,RS,Elebrás Cidreira 1,RSUECI,EOL.CV.RS.028712-1.01,ENE,SIS,1.361,102
 2026-12-18,eolica,S,RS,Xangri-lá,RSUEXG,EOL.CV.RS.031302-5.01,ENE,SIS,0.732,102
 2026-12-18,eolica,SE,MG,Conj. Serra das Almas II 500 kV,CJU_BASDA1,-,ENE,SIS,1.725,111
 2026-12-18,solar,NE,RN,Flor de Mandacaru,CEFFDM,UFV.RS.CE.047255-7.01,ENE,SIS,0.000,226
-2026-12-18,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,29.008,226
+2026-12-18,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,28.992,226
 2026-12-18,solar,NE,BA,Conj. Irecê 138 kV,CJU_BA3FIRE,-,ENE,SIS,11.150,227
 2026-12-18,solar,NE,BA,Conj. Babilônia Centro,CJU_BA4FBBC,-,ENE,SIS,0.602,217
 2026-12-18,solar,NE,BA,Conj. Babilônia Sul,CJU_BA4FBBS,-,ENE,SIS,0.000,195
@@ -97063,11 +97063,11 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,NE,BA,Conj. BJL,CJU_BABJL,-,ENE,SIS,0.000,227
 2026-12-18,solar,NE,BA,Conj. Bom Jesus,CJU_BABJU,-,ENE,SIS,0.000,195
 2026-12-18,solar,NE,BA,Conj. Barreiras II 500 kV,CJU_BABRD,-,ENE,SIS,64.138,226
-2026-12-18,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,201.803,225
+2026-12-18,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,212.060,225
 2026-12-18,solar,NE,BA,Conj. Horizonte,CJU_BAHZT,-,ENE,SIS,10.007,227
 2026-12-18,solar,NE,BA,Conj. Lapa,CJU_BALAP,-,ENE,SIS,0.000,217
-2026-12-18,solar,NE,BA,Conj. São Pedro,CJU_BASPD,-,ENE,SIS,0.000,217
-2026-12-18,solar,NE,BA,Conj. Sertão Solar Barreiras,CJU_BASSB,-,ENE,SIS,12.312,227
+2026-12-18,solar,NE,BA,Conj. São Pedro,CJU_BASPD,-,ENE,SIS,0.503,217
+2026-12-18,solar,NE,BA,Conj. Sertão Solar Barreiras,CJU_BASSB,-,ENE,SIS,22.103,227
 2026-12-18,solar,NE,BA,Conj. Sol do Sertão,CJU_BASSD,-,ENE,SIS,242.252,227
 2026-12-18,solar,NE,BA,Conj. Serra da Babilônia,CJU_BASSDB,-,ENE,SIS,0.000,225
 2026-12-18,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,ENE,SIS,446.118,227
@@ -97078,7 +97078,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,NE,CE,Conj. Jaguaruana II 230 kV,CJU_CEAPA,-,ENE,SIS,41.236,227
 2026-12-18,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.000,227
 2026-12-18,solar,NE,CE,Conj. Serra do Mato,CJU_CEFSEM,-,ENE,SIS,0.922,226
-2026-12-18,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,0.000,227
+2026-12-18,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,189.875,227
 2026-12-18,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,10.408,227
 2026-12-18,solar,NE,CE,Conj. Mauriti,CJU_CEMTD,-,ENE,SIS,5.101,227
 2026-12-18,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,ENE,SIS,102.687,226
@@ -97090,10 +97090,10 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,NE,PE,Conj. Garanhuns II 69 kV,CJU_PE2FGRD,-,ENE,SIS,0.000,226
 2026-12-18,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,66.388,227
 2026-12-18,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,37.974,226
-2026-12-18,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,0.000,227
+2026-12-18,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,35.148,227
 2026-12-18,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,10.067,225
 2026-12-18,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,56.306,227
-2026-12-18,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,27.905,226
+2026-12-18,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,28.140,226
 2026-12-18,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,ENE,SIS,59.984,227
 2026-12-18,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,8.818,225
 2026-12-18,solar,NE,PI,Conj. Ribeiro Gonçalves 500 kV,CJU_PI5FRGV,-,ENE,SIS,178.441,227
@@ -97101,9 +97101,9 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,NE,PI,Conj. São Basílio,CJU_PIFSBA,-,ENE,SIS,0.010,227
 2026-12-18,solar,NE,PI,Conj. Nova Olinda,CJU_PINVO,-,ENE,SIS,34.917,227
 2026-12-18,solar,NE,PI,Conj. Ribeiro Gonçalves,CJU_PIRG3,-,ENE,SIS,194.953,226
-2026-12-18,solar,NE,PI,Conj. SJP,CJU_PISJP,-,ENE,SIS,0.000,227
-2026-12-18,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,CNF,LOC,0.000,167
-2026-12-18,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,ENE,SIS,0.000,227
+2026-12-18,solar,NE,PI,Conj. SJP,CJU_PISJP,-,ENE,SIS,19.107,227
+2026-12-18,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,CNF,LOC,197.459,167
+2026-12-18,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,ENE,SIS,91.632,227
 2026-12-18,solar,NE,RN,Conj. Floresta,CJU_RNFLO,-,ENE,SIS,0.000,227
 2026-12-18,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,CNF,LOC,0.266,166
 2026-12-18,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,ENE,SIS,0.000,227
@@ -97112,9 +97112,9 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,166.639,227
 2026-12-18,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,CNF,LOC,0.000,167
 2026-12-18,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,ENE,SIS,32.791,226
-2026-12-18,solar,NE,PI,Sol do Piauí,PISDP1,UFV.RS.PI.046552-6.01,ENE,SIS,28.802,227
+2026-12-18,solar,NE,PI,Sol do Piauí,PISDP1,UFV.RS.PI.046552-6.01,ENE,SIS,22.693,227
 2026-12-18,solar,NE,PI,Solar Lagoa do Barro I,PISLB1,UFV.RS.PI.056709-4.01,ENE,SIS,7.670,205
-2026-12-18,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,CNF,LOC,15.357,167
+2026-12-18,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,CNF,LOC,25.581,167
 2026-12-18,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,ENE,SIS,25.538,227
 2026-12-18,solar,NE,RN,Solar Mundo Novo,RNSMN1,UFV.RS.RN.051691-0.02,ENE,SIS,0.000,227
 2026-12-18,solar,SE,GO,Conj. Barro Alto 230 kV,CJU_GOCFVB,-,ENE,SIS,2.043,25
@@ -97123,7 +97123,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,SE,MG,Conj. Pirapora 2,CJU_MGCPIR,-,ENE,SIS,108.411,237
 2026-12-18,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,0.000,237
 2026-12-18,solar,SE,MG,Conj. Francisco Sá,CJU_MGFSA,-,ENE,SIS,0.000,212
-2026-12-18,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,1.613,212
+2026-12-18,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,2.537,212
 2026-12-18,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,0.000,237
 2026-12-18,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,3.242,237
 2026-12-18,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,0.000,237
@@ -97139,24 +97139,24 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-18,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,0.000,28
 2026-12-18,solar,SE,MS,Conj. Rio Brilhante 230 kV,CJU_MS4FRBE,-,ENE,SIS,0.000,28
 2026-12-18,solar,SE,SP,Conj. Castilho,CJU_SPCST3,-,ENE,SIS,0.000,212
-2026-12-18,solar,SE,SP,Conj. Guaimbê,CJU_SPCUFG,-,ENE,SIS,92.680,237
+2026-12-18,solar,SE,SP,Conj. Guaimbê,CJU_SPCUFG,-,ENE,SIS,96.069,237
 2026-12-18,solar,SE,SP,Conj. Pereira Barreto,CJU_SPPB,-,ENE,SIS,0.000,237
 2026-12-18,solar,SE,SP,Conj. Pedranópolis,CJU_SPPED,-,ENE,SIS,23.340,212
-2026-12-18,solar,SE,SP,Conj. Boa Hora,CJU_SPUFBH,-,ENE,SIS,0.000,237
+2026-12-18,solar,SE,SP,Conj. Boa Hora,CJU_SPUFBH,-,ENE,SIS,44.787,237
 2026-12-18,solar,SE,SP,Conj. Dracena,CJU_SPUFD,-,ENE,SIS,1.192,237
 2026-12-19,eolica,N,MA,Conj. Paulino Neves,CJU_MAPLN,-,ENE,SIS,1345.459,513
 2026-12-19,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,713
 2026-12-19,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,74.754,713
 2026-12-19,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,243.724,700
 2026-12-19,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,447.758,680
-2026-12-19,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,294.382,702
-2026-12-19,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,240.338,714
-2026-12-19,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,261.612,702
+2026-12-19,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,287.072,702
+2026-12-19,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,663.107,714
+2026-12-19,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,375.458,702
 2026-12-19,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,1382.406,680
 2026-12-19,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,409.726,701
 2026-12-19,eolica,NE,BA,Conj. Babilônia Centro,CJU_BABBC,-,ENE,SIS,2026.465,681
 2026-12-19,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,1144.481,702
-2026-12-19,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,330.351,681
+2026-12-19,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,483.899,681
 2026-12-19,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,67.844,701
 2026-12-19,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,38.850,701
 2026-12-19,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,143.328,713
@@ -97165,9 +97165,9 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,23.750,701
 2026-12-19,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,180.860,701
 2026-12-19,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,253.799,402
-2026-12-19,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,200.089,708
-2026-12-19,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,195.309,681
-2026-12-19,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,0.000,708
+2026-12-19,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,203.614,708
+2026-12-19,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,194.983,681
+2026-12-19,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,396.829,708
 2026-12-19,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,50.049,701
 2026-12-19,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,627.222,681
 2026-12-19,eolica,NE,BA,Conj. Campo Largo 230 kV,CJU_BAECLA,-,ENE,SIS,2644.481,681
@@ -97179,38 +97179,38 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,741.623,694
 2026-12-19,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,681
 2026-12-19,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,988.789,701
-2026-12-19,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,128.448,708
+2026-12-19,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,127.339,708
 2026-12-19,eolica,NE,BA,Conj. Novo Horizonte,CJU_BANHZ,-,ENE,SIS,1250.587,681
 2026-12-19,eolica,NE,BA,Conj. Ourolândia II,CJU_BAOUR,-,ENE,SIS,1098.086,694
 2026-12-19,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,265.062,708
-2026-12-19,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,153.161,681
+2026-12-19,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,152.470,681
 2026-12-19,eolica,NE,BA,Conj. Serra do Assuruá,CJU_BASAR,-,ENE,SIS,1521.688,694
 2026-12-19,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,459.754,700
 2026-12-19,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,1353.684,707
 2026-12-19,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,ENE,SIS,318.624,701
-2026-12-19,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,69.949,714
+2026-12-19,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,184.417,714
 2026-12-19,eolica,NE,BA,Conj. Tanque Novo,CJU_BATQN,-,ENE,SIS,310.576,681
-2026-12-19,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,339.389,681
+2026-12-19,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,333.497,681
 2026-12-19,eolica,NE,BA,Conj. Ventos da Bahia,CJU_BAVBA,-,ENE,SIS,0.000,701
 2026-12-19,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,1046.028,694
-2026-12-19,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,CNF,LOC,0.000,208
-2026-12-19,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,85.108,680
-2026-12-19,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,374.375,681
+2026-12-19,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,CNF,LOC,157.972,208
+2026-12-19,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,610.205,680
+2026-12-19,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,376.708,681
 2026-12-19,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,138.583,701
-2026-12-19,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,200.465,700
+2026-12-19,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,411.543,700
 2026-12-19,eolica,NE,CE,Conj. Serrote,CJU_CEESER,-,ENE,SIS,1883.925,707
 2026-12-19,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,CNF,LOC,152.619,208
 2026-12-19,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,711.375,681
-2026-12-19,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,739.437,708
+2026-12-19,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,911.711,708
 2026-12-19,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,854.428,701
-2026-12-19,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,1286.561,701
+2026-12-19,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,1294.569,701
 2026-12-19,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,CNF,LOC,62.260,208
 2026-12-19,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,ENE,SIS,594.862,694
 2026-12-19,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,CNF,LOC,109.757,208
 2026-12-19,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,ENE,SIS,587.091,681
 2026-12-19,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,516.639,701
-2026-12-19,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,CNF,LOC,47.574,207
-2026-12-19,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,281.533,680
+2026-12-19,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,CNF,LOC,142.410,207
+2026-12-19,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,529.069,680
 2026-12-19,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,443.401,707
 2026-12-19,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,323.815,694
 2026-12-19,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,1044.737,708
@@ -97220,12 +97220,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,868.244,680
 2026-12-19,eolica,NE,PB,Conj. Campina Grande III 500 kV,CJU_PBSDP,-,ENE,SIS,2380.256,681
 2026-12-19,eolica,NE,PE,Conj. Tacaratu 230 kV,CJU_PE4ETAT,-,ENE,SIS,600.731,681
-2026-12-19,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,471.863,681
+2026-12-19,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,461.552,681
 2026-12-19,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,564.215,680
 2026-12-19,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,74.458,680
-2026-12-19,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2381.250,694
+2026-12-19,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2330.974,694
 2026-12-19,eolica,NE,PI,Conj. Curral Novo do Piaui II 500 kV,CJU_PIARP,-,ENE,SIS,816.527,701
-2026-12-19,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,573.532,708
+2026-12-19,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,576.258,708
 2026-12-19,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,338.634,708
 2026-12-19,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,468.683,701
 2026-12-19,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILBI,-,ENE,SIS,1201.870,708
@@ -97240,8 +97240,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,RN,Conj. Serra do Mel B,CJU_RN5ESMB,-,ENE,SIS,2514.958,588
 2026-12-19,eolica,NE,PB,Conj. Serra do Tigre,CJU_RN5ETGS,-,ENE,SIS,2817.328,681
 2026-12-19,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,CNF,LOC,0.000,208
-2026-12-19,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,64.852,681
-2026-12-19,eolica,NE,RN,Conj. Acauã,CJU_RNACA,-,ENE,SIS,263.889,682
+2026-12-19,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,65.857,681
+2026-12-19,eolica,NE,RN,Conj. Acauã,CJU_RNACA,-,ENE,SIS,263.889,681
 2026-12-19,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,CNF,LOC,126.575,327
 2026-12-19,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,551.409,650
 2026-12-19,eolica,NE,RN,Conj. Anemus,CJU_RNANE,-,ENE,SIS,501.156,681
@@ -97256,10 +97256,10 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,197.722,694
 2026-12-19,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,165.637,681
 2026-12-19,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,572.035,681
-2026-12-19,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,0.000,390
-2026-12-19,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,1246.595,651
-2026-12-19,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,106.921,390
-2026-12-19,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,554.714,650
+2026-12-19,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,251.894,390
+2026-12-19,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,1946.923,651
+2026-12-19,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,107.353,390
+2026-12-19,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,554.600,650
 2026-12-19,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,186.906,390
 2026-12-19,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,1284.759,651
 2026-12-19,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,CNF,LOC,0.000,170
@@ -97275,16 +97275,16 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,199.509,700
 2026-12-19,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,CNF,LOC,154.939,390
 2026-12-19,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,476.749,651
-2026-12-19,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,LOC,105.704,390
-2026-12-19,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,381.408,650
+2026-12-19,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,LOC,52.564,390
+2026-12-19,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,315.072,650
 2026-12-19,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,CNF,LOC,427.302,390
 2026-12-19,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,1541.985,651
-2026-12-19,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,27.746,390
-2026-12-19,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,210.512,650
+2026-12-19,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,75.299,390
+2026-12-19,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,335.145,650
 2026-12-19,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,CNF,LOC,22.557,390
 2026-12-19,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,1476.857,651
 2026-12-19,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,CNF,LOC,6.993,170
-2026-12-19,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,ENE,SIS,633.963,702
+2026-12-19,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,ENE,SIS,633.963,701
 2026-12-19,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,CNF,LOC,26.378,390
 2026-12-19,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,185.200,651
 2026-12-19,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,CNF,LOC,55.397,326
@@ -97317,7 +97317,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,CNF,LOC,172.624,390
 2026-12-19,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,1006.440,650
 2026-12-19,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,CNF,LOC,141.209,390
-2026-12-19,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,523.194,652
+2026-12-19,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,523.194,651
 2026-12-19,eolica,NE,PB,Conj. Umari,CJU_RNUMR,-,ENE,SIS,1019.184,681
 2026-12-19,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,CNF,LOC,13.462,390
 2026-12-19,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,ENE,SIS,1534.493,651
@@ -97325,19 +97325,19 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,651
 2026-12-19,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,CNF,LOC,0.000,327
 2026-12-19,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,651
-2026-12-19,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,CNF,LOC,77.786,327
-2026-12-19,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,283.422,651
-2026-12-19,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,CNF,LOC,71.445,327
-2026-12-19,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,415.793,651
-2026-12-19,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,16.540,327
-2026-12-19,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,387.618,651
-2026-12-19,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,113.348,500
+2026-12-19,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,CNF,LOC,77.626,327
+2026-12-19,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,284.805,651
+2026-12-19,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,CNF,LOC,74.388,327
+2026-12-19,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,436.817,651
+2026-12-19,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,16.389,327
+2026-12-19,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,387.232,651
+2026-12-19,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,350.268,500
 2026-12-19,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,ENE,SIS,111.652,499
 2026-12-19,eolica,S,RS,Conj. Livramento 3,CJU_RSCNG,-,ENE,SIS,0.000,499
 2026-12-19,eolica,S,RS,Conj. Lagoa dos Barros,CJU_RSLBA,-,ENE,SIS,324.073,499
 2026-12-19,eolica,S,RS,Conj. Marmeleiro 2,CJU_RSMRO2,-,ENE,SIS,746.104,499
 2026-12-19,eolica,S,RS,Conj. Quinta 138 kV,CJU_RSQ138,-,ENE,SIS,148.352,499
-2026-12-19,eolica,S,RS,Conj. Quinta 69 kV,CJU_RSQ69,-,ENE,SIS,159.344,499
+2026-12-19,eolica,S,RS,Conj. Quinta 69 kV,CJU_RSQ69,-,ENE,SIS,159.823,499
 2026-12-19,eolica,S,RS,Conj. Santa Vitória do Palmar,CJU_RSSVPA,-,ENE,SIS,0.000,499
 2026-12-19,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,88.444,498
 2026-12-19,eolica,S,SC,Conj. Água Doce,CJU_SCCEAD,-,ENE,SIS,495.640,499
@@ -97346,7 +97346,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,eolica,S,RS,Xangri-lá,RSUEXG,EOL.CV.RS.031302-5.01,ENE,SIS,4.964,499
 2026-12-19,eolica,SE,MG,Conj. Serra das Almas II 500 kV,CJU_BASDA1,-,ENE,SIS,305.907,512
 2026-12-19,solar,NE,RN,Flor de Mandacaru,CEFFDM,UFV.RS.CE.047255-7.01,ENE,SIS,0.000,564
-2026-12-19,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,212.730,571
+2026-12-19,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,214.069,571
 2026-12-19,solar,NE,BA,Conj. Irecê 138 kV,CJU_BA3FIRE,-,ENE,SIS,389.137,572
 2026-12-19,solar,NE,BA,Conj. Babilônia Centro,CJU_BA4FBBC,-,ENE,SIS,939.378,572
 2026-12-19,solar,NE,BA,Conj. Babilônia Sul,CJU_BA4FBBS,-,ENE,SIS,0.000,572
@@ -97355,7 +97355,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,NE,BA,Conj. BJL,CJU_BABJL,-,ENE,SIS,11.805,572
 2026-12-19,solar,NE,BA,Conj. Bom Jesus,CJU_BABJU,-,ENE,SIS,173.381,572
 2026-12-19,solar,NE,BA,Conj. Barreiras II 500 kV,CJU_BABRD,-,ENE,SIS,1207.479,571
-2026-12-19,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,2497.969,571
+2026-12-19,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,2506.855,571
 2026-12-19,solar,NE,BA,Conj. Horizonte,CJU_BAHZT,-,ENE,SIS,274.156,572
 2026-12-19,solar,NE,BA,Conj. Lapa,CJU_BALAP,-,ENE,SIS,192.412,572
 2026-12-19,solar,NE,BA,Conj. São Pedro,CJU_BASPD,-,ENE,SIS,139.470,572
@@ -97364,13 +97364,13 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,NE,BA,Conj. Serra da Babilônia,CJU_BASSDB,-,ENE,SIS,0.000,571
 2026-12-19,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,ENE,SIS,675.955,572
 2026-12-19,solar,NE,BA,Conj. Ventos Santa Eugênia,CJU_BAVSES,-,ENE,SIS,0.000,572
-2026-12-19,solar,NE,CE,Conj. Icó 230 kV,CJU_CE4FICO,-,ENE,SIS,778.644,572
+2026-12-19,solar,NE,CE,Conj. Icó 230 kV,CJU_CE4FICO,-,ENE,SIS,790.029,572
 2026-12-19,solar,NE,CE,Conj. Russas II 230 kV,CJU_CE4FRSD,-,ENE,SIS,280.552,572
 2026-12-19,solar,NE,CE,Conj. Abaiara 230 kV,CJU_CEAB2,-,ENE,SIS,619.872,572
 2026-12-19,solar,NE,CE,Conj. Jaguaruana II 230 kV,CJU_CEAPA,-,ENE,SIS,689.431,572
 2026-12-19,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.000,571
 2026-12-19,solar,NE,CE,Conj. Serra do Mato,CJU_CEFSEM,-,ENE,SIS,260.485,572
-2026-12-19,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,224.864,572
+2026-12-19,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,776.465,572
 2026-12-19,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,347.012,567
 2026-12-19,solar,NE,CE,Conj. Mauriti,CJU_CEMTD,-,ENE,SIS,613.230,572
 2026-12-19,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,ENE,SIS,673.112,571
@@ -97384,12 +97384,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,REL,LOC,65.547,72
 2026-12-19,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,379.410,548
 2026-12-19,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,REL,LOC,0.000,72
-2026-12-19,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,31.533,549
-2026-12-19,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,REL,LOC,0.000,72
+2026-12-19,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,690.305,549
+2026-12-19,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,REL,LOC,18.405,72
 2026-12-19,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,32.076,572
 2026-12-19,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,223.373,549
 2026-12-19,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,REL,LOC,8.729,72
-2026-12-19,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,513.276,571
+2026-12-19,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,513.418,571
 2026-12-19,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,ENE,SIS,302.668,549
 2026-12-19,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,REL,LOC,28.140,72
 2026-12-19,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,682.451,572
@@ -97405,7 +97405,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,ENE,SIS,221.211,572
 2026-12-19,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,968.782,572
 2026-12-19,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,ENE,SIS,193.575,571
-2026-12-19,solar,NE,PI,Sol do Piauí,PISDP1,UFV.RS.PI.046552-6.01,ENE,SIS,103.700,572
+2026-12-19,solar,NE,PI,Sol do Piauí,PISDP1,UFV.RS.PI.046552-6.01,ENE,SIS,115.026,572
 2026-12-19,solar,NE,PI,Solar Lagoa do Barro I,PISLB1,UFV.RS.PI.056709-4.01,ENE,SIS,159.410,572
 2026-12-19,solar,NE,RN,Assú V,RNFVAE,UFV.RS.RN.034184-3.01,ENE,SIS,62.157,572
 2026-12-19,solar,NE,RN,Solar Mundo Novo,RNSMN1,UFV.RS.RN.051691-0.02,ENE,SIS,15.486,572
@@ -97415,12 +97415,12 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,SE,MG,Conj. Pirapora 2,CJU_MGCPIR,-,ENE,SIS,1119.822,560
 2026-12-19,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,0.000,560
 2026-12-19,solar,SE,MG,Conj. Francisco Sá,CJU_MGFSA,-,ENE,SIS,15.932,559
-2026-12-19,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,392.438,560
+2026-12-19,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,472.379,560
 2026-12-19,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,0.000,560
 2026-12-19,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,131.618,553
 2026-12-19,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,3843.825,560
 2026-12-19,solar,SE,MG,Conj. Sol do Cerrado,CJU_MGSDC,-,ENE,SIS,1772.332,560
-2026-12-19,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,1643.479,560
+2026-12-19,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,1634.336,560
 2026-12-19,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,381.320,560
 2026-12-19,solar,SE,MG,Conj. Paracatu,CJU_MGUFPU,-,ENE,SIS,580.888,560
 2026-12-19,solar,SE,MG,Conj. Urucuia 2 (Distribuição),CJU_MGUFUR,-,ENE,SIS,68.673,559
@@ -97431,24 +97431,24 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-19,solar,SE,MS,Conj. Inocência 230 kV,CJU_MS4FINO,-,ENE,SIS,0.000,529
 2026-12-19,solar,SE,MS,Conj. Rio Brilhante 230 kV,CJU_MS4FRBE,-,ENE,SIS,0.000,529
 2026-12-19,solar,SE,SP,Conj. Castilho,CJU_SPCST3,-,ENE,SIS,323.018,560
-2026-12-19,solar,SE,SP,Conj. Guaimbê,CJU_SPCUFG,-,ENE,SIS,278.077,560
+2026-12-19,solar,SE,SP,Conj. Guaimbê,CJU_SPCUFG,-,ENE,SIS,278.090,560
 2026-12-19,solar,SE,SP,Conj. Pereira Barreto,CJU_SPPB,-,ENE,SIS,804.702,560
-2026-12-19,solar,SE,SP,Conj. Pedranópolis,CJU_SPPED,-,ENE,SIS,387.708,561
-2026-12-19,solar,SE,SP,Conj. Boa Hora,CJU_SPUFBH,-,ENE,SIS,48.231,560
+2026-12-19,solar,SE,SP,Conj. Pedranópolis,CJU_SPPED,-,ENE,SIS,387.708,560
+2026-12-19,solar,SE,SP,Conj. Boa Hora,CJU_SPUFBH,-,ENE,SIS,782.577,560
 2026-12-19,solar,SE,SP,Conj. Dracena,CJU_SPUFD,-,ENE,SIS,103.142,559
 2026-12-20,eolica,N,MA,Conj. Paulino Neves,CJU_MAPLN,-,ENE,SIS,1976.345,566
 2026-12-20,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,699
 2026-12-20,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,96.211,708
 2026-12-20,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,234.448,708
 2026-12-20,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,400.646,719
-2026-12-20,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,636.044,719
-2026-12-20,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,491.558,708
+2026-12-20,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,661.669,719
+2026-12-20,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,1230.186,708
 2026-12-20,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,412.218,699
 2026-12-20,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,1001.039,699
 2026-12-20,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,284.813,699
 2026-12-20,eolica,NE,BA,Conj. Babilônia Centro,CJU_BABBC,-,ENE,SIS,723.660,696
 2026-12-20,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,695.207,696
-2026-12-20,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,263.688,699
+2026-12-20,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,403.295,699
 2026-12-20,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,254.774,699
 2026-12-20,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,128.111,699
 2026-12-20,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,351.680,699
@@ -97457,9 +97457,9 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,99.081,703
 2026-12-20,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,261.196,703
 2026-12-20,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,590.317,703
-2026-12-20,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,302.995,699
+2026-12-20,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,305.020,699
 2026-12-20,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,322.998,699
-2026-12-20,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,0.000,699
+2026-12-20,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,935.692,699
 2026-12-20,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,151.289,703
 2026-12-20,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,719.980,708
 2026-12-20,eolica,NE,BA,Conj. Campo Largo 230 kV,CJU_BAECLA,-,ENE,SIS,1901.130,703
@@ -97480,29 +97480,29 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,585.463,719
 2026-12-20,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,976.495,719
 2026-12-20,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,ENE,SIS,1190.438,720
-2026-12-20,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,232.887,720
+2026-12-20,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,405.305,720
 2026-12-20,eolica,NE,BA,Conj. Tanque Novo,CJU_BATQN,-,ENE,SIS,654.554,720
 2026-12-20,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,616.625,720
 2026-12-20,eolica,NE,BA,Conj. Ventos da Bahia,CJU_BAVBA,-,ENE,SIS,0.000,720
 2026-12-20,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,772.363,720
-2026-12-20,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,CNF,LOC,0.000,54
-2026-12-20,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,90.565,699
-2026-12-20,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,354.424,699
+2026-12-20,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,CNF,LOC,23.488,54
+2026-12-20,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,544.526,699
+2026-12-20,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,357.382,699
 2026-12-20,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,238.635,699
-2026-12-20,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,216.007,719
+2026-12-20,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,437.613,719
 2026-12-20,eolica,NE,CE,Conj. Serrote,CJU_CEESER,-,ENE,SIS,2146.104,722
 2026-12-20,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,CNF,LOC,28.992,54
 2026-12-20,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,574.527,719
 2026-12-20,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,1116.283,708
 2026-12-20,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,969.093,708
-2026-12-20,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,1348.700,708
+2026-12-20,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,1358.605,708
 2026-12-20,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,CNF,LOC,1.866,54
 2026-12-20,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,ENE,SIS,379.295,708
 2026-12-20,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,CNF,LOC,20.602,54
 2026-12-20,eolica,NE,RN,Conj. Kairos,CJU_CEKW2W,-,ENE,SIS,549.322,708
 2026-12-20,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,554.031,719
-2026-12-20,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,CNF,LOC,4.811,55
-2026-12-20,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,242.683,720
+2026-12-20,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,CNF,LOC,22.376,55
+2026-12-20,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,459.049,720
 2026-12-20,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,504.211,718
 2026-12-20,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,361.169,720
 2026-12-20,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,1271.151,720
@@ -97515,7 +97515,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,449.438,699
 2026-12-20,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,627.650,719
 2026-12-20,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,197.248,718
-2026-12-20,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2990.126,718
+2026-12-20,eolica,NE,PI,Conj. Curral Novo do Piauí II 230 kV,CJU_PI4ECNP,-,ENE,SIS,2990.126,717
 2026-12-20,eolica,NE,PI,Conj. Curral Novo do Piaui II 500 kV,CJU_PIARP,-,ENE,SIS,606.540,703
 2026-12-20,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,608.481,703
 2026-12-20,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,265.585,703
@@ -97550,8 +97550,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,392.247,699
 2026-12-20,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,0.000,472
 2026-12-20,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,672.250,693
-2026-12-20,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,50.277,472
-2026-12-20,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,437.177,693
+2026-12-20,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,48.802,472
+2026-12-20,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,447.346,693
 2026-12-20,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,95.182,458
 2026-12-20,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,1428.712,711
 2026-12-20,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,CNF,LOC,0.479,98
@@ -97571,8 +97571,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,349.058,714
 2026-12-20,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,CNF,LOC,110.861,458
 2026-12-20,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,1215.032,716
-2026-12-20,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,5.689,458
-2026-12-20,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,131.298,716
+2026-12-20,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,CNF,LOC,16.912,458
+2026-12-20,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,220.617,716
 2026-12-20,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,CNF,LOC,18.336,458
 2026-12-20,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,1123.851,718
 2026-12-20,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,CNF,LOC,3.817,98
@@ -97581,8 +97581,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,131.464,718
 2026-12-20,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,CNF,LOC,45.346,360
 2026-12-20,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,576.199,716
-2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,5.809,458
-2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,696.978,718
+2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,6.056,458
+2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,701.803,718
 2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,CNF,LOC,3.202,458
 2026-12-20,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,274.527,718
 2026-12-20,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,CNF,LOC,371.669,458
@@ -97606,8 +97606,8 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,CNF,LOC,28.460,458
 2026-12-20,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,283.973,723
 2026-12-20,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,576.474,719
-2026-12-20,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,CNF,LOC,66.822,458
-2026-12-20,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,929.824,723
+2026-12-20,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,CNF,LOC,63.918,458
+2026-12-20,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,928.367,723
 2026-12-20,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,CNF,LOC,134.308,458
 2026-12-20,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,455.774,723
 2026-12-20,eolica,NE,PB,Conj. Umari,CJU_RNUMR,-,ENE,SIS,797.973,717
@@ -97623,7 +97623,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,373.736,723
 2026-12-20,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,19.169,360
 2026-12-20,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,342.690,716
-2026-12-20,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,80.561,574
+2026-12-20,eolica,S,RS,Conj. Atlântica,CJU_RSACA,-,ENE,SIS,369.057,574
 2026-12-20,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,ENE,SIS,116.410,573
 2026-12-20,eolica,S,RS,Conj. Livramento 3,CJU_RSCNG,-,ENE,SIS,0.623,574
 2026-12-20,eolica,S,RS,Conj. Lagoa dos Barros,CJU_RSLBA,-,ENE,SIS,1154.617,574
@@ -97638,7 +97638,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,eolica,S,RS,Xangri-lá,RSUEXG,EOL.CV.RS.031302-5.01,ENE,SIS,73.948,574
 2026-12-20,eolica,SE,MG,Conj. Serra das Almas II 500 kV,CJU_BASDA1,-,ENE,SIS,802.938,569
 2026-12-20,solar,NE,RN,Flor de Mandacaru,CEFFDM,UFV.RS.CE.047255-7.01,ENE,SIS,0.000,600
-2026-12-20,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,241.511,601
+2026-12-20,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,242.197,601
 2026-12-20,solar,NE,BA,Conj. Irecê 138 kV,CJU_BA3FIRE,-,ENE,SIS,828.067,601
 2026-12-20,solar,NE,BA,Conj. Babilônia Centro,CJU_BA4FBBC,-,ENE,SIS,1143.442,597
 2026-12-20,solar,NE,BA,Conj. Babilônia Sul,CJU_BA4FBBS,-,ENE,SIS,0.000,597
@@ -97647,7 +97647,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,solar,NE,BA,Conj. BJL,CJU_BABJL,-,ENE,SIS,81.751,600
 2026-12-20,solar,NE,BA,Conj. Bom Jesus,CJU_BABJU,-,ENE,SIS,289.850,600
 2026-12-20,solar,NE,BA,Conj. Barreiras II 500 kV,CJU_BABRD,-,ENE,SIS,1909.352,600
-2026-12-20,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,3011.586,600
+2026-12-20,solar,NE,BA,Conj. Futura,CJU_BAFFUT,-,ENE,SIS,3018.562,600
 2026-12-20,solar,NE,BA,Conj. Horizonte,CJU_BAHZT,-,ENE,SIS,423.961,600
 2026-12-20,solar,NE,BA,Conj. Lapa,CJU_BALAP,-,ENE,SIS,300.186,602
 2026-12-20,solar,NE,BA,Conj. São Pedro,CJU_BASPD,-,ENE,SIS,249.191,602
@@ -97656,13 +97656,13 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,solar,NE,BA,Conj. Serra da Babilônia,CJU_BASSDB,-,ENE,SIS,0.000,602
 2026-12-20,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,ENE,SIS,1108.622,600
 2026-12-20,solar,NE,BA,Conj. Ventos Santa Eugênia,CJU_BAVSES,-,ENE,SIS,0.000,602
-2026-12-20,solar,NE,CE,Conj. Icó 230 kV,CJU_CE4FICO,-,ENE,SIS,335.229,600
-2026-12-20,solar,NE,CE,Conj. Russas II 230 kV,CJU_CE4FRSD,-,ENE,SIS,630.384,603
+2026-12-20,solar,NE,CE,Conj. Icó 230 kV,CJU_CE4FICO,-,ENE,SIS,763.616,600
+2026-12-20,solar,NE,CE,Conj. Russas II 230 kV,CJU_CE4FRSD,-,ENE,SIS,630.384,602
 2026-12-20,solar,NE,CE,Conj. Abaiara 230 kV,CJU_CEAB2,-,ENE,SIS,719.783,600
 2026-12-20,solar,NE,CE,Conj. Jaguaruana II 230 kV,CJU_CEAPA,-,ENE,SIS,917.024,600
 2026-12-20,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.242,600
 2026-12-20,solar,NE,CE,Conj. Serra do Mato,CJU_CEFSEM,-,ENE,SIS,426.158,602
-2026-12-20,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,171.605,603
+2026-12-20,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,815.378,602
 2026-12-20,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,673.710,603
 2026-12-20,solar,NE,CE,Conj. Mauriti,CJU_CEMTD,-,ENE,SIS,1202.668,602
 2026-12-20,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,ENE,SIS,1040.050,601
@@ -97674,10 +97674,10 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,solar,NE,PE,Conj. Garanhuns II 69 kV,CJU_PE2FGRD,-,ENE,SIS,0.000,600
 2026-12-20,solar,NE,PE,Conj. Belmonte,CJU_PEBELM,-,ENE,SIS,2177.655,600
 2026-12-20,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,ENE,SIS,787.833,599
-2026-12-20,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,405.752,600
+2026-12-20,solar,NE,PE,Conj. Ciranda,CJU_PECIR,-,ENE,SIS,1077.928,600
 2026-12-20,solar,NE,PE,Conj. Tacaratu,CJU_PEFTAT,-,ENE,SIS,24.906,602
 2026-12-20,solar,NE,PE,Conj. Serrita,CJU_PEMRRC,-,ENE,SIS,268.351,602
-2026-12-20,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,910.187,603
+2026-12-20,solar,NE,PE,Conj. Tacaimbó 230 kV,CJU_PESODA,-,ENE,SIS,910.478,603
 2026-12-20,solar,NE,PE,Conj. Bom Nome,CJU_PESPP,-,ENE,SIS,433.779,600
 2026-12-20,solar,NE,PI,Conj. Gilbués II 500 kV,CJU_PI5FGID,-,ENE,SIS,2175.447,601
 2026-12-20,solar,NE,PI,Conj. Ribeiro Gonçalves 500 kV,CJU_PI5FRGV,-,ENE,SIS,1100.807,603
@@ -97702,7 +97702,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,mi
 2026-12-20,solar,SE,MG,Conj. Pirapora 2,CJU_MGCPIR,-,ENE,SIS,1366.054,620
 2026-12-20,solar,SE,MG,Conj. Draco,CJU_MGDRC,-,ENE,SIS,0.000,620
 2026-12-20,solar,SE,MG,Conj. Francisco Sá,CJU_MGFSA,-,ENE,SIS,0.000,596
-2026-12-20,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,384.273,620
+2026-12-20,solar,SE,MG,Conj. Jaiba 138 kV,CJU_MGJAI3,-,ENE,SIS,567.638,620
 2026-12-20,solar,SE,MG,Conj. Janaúba,CJU_MGJAN,-,ENE,SIS,995.017,620
 2026-12-20,solar,SE,MG,Conj. Três Marias 3 138 kV,CJU_MGJSNU,-,ENE,SIS,127.420,600
 2026-12-20,solar,SE,MG,Conj. Paracatu 4 Piloto,CJU_MGPR4P,-,ENE,SIS,4403.799,620
