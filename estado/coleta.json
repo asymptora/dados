@@ -1,10 +1,10 @@
 {
   "coleta": {
-    "concluida_em": "2026-12-22T21:38:17-03:00",
-    "verificada_em": "2026-12-22T21:38:17-03:00",
+    "concluida_em": "2026-12-23T13:07:41-03:00",
+    "verificada_em": "2026-12-23T13:07:41-03:00",
     "novidade": true,
-    "janela": "21h30",
-    "data": "2026-12-22",
+    "janela": "13h",
+    "data": "2026-12-23",
     "tentativa": 1
   },
   "agendamento_utc": [
@@ -49,42 +49,42 @@
   "conjuntos": {
     "cmo-semi-horario": {
       "cobre_ate": "2026-12-23",
-      "esperado_ate": "2026-12-22",
+      "esperado_ate": "2026-12-23",
       "em_dia": true
     },
     "curva-carga": {
       "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-20",
+      "esperado_ate": "2026-12-21",
       "em_dia": true
     },
     "ear-diario-por-subsistema": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     },
     "ena-diario-por-subsistema": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     },
     "geracao-usina-2": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     },
     "intercambio-nacional": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     },
     "restricao_coff_eolica_usi": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     },
     "restricao_coff_fotovoltaica": {
-      "cobre_ate": "2026-12-21",
-      "esperado_ate": "2026-12-21",
+      "cobre_ate": "2026-12-22",
+      "esperado_ate": "2026-12-22",
       "em_dia": true
     }
   }
