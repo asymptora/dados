@@ -1,13 +1,13 @@
 {
   "portal": "https://dadosabertos.aneel.gov.br",
-  "no_ar": false,
-  "desde": "2026-12-23T22:39:30-03:00",
-  "falhando_desde": "2026-12-23T22:39:30-03:00",
-  "erro": "indicadores-coletivos-de-continuidade-dec-e-fec: HTTPError: HTTP Error 502: Bad Gateway",
+  "no_ar": true,
+  "desde": "2026-12-23T23:39:28-03:00",
+  "falhando_desde": null,
+  "erro": null,
   "conjuntos": {
     "indicadores-coletivos-de-continuidade-dec-e-fec": {
-      "ok": false,
-      "erro": "HTTPError: HTTP Error 502: Bad Gateway"
+      "ok": true,
+      "recursos": 17
     },
     "relacao-de-empreendimentos-de-geracao-distribuida": {
       "ok": true,
