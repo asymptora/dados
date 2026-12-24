@@ -1,11 +1,11 @@
 {
-  "verificada_em": "2026-12-24T15:09:15-03:00",
+  "verificada_em": "2026-12-24T16:09:22-03:00",
   "janela": "13h",
   "data": "2026-12-24",
-  "tentativa": 3,
-  "resultado": "fonte sem atualização",
+  "tentativa": 4,
+  "resultado": "falha",
   "ultimo_dado_novo_em": "2026-12-24T13:09:40-03:00",
-  "proxima_tentativa_em": "2026-12-24T16:07:00-03:00",
+  "proxima_tentativa_em": "2026-12-24T21:37:00-03:00",
   "horarios": [
     "13h07",
     "21h37"
@@ -13,17 +13,17 @@
   "fontes": {
     "ONS": {
       "resultado": "fonte sem atualização",
-      "verificada_em": "2026-12-24T15:09:15-03:00",
+      "verificada_em": "2026-12-24T16:09:22-03:00",
       "ultimo_dado_novo_em": "2026-12-24T13:09:40-03:00"
     },
     "CCEE": {
       "resultado": "fonte sem atualização",
-      "verificada_em": "2026-12-24T15:09:15-03:00",
+      "verificada_em": "2026-12-24T16:09:22-03:00",
       "ultimo_dado_novo_em": "2026-12-23T21:40:07-03:00"
     },
     "ANEEL": {
-      "resultado": "fonte sem atualização",
-      "verificada_em": "2026-12-24T15:09:15-03:00",
+      "resultado": "falha",
+      "verificada_em": "2026-12-24T16:09:22-03:00",
       "ultimo_dado_novo_em": "2026-12-20T09:00:00-03:00"
     }
   }
