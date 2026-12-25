@@ -123,9 +123,15 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s testes -t .
 .venv/bin/python -m coletor coletar           # mês corrente e anterior
 .venv/bin/python -m coletor coletar --carga-inicial
+.venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
 .venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
+
+No GitHub, o workflow `coleta` tem as mesmas opções nas entradas
+`carga_inicial` e `somente` (ids separados por espaço). Um id desconhecido
+para o workflow antes da coleta. Serve para recarregar o histórico quando a
+fonte republica períodos antigos.
 
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
