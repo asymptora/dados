@@ -19,6 +19,7 @@ do CSV, metadados chave-valor no Parquet).
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
+| `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
@@ -68,9 +69,20 @@ histórico de cada valor é o histórico do git deste repositório.
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,
   e esperam 10 segundos entre uma página e outra.
+- **O que é baixado.** A coleta lista a pasta de cada conjunto no bucket
+  público do ONS e compara o ETag de cada arquivo com o do manifesto. Só o
+  que é novo ou foi trocado na fonte é baixado, de qualquer ano.
 - **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
-  Se a fonte mudar o formato, a coleta para, não grava nada e abre uma issue,
-  que se fecha sozinha quando uma coleta volta a passar.
+  Se um deles não passa, ou se a fonte não responde, o conjunto fica como
+  estava, os outros são gravados e abre-se uma issue, que se fecha sozinha
+  quando uma coleta volta a passar.
+- **Revisões.** Quando a fonte muda um dia já coletado,
+  [`revisoes/`](revisoes/) guarda o que mudou: `AAAA.csv` tem uma linha por
+  arquivo, série e grandeza, com as somas de antes e de depois;
+  `cortes-por-dia.csv` tem cada valor que o corte de um dia já teve, desde
+  19/12/2026. Mais de 1% do total de um mês, ou de 0,5 ponto percentual da
+  energia armazenada, abre a issue `revisao-fonte`; os últimos sete dias não
+  contam, porque o ONS os consolida em toda coleta.
 - **Gravação.** Só os workflows de coleta gravam no `main`, com o GitHub App
   `asymptora-dados`, com a mensagem "coleta AAAA-MM-DD 13h" (ou 21h30) e
   ", tentativa N" numa nova tentativa. Toda execução grava, com ou sem dado
@@ -121,7 +133,7 @@ histórico de cada valor é o histórico do git deste repositório.
 python3.12 -m venv .venv
 .venv/bin/pip install --require-hashes -r requirements.txt
 .venv/bin/python -m unittest discover -s testes -t .
-.venv/bin/python -m coletor coletar           # mês corrente e anterior
+.venv/bin/python -m coletor coletar           # o que é novo ou mudou na fonte
 .venv/bin/python -m coletor coletar --carga-inicial
 .venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
@@ -130,8 +142,8 @@ python3.12 -m venv .venv
 
 No GitHub, o workflow `coleta` tem as mesmas opções nas entradas
 `carga_inicial` e `somente` (ids separados por espaço). Um id desconhecido
-para o workflow antes da coleta. Serve para recarregar o histórico quando a
-fonte republica períodos antigos.
+para o workflow antes da coleta. A carga inicial baixa e confere tudo de novo; a coleta
+normal já percebe sozinha quando a fonte republica períodos antigos.
 
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).

@@ -175,7 +175,8 @@ jobs:
       # para um anexo que não existe.
       - name: Enviar brutos para a release mensal
         id: release
-        if: steps.coleta.outputs.mudou == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')
+        # Mesmo com a falha de um conjunto: os outros foram gravados.
+        if: always() && steps.coleta.outputs.mudou == 'true'
         env:
           TAG: ${{ steps.coleta.outputs.release }}
         run: |
@@ -210,10 +211,12 @@ jobs:
       - name: Commit dos dados
         id: commit
         # Sempre: a verificação é gravada em toda execução, com ou sem dado novo.
-        if: always() && steps.verificacao.outcome == 'success'
+        # Menos quando os brutos não subiram: o manifesto apontaria para um anexo
+        # que não existe.
+        if: always() && steps.verificacao.outcome == 'success' && steps.release.outcome != 'failure'
         env:
           # Sem gravação do ONS, o commit leva a verificação, o PLD e o estado da ANEEL.
-          MENSAGEM: ${{ (steps.coleta.outputs.gravar == 'true' && (steps.coleta.outputs.codigo == '0' || steps.coleta.outputs.codigo == '10')) && steps.coleta.outputs.mensagem || format('{0} ({1})', steps.coleta.outputs.rotulo, steps.verificacao.outputs.resultado) }}
+          MENSAGEM: ${{ steps.coleta.outputs.gravar == 'true' && steps.coleta.outputs.mensagem || format('{0} ({1})', steps.coleta.outputs.rotulo, steps.verificacao.outputs.resultado) }}
           TOKEN: ${{ steps.dados.outputs.token || github.token }}
           SLUG: ${{ steps.dados.outputs.app-slug || 'github-actions' }}
         run: |
@@ -222,7 +225,7 @@ jobs:
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
           git config http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git add -A series manifesto estado
+          git add -A series manifesto estado revisoes
           if git diff --cached --quiet; then
             echo "enviado=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -347,7 +350,7 @@ jobs:
               ;;
             3)
               {
-                echo "A $ROTULO parou porque um arquivo do ONS não corresponde ao esquema. Nada foi gravado; o site segue com a última coleta."
+                echo "Na $ROTULO, um arquivo do ONS não corresponde ao esquema. O conjunto dele ficou como estava na última coleta; os outros foram gravados."
                 echo
                 echo '```'
                 echo "$erro"
@@ -360,7 +363,7 @@ jobs:
             4)
               if [ "$ULTIMA" = true ]; then
                 {
-                  echo "Depois da última tentativa ($ROTULO), a fonte não respondeu. Nada foi gravado; o site segue com a última coleta."
+                  echo "Depois da última tentativa ($ROTULO), o ONS não respondeu para estes conjuntos, que ficaram como estavam; os outros foram gravados."
                   echo
                   echo '```'
                   echo "$erro"
@@ -373,7 +376,7 @@ jobs:
               ;;
             *)
               {
-                echo "A $ROTULO falhou com o código $CODIGO. Nada foi gravado; o site segue com a última coleta."
+                echo "A $ROTULO falhou com o código $CODIGO. O que falhou ficou como estava na última coleta."
                 echo
                 echo '```'
                 tail -n 40 .bruto-erro.txt
@@ -384,6 +387,27 @@ jobs:
               "$avisos" abrir coleta "Coleta interrompida: erro no coletor" "$corpo"
               ;;
           esac
+
+      # Uma revisão grande de um período já coletado (coletor/revisoes.py): mais
+      # de 1% do total de um mês ou de 0,5 ponto percentual da energia
+      # armazenada. A issue fica aberta até alguém conferir o que o site e os
+      # textos dizem do período.
+      - name: Revisão da fonte
+        if: always() && steps.commit.outputs.enviado == 'true'
+        env:
+          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ "$(jq '.revisoes_relevantes // [] | length' .bruto/resumo.json 2>/dev/null || echo 0)" != 0 ] || exit 0
+          corpo=$(mktemp)
+          {
+            echo "A $ROTULO trouxe valores novos do ONS para dias já publicados:"
+            echo
+            jq -r '.revisoes_relevantes | (.[:40][] | "- \(.)"), (if length > 40 then "- e mais \(length - 40)" else empty end)' .bruto/resumo.json
+            echo
+            echo "O detalhe por arquivo está em \`revisoes/\`. Conferir as notas de revisão do site e os textos que citam estes períodos, e fechar. Execução: $EXECUCAO"
+          } > "$corpo"
+          .github/scripts/avisos.sh abrir revisao-fonte "Revisão da fonte: o ONS mudou dados já publicados" "$corpo"
 
       # Uma falha fica vermelha no Actions, além da issue.
       - name: Resultado

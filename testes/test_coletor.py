@@ -371,9 +371,11 @@ class Coleta(unittest.TestCase):
 
     def test_esquema_errado_nao_grava_nada(self):
         self.conteudo["https://h/CMO_SEMIHORARIO_2026.parquet"] = _parquet(_tabela_cmo().drop_columns(["val_cmo"]))
-        with self.assertRaises(ErroDeEsquema):
-            self._coletar()
+        resultado = self._coletar()
+        self.assertEqual([(x["conjunto"], x["tipo"]) for x in resultado.falhas], [(f.CMO.id, "esquema")])
+        self.assertFalse(resultado.mudou)
         self.assertEqual(self._arquivos(), [])
+        self.assertEqual(list((self.raiz / ".bruto").rglob("*.parquet")), [], "o bruto de um conjunto recusado não vai para a release")
 
     def test_fonte_atrasada(self):
         self.conteudo["https://h/CMO_SEMIHORARIO_2026.parquet"] = _parquet(_tabela_cmo(dia="2026-12-18"))

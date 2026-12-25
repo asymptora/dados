@@ -34,6 +34,8 @@ class Conjunto:
     """Um conjunto do portal de dados abertos do ONS (id no CKAN) e o seu esquema."""
 
     id: str
+    # Pasta dos arquivos no bucket público do ONS (dataset/<pasta>/).
+    pasta: str
     titulo: str
     # Primeiro dia da carga inicial. Os arquivos da fonte são anuais ou
     # mensais; alguns conjuntos passam de anuais a mensais, e os dois servem.
@@ -59,6 +61,7 @@ _SUB = frozenset(SUBSISTEMAS)
 
 CMO = Conjunto(
     id="cmo-semi-horario",
+    pasta="cmo_tm",
     titulo="CMO semi-horário por subsistema",
     inicio=date(2020, 1, 1),
     colunas={
@@ -72,6 +75,7 @@ CMO = Conjunto(
 
 CARGA = Conjunto(
     id="curva-carga",
+    pasta="curva-carga-ho",
     titulo="Curva de carga horária por subsistema",
     inicio=date(2020, 1, 1),
     colunas={
@@ -84,6 +88,7 @@ CARGA = Conjunto(
 
 GERACAO = Conjunto(
     id="geracao-usina-2",
+    pasta="geracao_usina_2_ho",
     titulo="Geração horária por usina",
     inicio=date(2023, 4, 1),
     colunas={
@@ -127,6 +132,7 @@ _CODIGOS_CORTE = {
 
 CORTE_EOLICA = Conjunto(
     id="restricao_coff_eolica_usi",
+    pasta="restricao_coff_eolica_tm",
     titulo="Restrição de operação por constrained-off de usinas eólicas",
     inicio=date(2021, 10, 1),
     colunas=_COLUNAS_CORTE,
@@ -136,6 +142,7 @@ CORTE_EOLICA = Conjunto(
 
 CORTE_SOLAR = Conjunto(
     id="restricao_coff_fotovoltaica",
+    pasta="restricao_coff_fotovoltaica_tm",
     titulo="Restrição de operação por constrained-off de usinas fotovoltaicas",
     inicio=date(2024, 4, 1),
     colunas=_COLUNAS_CORTE,
@@ -145,6 +152,7 @@ CORTE_SOLAR = Conjunto(
 
 EAR = Conjunto(
     id="ear-diario-por-subsistema",
+    pasta="ear_subsistema_di",
     titulo="Energia armazenada (EAR) diária por subsistema",
     inicio=date(2000, 1, 1),
     colunas={
@@ -161,6 +169,7 @@ EAR = Conjunto(
 
 ENA = Conjunto(
     id="ena-diario-por-subsistema",
+    pasta="ena_subsistema_di",
     titulo="Energia natural afluente (ENA) diária por subsistema",
     inicio=date(2000, 1, 1),
     colunas={
@@ -178,6 +187,7 @@ ENA = Conjunto(
 
 INTERCAMBIO = Conjunto(
     id="intercambio-nacional",
+    pasta="intercambio_nacional_ho",
     titulo="Intercâmbio horário entre subsistemas",
     inicio=date(2023, 1, 1),
     colunas={
