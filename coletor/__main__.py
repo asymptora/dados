@@ -23,7 +23,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, fichas, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, fichas, fontes, verificacao
 from .baixar import ErroDeRede
 from .coleta import coletar
 from .esquema import ErroDeEsquema
@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     cmd = comandos.add_parser("coletar")
     cmd.add_argument("--raiz", type=Path, default=Path("."))
     cmd.add_argument("--carga-inicial", action="store_true")
-    cmd.add_argument("--somente", nargs="*", default=[])
+    cmd.add_argument("--somente", nargs="*", default=[], metavar="CONJUNTO", help="só estes conjuntos do ONS (ids de coletor/fontes.py)")
     cmd.add_argument("--agora", help="instante ISO 8601, para testes")
     cmd.add_argument(
         "--agendamento",
@@ -155,11 +155,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Gravada: {arquivo}")
         return 0
 
+    try:
+        somente = fontes.conferir_ids(args.somente)
+    except ValueError as erro:
+        parser.error(str(erro))
     agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
     raiz = args.raiz.resolve()
     tentativa = estado.tentativa(args.agendamento)
     try:
-        resultado = coletar(raiz, agora, args.carga_inicial, tuple(args.somente), tentativa=tentativa)
+        resultado = coletar(raiz, agora, args.carga_inicial, somente, tentativa=tentativa)
     except ErroDeEsquema as erro:
         _resumo_de_erro(raiz, agora, tentativa, "esquema", str(erro))
         print(f"Arquivo da fonte fora do esquema; nada foi gravado.\n{erro}", file=sys.stderr)

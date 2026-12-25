@@ -7,6 +7,7 @@ código fora da lista interrompem a coleta (ver esquema.py).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -202,6 +203,19 @@ CONJUNTOS: tuple[Conjunto, ...] = (
     INTERCAMBIO,
 )
 POR_ID = {c.id: c for c in CONJUNTOS}
+
+
+def conferir_ids(ids: Iterable[str]) -> tuple[str, ...]:
+    """Os ids pedidos, sem repetição, na ordem de CONJUNTOS. Um id desconhecido
+    é erro: sem isso, um nome digitado errado viraria uma coleta vazia."""
+    pedidos = set(ids)
+    desconhecidos = sorted(pedidos - POR_ID.keys())
+    if desconhecidos:
+        raise ValueError(
+            f"conjunto desconhecido: {', '.join(map(repr, desconhecidos))}. Conhecidos: {', '.join(POR_ID)}"
+        )
+    return tuple(c.id for c in CONJUNTOS if c.id in pedidos)
+
 
 # Dia que cada conjunto deve cobrir em cada coleta agendada, em dias antes da
 # data da coleta (horário de Brasília). Observado em 19/12/2026 na publicação
