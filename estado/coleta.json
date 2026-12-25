@@ -1,11 +1,11 @@
 {
   "coleta": {
-    "concluida_em": "2026-12-25T13:07:36-03:00",
-    "verificada_em": "2026-12-25T13:07:36-03:00",
+    "concluida_em": "2026-12-25T17:54:29-03:00",
+    "verificada_em": "2026-12-25T17:54:29-03:00",
     "novidade": true,
     "janela": "13h",
     "data": "2026-12-25",
-    "tentativa": 1
+    "tentativa": null
   },
   "agendamento_utc": [
     "7 16 * * *",

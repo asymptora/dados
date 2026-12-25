@@ -6,12 +6,12 @@
   "arquivos": {
     "RESTRICAO_COFF_EOLICA_2021_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2021_10.parquet",
-      "sha256": "3464a1c509d99cf2e1ef425db08af3546260fc67643241732c6f9a9efd7d99cc",
-      "bytes": 2238414,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "ff461bee5cde7bab66fbc64aa2e7f95f70377f855dfc35f241b3a6e6e138d489",
+      "bytes": 2046762,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2021-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2021_10.3464a1c509d9.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2021_10.ff461bee5cde.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -19,12 +19,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2021_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2021_11.parquet",
-      "sha256": "af8745ce4bcff848cecf1251a3681dcd5128ac27530b06e8de23ec626e80bc51",
-      "bytes": 2078180,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "09d707d81912a8dabd77e6da26892d1fb65ae498e73ea3eaae1e7316997e5d4d",
+      "bytes": 1919918,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2021-11-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2021_11.af8745ce4bcf.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2021_11.09d707d81912.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -32,12 +32,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2021_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2021_12.parquet",
-      "sha256": "d9fa92386b40925a1de3bc9e6e0fad654192d9b5a6d07fb544b5dae4e93c2de1",
-      "bytes": 2143247,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "e43e5aadf63c7cfe6573da319acd3c044c213a2f1e23840b2e1f6edd57c6988e",
+      "bytes": 2021531,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2021-12-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2021_12.d9fa92386b40.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2021_12.e43e5aadf63c.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -45,12 +45,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_01.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_01.parquet",
-      "sha256": "b10b94386ce0a3e4b134ce7fa56acd0f5bf5b6b06c078ece35458e6c1a47a12c",
-      "bytes": 2160624,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "32b7d36fc9548694ba861627ac62a4239f9d59b6f02fa10c5908b1acf4adaf8f",
+      "bytes": 1994684,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-01-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_01.b10b94386ce0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_01.32b7d36fc954.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -58,12 +58,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_02.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_02.parquet",
-      "sha256": "03ac898958adaf4dd983a4c24e5251da42975184ea5ebbe4a938cbf8b021369d",
-      "bytes": 2057766,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "7daac0a97d1e34510cb35bc5bd5b61431cfc1ecba2b5de3e90343157c68c982c",
+      "bytes": 1883052,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-02-28",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_02.03ac898958ad.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_02.7daac0a97d1e.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -71,12 +71,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_03.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_03.parquet",
-      "sha256": "a29032a0ea047eed00f7c3187266e05c7ea277d4607f14f864612e7346486b45",
-      "bytes": 2255479,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "aa8681b1a62b89e28463cb835721a1831803322d3ec32d325410dcab2dff694d",
+      "bytes": 2077726,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-03-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_03.a29032a0ea04.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_03.aa8681b1a62b.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -84,12 +84,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_04.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_04.parquet",
-      "sha256": "3b75093c12e5c87e4d837598d6979b29d4cfa91b20cf34b7f9f996d4a2dc8da4",
-      "bytes": 2155872,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "a3a06de0fc64655a6bd6555f51da7592e66ddb0b0aba1ffabab7059ad66fefd5",
+      "bytes": 2003219,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-04-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_04.3b75093c12e5.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_04.a3a06de0fc64.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -97,12 +97,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_05.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_05.parquet",
-      "sha256": "3ac41eb8e59a135d6231d4435f73186d29e050c5ad57d094a097764370d2e330",
-      "bytes": 2287728,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "b340d0d5482dc5b9a62fc369bf62a18eae3a59afd1a3c1fa4187e7de96374fec",
+      "bytes": 2100280,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-05-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_05.3ac41eb8e59a.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_05.b340d0d5482d.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -110,12 +110,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_06.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_06.parquet",
-      "sha256": "afb8ad73e1cc95575c2f3fe2677d7b85a27d5330baf062729938e8fa249f5c71",
-      "bytes": 2158369,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "0a929268793389e999113c19f98f461a3eeeaffb8aa2c5ec941b874640837883",
+      "bytes": 1950974,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-06-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_06.afb8ad73e1cc.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_06.0a9292687933.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -123,12 +123,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_07.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_07.parquet",
-      "sha256": "f86791592efc698f03a7bd15972058712052d9c12c4bc7d76af50f393d4b1511",
-      "bytes": 2502303,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "207801c5cc3790d1b8e070f4f055d91abca3da64e3958fcbbb4df84c2b4ccebe",
+      "bytes": 2299787,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-07-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_07.f86791592efc.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_07.207801c5cc37.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -136,12 +136,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_08.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_08.parquet",
-      "sha256": "249550569f99db5bdb0a93f8b8982747e26250f63becc787838398c26436bdc2",
-      "bytes": 2576713,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "044268ce59a4ff26da531a8f40d7b05f8dd27d1c8d6cfb50fdfbaf673d9bd4a4",
+      "bytes": 2393595,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-08-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_08.249550569f99.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_08.044268ce59a4.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -149,12 +149,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_09.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_09.parquet",
-      "sha256": "a5fe1464815f213778822e6ca079fe58e3f618c6898373bd1cda9e0f7c30d2ee",
-      "bytes": 2509194,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "4c3c56f9fa09ff7026124d849b26e1459fd6c670de6854681d2a5622180306b6",
+      "bytes": 2336204,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-09-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_09.a5fe1464815f.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_09.4c3c56f9fa09.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -162,12 +162,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_10.parquet",
-      "sha256": "7d18056799ebb6502c7f596ae89a579e3ba71b6b251ee79e2ea87f07c8de5bc7",
-      "bytes": 2679439,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "221bdadc0c4ff8b488d4c51e94ea9701308920549b98af0b8daf0386faaa0a1d",
+      "bytes": 2495089,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_10.7d18056799eb.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_10.221bdadc0c4f.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -175,12 +175,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_11.parquet",
-      "sha256": "faad14ee5f9bbc4057fa724fa2c7721eac974439937ebc9666691e7145385374",
-      "bytes": 2362463,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "8a8b704cb6951fda2b169759083727084d7e477d1dbd544be9d964b4dad77374",
+      "bytes": 2206803,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-11-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_11.faad14ee5f9b.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_11.8a8b704cb695.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -188,12 +188,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2022_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2022_12.parquet",
-      "sha256": "027dad0483fa9036f0e73afcdb6b6b9e8470080b90baa7f8086cc31db72ca5ae",
-      "bytes": 2499956,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "b2bf6c3c72ec0237921014872cc9a3276ed32c001b96c9e0b28f2b9e1105049f",
+      "bytes": 2356559,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2022-12-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2022_12.027dad0483fa.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2022_12.b2bf6c3c72ec.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -201,12 +201,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_01.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_01.parquet",
-      "sha256": "eb2a1e169b90b794b5fcb291b16697a49337099ed1eb2925c067805f2b683a80",
-      "bytes": 2533150,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "0aa2f2f00a4c356cd84856a8537caccf40ad67903781957bf9a7dc4b69cbd2a8",
+      "bytes": 2395350,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-01-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_01.eb2a1e169b90.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_01.0aa2f2f00a4c.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -214,12 +214,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_02.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_02.parquet",
-      "sha256": "82820cacdda637cfb319b1a71786d39a117efaa9900038c44f40d2e2e1228bcd",
-      "bytes": 2406856,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "adab06d9d60ed0f97aa74e7b30e3da90af64f259c9126f0bdf855015786be091",
+      "bytes": 2225937,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-02-28",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_02.82820cacdda6.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_02.adab06d9d60e.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -227,12 +227,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_03.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_03.parquet",
-      "sha256": "a0fc92a430979ccf1ab222d989e4347901d076b534e8d75cac4fd1bcb2421add",
-      "bytes": 2613881,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "388aaef20eba7df74a977675471d39ee385b8c8b44418c03757e29cd510080e8",
+      "bytes": 2394479,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-03-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_03.a0fc92a43097.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_03.388aaef20eba.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -240,12 +240,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_04.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_04.parquet",
-      "sha256": "e78089c9376b6b3fb4ead92add6dd8a4ec01232f54c73b92c16b7b1ec15728a5",
-      "bytes": 2367275,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "5927b8c3327723b6b414fa9feddad1d54119e703f59f94750a31cf7c0b0790eb",
+      "bytes": 2218554,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-04-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_04.e78089c9376b.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_04.5927b8c33277.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -253,12 +253,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_05.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_05.parquet",
-      "sha256": "ec5e4eb7381509fdd6ac48738a530966d41f168252b4a46977f6f9e6dbb67a29",
-      "bytes": 2564945,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "c90c7687e5a14a6b2cfa9b3af60338f406192fbac694522d0048bb3c46fa0e14",
+      "bytes": 2447647,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-05-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_05.ec5e4eb73815.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_05.c90c7687e5a1.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -266,12 +266,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_06.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_06.parquet",
-      "sha256": "564d5fd7337bb4ceab15776e8c7d2226f357855974d9f279474adb55f90d72d9",
-      "bytes": 2905822,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "2ea413599484f7d9258eec088186af487f28d82acf8c3c53c26fa3624cb98a1d",
+      "bytes": 2773244,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-06-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_06.564d5fd7337b.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_06.2ea413599484.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -279,12 +279,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_07.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_07.parquet",
-      "sha256": "11683abd2fbe0f78ad0a854b9d41666bf11742f0ff4af0bd44e77d50400201a4",
-      "bytes": 3111835,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "337a97ed20681c436ff8ebb1bd9230bc88db69e8f28c35fccded033c5aa91ad1",
+      "bytes": 2912242,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-07-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_07.11683abd2fbe.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_07.337a97ed2068.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -292,12 +292,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_08.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_08.parquet",
-      "sha256": "28dff5960d40836429f5aded6a134c9931947fea358d64aea79445a5b276cb15",
-      "bytes": 3118391,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "7febf4d53dcd1d89f61d19bacbf8adbea0b2a5f8c3b8c47eab79ee15e9f700d9",
+      "bytes": 2988083,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-08-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_08.28dff5960d40.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_08.7febf4d53dcd.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -305,12 +305,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_09.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_09.parquet",
-      "sha256": "82f39af87db0a204dbe9d3a6decd5fc710c625170faa393c7756c5f240108819",
-      "bytes": 3326215,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "eace76e4946b147c1bc6922784e7c5861ec1d3df78be7440874b8aa0121481bd",
+      "bytes": 3443336,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-09-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_09.82f39af87db0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_09.eace76e4946b.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -318,12 +318,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_10.parquet",
-      "sha256": "027faf8db524b7a1e30273345a66bd8a092746fe43763ba555b93f8f2f302d80",
-      "bytes": 3318833,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "ea01aa0fbe443b2a3f2b20ad914a58e9a9a5a26411e62554526bb1427b935493",
+      "bytes": 3246440,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_10.027faf8db524.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_10.ea01aa0fbe44.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -331,12 +331,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_11.parquet",
-      "sha256": "00877e21c0b0f1b1361e34d25e1d851669b8273d566a2ebc75d5c9f79635fe69",
-      "bytes": 3018375,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "0722d5b9c7086884aeb055955bccffabd6d4ed9a488f3ea84bf0e5714073838d",
+      "bytes": 2904195,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-11-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_11.00877e21c0b0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_11.0722d5b9c708.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -344,12 +344,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2023_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2023_12.parquet",
-      "sha256": "24e7c1448bd92e7d33c12c501c2518f95129ac4c753fe515c24369f584286aed",
-      "bytes": 3098734,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "27e88d770a620b19ded8c7b457763f13fb92fd97e659049b40b410f27f1389ff",
+      "bytes": 2986364,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2023-12-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2023_12.24e7c1448bd9.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2023_12.27e88d770a62.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -357,12 +357,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_01.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_01.parquet",
-      "sha256": "561c12e71cfdceb1dafdab23a9b24983917429b93708b917be91ce8f6a987da1",
-      "bytes": 2702440,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "51d0a4a24d3a409be83782205227b1c0f8c6edb6aed46bb35221933d1e937429",
+      "bytes": 2617193,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-01-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_01.561c12e71cfd.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_01.51d0a4a24d3a.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -370,12 +370,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_02.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_02.parquet",
-      "sha256": "58e8b8c8be059031404c9ca34844a312ece0560dcd1fedb4e137bcf5ed40a7a8",
-      "bytes": 2726660,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "f99c36604c2d95c62fda236f912f5fc02a2bba0d324e795b870ec84cd1f0f4c9",
+      "bytes": 2686760,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-02-29",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_02.58e8b8c8be05.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_02.f99c36604c2d.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -383,12 +383,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_03.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_03.parquet",
-      "sha256": "91e98a32591dee635f5b2c9ce4945ec09f5662bde76d524f2bc0e861610e0cfc",
-      "bytes": 2795723,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "07407ffb939ed4a0f69f96f490d63a77fc0ada4e98f0491dce36ca6d8f8b72fb",
+      "bytes": 2749207,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-03-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_03.91e98a32591d.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_03.07407ffb939e.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -396,12 +396,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_04.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_04.parquet",
-      "sha256": "29bb33d966b4d23f7bee1ea008542deec1fee69272a9722d5160f8b0e4ba12b5",
-      "bytes": 2830457,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "41e64899ffc7a48d9131cc58fec6255e0a99a52a635eb763ca23c71b2faed17b",
+      "bytes": 2738533,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-04-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_04.29bb33d966b4.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_04.41e64899ffc7.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -409,12 +409,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_05.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_05.parquet",
-      "sha256": "7496be757b93f0305f5d32d48a3da640de8b25fddec6aea88e8b89157744fab3",
-      "bytes": 3272193,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "0ba0db0b87920331f171c71c26a8daa96f18494507592b4dbd7fd92de31729ec",
+      "bytes": 3249459,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-05-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_05.7496be757b93.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_05.0ba0db0b8792.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -422,12 +422,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_06.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_06.parquet",
-      "sha256": "db1c2f9f6ecc2cb1d9f8fe889682a4b7bd119259f31c5b6fc9f7366f0ca2e5c9",
-      "bytes": 3462283,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "94167e1f1f881cec696e2defb03e49c8b229ee363c7ee56a38f20fd9f3a1844e",
+      "bytes": 3508087,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-06-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_06.db1c2f9f6ecc.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_06.94167e1f1f88.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -435,12 +435,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_07.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_07.parquet",
-      "sha256": "58480926990a653065e94bbbb04bcc115ff458eee9d90d09b60fdfaddb33b2a0",
-      "bytes": 3971926,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "79dcb9b1e623f906df06a98212d82da12305fc8546422d75ebc98a892ecd08b7",
+      "bytes": 4148869,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-07-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_07.58480926990a.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_07.79dcb9b1e623.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -448,12 +448,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_08.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_08.parquet",
-      "sha256": "bf779f5387fd55c1384028859075eca20018adf0dda02fe3c2444c7154bff33d",
-      "bytes": 4360354,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "38f16192e6e059556acda2aeb69231c46b4edfbe1c29700a26f3e9477988df19",
+      "bytes": 4741783,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-08-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_08.bf779f5387fd.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_08.38f16192e6e0.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -461,12 +461,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_09.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_09.parquet",
-      "sha256": "2439a86bd92444f520ab8990c3e0f6624ea8507a9d2ebf8851855344ed7843fe",
-      "bytes": 4324853,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "cc09968c094f42439a4561eaafde0e5af51d81fe35516dd7cc4a145808323749",
+      "bytes": 4736304,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-09-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_09.2439a86bd924.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_09.cc09968c094f.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -474,12 +474,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_10.parquet",
-      "sha256": "e86692858654621fe169e1487835133c92afcd8d6462e7c0ee8135df61d0074d",
-      "bytes": 3911506,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "cd10fdf431d8f5c1840b545b2348f0760ac383babf2707ec5e2377ff57313cd6",
+      "bytes": 4092126,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_10.e86692858654.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_10.cd10fdf431d8.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -487,12 +487,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_11.parquet",
-      "sha256": "16a3ebd7c7c22c94bc215ad5d35d59f5a36a4b2d87b16e349a9b8dfef270ab24",
-      "bytes": 3525276,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "3a653df87e4b50bc2a7bae0da548319ddc1a06d0d8f9b68499a90e610d450701",
+      "bytes": 3679730,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-11-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_11.16a3ebd7c7c2.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_11.3a653df87e4b.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -500,12 +500,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2024_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2024_12.parquet",
-      "sha256": "cba1f0de63b498a0eae3b671b68fb7a62fd8dab186199aa42629180104bb4c5a",
-      "bytes": 3719705,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "008279fe780d3bbebb93f8d3cd56e6dacde8c31f71db36f2679bdb2241552b1f",
+      "bytes": 3913408,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2024-12-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2024_12.cba1f0de63b4.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2024_12.008279fe780d.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -513,12 +513,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_01.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_01.parquet",
-      "sha256": "431709d434d065213a3f4ce1404f718a2ca2a3ab05f22feb28b257753892a763",
-      "bytes": 3253368,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "5d4da62976e8a6f5267c03f83883895241b3f3e968d01222539cf38bee73af5b",
+      "bytes": 3297983,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-01-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_01.431709d434d0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_01.5d4da62976e8.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -526,12 +526,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_02.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_02.parquet",
-      "sha256": "2389034a0011d07e60ffbfc1aeefd3bfd7c823b37dc3499978dcc2b28da2019a",
-      "bytes": 3722753,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "e57af8944a51808a1f4c9fad8d8ab8e39d6cbf7e2c63d960102154df88392bc8",
+      "bytes": 4017086,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-02-28",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_02.2389034a0011.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_02.e57af8944a51.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -539,12 +539,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_03.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_03.parquet",
-      "sha256": "c584081112a5efd475a130c976ac1d59fe0829c3629ad6f1ca6ee8f9e3ba9630",
-      "bytes": 3498526,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "6bdc3cdb7f6da958a2e1ad3c3e0d2dcd6645da78c80ca551dcde93cd0dcf0035",
+      "bytes": 3755071,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-03-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_03.c584081112a5.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_03.6bdc3cdb7f6d.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -552,12 +552,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_04.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_04.parquet",
-      "sha256": "0aaff25651b79edcea2d10ed6b1ba04e15e57d60b4e1ac70b39b410f2e42bfee",
-      "bytes": 3225522,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "f3523340a3125fdd64a3b945868af752a451a40761a252a05cde3eb47eba14e9",
+      "bytes": 3435121,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-04-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_04.0aaff25651b7.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_04.f3523340a312.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -565,12 +565,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_05.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_05.parquet",
-      "sha256": "edda6abd19f0a21247f7bc31af3f7dd4302d38b04c88d3a346a95a30774ec1a4",
-      "bytes": 4105618,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "fd11a58588a1bf8888a27ebd5cf5c4f2936591cc49bb0731658bc72b399349f0",
+      "bytes": 4516149,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-05-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_05.edda6abd19f0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_05.fd11a58588a1.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -578,12 +578,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_06.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_06.parquet",
-      "sha256": "025b8067cd6fe36198eca3a8ccbe93386f1c0a0a9a8047c36d481fdb707d0b40",
-      "bytes": 3973542,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "228841b2b3fba80e35b41456bbfd92ff958e57503f8ac0df7407ccb4b17aef28",
+      "bytes": 4444841,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-06-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_06.025b8067cd6f.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_06.228841b2b3fb.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -591,12 +591,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_07.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_07.parquet",
-      "sha256": "a5d9316788012f58bbfe254970d3d509f42e4db4eb07d324967bc65eb5e0d793",
-      "bytes": 4273457,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "76f0ffa917aca87fcd9e6aa2394d6feb8538f78ed6f11a65716c63a02c3b57e2",
+      "bytes": 4950637,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-07-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_07.a5d931678801.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_07.76f0ffa917ac.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -604,12 +604,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_08.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_08.parquet",
-      "sha256": "0b86dc86836127ee05f2638bedea44d5846f98f6bbbe4199dc935681b0e3f92b",
-      "bytes": 4509482,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "7ab1ae2219ed2a991b955e7f85b73b82cbd8cf2ffa18c312ee5827a2d9e8eed9",
+      "bytes": 5694972,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-08-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_08.0b86dc868361.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_08.7ab1ae2219ed.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -617,12 +617,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_09.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_09.parquet",
-      "sha256": "bd07d2fda2cafcddc9171cc550a520365af1cc18b30ac2bdc635b363366fa6cd",
-      "bytes": 4453066,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "6c96abfbc86c11d34fd7366ffb36952517ac278061e4e355205011ae7ae4c6b5",
+      "bytes": 5719403,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-09-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_09.bd07d2fda2ca.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_09.6c96abfbc86c.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -630,12 +630,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_10.parquet",
-      "sha256": "e2e6104c01f35f51441a18e26f2f811e7a7cdb6f74da0c65f4bf33e1e8e78f9d",
-      "bytes": 4649456,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "87ba11713bc76e243fc2823bb99f6da481ab84449640cdf4bf06850306950279",
+      "bytes": 6082603,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_10.e2e6104c01f3.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_10.87ba11713bc7.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -643,12 +643,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_11.parquet",
-      "sha256": "8d070364171414387c366a96497dbbeeeca857e3d8332206e2634a664d36c943",
-      "bytes": 4106610,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "923c2852a564ced24a058dba9fed3d988f074c49ce480002ad011f0e4f8527dc",
+      "bytes": 5109141,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-11-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_11.8d0703641714.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_11.923c2852a564.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -656,12 +656,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2025_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2025_12.parquet",
-      "sha256": "602e7f45d187d7bbcde05a8347d81ecb42df436122a7a83c0b0bfb6a7efddcc3",
-      "bytes": 3971259,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "4b5be413a7a129938cb3743141bc0b5dd16b5c027dfd7fb0aeed746badc4a375",
+      "bytes": 4751194,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2025-12-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2025_12.602e7f45d187.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2025_12.4b5be413a7a1.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -669,12 +669,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_01.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_01.parquet",
-      "sha256": "d8832a130a93dd40878da1545a6271a69c2d85e4840f42d0774003e253aded8e",
-      "bytes": 4165544,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "dc448a7ac9c47698499ffb21857f9f186d32fce79c7fec086d6bf69b0c32cf39",
+      "bytes": 5059440,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-01-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_01.d8832a130a93.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_01.dc448a7ac9c4.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -682,12 +682,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_02.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_02.parquet",
-      "sha256": "0d18bf06337840c839d55da443bdf3b8b59b0e493f6c5f87e0c515b8d742b762",
-      "bytes": 2934696,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "e0541689328b0b4b54250dc66d2f08543ae277d4e44dabcc4881047fcfe8c1eb",
+      "bytes": 3245520,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-02-28",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_02.0d18bf063378.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_02.e0541689328b.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -695,12 +695,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_03.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_03.parquet",
-      "sha256": "43da00348fe53edf5802afeca42d64133e3b8591313d1d5e6901cbe1794c950b",
-      "bytes": 3462171,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "e1c3f55845fcf4406e226ce8dbb817890d1181ac3ffca5021fb360ad9bac4cd0",
+      "bytes": 4005351,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-03-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_03.43da00348fe5.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_03.e1c3f55845fc.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -708,12 +708,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_04.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_04.parquet",
-      "sha256": "539444b1390664c08c27bd8195a268cd65284f63b737d6e250fdecd180b5e486",
-      "bytes": 3547016,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "4e6ea2489d1e6556dcdf3e784b97d11c6e280b0b672a8513e1e4e20028bf417e",
+      "bytes": 4323320,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-04-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_04.539444b13906.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_04.4e6ea2489d1e.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -721,12 +721,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_05.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_05.parquet",
-      "sha256": "ac295852533b956a921e3188e70987b79508c36e9614fb5eca89ecf962638ce4",
-      "bytes": 4050889,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "66f17ee26d9063b4bf06c7d3742f32a1eb6442cec891dcd57a48ad45e198eb3b",
+      "bytes": 4842396,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-05-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_05.ac295852533b.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_05.66f17ee26d90.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -734,12 +734,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_06.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_06.parquet",
-      "sha256": "e0dc62ffafa0211b84d601a4933fb835eed94de8b308403791012846e0625d52",
-      "bytes": 3696290,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "7a39f0f0acb7692210fa27971b13c8c2793b45b117a1f4feb82edadd4a434691",
+      "bytes": 4463857,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-06-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_06.e0dc62ffafa0.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_06.7a39f0f0acb7.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -747,12 +747,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_07.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_07.parquet",
-      "sha256": "66f09c1a6dc236ef4a3e83d47599ceaaa468eb621f30199f1ff73e9d2c8cc0f1",
-      "bytes": 4234747,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "6ae486e6ae351ce70b482d191c8bb9de918504bf2be2196d4d743db471eda62e",
+      "bytes": 5414592,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-07-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_07.66f09c1a6dc2.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_07.6ae486e6ae35.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -760,12 +760,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_08.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_08.parquet",
-      "sha256": "f794af75a7b2d7341b134b3d9511148684574b5915259c3637c09dce4b0c1ebf",
-      "bytes": 4419667,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "5565237b57a755addb856377b3438f2eff2cc37038647e0b92a1c352d9310431",
+      "bytes": 5657364,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-08-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_08.f794af75a7b2.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_08.5565237b57a7.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -773,12 +773,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_09.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_09.parquet",
-      "sha256": "ac7750210a8798038f9cf8fa0ddd043b2edee94f0590b30e5fd063fb4bda5772",
-      "bytes": 4208205,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "929bc1e179fc8ab9d027e2f63e78de1f52af334777240a7e0452c365cbbf83cb",
+      "bytes": 5370603,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-09-30",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_09.ac7750210a87.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_09.929bc1e179fc.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
@@ -786,12 +786,12 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_10.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_10.parquet",
-      "sha256": "86d1ef723a482ba740c6b1b7bfc6245a857f7b101de55feeddfbd1f19621091f",
-      "bytes": 4600128,
-      "coletado_em": "2026-12-19T19:23:13-03:00",
+      "sha256": "4d0fb32142ed12305b2b54f2000b087174f2116ea51379498c9fe610a8e9d842",
+      "bytes": 5131280,
+      "coletado_em": "2026-12-25T17:54:29-03:00",
       "cobre_ate": "2026-10-31",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_10.86d1ef723a48.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_10.4d0fb32142ed.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario"
