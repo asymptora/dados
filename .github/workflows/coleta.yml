@@ -33,6 +33,10 @@ on:
         description: "Carga inicial: todo o histórico de cada conjunto"
         type: boolean
         default: false
+      somente:
+        description: "Só estes conjuntos do ONS, separados por espaço (ids de coletor/fontes.py); vazio coleta todos"
+        type: string
+        default: ""
       agendamento:
         description: "Cron da tentativa (ex.: 7 16 * * *), enviado pelo Worker asymptora-agenda; vazio numa execução manual"
         type: string
@@ -46,7 +50,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A entrada "somente" é conferida antes, num job à parte: um id desconhecido
+  # para aqui, sem registrar uma falha da fonte nem gravar nada. Sem a entrada
+  # (toda coleta agendada), este job é pulado.
+  entrada:
+    if: inputs.somente != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      conjuntos: ${{ steps.conferir.outputs.conjuntos }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Conferir os conjuntos pedidos
+        id: conferir
+        env:
+          SOMENTE: ${{ inputs.somente }}
+        run: |
+          conjuntos=$(python3 -c "
+          import os, sys
+          from coletor.fontes import conferir_ids
+          try:
+              ids = conferir_ids(os.environ['SOMENTE'].split())
+          except ValueError as erro:
+              sys.exit(str(erro))
+          print(*ids) if ids else sys.exit('a entrada somente está em branco')")
+          echo "Conjuntos: $conjuntos"
+          echo "conjuntos=$conjuntos" >> "$GITHUB_OUTPUT"
+
   coletar:
+    needs: entrada
+    # Pulada, a conferência não impede a coleta; com falha, impede.
+    if: ${{ !cancelled() && needs.entrada.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment: coleta
@@ -76,9 +117,12 @@ jobs:
         env:
           CARGA_INICIAL: ${{ inputs.carga_inicial && '--carga-inicial' || '' }}
           AGENDAMENTO: ${{ inputs.agendamento }}
+          # Já conferida pelo job "entrada"; vazia numa coleta normal.
+          SOMENTE: ${{ needs.entrada.outputs.conjuntos }}
         run: |
+          read -r -a conjuntos <<< "$SOMENTE"
           set +e
-          python -m coletor coletar $CARGA_INICIAL --agendamento "$AGENDAMENTO" 2> >(tee .bruto-erro.txt >&2)
+          python -m coletor coletar $CARGA_INICIAL --agendamento "$AGENDAMENTO" --somente "${conjuntos[@]}" 2> >(tee .bruto-erro.txt >&2)
           codigo=$?
           set -e
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
