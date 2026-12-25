@@ -1,10 +1,12 @@
-"""Uma coleta: baixa, valida, agrega e grava, ou não grava nada.
+"""Uma coleta: percebe o que mudou na fonte, baixa, valida, agrega e grava.
 
-Na rotina, todos os arquivos novos são validados antes da primeira gravação:
-se um deles não corresponde ao esquema, a coleta para sem tocar em nenhum
-arquivo. Na carga inicial, os arquivos são processados um a um para caber na
-memória; um erro interrompe o workflow antes do commit, então nada é gravado
-no repositório.
+A listagem do bucket traz o ETag de cada arquivo, de qualquer ano. Só o que
+difere do manifesto é baixado, e o que muda num dia já coletado fica registrado
+em revisoes/ (ver revisoes.py).
+
+Cada conjunto é independente: todos os seus arquivos novos são validados e
+agregados antes da primeira gravação, e ele entra inteiro ou não entra. A falha
+de um conjunto fica em Resultado.falhas e não impede os outros de gravar.
 """
 
 from __future__ import annotations
@@ -21,10 +23,10 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import agregacao as ag
-from . import baixar, estado, manifesto, saida
+from . import baixar, estado, manifesto, revisoes, saida
 from . import fontes as f
 from . import series as s
-from .esquema import validar
+from .esquema import ErroDeEsquema, validar
 
 Agregador = Callable[[list[dict]], list[dict]]
 
@@ -55,6 +57,10 @@ class Resultado:
     gravados: list[str] = field(default_factory=list)
     anexos: list[str] = field(default_factory=list)
     atrasados: list[str] = field(default_factory=list)
+    #: Conjuntos que não entraram: {"conjunto", "tipo" (rede, esquema ou interno), "mensagem"}.
+    falhas: list[dict] = field(default_factory=list)
+    #: Motivos das revisões que pedem atenção (revisoes.LIMITE_MES e LIMITE_EAR).
+    revisoes_relevantes: list[str] = field(default_factory=list)
     #: O estado foi gravado: com dados novos ou na primeira verificação da janela.
     gravar: bool = False
 
@@ -76,6 +82,13 @@ class Resultado:
         base = estado.rotulo(date.fromisoformat(self.data), self.janela, self.tentativa)
         return base if self.mudou else f"{base}, sem novidade na fonte"
 
+    @property
+    def erro(self) -> dict | None:
+        """As falhas num texto só, para as issues do workflow; None sem falha."""
+        if not self.falhas:
+            return None
+        return {"tipo": self.falhas[0]["tipo"], "mensagem": "\n".join(f"{x['conjunto']}: {x['mensagem']}" for x in self.falhas)}
+
     def como_dict(self) -> dict:
         return {
             "janela": self.janela,
@@ -89,56 +102,122 @@ class Resultado:
             "anexos": self.anexos,
             "atrasados": self.atrasados,
             "gravar": self.gravar,
+            "falhas": self.falhas,
+            "erro": self.erro,
+            "revisoes_relevantes": self.revisoes_relevantes,
             "mensagem": self.mensagem,
         }
 
 
-def _selecionar(arquivos: list[baixar.ArquivoFonte], conjunto: f.Conjunto, dia: date, carga_inicial: bool):
-    if carga_inicial:
-        desde = datetime(conjunto.inicio.year, conjunto.inicio.month, 1)
-    else:
-        # O mês corrente e o anterior: pega as revisões recentes e a virada do ano.
-        anterior = date(dia.year - 1, 12, 1) if dia.month == 1 else date(dia.year, dia.month - 1, 1)
-        desde = datetime(anterior.year, anterior.month, 1)
+@dataclass
+class Novo:
+    """Um arquivo novo ou trocado, já validado e agregado, à espera de gravação."""
+
+    arquivo: baixar.ArquivoFonte
+    sha: str
+    bytes: int
+    cobre_ate: date | None
+    anexo: Path
+    # (série, linhas agregadas, escopo) de cada produto do conjunto.
+    produtos: list[tuple[s.Serie, list[dict], dict | None]]
+
+
+def _candidatos(arquivos: list[baixar.ArquivoFonte], conjunto: f.Conjunto, dia: date, manif: dict, tudo: bool):
+    """Os arquivos do período coletado que podem ter mudado, e se o manifesto ganhou um ETag.
+
+    Com ETag, a comparação vale para qualquer ano. Sem ele (links da página
+    pública), restam o mês corrente e o anterior, como antes da listagem.
+    """
+    primeiro = datetime(conjunto.inicio.year, conjunto.inicio.month, 1)
+    recente = datetime(dia.year - 1, 12, 1) if dia.month == 1 else datetime(dia.year, dia.month - 1, 1)
     ate = datetime(dia.year, dia.month, dia.day) + timedelta(days=1)
-    return [a for a in arquivos if a.fim > desde and a.inicio < ate]
+    escolhidos, anotou = [], False
+    for a in arquivos:
+        if a.fim <= primeiro or a.inicio >= ate:
+            continue
+        atual = manif["arquivos"].get(a.nome)
+        if tudo or atual is None:
+            escolhidos.append(a)
+        elif a.etag is None:
+            if a.fim > recente:
+                escolhidos.append(a)
+        elif atual.get("etag") is None and a.tamanho == atual["bytes"] and a.modificado < datetime.fromisoformat(atual["coletado_em"]):
+            # Entrada de antes do ETag: a fonte não trocou o arquivo desde a
+            # coleta, então a versão de agora é a que está aqui.
+            _anotar(atual, a)
+            anotou = True
+        elif atual.get("etag") != a.etag:
+            escolhidos.append(a)
+    return escolhidos, anotou
 
 
-def _processar(
-    raiz: Path,
-    conjunto: f.Conjunto,
-    arquivo: baixar.ArquivoFonte,
-    conteudo: bytes,
-    sha: str,
-    tabela: pa.Table,
-    linhas: list[dict],
-    manif: dict,
-    agora: datetime,
-    resultado: Resultado,
-) -> None:
-    for serie, agregar, escopo in PRODUTOS[conjunto.id]:
-        gravados = saida.substituir_periodo(raiz, serie, arquivo.inicio, arquivo.fim, agregar(linhas), escopo)
-        resultado.gravados += [str(p.relative_to(raiz)) for p in gravados]
+def _anotar(entrada: dict, arquivo: baixar.ArquivoFonte) -> None:
+    if arquivo.etag:
+        entrada["etag"] = arquivo.etag
+        entrada["modificado_na_fonte"] = arquivo.modificado.astimezone(estado.BRASILIA).isoformat(timespec="seconds")
 
-    anexo = manifesto.nome_do_anexo(arquivo.nome, sha)
-    destino = raiz / ".bruto" / resultado.release / anexo
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(tabela, destino, compression="zstd")
-    resultado.anexos.append(str(destino.relative_to(raiz)))
 
+def _preparar(raiz: Path, conjunto: f.Conjunto, arquivo: baixar.ArquivoFonte, conteudo: bytes, sha: str, release: str) -> Novo:
+    """Valida e agrega um arquivo, e guarda o bruto em .bruto/, sem tocar nas séries."""
+    tabela = pq.read_table(io.BytesIO(conteudo))
+    linhas = validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date())
+    produtos = [(serie, agregar(linhas), escopo) for serie, agregar, escopo in PRODUTOS[conjunto.id]]
     instantes = [l[conjunto.coluna_tempo] for l in linhas]
     instantes = [i if isinstance(i, datetime) else datetime(i.year, i.month, i.day) for i in instantes]
-    cobre = estado.ultimo_dia_completo(instantes, conjunto.passo_minutos)
-    manif["arquivos"][arquivo.nome] = {
-        "url": arquivo.url,
-        "sha256": sha,
-        "bytes": len(conteudo),
-        "coletado_em": agora.astimezone(estado.BRASILIA).isoformat(timespec="seconds"),
-        "cobre_ate": cobre.isoformat() if cobre else None,
-        "release": resultado.release,
-        "anexo": anexo,
-        "series": sorted({p[0].slug for p in PRODUTOS[conjunto.id]}),
-    }
+    destino = raiz / ".bruto" / release / manifesto.nome_do_anexo(arquivo.nome, sha)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(tabela, destino, compression="zstd")
+    return Novo(arquivo, sha, len(conteudo), estado.ultimo_dia_completo(instantes, conjunto.passo_minutos), destino, produtos)
+
+
+def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, agora: datetime, release: str):
+    """Grava as séries de um conjunto; devolve (arquivos gravados, revisões, motivos).
+
+    Se algo falha no meio, as séries voltam ao que eram.
+    """
+    hoje = agora.astimezone(estado.BRASILIA).date()
+    originais: dict[Path, bytes | None] = {}
+    gravados: list[str] = []
+    mudancas: list[dict] = []
+    motivos: list[str] = []
+    entradas: dict[str, dict] = {}
+    try:
+        for novo in novos:
+            a = novo.arquivo
+            anterior = manif["arquivos"].get(a.nome)
+            for serie, linhas, escopo in novo.produtos:
+                if anterior:
+                    antes = saida.ler_periodo(raiz, serie, a.inicio, a.fim, escopo)
+                    achadas, relevantes = revisoes.comparar(serie, antes, [saida.como_gravada(serie, l) for l in linhas], hoje)
+                    comum = {"conjunto": conjunto.id, "arquivo": a.nome, "sha_antes": anterior["sha256"], "sha_depois": novo.sha}
+                    mudancas += [comum | m for m in achadas]
+                    motivos += [f"{a.nome}: {r}" for r in relevantes]
+                for ano in saida.anos(a.inicio, a.fim):
+                    for extensao in ("csv", "parquet"):
+                        caminho = saida.caminho(raiz, serie, ano, extensao)
+                        if caminho not in originais:
+                            originais[caminho] = caminho.read_bytes() if caminho.exists() else None
+                gravados += [str(p.relative_to(raiz)) for p in saida.substituir_periodo(raiz, serie, a.inicio, a.fim, linhas, escopo)]
+            entradas[a.nome] = {
+                "url": a.url,
+                "sha256": novo.sha,
+                "bytes": novo.bytes,
+                "coletado_em": agora.astimezone(estado.BRASILIA).isoformat(timespec="seconds"),
+                "cobre_ate": novo.cobre_ate.isoformat() if novo.cobre_ate else None,
+                "release": release,
+                "anexo": novo.anexo.name,
+                "series": sorted({p[0].slug for p in novo.produtos}),
+            }
+            _anotar(entradas[a.nome], a)
+    except Exception:
+        for caminho, conteudo in originais.items():
+            if conteudo is not None:
+                caminho.write_bytes(conteudo)
+            elif caminho.exists():
+                caminho.unlink()
+        raise
+    manif["arquivos"] |= entradas
+    return gravados, mudancas, motivos
 
 
 def _carga_liquida(raiz: Path, anos: set[int]) -> list[Path]:
@@ -167,53 +246,73 @@ def coletar(
     listar: Callable[[f.Conjunto], list[baixar.ArquivoFonte]] = baixar.listar,
     tentativa: int | None = None,
 ) -> Resultado:
+    """Uma coleta. Com carga_inicial, todo arquivo é baixado de novo, mesmo com o ETag igual."""
     dia, rotulo = estado.janela(agora)
     local = agora.astimezone(estado.BRASILIA)
     resultado = Resultado(rotulo, dia.isoformat(), tentativa, f"dados-{local:%Y-%m}")
     conjuntos = [c for c in f.CONJUNTOS if not somente or c.id in somente]
-    manifestos = {c.id: manifesto.carregar(raiz, c) for c in conjuntos}
+    manifestos = {c.id: manifesto.carregar(raiz, c) for c in f.CONJUNTOS}
     anos_carga_liquida: set[int] = set()
+    mudancas: list[dict] = []
 
-    def novidades(conjunto: f.Conjunto):
-        for arquivo in _selecionar(listar(conjunto), conjunto, dia, carga_inicial):
-            conteudo = obter(arquivo.url)
-            sha = hashlib.sha256(conteudo).hexdigest()
-            atual = manifestos[conjunto.id]["arquivos"].get(arquivo.nome, {})
-            if atual.get("sha256") == sha:
-                continue
-            tabela = pq.read_table(io.BytesIO(conteudo))
-            yield arquivo, conteudo, sha, tabela, validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date())
-
-    def aplicar(conjunto, arquivo, conteudo, sha, tabela, linhas):
-        _processar(raiz, conjunto, arquivo, conteudo, sha, tabela, linhas, manifestos[conjunto.id], agora, resultado)
+    for conjunto in conjuntos:
+        manif = manifestos[conjunto.id]
+        novos: list[Novo] = []
+        iguais: list[baixar.ArquivoFonte] = []
+        try:
+            candidatos, anotou = _candidatos(listar(conjunto), conjunto, dia, manif, carga_inicial)
+            for arquivo in candidatos:
+                conteudo = obter(arquivo.url)
+                sha = hashlib.sha256(conteudo).hexdigest()
+                if manif["arquivos"].get(arquivo.nome, {}).get("sha256") == sha:
+                    iguais.append(arquivo)
+                    continue
+                novos.append(_preparar(raiz, conjunto, arquivo, conteudo, sha, resultado.release))
+            gravados, achadas, motivos = _aplicar(raiz, conjunto, novos, manif, agora, resultado.release)
+        except Exception as erro:
+            # O conjunto fica como estava; os outros seguem.
+            for novo in novos:
+                novo.anexo.unlink(missing_ok=True)
+            tipo = "rede" if isinstance(erro, baixar.ErroDeRede) else "esquema" if isinstance(erro, ErroDeEsquema) else "interno"
+            mensagem = str(erro) if tipo != "interno" else f"{type(erro).__name__}: {erro}"
+            resultado.falhas.append({"conjunto": conjunto.id, "tipo": tipo, "mensagem": mensagem})
+            manifestos[conjunto.id] = manifesto.carregar(raiz, conjunto)
+            continue
+        resultado.gravados += gravados
+        resultado.anexos += [str(n.anexo.relative_to(raiz)) for n in novos]
+        resultado.revisoes_relevantes += motivos
+        mudancas += achadas
+        for arquivo in iguais:
+            entrada = manif["arquivos"][arquivo.nome]
+            antes = dict(entrada)
+            _anotar(entrada, arquivo)
+            anotou = anotou or entrada != antes
+        if novos or anotou:
+            # Um manifesto que só ganhou ETag é gravado, e não conta como novidade.
+            manifesto.salvar(raiz, conjunto, manif)
         if conjunto.id in (f.CARGA.id, f.GERACAO.id):
-            anos_carga_liquida.update(range(arquivo.inicio.year, (arquivo.fim - timedelta(seconds=1)).year + 1))
+            for novo in novos:
+                anos_carga_liquida.update(saida.anos(novo.arquivo.inicio, novo.arquivo.fim))
 
-    if carga_inicial:
-        for conjunto in conjuntos:
-            for item in novidades(conjunto):
-                aplicar(conjunto, *item)
-    else:
-        # Valida tudo antes de gravar qualquer coisa.
-        pendentes = [(c, *item) for c in conjuntos for item in novidades(c)]
-        for item in pendentes:
-            aplicar(*item)
+    if len(resultado.falhas) == len(conjuntos):
+        # Nada entrou: o estado anterior continua valendo.
+        resultado.novidade = False
+        _resumir(raiz, resultado)
+        return resultado
 
     if anos_carga_liquida:
         resultado.gravados += [str(p.relative_to(raiz)) for p in _carga_liquida(raiz, anos_carga_liquida)]
 
-    coberturas = {}
-    for conjunto in f.CONJUNTOS:
-        manif = manifestos.get(conjunto.id) or manifesto.carregar(raiz, conjunto)
-        coberturas[conjunto.id] = manifesto.cobertura(manif)
     resultado.novidade = bool(resultado.gravados or resultado.anexos)
+    if resultado.novidade:
+        registros = [revisoes.registrar(raiz, mudancas, local), revisoes.registrar_cortes(raiz, local)]
+        resultado.gravados += [str(p.relative_to(raiz)) for p in registros if p]
+        resultado.gravados += [str(manifesto.caminho(raiz, c).relative_to(raiz)) for c in conjuntos if manifesto.caminho(raiz, c).exists()]
+
+    coberturas = {c: manifesto.cobertura(m) for c, m in manifestos.items()}
     anterior = estado.carregar(raiz)
     situacao = estado.montar(agora, dia, rotulo, tentativa, coberturas, novidade=resultado.mudou, anterior=anterior)
     resultado.atrasados = [cid for cid, v in situacao["conjuntos"].items() if not v["em_dia"]]
-
-    if resultado.mudou:
-        for conjunto in conjuntos:
-            resultado.gravados.append(str(manifesto.salvar(raiz, conjunto, manifestos[conjunto.id]).relative_to(raiz)))
     # Sem novidade, o estado ainda é gravado uma vez por janela, para que o
     # site mostre a verificação e nunca pareça parado.
     if resultado.mudou or estado.nova_janela(anterior, dia, rotulo):
@@ -221,7 +320,11 @@ def coletar(
         resultado.gravados.append(str(estado.salvar(raiz, situacao).relative_to(raiz)))
 
     resultado.gravados = sorted(set(resultado.gravados))
+    _resumir(raiz, resultado)
+    return resultado
+
+
+def _resumir(raiz: Path, resultado: Resultado) -> None:
     resumo = raiz / ".bruto" / "resumo.json"
     resumo.parent.mkdir(parents=True, exist_ok=True)
     resumo.write_text(json.dumps(resultado.como_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return resultado

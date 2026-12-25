@@ -1,8 +1,10 @@
-"""Catálogo e download dos arquivos do ONS.
+"""Listagem e download dos arquivos do ONS.
 
-O catálogo (CKAN) lista os arquivos Parquet de cada conjunto; o download é
-feito no bucket público do ONS, sem conta. Falhas de rede são tentadas de novo
-algumas vezes antes de interromper a coleta.
+Os arquivos ficam no bucket público do ONS (S3), sem conta. A listagem da
+pasta de cada conjunto traz a data, o tamanho e o ETag de cada arquivo: é por
+ela que a coleta percebe um arquivo trocado, de qualquer ano, sem baixar nada.
+Se o bucket deixar de aceitar a listagem, os links vêm da página pública do
+conjunto, sem ETag. Falhas de rede são tentadas de novo algumas vezes.
 """
 
 from __future__ import annotations
@@ -11,9 +13,12 @@ import html
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Callable
 
 from .fontes import Conjunto
 
@@ -21,6 +26,8 @@ from .fontes import Conjunto
 # links dos arquivos vêm da página pública de cada conjunto, e duas páginas
 # nunca são pedidas com menos de 10 s de intervalo. Os arquivos ficam no S3 do
 # ONS, outro servidor.
+BUCKET = "https://ons-aws-prod-opendata.s3.amazonaws.com"
+_S3 = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 PAGINA = "https://dados.ons.org.br/dataset/{id}"
 INTERVALO = 10.0
 _LINK = re.compile(r'href="(https?://[^"]+\.parquet)"', re.IGNORECASE)
@@ -39,6 +46,10 @@ class ArquivoFonte:
     url: str
     inicio: datetime
     fim: datetime  # exclusivo
+    # Da listagem do bucket; None quando o link veio da página pública.
+    etag: str | None = None
+    modificado: datetime | None = None
+    tamanho: int | None = None
 
     @property
     def anual(self) -> bool:
@@ -71,12 +82,19 @@ def periodo(nome: str) -> tuple[datetime, datetime] | None:
     return datetime(ano, 1, 1), datetime(ano + 1, 1, 1)
 
 
-def arquivos_do_catalogo(recursos: list[dict]) -> list[ArquivoFonte]:
-    """Arquivos Parquet do conjunto, um por período.
+def um_por_periodo(arquivos: list[ArquivoFonte]) -> list[ArquivoFonte]:
+    """Um arquivo por período, em ordem.
 
     Quando um ano tem arquivos mensais, o arquivo anual do mesmo ano (se houver)
     é ignorado, para não contar o mesmo período duas vezes.
     """
+    anos_mensais = {a.inicio.year for a in arquivos if not a.anual}
+    escolhidos = [a for a in arquivos if not (a.anual and a.inicio.year in anos_mensais)]
+    return sorted({a.nome: a for a in escolhidos}.values(), key=lambda a: a.inicio)
+
+
+def arquivos_do_catalogo(recursos: list[dict]) -> list[ArquivoFonte]:
+    """Arquivos Parquet dos links da página do conjunto, um por período."""
     arquivos = []
     for recurso in recursos:
         url = recurso.get("url", "")
@@ -86,9 +104,42 @@ def arquivos_do_catalogo(recursos: list[dict]) -> list[ArquivoFonte]:
         datas = periodo(nome)
         if datas:
             arquivos.append(ArquivoFonte(nome, url, *datas))
-    anos_mensais = {a.inicio.year for a in arquivos if not a.anual}
-    escolhidos = [a for a in arquivos if not (a.anual and a.inicio.year in anos_mensais)]
-    return sorted({a.nome: a for a in escolhidos}.values(), key=lambda a: a.inicio)
+    return um_por_periodo(arquivos)
+
+
+def listar_bucket(conjunto: Conjunto, obter: Callable[[str], bytes] = obter) -> list[ArquivoFonte]:
+    """Arquivos Parquet da pasta do conjunto no bucket, com ETag, data e tamanho."""
+    prefixo = f"dataset/{conjunto.pasta}/"
+    arquivos: list[ArquivoFonte] = []
+    continuar: str | None = None
+    while True:
+        consulta = {"list-type": "2", "prefix": prefixo} | ({"continuation-token": continuar} if continuar else {})
+        try:
+            pagina = ET.fromstring(obter(f"{BUCKET}/?{urllib.parse.urlencode(consulta)}"))
+        except ET.ParseError as erro:
+            raise ErroDeRede(f"listagem do bucket do ONS ilegível para {conjunto.id}: {erro}") from erro
+        for item in pagina.iter(f"{_S3}Contents"):
+            chave = item.findtext(f"{_S3}Key", "")
+            nome = chave.rsplit("/", 1)[-1]
+            datas = periodo(nome)
+            if not datas:
+                continue
+            arquivos.append(
+                ArquivoFonte(
+                    nome,
+                    f"{BUCKET}/{urllib.parse.quote(chave)}",
+                    *datas,
+                    etag=item.findtext(f"{_S3}ETag", "").strip('"') or None,
+                    modificado=datetime.fromisoformat(item.findtext(f"{_S3}LastModified", "").replace("Z", "+00:00")),
+                    tamanho=int(item.findtext(f"{_S3}Size", "0")),
+                )
+            )
+        continuar = pagina.findtext(f"{_S3}NextContinuationToken")
+        if not continuar:
+            break
+    if not arquivos:
+        raise ErroDeRede(f"bucket do ONS sem arquivos Parquet para {conjunto.id} em {prefixo}")
+    return um_por_periodo(arquivos)
 
 
 def links_da_pagina(pagina: str) -> list[dict]:
@@ -97,6 +148,14 @@ def links_da_pagina(pagina: str) -> list[dict]:
 
 
 def listar(conjunto: Conjunto) -> list[ArquivoFonte]:
+    """A listagem do bucket ou, se ela falhar, os links da página pública."""
+    try:
+        return listar_bucket(conjunto)
+    except ErroDeRede:
+        return listar_pagina(conjunto)
+
+
+def listar_pagina(conjunto: Conjunto) -> list[ArquivoFonte]:
     global _ultima_pagina
     if _ultima_pagina is not None:
         falta = INTERVALO - (time.monotonic() - _ultima_pagina)

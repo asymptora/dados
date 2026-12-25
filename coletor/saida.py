@@ -142,6 +142,26 @@ def gravar(raiz: Path, serie: Serie, ano: int, linhas: list[dict]) -> list[Path]
     return [csv_, parquet]
 
 
+def no_periodo(serie: Serie, linha: dict, inicio: datetime, fim: datetime, escopo: dict | None = None) -> bool:
+    valor = linha[serie.coluna_tempo]
+    momento = valor if isinstance(valor, datetime) else datetime(valor.year, valor.month, valor.day)
+    return inicio <= momento < fim and all(linha.get(k) == v for k, v in (escopo or {}).items())
+
+
+def anos(inicio: datetime, fim: datetime) -> range:
+    return range(inicio.year, (fim - timedelta(seconds=1)).year + 1)
+
+
+def ler_periodo(raiz: Path, serie: Serie, inicio: datetime, fim: datetime, escopo: dict | None = None) -> list[dict]:
+    """As linhas gravadas no período [inicio, fim), no escopo."""
+    return [l for ano in anos(inicio, fim) for l in ler(raiz, serie, ano) if no_periodo(serie, l, inicio, fim, escopo)]
+
+
+def como_gravada(serie: Serie, linha: dict) -> dict:
+    """A linha com as casas decimais e os tipos com que volta do CSV."""
+    return {c.nome: _ler_valor(_formatar(linha.get(c.nome), c.tipo, c.casas), c.tipo) for c in serie.colunas}
+
+
 def substituir_periodo(
     raiz: Path,
     serie: Serie,
@@ -157,19 +177,12 @@ def substituir_periodo(
     {"fonte": "eolica"}), só as linhas com esses valores são trocadas, para
     que duas fontes possam gravar na mesma série.
     """
-    def no_periodo(linha: dict) -> bool:
-        valor = linha[serie.coluna_tempo]
-        momento = valor if isinstance(valor, datetime) else datetime(valor.year, valor.month, valor.day)
-        if not inicio <= momento < fim:
-            return False
-        return all(linha.get(k) == v for k, v in (escopo or {}).items())
-
     gravados: list[Path] = []
     por_ano: dict[int, list[dict]] = {}
     for linha in novas:
         por_ano.setdefault(_ano(linha[serie.coluna_tempo]), []).append(linha)
-    for ano in range(inicio.year, (fim - timedelta(seconds=1)).year + 1):
-        mantidas = [l for l in ler(raiz, serie, ano) if not no_periodo(l)]
+    for ano in anos(inicio, fim):
+        mantidas = [l for l in ler(raiz, serie, ano) if not no_periodo(serie, l, inicio, fim, escopo)]
         linhas = mantidas + por_ano.get(ano, [])
         if linhas:
             gravados += gravar(raiz, serie, ano, linhas)

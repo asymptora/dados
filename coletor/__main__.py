@@ -1,7 +1,7 @@
 """Linha de comando da coleta.
 
-    python -m coletor coletar                 # rotina: mês corrente e anterior
-    python -m coletor coletar --carga-inicial # todo o histórico de cada conjunto
+    python -m coletor coletar                 # rotina: todo arquivo novo ou trocado na fonte, de qualquer ano
+    python -m coletor coletar --carga-inicial # baixa e confere de novo todo o histórico
     python -m coletor coletar --somente cmo-semi-horario
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
@@ -12,7 +12,8 @@
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
 não chegou ao dia esperado (a fonte não publicou; nova tentativa em 1 h);
-3 arquivo fora do esquema (nada gravado); 4 fonte fora do ar (nada gravado).
+1 erro do coletor, 3 arquivo fora do esquema e 4 fonte fora do ar em algum
+conjunto, que fica como estava; os outros são gravados.
 """
 
 from __future__ import annotations
@@ -24,28 +25,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from . import aneel, ccee, conferencia, distribuicao, estado, fichas, fontes, verificacao
-from .baixar import ErroDeRede
 from .coleta import coletar
-from .esquema import ErroDeEsquema
 
-EM_DIA, ESQUEMA, REDE, ATRASADO = 0, 3, 4, 10
-
-
-def _resumo_de_erro(raiz: Path, agora: datetime, tentativa: int | None, tipo: str, mensagem: str) -> None:
-    """Resumo para o workflow quando a coleta para: tipo, mensagem e tentativa."""
-    dia, janela = estado.janela(agora)
-    resumo = {
-        "janela": janela,
-        "data": dia.isoformat(),
-        "tentativa": tentativa,
-        "ultima_tentativa": tentativa == estado.TENTATIVAS,
-        "rotulo": estado.rotulo(dia, janela, tentativa),
-        "mudou": False,
-        "erro": {"tipo": tipo, "mensagem": mensagem},
-    }
-    destino = raiz / ".bruto" / "resumo.json"
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -162,21 +144,17 @@ def main(argv: list[str] | None = None) -> int:
     agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
     raiz = args.raiz.resolve()
     tentativa = estado.tentativa(args.agendamento)
-    try:
-        resultado = coletar(raiz, agora, args.carga_inicial, somente, tentativa=tentativa)
-    except ErroDeEsquema as erro:
-        _resumo_de_erro(raiz, agora, tentativa, "esquema", str(erro))
-        print(f"Arquivo da fonte fora do esquema; nada foi gravado.\n{erro}", file=sys.stderr)
-        return ESQUEMA
-    except ErroDeRede as erro:
-        _resumo_de_erro(raiz, agora, tentativa, "rede", str(erro))
-        print(f"Fonte fora do ar; nada foi gravado.\n{erro}", file=sys.stderr)
-        return REDE
+    resultado = coletar(raiz, agora, args.carga_inicial, somente, tentativa=tentativa)
 
     print(
         f"{resultado.como_dict()['rotulo'].capitalize()}: "
         f"{len(resultado.gravados)} arquivos gravados, {len(resultado.anexos)} brutos novos."
     )
+    for falha in resultado.falhas:
+        print(f"{falha['conjunto']} não entrou ({falha['tipo']}): {falha['mensagem']}", file=sys.stderr)
+    if resultado.falhas:
+        tipos = {falha["tipo"] for falha in resultado.falhas}
+        return INTERNO if "interno" in tipos else ESQUEMA if "esquema" in tipos else REDE
     if resultado.atrasados:
         print("Ainda sem o dia esperado: " + ", ".join(resultado.atrasados))
         return ATRASADO
