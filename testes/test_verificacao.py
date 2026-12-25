@@ -144,7 +144,13 @@ class TestAgendador(unittest.TestCase):
         self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 20, 16, 7))], br(2026, 12, 20, 18, 23)))
         self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 21, 0, 37))], br(2026, 12, 21, 2, 53)))
 
-    def test_parado_com_mais_de_8_h(self):
+    def test_conferencia_atrasada_do_github_nao_e_agendador_parado(self):
+        # 25/12/2026 (#29): a conferência das 5h53 UTC rodou às 12h41 UTC, 9 h
+        # depois da última tentativa e antes da primeira da janela seguinte.
+        self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 25, 0, 37))], br(2026, 12, 25, 9, 41)))
+        self.assertIsNone(v.agendador_parado([execucao(br(2026, 12, 25, 0, 37))], br(2026, 12, 25, 13, 6)))
+
+    def test_parado_quando_a_ultima_janela_passou_sem_disparo(self):
         # Às 18h23 (21h23 UTC), a última foi a 0h37 (3h37 UTC): o Worker parou.
         motivo = v.agendador_parado([execucao(br(2026, 12, 20, 0, 37))], br(2026, 12, 20, 18, 23))
         self.assertIn("há 17 h", motivo)

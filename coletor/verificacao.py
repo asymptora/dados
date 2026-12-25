@@ -207,15 +207,16 @@ def resultados_da_janela(raiz: Path, codigo_ons: str | None) -> dict[str, str]:
 
 
 # O vigia do agendador: o Worker asymptora-agenda (ADR 0025 do site) dispara
-# cada tentativa da coleta. Nas horas em que verifica-publicacao roda (21h23 e
-# 5h53 UTC), a última tentativa disparada tem cerca de 2 h; com mais de 8 h, o
-# Worker parou (segredo errado, chave revogada, gatilho removido).
+# cada tentativa da coleta. Se nenhuma foi disparada desde o início da última
+# janela vencida, o Worker parou (segredo errado, chave revogada, gatilho
+# removido). A conta é pela janela, e não por horas corridas: entre a última
+# tentativa de uma janela e a primeira da seguinte passam até 12h30, e o
+# GitHub pode atrasar em horas a execução deste vigia.
 AGENDADOR = "asymptora-agenda[bot]"
-AGENDADOR_LIMITE = timedelta(hours=8)
 
 
 def agendador_parado(execucoes: list[dict], agora: datetime) -> str | None:
-    """Motivo, se a última coleta disparada pelo Worker tem mais de 8 h; None se está em dia.
+    """Motivo, se o Worker não disparou nenhuma tentativa da última janela vencida; None se está em dia.
 
     `execucoes` são os `workflow_runs` da API do GitHub para coleta.yml."""
     disparos = [
@@ -227,7 +228,11 @@ def agendador_parado(execucoes: list[dict], agora: datetime) -> str | None:
     if not disparos:
         return f"nenhuma coleta disparada por {AGENDADOR} nas últimas execuções"
     ultimo = max(disparos)
-    if agora - ultimo > AGENDADOR_LIMITE:
+    janela = janela_vencida(agora)
+    if ultimo < janela:
         horas = int((agora - ultimo).total_seconds() // 3600)
-        return f"a última coleta disparada por {AGENDADOR} foi em {ultimo.isoformat()}, há {horas} h (limite: 8 h)"
+        return (
+            f"a última coleta disparada por {AGENDADOR} foi em {ultimo.isoformat()}, há {horas} h; "
+            f"nenhuma tentativa da janela de {janela.isoformat()} foi disparada"
+        )
     return None

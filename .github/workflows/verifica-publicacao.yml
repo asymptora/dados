@@ -122,8 +122,8 @@ jobs:
           } > "$corpo"
           .github/scripts/avisos.sh abrir coleta-atrasada "Coleta atrasada" "$corpo"
 
-      # O Worker asymptora-agenda dispara cada tentativa da coleta. Se a última
-      # coleta disparada por ele tem mais de 8 h, ele parou: abre a issue
+      # O Worker asymptora-agenda dispara cada tentativa da coleta. Se
+      # nenhuma foi disparada na última janela vencida, ele parou: abre a issue
       # "agendador-parado" com o que conferir; fecha quando ele volta.
       - name: Agendador parado
         if: always()
