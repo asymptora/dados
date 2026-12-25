@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import re
@@ -17,6 +18,7 @@ from coletor import agregacao as ag
 from coletor import baixar, estado, saida
 from coletor import fontes as f
 from coletor import series as s
+from coletor.__main__ import main
 from coletor.coleta import coletar
 from coletor.esquema import ErroDeEsquema, validar
 
@@ -272,6 +274,26 @@ class Catalogo(unittest.TestCase):
         recursos = baixar.links_da_pagina(pagina)
         self.assertEqual([a.nome for a in baixar.arquivos_do_catalogo(recursos)], ["X_2021.parquet"])
         self.assertNotIn("/api/", baixar.PAGINA)
+
+
+class Somente(unittest.TestCase):
+    """A entrada `somente` do workflow, conferida contra os conjuntos conhecidos."""
+
+    def test_ids_conhecidos_na_ordem_da_coleta_e_sem_repeticao(self):
+        self.assertEqual(f.conferir_ids([f.ENA.id, f.EAR.id, f.ENA.id]), (f.EAR.id, f.ENA.id))
+        self.assertEqual(f.conferir_ids([]), ())
+
+    def test_id_desconhecido_e_erro(self):
+        with self.assertRaisesRegex(ValueError, "'ear-diario'"):
+            f.conferir_ids([f.ENA.id, "ear-diario"])
+
+    def test_linha_de_comando_recusa_sem_coletar(self):
+        raiz = Path(tempfile.mkdtemp())
+        with contextlib.redirect_stderr(io.StringIO()) as erro, self.assertRaises(SystemExit) as saida_:
+            main(["coletar", "--raiz", str(raiz), "--somente", "ear-diario"])
+        self.assertEqual(saida_.exception.code, 2)
+        self.assertIn("conjunto desconhecido", erro.getvalue())
+        self.assertEqual(list(raiz.iterdir()), [])
 
 
 class Coleta(unittest.TestCase):
