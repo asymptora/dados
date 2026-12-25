@@ -78,12 +78,12 @@
     },
     "CMO_SEMIHORARIO_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2026.parquet",
-      "sha256": "25821930588cb158ae0ef3549cf8b1c64346f6a0e5af2fbc80210ce618a03479",
-      "bytes": 441322,
-      "coletado_em": "2026-12-23T21:38:15-03:00",
-      "cobre_ate": "2026-12-24",
+      "sha256": "40e8416672fea1255b27a2b4cabb6a6bd8f0920a377b206767e2261bb55a5324",
+      "bytes": 442218,
+      "coletado_em": "2026-12-24T21:38:16-03:00",
+      "cobre_ate": "2026-12-25",
       "release": "dados-2026-12",
-      "anexo": "CMO_SEMIHORARIO_2026.25821930588c.parquet",
+      "anexo": "CMO_SEMIHORARIO_2026.40e8416672fe.parquet",
       "series": [
         "cmo-horario"
       ]
