@@ -1,12 +1,19 @@
-"""A carga líquida sem uma parcela."""
+"""Qualidade: o que se marca, o que se resolve, e a carga líquida sem uma parcela."""
 
+import csv
+import json
+import tempfile
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 from coletor import agregacao as ag
-from coletor import conferencia
+from coletor import conferencia, qualidade, saida
+from coletor import fontes as f
+from coletor import series as s
 from coletor.fontes import SUBSISTEMAS
 
+BR = timezone(timedelta(hours=-3))
 DIAS = [date(2026, 12, d) for d in range(1, 16)]
 ALVO = date(2026, 12, 8)
 
@@ -72,6 +79,78 @@ class CargaLiquida(unittest.TestCase):
     def test_subsistema_que_nunca_teve_a_fonte_conta_zero(self):
         linhas = [l for l in geracao() if (l["fonte"], l["subsistema"]) != ("solar", "N")]
         self.assertEqual(liquida(linhas)[datetime(2026, 12, 8, 12), "N"]["carga_liquida_mwmed"], 14100.0)
+
+
+class Tabela(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.raiz = Path(self._tmp.name)
+        self.quando = datetime(2026, 12, 16, 13, 10, tzinfo=BR)
+
+    def atualizar(self):
+        self.quando += timedelta(days=1)
+        qualidade.atualizar(self.raiz, self.quando, {2026})
+        return qualidade.ler(self.raiz, 2026)
+
+    def cmo(self, valores):
+        linhas = [{"instante": i, "subsistema": sub, "cmo_rs_mwh": valores.get((i, sub), 100.0), "meias_horas": 2} for d in DIAS for sub in SUBSISTEMAS for i in horas(d)]
+        saida.gravar(self.raiz, s.CMO_HORARIO, 2026, linhas)
+
+    def test_ausente_parcial_e_por_subsistema(self):
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao(sem=[("solar", "S")], mmgd=50.0))
+        visto = [(l["data"], l["grandeza"], l["situacao"], l["motivo"], l["valor"], l["referencia"]) for l in self.atualizar()]
+        self.assertEqual(
+            visto,
+            [("2026-12-08", "geracao mmgd", "parcial", "valor baixo", "200", "20000"), ("2026-12-08", "geracao solar S", "ausente", "sem dados", "", "600")],
+        )
+
+    def test_cmo_muito_alto_e_marcado_e_nao_removido(self):
+        # 10/10/2020, 22h, Norte: R$ 27.472,44/MWh.
+        pico = datetime(2026, 12, 8, 22)
+        self.cmo({(pico, "N"): 27472.44, (pico, "SE"): -5.0})
+        (linha,) = self.atualizar()
+        self.assertEqual((linha["grandeza"], linha["situacao"], linha["valor"], linha["referencia"]), ("cmo N", "suspeito", "27472.44", "10000"))
+        self.assertIn(27472.44, [l["cmo_rs_mwh"] for l in saida.ler(self.raiz, s.CMO_HORARIO, 2026)])
+
+    def test_reservatorio_do_norte_acima_de_105_nao_e_suspeito(self):
+        def ear(valor):
+            return [{"data": d, "subsistema": sub, "ear_max_mwmes": 100.0, "ear_mwmes": 1.0, "ear_percentual": valor if (d, sub) == (ALVO, "N") else 50.0} for d in DIAS for sub in SUBSISTEMAS]
+
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, ear(112.4969))
+        self.assertEqual(self.atualizar(), [])
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, ear(130.0))
+        self.assertEqual([l["motivo"] for l in self.atualizar()], ["acima do máximo"])
+
+    def test_dia_corrigido_e_resolvido_e_a_linha_fica(self):
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao(mmgd=50.0))
+        primeira = self.atualizar()[0]
+        self.assertEqual(self.atualizar(), [primeira], "sem mudança, a tabela não muda")
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao())
+        resolvida = self.atualizar()[0]
+        self.assertEqual(resolvida, primeira | {"resolvido_em": self.quando.isoformat(timespec="seconds")})
+        # Se a falta volta, é um caso novo.
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao(mmgd=50.0))
+        self.assertEqual([bool(l["resolvido_em"]) for l in self.atualizar()], [True, False])
+
+    def test_mes_de_cortes_sem_arquivo(self):
+        destino = self.raiz / "manifesto/ons" / f"{f.CORTE_EOLICA.id}.json"
+        destino.parent.mkdir(parents=True)
+        destino.write_text(json.dumps({"arquivos": {f"RESTRICAO_2026_{m:02d}.parquet": {} for m in (1, 2, 4)}}), encoding="utf-8")
+        (linha,) = self.atualizar()
+        self.assertEqual((linha["data"], linha["grandeza"], linha["motivo"]), ("2026-03-01", "cortes eolica", "sem o arquivo do mês"))
+
+    def test_anos_a_refazer(self):
+        (self.raiz / ".bruto").mkdir()
+        (self.raiz / ".bruto/resumo.json").write_text(json.dumps({"anos": [2023]}), encoding="utf-8")
+        self.assertEqual(qualidade.anos_a_refazer(self.raiz, datetime(2027, 1, 5, 13, tzinfo=BR)), {2023, 2026, 2027})
+
+    def test_cabecalho_com_licenca(self):
+        self.cmo({(datetime(2026, 12, 8, 22), "N"): 20000.0})
+        self.atualizar()
+        texto = qualidade.caminho(self.raiz, 2026).read_text(encoding="utf-8")
+        self.assertIn("CC BY 4.0", texto)
+        self.assertEqual(next(csv.reader(l for l in texto.splitlines() if not l.startswith("#"))), qualidade.COLUNAS)
 
 
 if __name__ == "__main__":

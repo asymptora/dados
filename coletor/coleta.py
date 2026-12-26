@@ -57,6 +57,8 @@ class Resultado:
     data: str
     tentativa: int | None
     release: str
+    #: Anos dos arquivos novos ou trocados: a tabela de qualidade deles é refeita.
+    anos: list[int] = field(default_factory=list)
     #: Conjuntos verificados nesta coleta: todos, ou só os pedidos.
     conjuntos: list[str] = field(default_factory=list)
     gravados: list[str] = field(default_factory=list)
@@ -102,6 +104,7 @@ class Resultado:
             "ultima_tentativa": self.tentativa == estado.TENTATIVAS,
             "rotulo": estado.rotulo(date.fromisoformat(self.data), self.janela, self.tentativa),
             "release": self.release,
+            "anos": self.anos,
             "conjuntos": self.conjuntos,
             "mudou": self.mudou,
             "gravados": self.gravados,
@@ -311,6 +314,7 @@ def coletar(
             antes = dict(entrada)
             _anotar(entrada, arquivo)
             anotou = anotou or entrada != antes
+        resultado.anos = sorted({*resultado.anos, *(a for n in novos for a in saida.anos(n.arquivo.inicio, n.arquivo.fim))})
         if novos or anotou:
             # Um manifesto que só ganhou ETag é gravado, e não conta como novidade.
             manifesto.salvar(raiz, conjunto, manif)
