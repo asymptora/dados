@@ -116,12 +116,13 @@ SERIES_CSV = (
             ("instante", "Início da hora, em horário de Brasília (UTC-03:00)"),
             ("submercado", "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)"),
             ("pld_rs_mwh", "PLD horário, em R$/MWh"),
+            ("qualidade", "completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv`"),
         ),
     ),
 )
 
 #: Rótulos das linhas de comentário do cabeçalho que a ficha usa.
-_ROTULOS = ("Fonte", "Licença", "Atribuição", "Método", "Unidades", "Horário", "Estado")
+_ROTULOS = ("Fonte", "Licença", "Atribuição", "Método", "Qualidade", "Unidades", "Horário", "Estado")
 
 
 def _cabecalho(csv: Path) -> tuple[str, dict[str, list[str]], list[str], list[str]]:

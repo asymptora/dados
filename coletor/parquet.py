@@ -16,7 +16,7 @@ import pyarrow.parquet as pq
 
 from . import saida
 from .fontes import NOTA_REVISAO
-from .series import DATA, FUSO, INSTANTE, INTEIRO, NUMERO, SERIES, TEXTO, Serie
+from .series import DATA, FUSO, INSTANTE, INTEIRO, NOTA_QUALIDADE, NUMERO, SERIES, TEXTO, Serie
 
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 
@@ -43,6 +43,7 @@ def tabela(serie: Serie, linhas: list[dict]) -> pa.Table:
         "licenca": serie.licenca,
         "atribuicao": serie.atribuicao,
         "metodo": " ".join(serie.metodo),
+        "qualidade": NOTA_QUALIDADE,
         "nota_revisao": NOTA_REVISAO,
         "manifesto": "; ".join(f"manifesto/ons/{c}.json" for c in serie.conjuntos),
         "horario": FUSO,

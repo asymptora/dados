@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from .fontes import NOTA_REVISAO, POR_ID
-from .series import DATA, FUSO, INSTANTE, INTEIRO, NUMERO, Serie
+from .series import DATA, FUSO, INSTANTE, INTEIRO, NOTA_QUALIDADE, NUMERO, Serie
 
 
 def _formatar(valor, tipo: str, casas: int) -> str:
@@ -55,6 +55,7 @@ def cabecalho(serie: Serie) -> list[str]:
     ]
     linhas += [f"Método: {m}" for m in serie.metodo]
     linhas += [
+        f"Qualidade: {NOTA_QUALIDADE}",
         NOTA_REVISAO,
         "Manifesto: " + "; ".join(f"manifesto/ons/{c}.json" for c in serie.conjuntos)
         + " (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)",

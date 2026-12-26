@@ -1,4 +1,5 @@
-"""Qualidade do que a fonte publicou: a tabela qualidade/AAAA.csv.
+"""Qualidade do que a fonte publicou: a tabela qualidade/AAAA.csv e a coluna
+`qualidade` das séries do ONS.
 
 Uma linha por dia, grandeza e motivo. A situação é uma de três:
 
@@ -9,6 +10,9 @@ Uma linha por dia, grandeza e motivo. A situação é uma de três:
 
 O valor da fonte nunca é alterado: a marca acompanha o dado. Quando a fonte
 corrige o dia, a linha recebe `resolvido_em` e fica na tabela.
+
+Na série, a coluna diz completo, parcial ou suspeito em cada linha. Um dia
+ausente não tem linha, e só aparece na tabela.
 """
 
 from __future__ import annotations
@@ -19,14 +23,16 @@ import json
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import Iterable
 
+from . import agregacao as ag
 from . import conferencia, estado, manifesto, saida
 from . import fontes as f
 from . import series as s
 from .baixar import periodo
 from .situacao import CONJUNTO_DA_GRANDEZA
 
-AUSENTE, PARCIAL, SUSPEITO = "ausente", "parcial", "suspeito"
+AUSENTE, PARCIAL, SUSPEITO, COMPLETO = "ausente", "parcial", "suspeito", "completo"
 
 COLUNAS = ["data", "conjunto", "grandeza", "situacao", "motivo", "valor", "referencia", "detectado_em", "resolvido_em"]
 CABECALHO = [
@@ -146,6 +152,60 @@ def marcas(raiz: Path, ano: int) -> list[Marca]:
     for regra in VALORES:
         achadas += fora_dos_limites(regra, saida.ler(raiz, regra.serie, ano))
     return sorted(achadas + meses_sem_corte(raiz, ano), key=lambda m: m.chave)
+
+
+def _fora(regra: Regra, linha: dict) -> bool:
+    valor = linha[regra.coluna]
+    return valor is not None and ((regra.minimo is not None and valor < regra.minimo) or (regra.maximo is not None and valor > regra.maximo))
+
+
+#: Nome com que conferencia.py chama a grandeza de cada série.
+_NOME = {s.GERACAO_HORARIA: "geracao", s.CARGA_HORARIA: "carga", s.CMO_HORARIO: "cmo", s.EAR_DIARIO: "ear", s.ENA_DIARIO: "ena", s.INTERCAMBIO_HORARIO: "intercambio"}
+_PIOR = {COMPLETO: 0, PARCIAL: 1, SUSPEITO: 2}
+
+
+def _da_linha(serie: s.Serie, linha: dict, parciais: set[tuple[date, str]]) -> str:
+    if any(_fora(regra, linha) for regra in VALORES if regra.serie is serie):
+        return SUSPEITO
+    tempo = linha[serie.coluna_tempo]
+    dia, nome = tempo.date() if isinstance(tempo, datetime) else tempo, _NOME.get(serie)
+    if serie is s.GERACAO_HORARIA:
+        grandezas = [f"geracao {linha['fonte']}", f"geracao {linha['fonte']} {linha['subsistema']}"]
+    else:
+        grandezas = [nome if serie is s.INTERCAMBIO_HORARIO else f"{nome} {linha['subsistema']}"]
+    return PARCIAL if any((dia, g) in parciais for g in grandezas) else COMPLETO
+
+
+def _da_carga_liquida(linha: dict, parcelas: dict[tuple[datetime, str], str]) -> str:
+    """A pior marca da carga e das parcelas; parcial quando falta uma delas."""
+    subs = f.SUBSISTEMAS if linha["subsistema"] == "SIN" else (linha["subsistema"],)
+    marcas_ = [parcelas.get((linha["instante"], sub), COMPLETO) for sub in subs]
+    if linha["carga_liquida_mwmed"] is None:
+        marcas_.append(PARCIAL)
+    return max(marcas_, key=_PIOR.__getitem__)
+
+
+def marcar_series(raiz: Path, anos: Iterable[int]) -> list[Path]:
+    """Refaz a coluna qualidade das séries do ONS nos anos pedidos; devolve o que mudou."""
+    gravados = []
+    for ano in sorted(anos):
+        linhas = conferencia.ler_linhas(raiz, (ano - 1, ano, ano + 1))
+        achadas = conferencia.suspeitas(linhas, date(ano, 1, 1), date(ano, 12, 31))
+        parciais = {(x.dia, x.grandeza) for x in achadas if x.motivo != "ausente"}
+        parcelas: dict[tuple[datetime, str], str] = {}
+        for serie in s.SERIES:  # a carga e a geração vêm antes da carga líquida
+            do_ano = saida.ler(raiz, serie, ano)
+            for l in do_ano:
+                if serie is s.CARGA_LIQUIDA_HORARIA:
+                    l["qualidade"] = _da_carga_liquida(l, parcelas)
+                    continue
+                l["qualidade"] = marca = _da_linha(serie, l, parciais)
+                if marca != COMPLETO and (serie is s.CARGA_HORARIA or (serie is s.GERACAO_HORARIA and l["fonte"] in ag.PARCELAS)):
+                    chave = l["instante"], l["subsistema"]
+                    parcelas[chave] = max(marca, parcelas.get(chave, COMPLETO), key=_PIOR.__getitem__)
+            if do_ano:
+                gravados += saida.gravar(raiz, serie, ano, do_ano)
+    return gravados
 
 
 def _texto(valor: float | None) -> str:

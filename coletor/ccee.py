@@ -40,6 +40,7 @@ from typing import Callable, Iterable
 from . import originais, saida
 from .esquema import ErroDeEsquema
 from .estado import BRASILIA
+from .series import NOTA_QUALIDADE
 
 PAGINA = "https://dadosabertos.ccee.org.br/dataset/pld_horario"
 AGENTE = "Asymptora-dados/1.0 (+https://www.asymptora.com; higor@asymptora.com)"
@@ -55,11 +56,12 @@ CABECALHO = [
     "# Atribuição: Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)",
     "# Método: valores da fonte, sem transformação: um PLD por hora e submercado (SUDESTE = SE, que inclui o Centro-Oeste; SUL = S; NORDESTE = NE; NORTE = N).",
     "# Método: o PLD é calculado pela CCEE a partir do CMO e limitado pelo piso e pelos tetos definidos pela ANEEL para cada ano.",
+    f"# Qualidade: {NOTA_QUALIDADE}",
     "# Valores sujeitos a revisão pela fonte.",
     "# Estado: estado/ccee.json (arquivo da fonte, URL, SHA-256 e data e hora da coleta)",
     "# Horário: Brasília (UTC-03:00); cada instante marca o início da hora.",
 ]
-COLUNAS = ["instante", "submercado", "pld_rs_mwh"]
+COLUNAS = ["instante", "submercado", "pld_rs_mwh", "qualidade"]
 PASTA = Path("series/ccee/pld-horario")
 #: Limites do PLD por ano, com o ato da ANEEL que fixou cada um.
 LIMITES = Path(__file__).resolve().parent.parent / "referencias" / "limites-pld.csv"
@@ -143,10 +145,14 @@ def ler(raiz: Path, anos: Iterable[int] | None = None) -> list[dict]:
 
 
 def gravar(raiz: Path, ano: int, dados: list[list[str]]) -> None:
-    """Um CSV por mês; só reescreve o mês que mudou."""
+    """Um CSV por mês; só reescreve o mês que mudou.
+
+    A qualidade é sempre "completo": conferir() recusa o arquivo em que um dia
+    não tem as 24 horas nos quatro submercados ou um valor sai dos limites.
+    """
     por_mes: dict[str, list[list[str]]] = defaultdict(list)
     for linha in dados:
-        por_mes[linha[0][:7]].append(linha)
+        por_mes[linha[0][:7]].append([*linha, "completo"])
     pasta = raiz / PASTA / f"{ano}"
     pasta.mkdir(parents=True, exist_ok=True)
     for mes, linhas_ in por_mes.items():

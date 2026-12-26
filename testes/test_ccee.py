@@ -58,8 +58,8 @@ class Ccee(unittest.TestCase):
         self.assertEqual(len(dados), 1 + 96)
         self.assertEqual(
             dados[:6],
-            ["instante,submercado,pld_rs_mwh", "2026-12-20T00:00-03:00,N,61.50", "2026-12-20T00:00-03:00,NE,57.31",
-             "2026-12-20T00:00-03:00,S,57.31", "2026-12-20T00:00-03:00,SE,57.31", "2026-12-20T01:00-03:00,N,61.50"],
+            ["instante,submercado,pld_rs_mwh,qualidade", "2026-12-20T00:00-03:00,N,61.50,completo", "2026-12-20T00:00-03:00,NE,57.31,completo",
+             "2026-12-20T00:00-03:00,S,57.31,completo", "2026-12-20T00:00-03:00,SE,57.31,completo", "2026-12-20T01:00-03:00,N,61.50,completo"],
         )
 
     def test_sem_mudanca_sem_regravar(self):
