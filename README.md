@@ -105,6 +105,15 @@ histórico de cada valor é o histórico do git deste repositório.
   UTC). Quando o prazo passa com a janela sem verificação ou com a
   verificação em falha, ou quando o último dado novo passa de 36 horas, abre
   a issue `coleta-atrasada` (uma só), que se fecha sozinha quando normaliza.
+- **Situação de cada conjunto.** [`estado/fontes.json`](estado/fontes.json)
+  tem uma entrada por conjunto do ONS, da CCEE e da ANEEL, com a situação e o
+  motivo: `em_dia`, `aguardando` (ainda há tentativa na janela), `nao_publicou`
+  (a fonte respondeu sem o dia esperado), `incompleto` (o último dia veio com
+  falta de horas ou de parcelas), `fora_do_ar` (nenhuma tentativa teve
+  resposta) ou `falha_nossa` (o processo daqui parou ou recusou o arquivo).
+  `esperado_ate` vem do comportamento observado da fonte, não de um prazo dela;
+  fica vazio na ANEEL, que publica por mês, sem dia certo. `ultimo_completo` é o
+  último dia sem falta de dado.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
@@ -145,6 +154,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m coletor coletar           # o que é novo ou mudou na fonte
 .venv/bin/python -m coletor coletar --carga-inicial
 .venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
+.venv/bin/python -m coletor situacao          # a situação de cada conjunto, do que a última coleta deixou em .bruto/
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
 .venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
