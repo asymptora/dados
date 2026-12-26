@@ -47,6 +47,37 @@ CONJUNTO_DA_GRANDEZA = {
     "intercambio": f.INTERCAMBIO.id,
 }
 
+#: Os nomes das grandezas em conferencia.py são chaves, sem acento. Estes vão
+#: para a tela.
+NOME_DA_GRANDEZA = {
+    "geracao hidraulica": "geração hidráulica",
+    "geracao termica": "geração térmica",
+    "geracao nuclear": "geração nuclear",
+    "geracao eolica": "geração eólica",
+    "geracao solar": "geração solar",
+    "geracao mmgd": "geração de MMGD",
+    "carga": "carga",
+    "cmo": "CMO",
+    "ear": "energia armazenada",
+    "ena": "energia natural afluente",
+    "intercambio": "intercâmbio",
+}
+NOME_DO_SUBMERCADO = {"SE": "SE/CO", "S": "S", "NE": "NE", "N": "N"}
+
+
+def motivo_para_a_tela(x: conferencia.Suspeita) -> str:
+    """O que falta num dia, em português corrente."""
+    chave, _, resto = x.grandeza.rpartition(" ")
+    if resto in NOME_DO_SUBMERCADO:
+        nome = f"{NOME_DA_GRANDEZA.get(chave, chave)} {'no' if chave.startswith('geracao') else 'do'} {NOME_DO_SUBMERCADO[resto]}"
+    else:
+        nome = NOME_DA_GRANDEZA.get(x.grandeza, x.grandeza)
+    if x.motivo == "ausente":
+        return f"{nome} sem dados"
+    if x.motivo == "horas":
+        return f"{nome} com {x.horas} de {conferencia.HORAS_DO_DIA} horas"
+    return f"{nome} em {100 * x.valor / x.mediana_vizinhos:.0f}% da mediana dos dias vizinhos"
+
 
 def caminho(raiz: Path) -> Path:
     return raiz / "estado" / "fontes.json"
@@ -90,7 +121,7 @@ def incompletos(raiz: Path, coberturas: dict[str, str | None]) -> dict[str, dict
     for x in conferencia.suspeitas(conferencia.ler_linhas(raiz, anos), desde):
         conjunto, dia = CONJUNTO_DA_GRANDEZA[x.grandeza.split()[0]], x.dia.isoformat()
         if conjunto != PLD and dia <= (coberturas.get(conjunto) or ""):
-            achados.setdefault(conjunto, {}).setdefault(dia, []).append(conferencia.descricao(x.como_dict()))
+            achados.setdefault(conjunto, {}).setdefault(dia, []).append(motivo_para_a_tela(x))
     return {c: {d: "; ".join(t) for d, t in por_dia.items()} for c, por_dia in achados.items()}
 
 
