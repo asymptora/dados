@@ -163,7 +163,7 @@ histórico de cada valor é o histórico do git deste repositório.
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/pip install --require-hashes -r requirements.txt
+.venv/bin/pip install --require-hashes -r requirements.txt -r requirements-testes.txt
 .venv/bin/python -m unittest discover -s testes -t .
 .venv/bin/python -m coletor coletar           # o que é novo ou mudou na fonte
 .venv/bin/python -m coletor coletar --carga-inicial
