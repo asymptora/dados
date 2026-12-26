@@ -10,6 +10,16 @@ Grava series/ccee/pld-horario/<ano>.csv (instante, submercado, PLD em R$/MWh)
 e estado/ccee.json. O estado guarda o SHA-256 de cada arquivo da fonte: um
 arquivo igual ao da coleta anterior não é reescrito, e sem mudança não há
 commit. Falha da CCEE nunca interrompe a coleta do ONS.
+
+Antes de gravar, cada arquivo é conferido: 24 horas e quatro submercados em
+todo dia, e cada valor entre o piso e o teto horário do ano
+(referencias/limites-pld.csv). Uma página sem os arquivos esperados também é
+falha: não dá para dizer que a fonte não atualizou.
+
+O original de cada versão vai para a release do mês (originais.py). Um ano cujo
+original ainda não foi guardado é baixado de novo, uma vez. Por essa regra, o
+arquivo de um ano novo entra assim que aparece na página: o PLD de 1º de
+janeiro sai em 31 de dezembro.
 """
 
 from __future__ import annotations
@@ -22,10 +32,13 @@ import json
 import re
 import time
 import urllib.request
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from . import originais
+from .esquema import ErroDeEsquema
 from .estado import BRASILIA
 
 PAGINA = "https://dadosabertos.ccee.org.br/dataset/pld_horario"
@@ -47,6 +60,8 @@ CABECALHO = [
     "# Horário: Brasília (UTC-03:00); cada instante marca o início da hora.",
 ]
 COLUNAS = ["instante", "submercado", "pld_rs_mwh"]
+#: Limites do PLD por ano, com o ato da ANEEL que fixou cada um.
+LIMITES = Path(__file__).resolve().parent.parent / "referencias" / "limites-pld.csv"
 
 
 def obter(url: str) -> bytes:
@@ -71,14 +86,43 @@ def linhas(conteudo: bytes) -> list[list[str]]:
     """Converte o CSV da CCEE em linhas da série, ordenadas por instante e submercado."""
     texto = conteudo.decode("iso-8859-2")
     saida = []
-    for r in csv.DictReader(io.StringIO(texto), delimiter=";"):
-        mes, dia, hora = r["MES_REFERENCIA"].strip('"'), int(r["DIA"]), int(r["HORA"])
-        sub = SUBMERCADO[r["SUBMERCADO"].strip().upper()]
-        instante = f"{mes[:4]}-{mes[4:6]}-{dia:02d}T{hora:02d}:00-03:00"
-        saida.append([instante, sub, f"{float(r['PLD_HORA']):.2f}"])
+    for n, r in enumerate(csv.DictReader(io.StringIO(texto), delimiter=";"), start=2):
+        try:
+            mes = r["MES_REFERENCIA"].strip('"')
+            instante = datetime(int(mes[:4]), int(mes[4:6]), int(r["DIA"]), int(r["HORA"]))
+            saida.append([f"{instante:%Y-%m-%dT%H:%M}-03:00", SUBMERCADO[r["SUBMERCADO"].strip().upper()], f"{float(r['PLD_HORA']):.2f}"])
+        except (KeyError, TypeError, ValueError, AttributeError) as erro:
+            raise ErroDeEsquema(f"PLD da CCEE, linha {n}: {type(erro).__name__}: {erro}") from None
     ordem = {s: i for i, s in enumerate(["N", "NE", "S", "SE"])}
     saida.sort(key=lambda l: (l[0], ordem[l[1]]))
     return saida
+
+
+def limites(caminho: Path = LIMITES) -> dict[int, tuple[float, float]]:
+    """Ano -> (piso, teto horário) do PLD, em R$/MWh."""
+    corpo = (l for l in caminho.read_text(encoding="utf-8").splitlines() if not l.startswith("#"))
+    return {int(r["ano"]): (float(r["piso"]), float(r["teto_horario"])) for r in csv.DictReader(corpo)}
+
+
+def conferir(dados: list[list[str]], ano: int) -> None:
+    """Levanta ErroDeEsquema se um dia não tem 24 horas nos quatro submercados,
+    ou se um valor sai do piso e do teto horário do ano."""
+    if not dados:
+        raise ErroDeEsquema(f"PLD de {ano}: arquivo sem linhas")
+    if ano not in (faixas := limites()):
+        raise ErroDeEsquema(f"PLD de {ano}: faltam o piso e o teto do ano em referencias/limites-pld.csv")
+    piso, teto = faixas[ano]
+    por_dia: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for instante, sub, valor in dados:
+        if int(instante[:4]) != ano:
+            raise ErroDeEsquema(f"PLD de {ano}: linha de outro ano, {instante}")
+        if not piso <= float(valor) <= teto:
+            raise ErroDeEsquema(f"PLD de {ano}: {valor} em {instante}, {sub}, fora do piso ({piso:.2f}) e do teto horário ({teto:.2f})")
+        por_dia[instante[:10]].append((instante[11:13], sub))
+    completo = sorted((f"{h:02d}", s) for h in range(24) for s in SUBMERCADO.values())
+    for dia, horas in por_dia.items():
+        if sorted(horas) != completo:
+            raise ErroDeEsquema(f"PLD de {ano}: {dia} com {len(set(horas))} de 96 valores (24 horas em quatro submercados), {len(horas) - len(set(horas))} repetidos")
 
 
 def carregar(raiz: Path) -> dict:
@@ -98,24 +142,38 @@ def coletar(
     estado = carregar(raiz)
     links = arquivos(obter(PAGINA).decode("utf-8"))
     anos = sorted(a for a in links if a >= PRIMEIRO_ANO) if carga_inicial else [a for a in {local.year, local.year - (local.month == 1)} if a in links]
-    mudou = []
-    for ano in sorted(anos):
+    if not anos:
+        raise ErroDeEsquema(f"{PAGINA}: nenhum arquivo pld_horario de {local.year} na página do conjunto")
+    sem_original = {a for a in links if a >= PRIMEIRO_ANO and not estado["arquivos"].get(f"pld_horario_{a}", {}).get("anexo")}
+    # Todos são conferidos antes de gravar o primeiro.
+    novos: list[tuple[int, str, list[list[str]]]] = []
+    anexos: dict[int, dict] = {}
+    for ano in sorted({*anos, *sem_original}):
         esperar(INTERVALO)
         conteudo = obter(links[ano])
         sha = hashlib.sha256(conteudo).hexdigest()
-        nome = f"pld_horario_{ano}"
-        if estado["arquivos"].get(nome, {}).get("sha256") == sha:
+        igual = estado["arquivos"].get(f"pld_horario_{ano}", {}).get("sha256") == sha
+        if igual and ano not in sem_original:
             continue
+        if not igual:
+            dados = linhas(conteudo)
+            conferir(dados, ano)
+            novos.append((ano, sha, dados))
+        anexos[ano] = {"bytes": len(conteudo), **originais.guardar(raiz, agora, f"pld_horario_{ano}.csv", conteudo, sha)}
+    mudou = []
+    for ano, sha, dados in novos:
         destino = raiz / "series" / "ccee" / "pld-horario" / f"{ano}.csv"
         destino.parent.mkdir(parents=True, exist_ok=True)
         corpo = io.StringIO()
         escritor = csv.writer(corpo, lineterminator="\n")
         escritor.writerow(COLUNAS)
-        escritor.writerows(linhas(conteudo))
+        escritor.writerows(dados)
         destino.write_text("\n".join(CABECALHO) + "\n" + corpo.getvalue(), encoding="utf-8")
-        estado["arquivos"][nome] = {"url": links[ano], "sha256": sha, "coletado_em": local.isoformat(timespec="seconds")}
+        estado["arquivos"][f"pld_horario_{ano}"] = {"url": links[ano], "sha256": sha, "coletado_em": local.isoformat(timespec="seconds")}
         mudou.append(ano)
-    if mudou:
+    for ano, anexo in anexos.items():
+        estado["arquivos"][f"pld_horario_{ano}"] |= anexo
+    if anexos:
         ultimo = raiz / "series" / "ccee" / "pld-horario" / f"{max(int(n[-4:]) for n in estado['arquivos'])}.csv"
         fim = ultimo.read_text(encoding="utf-8").rstrip("\n").rsplit("\n", 1)[-1].split(",")[0]
         estado["cobre_ate"] = fim[:10]
@@ -123,4 +181,4 @@ def coletar(
         estado["licenca"] = "CC BY 4.0"
         (raiz / "estado").mkdir(exist_ok=True)
         (raiz / "estado" / "ccee.json").write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"mudou": bool(mudou), "anos": mudou, "cobre_ate": estado.get("cobre_ate")}
+    return {"mudou": bool(mudou), "anos": mudou, "cobre_ate": estado.get("cobre_ate"), "originais": [a["anexo"] for a in anexos.values()]}

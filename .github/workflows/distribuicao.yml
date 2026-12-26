@@ -19,7 +19,10 @@ jobs:
     timeout-minutes: 60
     environment: coleta
     permissions:
-      contents: read
+      contents: write # originais na release mensal; o commit usa o App
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,10 +46,15 @@ jobs:
           echo "mudou=$mudou" >> "$GITHUB_OUTPUT"
           # Dado novo da ANEEL entra no registro de verificações (estado/verificacao.json).
           if [ "$mudou" = true ]; then python -m coletor verificacao --somente-aneel; fi
+          python -m coletor situacao --somente-aneel
+
+      # Antes do commit: o estado nunca aponta para um anexo que não existe.
+      - name: Enviar originais para a release mensal
+        run: .github/scripts/brutos.sh
 
       - name: Token do App asymptora-dados
         id: dados
-        if: steps.coleta.outputs.mudou == 'true' && vars.DADOS_APP_CLIENT_ID != ''
+        if: vars.DADOS_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.DADOS_APP_CLIENT_ID }}
@@ -57,7 +65,7 @@ jobs:
 
       - name: Commit dos dados
         id: commit
-        if: steps.coleta.outputs.mudou == 'true' && steps.dados.outcome == 'success'
+        if: steps.dados.outcome == 'success'
         env:
           TOKEN: ${{ steps.dados.outputs.token }}
           SLUG: ${{ steps.dados.outputs.app-slug }}
@@ -67,7 +75,7 @@ jobs:
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
           git config http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git add -A series/aneel estado/distribuicao.json estado/verificacao.json
+          git add -A series/aneel estado/distribuicao.json estado/verificacao.json estado/fontes.json
           if git diff --cached --quiet; then
             echo "enviado=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -93,3 +101,11 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
+
+      # A falha fica vermelha no Actions, depois de registrada em estado/fontes.json.
+      - name: Resultado
+        if: always()
+        run: |
+          [ -f .bruto/distribuicao.json ] || exit 1
+          erro=$(jq -r '.erro.mensagem // ""' .bruto/distribuicao.json)
+          [ -z "$erro" ] || { echo "$erro" >&2; exit 1; }

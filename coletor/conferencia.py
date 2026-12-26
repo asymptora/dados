@@ -159,7 +159,7 @@ def relatorio(raiz: Path, desde: date | None = None) -> dict:
     }
 
 
-def _descricao(s: dict) -> str:
+def descricao(s: dict) -> str:
     if s["motivo"] == "ausente":
         return f"{s['grandeza']} sem linhas"
     if s["motivo"] == "horas":
@@ -175,8 +175,8 @@ def texto(rel: dict) -> str:
     linhas = [f"Dias suspeitos: {len(por_dia)}" + (f" (desde {rel['desde']})" if rel["desde"] else "")]
     for dia, lista in sorted(por_dia.items()):
         cmo_ausente = [s for s in lista if s["grandeza"].startswith("cmo ") and s["motivo"] == "ausente"]
-        partes = ["cmo sem linhas"] if len(cmo_ausente) == len(SUBSISTEMAS) else [_descricao(s) for s in cmo_ausente]
-        partes += [_descricao(s) for s in lista if s not in cmo_ausente]
+        partes = ["cmo sem linhas"] if len(cmo_ausente) == len(SUBSISTEMAS) else [descricao(s) for s in cmo_ausente]
+        partes += [descricao(s) for s in lista if s not in cmo_ausente]
         linhas.append(f"  {dia}  " + "; ".join(partes))
     return "\n".join(linhas)
 

@@ -19,8 +19,9 @@ do CSV, metadados chave-valor no Parquet).
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
+| `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
-| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
+| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte | A da fonte |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
 Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
@@ -64,7 +65,12 @@ histórico de cada valor é o histórico do git deste repositório.
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
   bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
-  só quando o hash muda.
+  só quando o hash muda. Os originais da CCEE e da ANEEL vão para a mesma
+  release, e o nome do anexo e o SHA-256 ficam em
+  [`estado/ccee.json`](estado/ccee.json) e
+  [`estado/distribuicao.json`](estado/distribuicao.json). Do arquivo de geração
+  distribuída da ANEEL, que identifica titulares e endereços, ficam só as
+  colunas usadas no cálculo e o SHA-256 do arquivo inteiro.
 - **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,
@@ -99,6 +105,15 @@ histórico de cada valor é o histórico do git deste repositório.
   UTC). Quando o prazo passa com a janela sem verificação ou com a
   verificação em falha, ou quando o último dado novo passa de 36 horas, abre
   a issue `coleta-atrasada` (uma só), que se fecha sozinha quando normaliza.
+- **Situação de cada conjunto.** [`estado/fontes.json`](estado/fontes.json)
+  tem uma entrada por conjunto do ONS, da CCEE e da ANEEL, com a situação e o
+  motivo: `em_dia`, `aguardando` (ainda há tentativa na janela), `nao_publicou`
+  (a fonte respondeu sem o dia esperado), `incompleto` (o último dia veio com
+  falta de horas ou de parcelas), `fora_do_ar` (nenhuma tentativa teve
+  resposta) ou `falha_nossa` (o processo daqui parou ou recusou o arquivo).
+  `esperado_ate` vem do comportamento observado da fonte, não de um prazo dela;
+  fica vazio na ANEEL, que publica por mês, sem dia certo. `ultimo_completo` é o
+  último dia sem falta de dado.
 - **Estado.** [`estado/coleta.json`](estado/coleta.json) diz quando foi a
   última coleta com dados novos (`concluida_em`), quando foi a última
   verificação da fonte (`verificada_em`) e até que dia cada conjunto está
@@ -107,7 +122,10 @@ histórico de cada valor é o histórico do git deste repositório.
   conjunto `pld_horario`. O robots.txt do portal proíbe `/api/` e pede 10
   segundos entre pedidos: o coletor lê os links na página pública do conjunto,
   espera 10 segundos entre um pedido e outro e se identifica pelo User-Agent
-  `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit.
+  `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit. Cada dia precisa ter
+  24 horas nos quatro submercados, e cada valor, ficar entre o piso e o teto
+  horário do ano ([`referencias/limites-pld.csv`](referencias/limites-pld.csv));
+  senão, a série fica como estava e a verificação registra a falha.
 - **ANEEL, Distribuição.** Uma vez por semana (`distribuicao.yml`),
   `python -m coletor distribuicao` baixa DEC, FEC, limites e a relação de
   empreendimentos de geração distribuída, pelos links da página pública de
@@ -136,6 +154,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m coletor coletar           # o que é novo ou mudou na fonte
 .venv/bin/python -m coletor coletar --carga-inicial
 .venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
+.venv/bin/python -m coletor situacao          # a situação de cada conjunto, do que a última coleta deixou em .bruto/
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
 .venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
