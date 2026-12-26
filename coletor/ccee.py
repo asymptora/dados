@@ -17,7 +17,9 @@ todo dia, e cada valor entre o piso e o teto horário do ano
 falha: não dá para dizer que a fonte não atualizou.
 
 O original de cada versão vai para a release do mês (originais.py). Um ano cujo
-original ainda não foi guardado é baixado de novo, uma vez.
+original ainda não foi guardado é baixado de novo, uma vez. Por essa regra, o
+arquivo de um ano novo entra assim que aparece na página: o PLD de 1º de
+janeiro sai em 31 de dezembro.
 """
 
 from __future__ import annotations

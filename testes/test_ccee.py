@@ -9,7 +9,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from coletor import ccee
+from coletor import ccee, estado
 from coletor.esquema import ErroDeEsquema
 
 PAGINA = """
@@ -21,9 +21,9 @@ PAGINA = """
 CABECALHO = '"MES_REFERENCIA";"SUBMERCADO";"PERIODO_COMERCIALIZACAO";"DIA";"HORA";"PLD_HORA"\r\n'
 
 
-def arquivo(valor=lambda sub, hora: "61.5" if sub == "NORTE" else "57.31", horas=range(24), subs=("SUDESTE", "SUL", "NORDESTE", "NORTE")):
-    """O CSV da CCEE com o dia 20/12/2026, da última hora para a primeira."""
-    corpo = "".join(f'"202612";{s};1;"20";"{h:02d}";{valor(s, h)}\r\n' for h in reversed(horas) for s in subs)
+def arquivo(valor=lambda sub, hora: "61.5" if sub == "NORTE" else "57.31", horas=range(24), subs=("SUDESTE", "SUL", "NORDESTE", "NORTE"), mes="202612", dia="20"):
+    """O CSV da CCEE com um só dia, 20/12/2026, da última hora para a primeira."""
+    corpo = "".join(f'"{mes}";{s};1;"{dia}";"{h:02d}";{valor(s, h)}\r\n' for h in reversed(horas) for s in subs)
     return (CABECALHO + corpo).encode("iso-8859-2")
 
 
@@ -138,6 +138,17 @@ class Ccee(unittest.TestCase):
         self.assertEqual(len(resumo["originais"]), 1)
         self.assertEqual((self.raiz / "series/ccee/pld-horario/2026.csv").read_bytes(), serie)
         self.assertEqual(self.coletar()["originais"], [])
+
+    def test_na_vespera_da_virada_baixa_tambem_o_ano_seguinte(self):
+        self.pagina = PAGINA + PAGINA.replace("2026", "2027").replace("AAA", "CCC")
+        noite = datetime(2026, 12, 31, 21, 39, tzinfo=estado.BRASILIA)
+        em_2027 = arquivo(mes="202701", dia="01")
+
+        def obter(url):
+            return em_2027 if "CCC" in url else self.obter(url)
+
+        resumo = ccee.coletar(self.raiz, noite, obter=obter, esperar=self.esperas.append)
+        self.assertEqual((resumo["anos"], resumo["cobre_ate"]), ([2026, 2027], "2027-01-01"))
 
     def test_nunca_usa_a_api(self):
         self.coletar()
