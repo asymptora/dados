@@ -87,5 +87,71 @@ class Esquemas(unittest.TestCase):
         self.assertTrue(definicao("instante", "2026-12-26T19:07:40Z"))
 
 
+def desencontros(o: dict) -> list[str]:
+    """As regras que o JSON Schema não expressa."""
+    achados = []
+    for nome, g in o["graficos"].items():
+        achados += [f"{nome}, {s['id']}: {len(s['valores'])} valores para {len(g['eixo'])} itens" for s in g["series"] if len(s["valores"]) != len(g["eixo"])]
+    for nome, t in o["tabelas"].items():
+        achados += [f"{nome}: linha com {len(l)} células" for l in t["linhas"] if len(l) != len(t["colunas"])]
+    for grupo in ("indicadores", "graficos", "tabelas"):
+        achados += [f"{nome}: período invertido" for nome, x in o[grupo].items() if x["periodo"]["inicio"] > x["periodo"]["fim"]]
+    for nome, i in o["indicadores"].items():
+        faixa = [v for v in (i.get("referencia", {}).get(k) for k in ("minimo", "mediana", "maximo")) if v is not None]
+        achados += [f"{nome}: faixa fora de ordem"] if faixa != sorted(faixa) else []
+    return achados
+
+
+class Exemplos(unittest.TestCase):
+    def setUp(self):
+        self.exemplos = {p: ler(PASTA / "exemplos" / f"{p}.json") for p in PAGINAS}
+
+    def test_um_exemplo_por_pagina_dentro_do_formato(self):
+        self.assertEqual(sorted(a.stem for a in (PASTA / "exemplos").glob("*.json")), sorted(PAGINAS))
+        for pagina, exemplo in self.exemplos.items():
+            with self.subTest(pagina):
+                self.assertEqual(erros(ESQUEMAS[pagina], exemplo), [])
+                self.assertEqual(desencontros(exemplo), [])
+
+    def test_exemplo_errado_e_recusado(self):
+        def muda(pagina, *caminho, valor=None):
+            copia = json.loads(json.dumps(self.exemplos[pagina]))
+            alvo = copia
+            for chave in caminho[:-1]:
+                alvo = alvo[chave]
+            if valor is None:
+                del alvo[caminho[-1]]
+            else:
+                alvo[caminho[-1]] = valor
+            return erros(ESQUEMAS[pagina], copia)
+
+        for nome, achados in {
+            "sem o commit": muda("dia", "commit_dos_dados"),
+            "página trocada": muda("preco", "pagina", valor="hidrologia"),
+            "indicador que falta": muda("operacao", "indicadores", "maior_rampa"),
+            "indicador a mais": muda("operacao", "indicadores", "outro", valor=self.exemplos["operacao"]["indicadores"]["maior_rampa"]),
+            "gráfico que falta": muda("hidrologia", "graficos", "armazenamento-s"),
+            "série com outro nome": muda("dia", "graficos", "corte-por-fonte", "series", 0, "id", valor="vento"),
+            "série que falta": muda("dia", "graficos", "corte-por-fonte", "series", 1),
+            "coluna com outro nome": muda("distribuicao", "tabelas", "continuidade-por-estado", "colunas", 0, "id", valor="estado"),
+            "campo solto no topo": muda("recentes", "observacao", valor="x"),
+            "versão desconhecida": muda("dia", "versao_do_esquema", valor="3.0"),
+        }.items():
+            with self.subTest(nome):
+                self.assertTrue(achados)
+
+    def test_desencontros_sao_percebidos(self):
+        for pagina, estraga in {
+            "dia": lambda o: o["graficos"]["corte-por-fonte"]["series"][0]["valores"].pop(),
+            "distribuicao": lambda o: o["tabelas"]["continuidade-por-estado"]["linhas"][0].pop(),
+            "preco": lambda o: o["indicadores"]["pld_medio"]["periodo"].update(fim="2025-01-01"),
+            "hidrologia": lambda o: o["indicadores"]["armazenamento_sin"]["referencia"].update(minimo=99),
+        }.items():
+            with self.subTest(pagina):
+                copia = json.loads(json.dumps(self.exemplos[pagina]))
+                estraga(copia)
+                self.assertEqual(len(desencontros(copia)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

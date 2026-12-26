@@ -34,6 +34,20 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **Nomes** em português, minúsculas, sem acento. Os textos (`rotulo`, `recorte`,
   `descricao`, `motivo`) têm acento e podem ir para a tela.
 
+O JSON Schema não expressa três regras, conferidas em `testes/test_esquemas.py`:
+cada série tem um valor por item do eixo; cada linha de tabela tem uma célula por
+coluna; o período não termina antes de começar, e a faixa vai do mínimo ao máximo.
+
+## Exemplos
+
+[`exemplos/`](exemplos/) tem um arquivo por página, para a página ser montada antes
+de o cálculo existir. Os valores são de 23/12/2026, o último dia com todas as séries
+completas em 26/12/2026; em Valores mais recentes, os de 26/12. Saíram do cálculo do
+site atual sobre os dados `1f04902`, menos o PLD médio de 26/12 e a carga média de
+24/12, que são a média das 24 horas da série. Todos foram refeitos por outro caminho,
+com diferença máxima de 0,000005. O que o site atual não calcula está como `null`, com
+o motivo. Não são atualizados e não servem de fonte.
+
 ## Mudar o formato
 
 O arquivo comum e os blocos de Preço, Hidrologia, Valores mais recentes e SIN no
