@@ -75,6 +75,24 @@ def _cortes(por_dia):
     )
 
 
+def _geracao(valores):
+    """Geração de usinas hidráulicas do SE, na última hora de 24/12/2026, na ordem dada."""
+    n = len(valores)
+    return _parquet(
+        pa.table(
+            {
+                "din_instante": pa.array([datetime(2026, 12, 24, 23)] * n, pa.timestamp("ns")),
+                "id_subsistema": ["SE"] * n,
+                "id_estado": ["MG"] * n,
+                "cod_modalidadeoperacao": ["TIPO I"] * n,
+                "nom_tipousina": ["HIDROELÉTRICA"] * n,
+                "nom_usina": ["Usina"] * n,
+                "val_geracao": valores,
+            }
+        )
+    )
+
+
 def _dias(primeiro, ultimo):
     return [primeiro + timedelta(days=k) for k in range((ultimo - primeiro).days + 1)]
 
@@ -223,6 +241,21 @@ class Revisoes(unittest.TestCase):
         self.assertTrue(all("etag" in e for e in manif["arquivos"].values()))
         self.coletar()
         self.assertEqual(self.fonte.baixados, [])
+
+    def test_mesmas_linhas_em_outra_ordem_nao_e_revisao(self):
+        # O ONS regrava a geração a cada publicação, com as linhas em outra
+        # ordem. Somadas em sequência, estas parcelas dão 471,075 numa ordem
+        # e 471,074 na outra.
+        parcelas = [7.731, 162.47, 281.751, 19.1225]
+        self.somente = (f.GERACAO.id,)
+        self.fonte.publicar(f.GERACAO, "GERACAO_2026_12.parquet", _geracao(parcelas), self.agora)
+        self.coletar()
+        antes = {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()}
+        self.fonte.publicar(f.GERACAO, "GERACAO_2026_12.parquet", _geracao(parcelas[::-1]), self.agora + timedelta(minutes=5))
+        self.coletar()
+        self.assertEqual(self.fonte.baixados, ["GERACAO_2026_12.parquet"])
+        self.assertFalse((self.raiz / "revisoes" / "2026.csv").exists(), "nenhum valor da fonte mudou")
+        self.assertEqual(antes, {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()})
 
     def test_um_conjunto_com_erro_nao_impede_os_outros(self):
         self.fonte.publicar(f.EAR, "EAR_2026.parquet", _parquet(pa.table({"x": [1]})), self.agora)
