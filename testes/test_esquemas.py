@@ -128,6 +128,12 @@ class Exemplos(unittest.TestCase):
                 self.assertEqual(erros(ESQUEMAS[pagina], exemplo), [])
                 self.assertEqual(desencontros(exemplo), [])
 
+    def test_motivos_vao_para_a_tela_com_acento(self):
+        for pagina, exemplo in self.exemplos.items():
+            for item in exemplo["situacao"]:
+                with self.subTest(pagina, conjunto=item["conjunto"]):
+                    self.assertNotRegex(item["motivo"] or "", r"geracao|hidraulica|termica|eolica|mmgd|sem linhas")
+
     def test_exemplo_errado_e_recusado(self):
         def muda(pagina, *caminho, valor=None):
             copia = json.loads(json.dumps(self.exemplos[pagina]))

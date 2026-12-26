@@ -51,7 +51,7 @@
       "fonte": "ONS",
       "conjunto": "geracao-usina-2",
       "situacao": "incompleto",
-      "motivo": "geracao hidraulica sem linhas; geracao mmgd sem linhas; geracao solar N sem linhas; geracao solar S sem linhas",
+      "motivo": "geração hidráulica sem dados; geração de MMGD sem dados; geração solar no N sem dados; geração solar no S sem dados",
       "esperado_ate": "2026-12-25",
       "cobre_ate": "2026-12-25",
       "ultimo_completo": "2026-12-23"
