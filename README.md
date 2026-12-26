@@ -67,13 +67,19 @@ histórico de cada valor é o histórico do git deste repositório.
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
   original vai como anexo da release mensal `dados-AAAA-MM`, só quando o hash
   muda. Até 26/12/2026, o do ONS era regravado em Parquet (zstd) antes de ir:
-  os valores são os mesmos, mas o SHA-256 do manifesto não confere com o anexo. Os originais da CCEE e da ANEEL vão para a mesma
-  release, e o nome do anexo e o SHA-256 ficam em
-  [`estado/ccee.json`](estado/ccee.json) e
+  os valores são os mesmos, mas o SHA-256 do manifesto não confere com o anexo.
+  Os originais da CCEE e da ANEEL vão para a mesma release, e o nome do anexo e
+  o SHA-256 ficam em [`estado/ccee.json`](estado/ccee.json) e
   [`estado/distribuicao.json`](estado/distribuicao.json). O original é
-  guardado inteiro, mesmo quando o cálculo usa poucas colunas. O arquivo de
-  geração distribuída vem da ANEEL com o nome das pessoas físicas oculto e com
-  CPF e CEP parciais; os coletados até 20/12/2026 não foram guardados.
+  guardado inteiro, mesmo quando o cálculo usa poucas colunas; os da geração
+  distribuída coletados até 20/12/2026 não foram guardados.
+- **Dado pessoal no original da ANEEL.** O arquivo de geração distribuída é
+  guardado como a ANEEL o publica. Para pessoas físicas, ela oculta o nome e
+  parte do CPF e do CEP. Para empresas, publica o nome empresarial e o CNPJ, e o
+  nome de parte dos microempreendedores individuais traz o CPF do titular, pelo
+  padrão usado até 2022: eram 1.460 de 4,9 milhões de linhas em 26/12/2026. O
+  cálculo não lê nome nem documento de titular, e as séries não trazem nenhum
+  dos dois.
 - **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,

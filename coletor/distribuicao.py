@@ -18,8 +18,9 @@ mês; o workflow distribuicao.yml roda uma vez por semana.
 
 Os originais vão inteiros, byte a byte, para a release do mês (originais.py). O
 portal troca o arquivo de geração distribuída sem guardar o anterior: o original
-é o único jeito de refazer o número de um mês passado. A ANEEL já o publica com
-o nome das pessoas físicas oculto e com CPF e CEP parciais.
+é o único jeito de refazer o número de um mês passado. A ANEEL oculta o nome e
+parte do CPF e do CEP das pessoas físicas; o nome empresarial de parte dos
+microempreendedores individuais traz o CPF. O cálculo não lê esses campos.
 """
 
 from __future__ import annotations
