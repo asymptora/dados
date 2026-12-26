@@ -26,7 +26,10 @@ from . import agregacao as ag
 from . import baixar, estado, falhas, manifesto, revisoes, saida
 from . import fontes as f
 from . import series as s
-from .esquema import validar
+from .esquema import ErroDeEsquema, validar
+
+#: Uma versão nova com menos linhas que esta fração da anterior é recusada.
+MENOR_FRACAO = 0.9
 
 Agregador = Callable[[list[dict]], list[dict]]
 
@@ -119,6 +122,8 @@ class Novo:
     arquivo: baixar.ArquivoFonte
     sha: str
     bytes: int
+    linhas: int
+    dias: int
     cobre_ate: date | None
     anexo: Path
     # (série, linhas agregadas, escopo) de cada produto do conjunto.
@@ -160,17 +165,28 @@ def _anotar(entrada: dict, arquivo: baixar.ArquivoFonte) -> None:
         entrada["modificado_na_fonte"] = arquivo.modificado.astimezone(estado.BRASILIA).isoformat(timespec="seconds")
 
 
-def _preparar(raiz: Path, conjunto: f.Conjunto, arquivo: baixar.ArquivoFonte, conteudo: bytes, sha: str, release: str) -> Novo:
+def _conferir_tamanho(nome: str, linhas: int, dias: int, anterior: dict) -> None:
+    """Recusa uma versão nova bem menor que a anterior: em geral é um envio
+    incompleto da fonte, que apagaria dado bom."""
+    if dias < anterior.get("dias", 0):
+        raise ErroDeEsquema(f"{nome}: {dias} dias; a versão anterior tinha {anterior['dias']}")
+    if linhas < MENOR_FRACAO * anterior.get("linhas", 0):
+        raise ErroDeEsquema(f"{nome}: {linhas} linhas; a versão anterior tinha {anterior['linhas']}")
+
+
+def _preparar(raiz: Path, conjunto: f.Conjunto, arquivo: baixar.ArquivoFonte, conteudo: bytes, sha: str, release: str, anterior: dict) -> Novo:
     """Valida e agrega um arquivo, e guarda o bruto em .bruto/, sem tocar nas séries."""
     tabela = pq.read_table(io.BytesIO(conteudo))
-    linhas = validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date())
+    linhas = validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date(), arquivo.fim.date())
     produtos = [(serie, agregar(linhas), escopo) for serie, agregar, escopo in PRODUTOS[conjunto.id]]
     instantes = [l[conjunto.coluna_tempo] for l in linhas]
     instantes = [i if isinstance(i, datetime) else datetime(i.year, i.month, i.day) for i in instantes]
+    dias = len({i.date() for i in instantes})
+    _conferir_tamanho(arquivo.nome, len(linhas), dias, anterior)
     destino = raiz / ".bruto" / release / manifesto.nome_do_anexo(arquivo.nome, sha)
     destino.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(tabela, destino, compression="zstd")
-    return Novo(arquivo, sha, len(conteudo), estado.ultimo_dia_completo(instantes, conjunto.passo_minutos), destino, produtos)
+    return Novo(arquivo, sha, len(conteudo), len(linhas), dias, estado.ultimo_dia_completo(instantes, conjunto.passo_minutos), destino, produtos)
 
 
 def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, agora: datetime, release: str):
@@ -205,6 +221,8 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
                 "url": a.url,
                 "sha256": novo.sha,
                 "bytes": novo.bytes,
+                "linhas": novo.linhas,
+                "dias": novo.dias,
                 "coletado_em": agora.astimezone(estado.BRASILIA).isoformat(timespec="seconds"),
                 "cobre_ate": novo.cobre_ate.isoformat() if novo.cobre_ate else None,
                 "release": release,
@@ -271,7 +289,9 @@ def coletar(
                 if manif["arquivos"].get(arquivo.nome, {}).get("sha256") == sha:
                     iguais.append(arquivo)
                     continue
-                novos.append(_preparar(raiz, conjunto, arquivo, conteudo, sha, resultado.release))
+                # Na carga inicial, pedida por uma pessoa, vale a versão da fonte.
+                anterior = {} if carga_inicial else manif["arquivos"].get(arquivo.nome, {})
+                novos.append(_preparar(raiz, conjunto, arquivo, conteudo, sha, resultado.release, anterior))
             gravados, achadas, motivos = _aplicar(raiz, conjunto, novos, manif, agora, resultado.release)
         except Exception as erro:
             # O conjunto fica como estava; os outros seguem.
