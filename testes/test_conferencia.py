@@ -52,7 +52,7 @@ def _dados(geracao=None, carga=None, horas=None, sem_cmo=()):
 
 
 def _suspeitas(**kw):
-    return [(s.dia, s.grandeza, s.motivo) for s in conferencia.suspeitas(*_dados(**kw))]
+    return [(s.dia, s.grandeza, s.motivo) for s in conferencia.suspeitas(conferencia.Linhas(*_dados(**kw)))]
 
 
 class Completude(unittest.TestCase):
@@ -95,7 +95,7 @@ class Completude(unittest.TestCase):
         self.assertEqual(len(s), len(NORMAL) + 2 * len(SUBS), "toda grandeza do dia tem 23 h")
 
     def test_cmo_ausente_e_suspeito_e_o_texto_agrupa_os_subsistemas(self):
-        lista = conferencia.suspeitas(*_dados(sem_cmo=(ALVO,)))
+        lista = conferencia.suspeitas(conferencia.Linhas(*_dados(sem_cmo=(ALVO,))))
         self.assertEqual([(s.grandeza, s.motivo) for s in lista], [(f"cmo {s}", "ausente") for s in ("N", "NE", "S", "SE")])
         rel = {"desde": None, "suspeitas": [s.como_dict() for s in lista]}
         self.assertIn(f"{ALVO.isoformat()}  cmo sem linhas", conferencia.texto(rel))
@@ -104,16 +104,16 @@ class Completude(unittest.TestCase):
         """Uma fonte que começa no meio da série (a MMGD em 29/04/2023) não é ausente antes de existir."""
         c, g, m = _dados()
         g = [l for l in g if not (l["fonte"] == "mmgd" and l["instante"].date() < ALVO)]
-        self.assertEqual(conferencia.suspeitas(c, g, m), [])
+        self.assertEqual(conferencia.suspeitas(conferencia.Linhas(c, g, m)), [])
 
     def test_ultimo_dia_e_julgado_pelos_dias_anteriores(self):
         c, g, m = _dados()
         ultimo = INICIO + timedelta(days=DIAS - 1)
         g = [l for l in g if not (l["fonte"] == "termica" and l["instante"].date() == ultimo)]
-        self.assertEqual([(s.dia, s.grandeza) for s in conferencia.suspeitas(c, g, m)], [(ultimo, "geracao termica")])
+        self.assertEqual([(s.dia, s.grandeza) for s in conferencia.suspeitas(conferencia.Linhas(c, g, m))], [(ultimo, "geracao termica")])
 
     def test_desde_corta_o_inicio(self):
-        self.assertEqual(conferencia.suspeitas(*_dados(geracao={"termica": None}), desde=ALVO + timedelta(days=1)), [])
+        self.assertEqual(conferencia.suspeitas(conferencia.Linhas(*_dados(geracao={"termica": None})), desde=ALVO + timedelta(days=1)), [])
 
 
 class Comando(unittest.TestCase):
