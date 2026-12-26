@@ -1,0 +1,18 @@
+# Asymptora, asymptora/dados: Cortes de geração eólica e solar por subsistema, hora e razão
+# Fonte: ONS, Restrição de operação por constrained-off de usinas eólicas (https://dados.ons.org.br/dataset/restricao_coff_eolica_usi); ONS, Restrição de operação por constrained-off de usinas fotovoltaicas (https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica)
+# Licença: Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS
+# Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
+# Método: Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.
+# Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
+# Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
+# Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
+# Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
+# Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
+instante,subsistema,fonte,razao,energia_nao_gerada_mwh,qualidade
+2022-06-19T10:00-03:00,NE,eolica,REL,91.340,completo
+2022-06-19T11:00-03:00,NE,eolica,REL,396.531,completo
+2022-06-22T12:00-03:00,NE,eolica,REL,23.373,completo
+2022-06-25T08:00-03:00,NE,eolica,REL,67.892,completo
+2022-06-25T09:00-03:00,NE,eolica,REL,188.521,completo
+2022-06-25T10:00-03:00,NE,eolica,REL,182.445,completo
+2022-06-25T11:00-03:00,NE,eolica,REL,47.751,completo
