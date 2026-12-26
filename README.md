@@ -22,7 +22,7 @@ do CSV, metadados chave-valor no Parquet).
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `qualidade/` | Dias em que a fonte publicou dado ausente, parcial ou suspeito | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
-| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte | A da fonte |
+| Anexos das releases `dados-AAAA-MM` | Arquivos originais da fonte | A da fonte, em [`docs/LICENCAS-DOS-ORIGINAIS.md`](docs/LICENCAS-DOS-ORIGINAIS.md) |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
 Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
