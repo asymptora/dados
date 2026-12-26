@@ -13,3 +13,6 @@ Esta base de dados da ANEEL é disponibilizada sob a Open Database License:
 https://opendatacommons.org/licenses/odbl/1-0/. Quem a redistribui mantém a mesma
 licença e este aviso. A ODbL não trata dos direitos sobre cada item da base, como a
 proteção de dados pessoais: quem reutiliza os arquivos responde pelo próprio uso.
+
+Para pedir a retirada de um dado pessoal, ver
+[Dados pessoais e pedido de retirada](https://github.com/asymptora/dados#dados-pessoais-e-pedido-de-retirada).

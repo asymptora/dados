@@ -29,6 +29,18 @@ Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no
 de cada arquivo. Só agregados por estado: nenhuma distribuidora, pessoa ou
 empreendimento é identificado.
 
+## Dados pessoais e pedido de retirada
+
+As séries só trazem agregados. Os originais são cópias do que a fonte publicou e
+podem conter dado pessoal, como o CPF no nome empresarial de um microempreendedor
+individual. Eles são guardados para que cada número possa ser refeito e conferido.
+
+Quem encontrar um dado pessoal seu nesses arquivos pode pedir a retirada pelo
+e-mail higor@asymptora.com, dizendo o nome do arquivo e o que quer retirar, sem
+enviar documento. Se o pedido proceder, o anexo sai da versão pública, e o
+registro guarda o SHA-256 e a data da retirada. As séries não mudam. A correção na
+origem precisa ser pedida à própria fonte.
+
 ## O que tem aqui
 
 | Pasta | Série | Fonte (ONS) |
