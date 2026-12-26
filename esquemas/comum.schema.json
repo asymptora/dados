@@ -154,23 +154,49 @@
               "type": "null"
             }
           ]
-        }
-      },
-      "if": {
-        "properties": {
-          "situacao": {
-            "const": "em_dia"
+        },
+        "tentativas_em": {
+          "description": "Horário de cada tentativa da janela, em ordem. Obrigatório quando a fonte está fora do ar",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/instante"
           }
         }
       },
-      "else": {
-        "properties": {
-          "motivo": {
-            "type": "string",
-            "minLength": 1
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "situacao": {
+                "const": "em_dia"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "motivo": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "situacao": {
+                "const": "fora_do_ar"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tentativas_em"
+            ]
           }
         }
-      }
+      ]
     },
     "verificacao": {
       "type": "object",

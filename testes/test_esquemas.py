@@ -89,6 +89,12 @@ class Esquemas(unittest.TestCase):
         self.assertEqual(definicao("situacao_do_conjunto", item), [])
         self.assertTrue(definicao("situacao_do_conjunto", item | {"situacao": "nao_publicou"}))
 
+    def test_fonte_fora_do_ar_diz_a_que_horas_procuramos(self):
+        item = {"fonte": "ONS", "conjunto": "curva-carga", "situacao": "fora_do_ar", "motivo": "sem resposta"}
+        self.assertTrue(definicao("situacao_do_conjunto", item))
+        self.assertEqual(definicao("situacao_do_conjunto", item | {"tentativas_em": ["2026-12-26T13:07:40-03:00", "2026-12-26T14:07:41-03:00"]}), [])
+        self.assertTrue(definicao("situacao_do_conjunto", item | {"tentativas_em": ["13h07"]}))
+
     def test_instante_traz_o_horario_de_brasilia(self):
         self.assertEqual(definicao("instante", "2026-12-26T16:07:40-03:00"), [])
         self.assertTrue(definicao("instante", "2026-12-26T19:07:40Z"))
