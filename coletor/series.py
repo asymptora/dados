@@ -1,4 +1,4 @@
-"""Séries agregadas que vão para o git, uma pasta por série e um arquivo por ano.
+"""Séries agregadas que vão para o git, uma pasta por série e um arquivo por mês.
 
 Cada série declara as colunas, a ordem das linhas, a licença, a atribuição e o
 método, gravados dentro de cada arquivo (ver saida.py).

@@ -52,7 +52,7 @@ class Ccee(unittest.TestCase):
         self.assertTrue(resumo["mudou"])
         self.assertEqual(resumo["cobre_ate"], "2026-12-20")
         self.assertEqual(self.esperas, [10.0])
-        texto = (self.raiz / "series/ccee/pld-horario/2026.csv").read_text(encoding="utf-8")
+        texto = (self.raiz / "series/ccee/pld-horario/2026/2026-12.csv").read_text(encoding="utf-8")
         self.assertIn("CC BY 4.0", texto)
         dados = [l for l in texto.splitlines() if not l.startswith("#")]
         self.assertEqual(len(dados), 1 + 96)
@@ -132,11 +132,11 @@ class Ccee(unittest.TestCase):
         for campo in ("release", "anexo", "bytes"):
             estado["arquivos"]["pld_horario_2026"].pop(campo)
         caminho.write_text(json.dumps(estado), encoding="utf-8")
-        serie = (self.raiz / "series/ccee/pld-horario/2026.csv").read_bytes()
+        serie = (self.raiz / "series/ccee/pld-horario/2026/2026-12.csv").read_bytes()
         resumo = self.coletar()
         self.assertFalse(resumo["mudou"], "guardar o original não é dado novo")
         self.assertEqual(len(resumo["originais"]), 1)
-        self.assertEqual((self.raiz / "series/ccee/pld-horario/2026.csv").read_bytes(), serie)
+        self.assertEqual((self.raiz / "series/ccee/pld-horario/2026/2026-12.csv").read_bytes(), serie)
         self.assertEqual(self.coletar()["originais"], [])
 
     def test_na_vespera_da_virada_baixa_tambem_o_ano_seguinte(self):

@@ -10,6 +10,7 @@
     python -m coletor verificacao --codigo-ons N # registra a verificação (sempre sai com 0)
     python -m coletor situacao                  # a situação de cada conjunto, em estado/fontes.json (sempre sai com 0)
     python -m coletor qualidade [--tudo]        # tabela qualidade/AAAA.csv dos anos que a coleta mudou, ou de todos
+    python -m coletor parquet [--destino pasta]  # o Parquet anual de cada série do ONS, fora do git
     python -m coletor conferencia [--desde AAAA-MM-DD] [--json arquivo]  # dias suspeitos (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
@@ -26,7 +27,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, qualidade, situacao, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, parquet, qualidade, situacao, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -66,6 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     qual_cmd.add_argument("--raiz", type=Path, default=Path("."))
     qual_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
     qual_cmd.add_argument("--tudo", action="store_true", help="todos os anos das séries, e não só os que a última coleta mudou")
+    parq_cmd = comandos.add_parser("parquet", help="gera o Parquet anual de cada série do ONS, fora do git")
+    parq_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    parq_cmd.add_argument("--destino", type=Path, default=Path(".bruto/series-parquet"))
     sit_cmd = comandos.add_parser("situacao", help="registra a situação de cada conjunto e o motivo")
     sit_cmd.add_argument("--raiz", type=Path, default=Path("."))
     sit_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
@@ -110,6 +114,11 @@ def main(argv: list[str] | None = None) -> int:
         raiz = args.raiz.resolve()
         for arquivo in qualidade.atualizar(raiz, agora, qualidade.anos_a_refazer(raiz, agora, args.tudo)):
             print(f"Gravada: {arquivo.relative_to(raiz)}")
+        return 0
+
+    if args.comando == "parquet":
+        gerados = parquet.gerar(args.raiz.resolve(), args.destino)
+        print(f"{len(gerados)} arquivos em {args.destino}, {sum(p.stat().st_size for p in gerados) / 1e6:.1f} MB")
         return 0
 
     if args.comando == "situacao":

@@ -192,7 +192,7 @@ def anos_a_refazer(raiz: Path, agora: datetime, tudo: bool = False) -> set[int]:
     """
     hoje = agora.astimezone(estado.BRASILIA).date()
     if tudo:
-        return {int(p.stem) for p in (raiz / "series").glob("*/*/[0-9][0-9][0-9][0-9].csv") if p.parts[-3] != "aneel"}
+        return {int(p.name) for p in (raiz / "series").glob("*/*/[0-9][0-9][0-9][0-9]") if p.is_dir()}
     resumo = raiz / ".bruto" / "resumo.json"
     mudaram = json.loads(resumo.read_text(encoding="utf-8")).get("anos", []) if resumo.exists() else []
     return {(hoje - timedelta(days=1)).year, (hoje - timedelta(days=10)).year, *mudaram}

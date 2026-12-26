@@ -198,7 +198,8 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
     Se algo falha no meio, as séries voltam ao que eram.
     """
     hoje = agora.astimezone(estado.BRASILIA).date()
-    originais: dict[Path, bytes | None] = {}
+    originais: dict[Path, bytes] = {}
+    pastas: set[Path] = set()
     gravados: list[str] = []
     mudancas: list[dict] = []
     motivos: list[str] = []
@@ -215,10 +216,10 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
                     mudancas += [comum | m for m in achadas]
                     motivos += [f"{a.nome}: {r}" for r in relevantes]
                 for ano in saida.anos(a.inicio, a.fim):
-                    for extensao in ("csv", "parquet"):
-                        caminho = saida.caminho(raiz, serie, ano, extensao)
-                        if caminho not in originais:
-                            originais[caminho] = caminho.read_bytes() if caminho.exists() else None
+                    pasta = raiz / serie.pasta / f"{ano}"
+                    if pasta not in pastas:
+                        pastas.add(pasta)
+                        originais |= {p: p.read_bytes() for p in saida.arquivos(raiz / serie.pasta, ano)}
                 gravados += [str(p.relative_to(raiz)) for p in saida.substituir_periodo(raiz, serie, a.inicio, a.fim, linhas, escopo)]
             entradas[a.nome] = {
                 "url": a.url,
@@ -234,11 +235,10 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
             }
             _anotar(entradas[a.nome], a)
     except Exception:
+        for caminho in {p for pasta in pastas for p in pasta.glob("*.csv")} - originais.keys():
+            caminho.unlink()
         for caminho, conteudo in originais.items():
-            if conteudo is not None:
-                caminho.write_bytes(conteudo)
-            elif caminho.exists():
-                caminho.unlink()
+            caminho.write_bytes(conteudo)
         raise
     manif["arquivos"] |= entradas
     return gravados, mudancas, motivos

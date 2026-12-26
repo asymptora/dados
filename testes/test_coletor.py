@@ -15,7 +15,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from coletor import agregacao as ag
-from coletor import baixar, estado, saida
+from coletor import baixar, estado, parquet, saida
 from coletor import fontes as f
 from coletor import series as s
 from coletor.__main__ import main
@@ -183,12 +183,33 @@ class Saida(unittest.TestCase):
 
     def test_licenca_e_atribuicao_dentro_dos_arquivos(self):
         saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0))
-        texto = (self.raiz / "series/ons/ear-diario/2026.csv").read_text(encoding="utf-8")
+        texto = (self.raiz / "series/ons/ear-diario/2026/2026-01.csv").read_text(encoding="utf-8")
         self.assertIn("# Licença: Creative Commons Atribuição", texto)
         self.assertIn("# Atribuição: Fonte: ONS", texto)
         self.assertIn("Valores sujeitos a revisão pela fonte", texto)
-        metadados = pq.read_schema(self.raiz / "series/ons/ear-diario/2026.parquet").metadata
-        self.assertIn("ONS", metadados[b"atribuicao"].decode("utf-8"))
+
+    def test_um_arquivo_por_mes_e_so_o_que_mudou_e_regravado(self):
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0) + self._linhas(2, 1.0))
+        gravados = saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0) + self._linhas(2, 9.0))
+        self.assertEqual([p.relative_to(self.raiz).as_posix() for p in gravados], ["series/ons/ear-diario/2026/2026-02.csv"])
+        self.assertEqual([l["ear_mwmes"] for l in saida.ler(self.raiz, s.EAR_DIARIO, 2026)], [1.0, 1.0, 9.0, 9.0])
+
+    def test_mes_que_fica_sem_linhas_continua_com_o_cabecalho(self):
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0) + self._linhas(2, 1.0))
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(2, 1.0))
+        self.assertEqual({l["data"].month for l in saida.ler(self.raiz, s.EAR_DIARIO, 2026)}, {2})
+        self.assertEqual(len(saida.arquivos(self.raiz / s.EAR_DIARIO.pasta, 2026)), 2)
+
+    def test_parquet_do_ano_com_as_linhas_dos_meses_e_a_licenca(self):
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(2, 9.0) + self._linhas(1, 1.0))
+        (arquivo,) = parquet.gerar(self.raiz, self.raiz / "fora")
+        self.assertEqual(arquivo.name, "ear-diario-2026.parquet")
+        tabela = pq.read_table(arquivo)
+        self.assertEqual(tabela["ear_mwmes"].to_pylist(), [1.0, 1.0, 9.0, 9.0])
+        self.assertIn("ONS", tabela.schema.metadata[b"atribuicao"].decode("utf-8"))
+        antes = arquivo.read_bytes()
+        parquet.gerar(self.raiz, self.raiz / "fora")
+        self.assertEqual(arquivo.read_bytes(), antes, "sem dado novo, o mesmo arquivo: nada a enviar")
 
     def test_nao_regrava_sem_mudanca(self):
         self.assertTrue(saida.gravar(self.raiz, s.EAR_DIARIO, 2026, self._linhas(1, 1.0)))
@@ -339,7 +360,7 @@ class Coleta(unittest.TestCase):
     def test_grava_series_manifesto_estado_e_bruto(self):
         resultado = self._coletar()
         self.assertTrue(resultado.mudou)
-        self.assertIn("series/ons/cmo-horario/2026.csv", self._arquivos())
+        self.assertIn("series/ons/cmo-horario/2026/2026-12.csv", self._arquivos())
         manif = json.loads((self.raiz / "manifesto/ons/cmo-semi-horario.json").read_text(encoding="utf-8"))
         entrada = manif["arquivos"]["CMO_SEMIHORARIO_2026.parquet"]
         self.assertEqual(entrada["cobre_ate"], "2026-12-19")
