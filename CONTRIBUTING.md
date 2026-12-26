@@ -147,6 +147,11 @@ A coleta automática usa um formato próprio, "coleta AAAA-MM-DD 13h", descrito 
   apresentada como causa.
 - **Resultado negativo também é publicado.** O que não confirmou a hipótese fica
   registrado.
+- **Fonte lida, explicada e testada.** Limite, regra ou método só entra com três
+  coisas: o documento original lido, e não uma notícia ou apresentação sobre ele;
+  a explicação do que significa e de por que é assim; e uma conferência nos
+  dados. Se o original não estiver disponível, o registro diz o que foi usado no
+  lugar, e a conferência fica pendente.
 - **Refazer é possível.** O estudo cita o commit dos dados, a versão do código e
   a fonte de cada afirmação externa, de preferência a primária.
 - **Correção registrada.** Erro publicado é corrigido no próprio texto, com a
