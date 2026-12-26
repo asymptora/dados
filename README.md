@@ -19,6 +19,7 @@ do CSV, metadados chave-valor no Parquet).
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
+| `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
 
@@ -107,7 +108,10 @@ histórico de cada valor é o histórico do git deste repositório.
   conjunto `pld_horario`. O robots.txt do portal proíbe `/api/` e pede 10
   segundos entre pedidos: o coletor lê os links na página pública do conjunto,
   espera 10 segundos entre um pedido e outro e se identifica pelo User-Agent
-  `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit.
+  `Asymptora-dados/1.0`, com contato. Arquivo igual ao anterior não gera commit. Cada dia precisa ter
+  24 horas nos quatro submercados, e cada valor, ficar entre o piso e o teto
+  horário do ano ([`referencias/limites-pld.csv`](referencias/limites-pld.csv));
+  senão, a série fica como estava e a verificação registra a falha.
 - **ANEEL, Distribuição.** Uma vez por semana (`distribuicao.yml`),
   `python -m coletor distribuicao` baixa DEC, FEC, limites e a relação de
   empreendimentos de geração distribuída, pelos links da página pública de

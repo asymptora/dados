@@ -1,0 +1,13 @@
+# Asymptora, asymptora/dados: limites do PLD por ano, em R$/MWh
+# Fonte: atos da ANEEL citados em cada linha; valores de 2021 e 2022 conferidos na apresentação da CCEE de janeiro de 2022 (25º Encontro do PLD)
+# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
+# Método: cada ano vale de 1º de janeiro a 31 de dezembro. O teto horário limita o PLD de cada hora; o estrutural limita a média do dia.
+# Uso: coletor/ccee.py recusa um PLD horário fora do piso e do teto horário do ano. O ano seguinte entra aqui em dezembro, quando a ANEEL publica o ato.
+ano,piso,teto_estrutural,teto_horario,ato
+2021,49.77,583.88,1197.87,CCEE: 25º Encontro do PLD (janeiro de 2022)
+2022,55.70,646.58,1326.50,REH ANEEL 2.994/2021 e DSP ANEEL 4.046/2021
+2023,69.04,684.73,1404.77,REH ANEEL 3.167/2022
+2024,61.07,716.80,1470.57,REH ANEEL 3.304/2023
+2025,58.60,751.73,1542.23,DSP ANEEL 3.625/2024
+2026,57.31,785.27,1611.04,DSP ANEEL 3.850/2025
+2027,46.32,823.09,1688.63,DSP ANEEL 4.815/2026

@@ -24,7 +24,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, fichas, fontes, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             resumo = ccee.coletar(raiz, datetime.now(timezone.utc), args.carga_inicial)
         except Exception as erro:  # a CCEE fora do ar não interrompe a coleta do ONS
-            resumo = {"mudou": False, "erro": f"{type(erro).__name__}: {erro}"}
+            resumo = {"mudou": False, "erro": falhas.descrever(erro)}
         (raiz / ".bruto").mkdir(exist_ok=True)
         (raiz / ".bruto" / "ccee.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(resumo, ensure_ascii=False))
