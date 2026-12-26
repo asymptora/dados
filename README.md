@@ -21,7 +21,7 @@ do CSV, metadados chave-valor no Parquet).
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
-| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte, em Parquet (zstd) | A da fonte |
+| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte | A da fonte |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
 Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
@@ -65,7 +65,12 @@ histórico de cada valor é o histórico do git deste repositório.
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
   bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
-  só quando o hash muda.
+  só quando o hash muda. Os originais da CCEE e da ANEEL vão para a mesma
+  release, e o nome do anexo e o SHA-256 ficam em
+  [`estado/ccee.json`](estado/ccee.json) e
+  [`estado/distribuicao.json`](estado/distribuicao.json). Do arquivo de geração
+  distribuída da ANEEL, que identifica titulares e endereços, ficam só as
+  colunas usadas no cálculo e o SHA-256 do arquivo inteiro.
 - **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,

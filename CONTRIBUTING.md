@@ -107,8 +107,9 @@ A coleta automática usa um formato próprio, "coleta AAAA-MM-DD 13h", descrito 
 - **O valor da fonte não é alterado.** Dado suspeito é marcado e publicado com o
   aviso. Não há preenchimento de lacuna sem etiqueta de estimado.
 - **Origem registrada.** Cada arquivo da fonte tem endereço, SHA-256 e hora da
-  coleta no manifesto, e o original fica guardado. Hoje isso vale para o ONS;
-  falta para a CCEE e a ANEEL.
+  coleta no manifesto (ONS) ou no estado (CCEE e ANEEL), e o original fica
+  guardado na release do mês. Coluna que identifica pessoa fica de fora do
+  original guardado, e o registro diz quais ficaram.
 - **Revisão registrada.** Quando a fonte muda um dia já coletado, o valor
   anterior continua consultável em `revisoes/` e no histórico do git.
 - **Esquema conferido.** Coluna, tipo ou código desconhecido bloqueia o conjunto
