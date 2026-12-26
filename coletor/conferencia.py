@@ -189,6 +189,16 @@ def suspeitas(l: Linhas, desde: date | None = None, ate: date | None = None) -> 
     return sorted(resultado, key=lambda s: (s.dia, s.grandeza))
 
 
+def faltas_da_geracao(geracao: list[dict], fontes: tuple[str, ...]) -> dict[tuple[date, str, str], str]:
+    """(dia, fonte, subsistema) -> motivo, para as fontes que faltam ou vêm parciais."""
+    faltas = {}
+    for x in suspeitas(Linhas(geracao=geracao)):
+        _, fonte, *sub = x.grandeza.split()
+        if fonte in fontes:
+            faltas |= {(x.dia, fonte, s): x.motivo for s in (sub or SUBSISTEMAS)}
+    return faltas
+
+
 def ler_linhas(raiz: Path, anos: Iterable[int] | None = None) -> Linhas:
     """As séries gravadas em raiz; todos os anos, ou só os pedidos."""
 

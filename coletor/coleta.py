@@ -23,7 +23,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import agregacao as ag
-from . import baixar, estado, falhas, manifesto, revisoes, saida
+from . import baixar, conferencia, estado, falhas, manifesto, revisoes, saida
 from . import fontes as f
 from . import series as s
 from .esquema import ErroDeEsquema, validar
@@ -249,9 +249,11 @@ def _carga_liquida(raiz: Path, anos: set[int]) -> list[Path]:
         vespera = datetime(ano, 1, 1) - timedelta(hours=24)
         carga = [l for l in saida.ler(raiz, s.CARGA_HORARIA, ano - 1) if l["instante"] >= vespera]
         carga += saida.ler(raiz, s.CARGA_HORARIA, ano)
-        geracao = [l for l in saida.ler(raiz, s.GERACAO_HORARIA, ano - 1) if l["instante"] >= vespera]
-        geracao += saida.ler(raiz, s.GERACAO_HORARIA, ano)
-        linhas = [l for l in ag.carga_liquida(carga, geracao) if l["instante"].year == ano]
+        # Os anos vizinhos entram na conferência: um dia de janeiro é comparado
+        # com os do fim de dezembro.
+        geracao = [l for a in (ano - 1, ano, ano + 1) for l in saida.ler(raiz, s.GERACAO_HORARIA, a)]
+        faltas = conferencia.faltas_da_geracao(geracao, ag.PARCELAS)
+        linhas = [l for l in ag.carga_liquida(carga, geracao, faltas) if l["instante"].year == ano]
         gravados += saida.substituir_periodo(
             raiz, s.CARGA_LIQUIDA_HORARIA, datetime(ano, 1, 1), datetime(ano + 1, 1, 1), linhas
         )
