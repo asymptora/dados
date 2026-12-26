@@ -33,6 +33,8 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **Faixa:** as séries `minimo`, `mediana` e `maximo`, ao lado de `atual`.
 - **Posição na faixa:** todo indicador com valor e faixa traz `posicao`, porque a
   página não calcula. `percentil` é a parcela da amostra com valor menor.
+- **Intervalo de uma média** traz o método, o número de sorteios e a semente. Os três
+  são fixos: o mesmo dado dá sempre o mesmo intervalo.
 - **`linhas`** traz as linhas fixas: piso, limite, média.
 - **`metodo`** é o endereço da ficha, `/metodo/<nome>/`, ou `null` se ela não
   existir.
@@ -51,7 +53,8 @@ completas em 26/12/2026; em Valores mais recentes, os de 26/12. Saíram do cálc
 site atual sobre os dados `1f04902`, menos três: o PLD médio de 26/12 e a carga média
 de 24/12, que são a média das 24 horas da série, e a rampa de 3 horas, calculada pelos
 dois autores, cada um por um caminho. Todos foram refeitos, com diferença máxima de
-0,000005. O que ainda não é calculado está como `null`, com o motivo. Não são atualizados e não servem de fonte.
+0,000005. O que ainda não é calculado está como `null`, com o motivo. Não são
+atualizados e não servem de fonte.
 
 ## Mudar o formato
 

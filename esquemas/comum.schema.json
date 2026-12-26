@@ -565,6 +565,37 @@
         }
       }
     },
+    "intervalo": {
+      "type": "object",
+      "required": [
+        "nivel",
+        "metodo",
+        "sorteios",
+        "semente"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nivel": {
+          "description": "Em %",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 100
+        },
+        "metodo": {
+          "$ref": "#/$defs/texto"
+        },
+        "sorteios": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "semente": {
+          "description": "Fixa, para o mesmo dado dar sempre o mesmo intervalo",
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Como foi calculado o intervalo de uma média"
+    },
     "tabela": {
       "type": "object",
       "required": [
@@ -629,6 +660,10 @@
               ]
             }
           }
+        },
+        "intervalo": {
+          "$ref": "#/$defs/intervalo",
+          "description": "Obrigatório quando a tabela traz limites de um intervalo"
         },
         "motivo": {
           "$ref": "#/$defs/texto",

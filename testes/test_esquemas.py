@@ -157,6 +157,7 @@ class Exemplos(unittest.TestCase):
             "série com outro nome": muda("dia", "graficos", "corte-por-fonte", "series", 0, "id", valor="vento"),
             "série que falta": muda("dia", "graficos", "corte-por-fonte", "series", 1),
             "coluna com outro nome": muda("distribuicao", "tabelas", "continuidade-por-estado", "colunas", 0, "id", valor="estado"),
+            "intervalo sem o método": muda("operacao", "tabelas", "rampa-por-ano", "intervalo"),
             "campo solto no topo": muda("recentes", "observacao", valor="x"),
             "versão desconhecida": muda("dia", "versao_do_esquema", valor="3.0"),
         }.items():

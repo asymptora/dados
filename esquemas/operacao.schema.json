@@ -503,7 +503,10 @@
                 }
               ]
             }
-          }
+          },
+          "required": [
+            "intervalo"
+          ]
         },
         "carga-liquida-7-dias": {
           "$ref": "comum.schema.json#/$defs/tabela",

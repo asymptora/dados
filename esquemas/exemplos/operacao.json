@@ -569,14 +569,19 @@
         }
       ],
       "linhas": [
-        ["segunda a sexta", "2024", 15.661954, null, null, 65],
-        ["segunda a sexta", "2025", 20.632471, null, null, 65],
-        ["segunda a sexta", "2026", 25.988585, null, null, 65],
-        ["domingo", "2024", 21.501895, null, null, 12],
-        ["domingo", "2025", 25.34391, null, null, 13],
-        ["domingo", "2026", 30.401831, null, null, 13]
+        ["segunda a sexta", "2024", 15.661954, 15.139974, 16.174015, 65],
+        ["segunda a sexta", "2025", 20.632471, 20.027354, 21.311677, 65],
+        ["segunda a sexta", "2026", 25.988585, 24.961494, 27.043693, 65],
+        ["domingo", "2024", 21.501895, 20.416282, 22.565193, 12],
+        ["domingo", "2025", 25.34391, 24.160373, 26.649594, 13],
+        ["domingo", "2026", 30.401831, 28.140933, 32.672628, 13]
       ],
-      "motivo": "o intervalo entra quando o método dele estiver escrito"
+      "intervalo": {
+        "nivel": 95,
+        "metodo": "sorteio, com reposição, de semanas inteiras entre as 13 da janela, contadas do último dia; limites nos percentis 2,5 e 97,5 da média",
+        "sorteios": 5000,
+        "semente": 1
+      }
     },
     "carga-liquida-7-dias": {
       "periodo": {
