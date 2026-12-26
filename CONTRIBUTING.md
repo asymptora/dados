@@ -107,9 +107,10 @@ A coleta automática usa um formato próprio, "coleta AAAA-MM-DD 13h", descrito 
 - **O valor da fonte não é alterado.** Dado suspeito é marcado e publicado com o
   aviso. Não há preenchimento de lacuna sem etiqueta de estimado.
 - **Origem registrada.** Cada arquivo da fonte tem endereço, SHA-256 e hora da
-  coleta no manifesto (ONS) ou no estado (CCEE e ANEEL), e o original fica
-  guardado na release do mês. Coluna que identifica pessoa fica de fora do
-  original guardado, e o registro diz quais ficaram.
+  coleta no manifesto (ONS) ou no estado (CCEE e ANEEL).
+- **Original inteiro.** O arquivo da fonte é guardado byte a byte na release do
+  mês, com todas as colunas, usadas ou não. O SHA-256 do registro confere com o
+  anexo. A fonte pode trocar o arquivo sem guardar o anterior.
 - **Revisão registrada.** Quando a fonte muda um dia já coletado, o valor
   anterior continua consultável em `revisoes/` e no histórico do git.
 - **Esquema conferido.** Coluna, tipo ou código desconhecido bloqueia o conjunto
@@ -122,8 +123,9 @@ A coleta automática usa um formato próprio, "coleta AAAA-MM-DD 13h", descrito 
   é publicado sob a ODbL.
 - **Cortesia com a fonte.** O robots.txt é respeitado, com o intervalo pedido
   entre um acesso e outro.
-- **Só agregado de pessoa e empreendimento.** Nada que identifique alguém é
-  publicado.
+- **Só agregado de pessoa e empreendimento.** Séries, páginas e textos não trazem
+  nada que identifique alguém. O original é guardado como a fonte o publica, com
+  a ocultação que ela já fez.
 
 ## Método
 
