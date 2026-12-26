@@ -182,6 +182,9 @@ normal já percebe sozinha quando a fonte republica períodos antigos.
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
 
+Os cálculos de `indicadores/`, e os testes deles, pedem também
+`.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.
+
 ## Contribuir
 
 As regras de commit, pull request, código, dados e método estão em
