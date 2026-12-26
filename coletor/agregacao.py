@@ -2,10 +2,15 @@
 
 Cada função recebe as linhas lidas por esquema.validar e devolve linhas da
 série, com valores Python (datetime, date, float, int, str).
+
+As somas usam math.fsum, que dá o mesmo resultado em qualquer ordem das
+parcelas. O ONS regrava alguns arquivos com as mesmas linhas em outra ordem, e
+uma soma feita em sequência muda na última casa quando a ordem muda.
 """
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from datetime import datetime, timedelta
 
@@ -34,7 +39,7 @@ def cmo_horario(linhas: list[dict]) -> list[dict]:
             continue
         grupos[(_hora(linha["din_instante"]), linha["id_subsistema"])].append(linha["val_cmo"])
     return [
-        {"instante": h, "subsistema": s, "cmo_rs_mwh": sum(v) / len(v), "meias_horas": len(v)}
+        {"instante": h, "subsistema": s, "cmo_rs_mwh": math.fsum(v) / len(v), "meias_horas": len(v)}
         for (h, s), v in grupos.items()
     ]
 
@@ -54,12 +59,14 @@ def fonte_da_usina(linha: dict) -> str:
 
 
 def geracao_horaria(linhas: list[dict]) -> list[dict]:
-    soma: dict[tuple, float] = defaultdict(float)
+    parcelas: dict[tuple, list[float]] = defaultdict(list)
     for linha in linhas:
         if linha["val_geracao"] is None:
             continue
-        soma[(linha["din_instante"], linha["id_subsistema"], fonte_da_usina(linha))] += linha["val_geracao"]
-    return [{"instante": i, "subsistema": s, "fonte": fo, "geracao_mwmed": v} for (i, s, fo), v in soma.items()]
+        parcelas[(linha["din_instante"], linha["id_subsistema"], fonte_da_usina(linha))].append(linha["val_geracao"])
+    return [
+        {"instante": i, "subsistema": s, "fonte": fo, "geracao_mwmed": math.fsum(v)} for (i, s, fo), v in parcelas.items()
+    ]
 
 
 def _energia(linha: dict) -> float:
@@ -68,7 +75,7 @@ def _energia(linha: dict) -> float:
 
 
 def cortes_usina_diario(linhas: list[dict], fonte: str) -> list[dict]:
-    energia: dict[tuple, float] = defaultdict(float)
+    energia: dict[tuple, list[float]] = defaultdict(list)
     minutos: dict[tuple, int] = defaultdict(int)
     for linha in linhas:
         if not linha["cod_razaorestricao"]:
@@ -84,24 +91,24 @@ def cortes_usina_diario(linhas: list[dict], fonte: str) -> list[dict]:
             linha["cod_razaorestricao"],
             linha["cod_origemrestricao"],
         )
-        energia[chave] += _energia(linha)
+        energia[chave].append(_energia(linha))
         minutos[chave] += linha["num_minutos_restricao"] or 0
     nomes = ("data", "fonte", "subsistema", "uf", "usina", "id_ons", "ceg", "razao", "origem")
     return [
-        dict(zip(nomes, chave), energia_nao_gerada_mwh=valor, minutos_restricao=minutos[chave])
-        for chave, valor in energia.items()
+        dict(zip(nomes, chave), energia_nao_gerada_mwh=math.fsum(valores), minutos_restricao=minutos[chave])
+        for chave, valores in energia.items()
     ]
 
 
 def cortes_horario(linhas: list[dict], fonte: str) -> list[dict]:
-    energia: dict[tuple, float] = defaultdict(float)
+    energia: dict[tuple, list[float]] = defaultdict(list)
     for linha in linhas:
         if not linha["cod_razaorestricao"]:
             continue
         chave = (_hora(linha["din_instante"]), linha["id_subsistema"], fonte, linha["cod_razaorestricao"])
-        energia[chave] += _energia(linha)
+        energia[chave].append(_energia(linha))
     return [
-        {"instante": i, "subsistema": s, "fonte": fo, "razao": r, "energia_nao_gerada_mwh": v}
+        {"instante": i, "subsistema": s, "fonte": fo, "razao": r, "energia_nao_gerada_mwh": math.fsum(v)}
         for (i, s, fo, r), v in energia.items()
     ]
 
