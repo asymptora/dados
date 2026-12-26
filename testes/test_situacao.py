@@ -125,6 +125,22 @@ class Registrar(unittest.TestCase):
         self.assertEqual((ultima["situacao"], ultima["tentativas"]), (sit.NAO_PUBLICOU, 2))
         self.assertEqual(self.registrar(br(26, 21, 39))[f.CMO.id]["tentativas"], 1)
 
+    def test_o_horario_de_cada_tentativa_da_janela_fica_registrado(self):
+        self.registrar(br(26, 13, 9))
+        visto = self.registrar(br(26, 14, 9))[f.CMO.id]
+        self.assertEqual(visto["tentativas_em"], ["2026-12-26T13:09:00-03:00", "2026-12-26T14:09:00-03:00"])
+        self.assertEqual(self.registrar(br(26, 21, 39))[f.CMO.id]["tentativas_em"], ["2026-12-26T21:39:00-03:00"])
+
+    def test_registro_anterior_sem_os_horarios_nao_quebra(self):
+        self.registrar(br(26, 13, 9))
+        arquivo = sit.caminho(self.raiz)
+        antigo = json.loads(arquivo.read_text(encoding="utf-8"))
+        for c in antigo["conjuntos"]:
+            del c["tentativas_em"]
+        arquivo.write_text(json.dumps(antigo), encoding="utf-8")
+        visto = self.registrar(br(26, 14, 9))[f.CMO.id]
+        self.assertEqual((visto["tentativas"], visto["tentativas_em"]), (2, ["2026-12-26T14:09:00-03:00"]))
+
     def test_o_pld_do_dia_seguinte_e_esperado_a_noite(self):
         noite = self.registrar(br(26, 21, 39))[sit.PLD]
         self.assertEqual((noite["esperado_ate"], noite["situacao"]), ("2026-12-27", sit.AGUARDANDO))

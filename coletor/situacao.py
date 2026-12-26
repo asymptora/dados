@@ -232,6 +232,7 @@ def registrar(raiz: Path, agora: datetime, somente_aneel: bool = False) -> dict:
             "ultimo_completo": v["ultimo_completo"],
             "verificado_em": local,
             "tentativas": tentativas,
+            "tentativas_em": [*antes.get("tentativas_em", []), local],
             "respostas": respostas,
         }
     proxima = verificacao.proxima_tentativa(agora).isoformat(timespec="seconds")
