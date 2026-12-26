@@ -14,7 +14,7 @@ do CSV, metadados chave-valor no Parquet).
 
 | Pasta | Conteúdo | Licença |
 |---|---|---|
-| `coletor/`, `testes/`, `.github/` | Código dos coletores e da automação | MIT (`LICENSE`) |
+| `coletor/`, `indicadores/`, `testes/`, `.github/` | Código dos coletores, dos cálculos e da automação | MIT (`LICENSE`) |
 | `series/ons/` (exceto `carga-liquida-horaria/`) | Séries do ONS agregadas por subsistema e hora (ou dia) e cortes por usina e dia | A da fonte: Creative Commons Atribuição (CC BY), ONS |
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
