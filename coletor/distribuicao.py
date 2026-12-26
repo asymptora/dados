@@ -15,6 +15,10 @@ O robots.txt do portal proíbe /api/ e pede 10 segundos entre requisições: os
 links vêm da página pública de cada conjunto, com 10 segundos entre pedidos.
 Os arquivos são grandes (cerca de 280 MB juntos) e mudam no máximo uma vez por
 mês; o workflow distribuicao.yml roda uma vez por semana.
+
+Os originais vão para a release do mês (originais.py). O de geração distribuída
+traz nome e documento de titulares, CEP e coordenadas: dele ficam só as colunas
+que o cálculo usa (COLUNAS_GD), com o SHA-256 do arquivo inteiro no estado.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Iterable
 
+from . import originais
 from .ccee import AGENTE, INTERVALO
 from .estado import BRASILIA
 
@@ -41,6 +46,10 @@ ARQUIVOS = {
     CONTINUIDADE: ["indicadores-continuidade-coletivos-2020-2029.parquet", "indicadores-continuidade-coletivos-limite.csv"],
     GD: ["empreendimento-geracao-distribuida.parquet"],
 }
+#: As colunas do arquivo de geração distribuída que entram no cálculo e no
+#: anexo guardado. Nenhuma identifica pessoa, endereço ou empreendimento; o CNPJ
+#: é o da distribuidora.
+COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoGeracao", "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito"]
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
 COMPLETO = 0.95
@@ -232,6 +241,11 @@ def _gravar(destino: Path, cabecalho: list[str], colunas: list[str], linhas: Ite
     destino.write_text("\n".join(cabecalho) + "\n" + corpo.getvalue(), encoding="utf-8")
 
 
+def _gravar_estado(caminho: Path, estado: dict) -> None:
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def novo_mes_em(anterior: dict, continuidade_ate: str, agora: str) -> str:
     """Quando o último mês completo de DEC e FEC mudou pela última vez.
 
@@ -243,6 +257,25 @@ def novo_mes_em(anterior: dict, continuidade_ate: str, agora: str) -> str:
     return agora
 
 
+def _guardar(raiz: Path, agora: datetime, nome: str, conteudo: bytes, sha256: str) -> dict:
+    """Prepara o anexo de um original; o de geração distribuída, só com COLUNAS_GD."""
+    import pyarrow.parquet as pq
+
+    if nome != ARQUIVOS[GD][0]:
+        return originais.guardar(raiz, agora, nome, conteudo, sha256)
+    anexo = originais.nome_do_anexo(nome.replace(".parquet", ".colunas.parquet"), sha256)
+    tabela = pq.read_table(io.BytesIO(conteudo), columns=COLUNAS_GD).replace_schema_metadata(
+        {
+            "licenca": LICENCA[0].removeprefix("# Licença: "),
+            "atribuicao": LICENCA[1].removeprefix("# Atribuição: "),
+            "sha256_do_original": sha256,
+            "nota": "Só as colunas usadas no cálculo; as que identificam titular, endereço e empreendimento ficaram de fora.",
+        }
+    )
+    pq.write_table(tabela, originais.destino(raiz, agora, anexo), compression="zstd")
+    return {"release": originais.release(agora), "anexo": anexo, "colunas": COLUNAS_GD}
+
+
 def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, esperar: Callable[[float], None] = time.sleep) -> dict:
     """Baixa os arquivos, agrega e grava as séries; só regrava o que mudou na fonte."""
     import pyarrow.parquet as pq
@@ -250,6 +283,7 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
     caminho_estado = raiz / "estado" / "distribuicao.json"
     estado = json.loads(caminho_estado.read_text(encoding="utf-8")) if caminho_estado.exists() else {"arquivos": {}}
     brutos: dict[str, bytes] = {}
+    urls: dict[str, str] = {}
     primeiro = True
     for conjunto, nomes in ARQUIVOS.items():
         if not primeiro:
@@ -258,12 +292,23 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
         achados = links(obter(PORTAL + conjunto).decode("utf-8"))
         for nome in nomes:
             esperar(INTERVALO)
+            urls[nome] = achados[nome]
             brutos[nome] = obter(achados[nome])
     shas = {nome: hashlib.sha256(b).hexdigest() for nome, b in brutos.items()}
+    local = agora.astimezone(BRASILIA).isoformat(timespec="seconds")
+    arquivos: dict[str, dict] = {}
+    for nome, sha in shas.items():
+        antes = estado["arquivos"].get(nome, {})
+        arquivos[nome] = dict(antes) if antes.get("sha256") == sha else {"sha256": sha, "coletado_em": local}
+        if not arquivos[nome].get("anexo"):
+            arquivos[nome] |= {"url": urls[nome], "bytes": len(brutos[nome]), **_guardar(raiz, agora, nome, brutos[nome], sha)}
+    guardados = [a["anexo"] for n, a in arquivos.items() if a != estado["arquivos"].get(n)]
     if all(estado["arquivos"].get(n, {}).get("sha256") == s for n, s in shas.items()):
-        return {"mudou": False}
+        if guardados:
+            _gravar_estado(caminho_estado, estado | {"arquivos": arquivos})
+        return {"mudou": False, "originais": guardados}
 
-    gd = pq.read_table(io.BytesIO(brutos[ARQUIVOS[GD][0]]), columns=["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoGeracao", "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito"]).to_pydict()
+    gd = pq.read_table(io.BytesIO(brutos[ARQUIVOS[GD][0]]), columns=COLUNAS_GD).to_pydict()
     ind = pq.read_table(io.BytesIO(brutos[ARQUIVOS[CONTINUIDADE][0]]), columns=["IdeConjUndConsumidoras", "NumCNPJ", "SigAgente", "SigIndicador", "AnoIndice", "NumPeriodoIndice", "VlrIndiceEnviado"]).to_pydict()
     siglas = dict(zip(ind["NumCNPJ"], ind["SigAgente"]))
     linhas = continuidade(ind, limites(brutos[ARQUIVOS[CONTINUIDADE][1]]), uf_por_distribuidora(gd), siglas)
@@ -284,16 +329,14 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
             antigos = [r for r in antigos if r[0] not in novos]
         _gravar(destino, CAB_GD, COL_GD, sorted(antigos + [l for l in gd_linhas if l[0].startswith(ano)], key=lambda r: (r[0], r[1], r[3])))
 
-    local = agora.astimezone(BRASILIA).isoformat(timespec="seconds")
     continuidade_ate = max(l[0] for l in linhas if len(l[0]) == 7)
     estado = {
-        "arquivos": {n: {"sha256": s, "coletado_em": local} for n, s in shas.items()},
+        "arquivos": arquivos,
         "fonte": "ANEEL, dadosabertos.aneel.gov.br",
         "licenca": "ODbL 1.0",
         "continuidade_ate": continuidade_ate,
         "gd_referencia": max(l[0] for l in gd_linhas),
         "novo_mes_em": novo_mes_em(estado, continuidade_ate, local),
     }
-    caminho_estado.parent.mkdir(exist_ok=True)
-    caminho_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"mudou": True, **{k: estado[k] for k in ("continuidade_ate", "gd_referencia")}}
+    _gravar_estado(caminho_estado, estado)
+    return {"mudou": True, "originais": guardados, **{k: estado[k] for k in ("continuidade_ate", "gd_referencia")}}

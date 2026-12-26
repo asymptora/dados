@@ -15,6 +15,9 @@ Antes de gravar, cada arquivo é conferido: 24 horas e quatro submercados em
 todo dia, e cada valor entre o piso e o teto horário do ano
 (referencias/limites-pld.csv). Uma página sem os arquivos esperados também é
 falha: não dá para dizer que a fonte não atualizou.
+
+O original de cada versão vai para a release do mês (originais.py). Um ano cujo
+original ainda não foi guardado é baixado de novo, uma vez.
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from . import originais
 from .esquema import ErroDeEsquema
 from .estado import BRASILIA
 
@@ -138,17 +142,22 @@ def coletar(
     anos = sorted(a for a in links if a >= PRIMEIRO_ANO) if carga_inicial else [a for a in {local.year, local.year - (local.month == 1)} if a in links]
     if not anos:
         raise ErroDeEsquema(f"{PAGINA}: nenhum arquivo pld_horario de {local.year} na página do conjunto")
+    sem_original = {a for a in links if a >= PRIMEIRO_ANO and not estado["arquivos"].get(f"pld_horario_{a}", {}).get("anexo")}
     # Todos são conferidos antes de gravar o primeiro.
     novos: list[tuple[int, str, list[list[str]]]] = []
-    for ano in sorted(anos):
+    anexos: dict[int, dict] = {}
+    for ano in sorted({*anos, *sem_original}):
         esperar(INTERVALO)
         conteudo = obter(links[ano])
         sha = hashlib.sha256(conteudo).hexdigest()
-        if estado["arquivos"].get(f"pld_horario_{ano}", {}).get("sha256") == sha:
+        igual = estado["arquivos"].get(f"pld_horario_{ano}", {}).get("sha256") == sha
+        if igual and ano not in sem_original:
             continue
-        dados = linhas(conteudo)
-        conferir(dados, ano)
-        novos.append((ano, sha, dados))
+        if not igual:
+            dados = linhas(conteudo)
+            conferir(dados, ano)
+            novos.append((ano, sha, dados))
+        anexos[ano] = {"bytes": len(conteudo), **originais.guardar(raiz, agora, f"pld_horario_{ano}.csv", conteudo, sha)}
     mudou = []
     for ano, sha, dados in novos:
         destino = raiz / "series" / "ccee" / "pld-horario" / f"{ano}.csv"
@@ -160,7 +169,9 @@ def coletar(
         destino.write_text("\n".join(CABECALHO) + "\n" + corpo.getvalue(), encoding="utf-8")
         estado["arquivos"][f"pld_horario_{ano}"] = {"url": links[ano], "sha256": sha, "coletado_em": local.isoformat(timespec="seconds")}
         mudou.append(ano)
-    if mudou:
+    for ano, anexo in anexos.items():
+        estado["arquivos"][f"pld_horario_{ano}"] |= anexo
+    if anexos:
         ultimo = raiz / "series" / "ccee" / "pld-horario" / f"{max(int(n[-4:]) for n in estado['arquivos'])}.csv"
         fim = ultimo.read_text(encoding="utf-8").rstrip("\n").rsplit("\n", 1)[-1].split(",")[0]
         estado["cobre_ate"] = fim[:10]
@@ -168,4 +179,4 @@ def coletar(
         estado["licenca"] = "CC BY 4.0"
         (raiz / "estado").mkdir(exist_ok=True)
         (raiz / "estado" / "ccee.json").write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"mudou": bool(mudou), "anos": mudou, "cobre_ate": estado.get("cobre_ate")}
+    return {"mudou": bool(mudou), "anos": mudou, "cobre_ate": estado.get("cobre_ate"), "originais": [a["anexo"] for a in anexos.values()]}

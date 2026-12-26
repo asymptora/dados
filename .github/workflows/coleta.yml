@@ -171,27 +171,13 @@ jobs:
           python -m coletor verificacao --codigo-ons "$CODIGO" --agendamento "$AGENDAMENTO" || true
           echo "resultado=$(jq -r '.resultado // "falha"' .bruto/verificacao.json 2>/dev/null || echo falha)" >> "$GITHUB_OUTPUT"
 
-      # Os brutos vão para a release antes do commit: o manifesto nunca aponta
-      # para um anexo que não existe.
+      # Os brutos do ONS e da CCEE vão para a release antes do commit: o
+      # manifesto e o estado nunca apontam para um anexo que não existe.
+      # Mesmo com a falha de um conjunto: os outros foram gravados.
       - name: Enviar brutos para a release mensal
         id: release
-        # Mesmo com a falha de um conjunto: os outros foram gravados.
-        if: always() && steps.coleta.outputs.mudou == 'true'
-        env:
-          TAG: ${{ steps.coleta.outputs.release }}
-        run: |
-          if [ -z "$(ls -A ".bruto/$TAG" 2>/dev/null)" ]; then exit 0; fi
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Brutos de ${TAG#dados-}" \
-              --notes "Arquivos da fonte coletados em ${TAG#dados-}, em Parquet (zstd), guardados quando o SHA-256 mudou. O manifesto de cada conjunto (manifesto/ons/) diz de onde veio cada um. Licença: a da fonte."
-          fi
-          existentes=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-          for arquivo in ".bruto/$TAG"/*.parquet; do
-            nome=$(basename "$arquivo")
-            if ! grep -qxF "$nome" <<< "$existentes"; then
-              gh release upload "$TAG" "$arquivo"
-            fi
-          done
+        if: always()
+        run: .github/scripts/brutos.sh
 
       # O token vale 1 h e é pedido só agora, depois da coleta, com Contents:
       # write neste repositório e nada mais. Sem o App configurado, o commit sai

@@ -1,7 +1,16 @@
 """Coletores da ANEEL para Distribuição: agregados por estado ponderados por
 consumidores, limites, meses incompletos de fora e GD por estado e fonte."""
 
+import gzip
+import io
+import json
+import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from coletor import distribuicao as d
 
@@ -59,6 +68,80 @@ class Distribuicao(unittest.TestCase):
     def test_links_da_pagina(self):
         pagina = '<a href="https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet">'
         self.assertEqual(d.links(pagina), {"a.parquet": "https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/a.parquet"})
+
+
+def _parquet(colunas) -> bytes:
+    destino = io.BytesIO()
+    pq.write_table(pa.table(colunas), destino)
+    return destino.getvalue()
+
+
+class Originais(unittest.TestCase):
+    """A coleta completa, com arquivos pequenos no formato dos da ANEEL."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.raiz = Path(self._tmp.name)
+        self.agora = datetime(2026, 12, 28, 16, 30, tzinfo=timezone.utc)
+        linhas = [l for m in range(1, 13) for l in mes(1, 10, 2025, m, 1.0, 0.5, 100)]
+        continuidade, limite = d.ARQUIVOS[d.CONTINUIDADE]
+        self.gd = d.ARQUIVOS[d.GD][0]
+        self.arquivos = {
+            continuidade: _parquet({**tabela(linhas), "SigAgente": ["X"] * len(linhas)}),
+            limite: "IdeConjUndConsumidoras;AnoLimiteQualidade;SigIndicador;VlrLimite\n1;2025;DEC;10,0\n1;2025;FEC;8,0\n".encode("latin-1"),
+            self.gd: self.empreendimentos(5.0),
+        }
+
+    def empreendimentos(self, kw):
+        return _parquet(
+            {
+                "AnmPeriodoReferencia": ["12/2026"], "NumCNPJDistribuidora": [10], "SigUF": ["SP"], "SigTipoGeracao": ["UFV"],
+                "MdaPotenciaInstaladaKW": [kw], "QtdUCRecebeCredito": [1],
+                "NomTitularEmpreendimento": ["Fulana de Tal"], "NumCPFCNPJ": ["***.111.111-**"], "CodCEP": ["01000-000"],
+                "CodEmpreendimento": ["GD.SP.1"], "NumCoordNSub": [-23.5],
+            }
+        )
+
+    def obter(self, url):
+        if url.startswith(d.PORTAL) and "/download/" not in url:
+            return "".join(f'<a href="{d.PORTAL}x/resource/y/download/{n}">' for n in self.arquivos).encode()
+        return self.arquivos[url.rsplit("/", 1)[-1]]
+
+    def coletar(self):
+        self.agora += timedelta(days=7)
+        return d.coletar(self.raiz, self.agora - timedelta(days=7), obter=self.obter, esperar=lambda s: None)
+
+    def estado(self):
+        return json.loads((self.raiz / "estado/distribuicao.json").read_text(encoding="utf-8"))["arquivos"]
+
+    def test_guarda_os_tres_originais_uma_vez(self):
+        self.assertEqual(len(self.coletar()["originais"]), 3)
+        entradas = self.estado()
+        for nome, entrada in entradas.items():
+            self.assertEqual((entrada["release"], entrada["bytes"]), ("dados-2026-12", len(self.arquivos[nome])))
+            self.assertTrue((self.raiz / ".bruto/dados-2026-12" / entrada["anexo"]).exists())
+        limite = d.ARQUIVOS[d.CONTINUIDADE][1]
+        self.assertEqual(gzip.decompress((self.raiz / ".bruto/dados-2026-12" / entradas[limite]["anexo"]).read_bytes()), self.arquivos[limite])
+        self.assertEqual(self.coletar(), {"mudou": False, "originais": []})
+
+    def test_so_o_que_mudou_e_guardado_de_novo(self):
+        self.coletar()
+        antes = self.estado()
+        self.arquivos[self.gd] = self.empreendimentos(7.0)
+        resumo = self.coletar()
+        self.assertTrue(resumo["mudou"])
+        self.assertEqual(resumo["originais"], [self.estado()[self.gd]["anexo"]])
+        self.assertEqual({n: e for n, e in self.estado().items() if n != self.gd}, {n: e for n, e in antes.items() if n != self.gd})
+
+    def test_anexo_de_gd_nao_identifica_ninguem(self):
+        self.coletar()
+        entrada = self.estado()[self.gd]
+        anexo = self.raiz / ".bruto/dados-2026-12" / entrada["anexo"]
+        self.assertEqual(pq.read_table(anexo).column_names, d.COLUNAS_GD)
+        self.assertNotIn(b"Fulana", anexo.read_bytes())
+        self.assertEqual(entrada["colunas"], d.COLUNAS_GD)
+        self.assertEqual(pq.read_schema(anexo).metadata[b"sha256_do_original"].decode(), entrada["sha256"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,9 @@
 """Coletor do PLD da CCEE: lê os links da página pública, espera 10 s entre
 pedidos, converte o CSV da fonte e só regrava o que mudou."""
 
+import gzip
+import hashlib
+import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -108,6 +111,33 @@ class Ccee(unittest.TestCase):
         self.assertEqual(faixas[2026], (57.31, 1611.04))
         self.assertEqual(faixas[2027], (46.32, 1688.63))
         self.assertTrue(all(piso < teto for piso, teto in faixas.values()))
+
+    def test_original_vai_para_a_release_do_mes(self):
+        resumo = self.coletar()
+        entrada = ccee.carregar(self.raiz)["arquivos"]["pld_horario_2026"]
+        self.assertEqual(entrada["release"], "dados-2026-12")
+        self.assertEqual(entrada["anexo"], f"pld_horario_2026.{entrada['sha256'][:12]}.csv.gz")
+        self.assertEqual(resumo["originais"], [entrada["anexo"]])
+        guardado = self.raiz / ".bruto" / "dados-2026-12" / entrada["anexo"]
+        self.assertEqual(gzip.decompress(guardado.read_bytes()), self.csv)
+        self.assertEqual(hashlib.sha256(self.csv).hexdigest(), entrada["sha256"])
+        guardado.unlink()
+        self.assertEqual(self.coletar()["originais"], [], "o mesmo arquivo não é guardado duas vezes")
+
+    def test_original_que_faltava_e_guardado_sem_mudar_a_serie(self):
+        # Estado de antes desta versão: a série existe, sem o original.
+        self.coletar()
+        caminho = self.raiz / "estado" / "ccee.json"
+        estado = json.loads(caminho.read_text(encoding="utf-8"))
+        for campo in ("release", "anexo", "bytes"):
+            estado["arquivos"]["pld_horario_2026"].pop(campo)
+        caminho.write_text(json.dumps(estado), encoding="utf-8")
+        serie = (self.raiz / "series/ccee/pld-horario/2026.csv").read_bytes()
+        resumo = self.coletar()
+        self.assertFalse(resumo["mudou"], "guardar o original não é dado novo")
+        self.assertEqual(len(resumo["originais"]), 1)
+        self.assertEqual((self.raiz / "series/ccee/pld-horario/2026.csv").read_bytes(), serie)
+        self.assertEqual(self.coletar()["originais"], [])
 
     def test_nunca_usa_a_api(self):
         self.coletar()
