@@ -14,7 +14,9 @@
       "anexo": "CMO_SEMIHORARIO_2020.cb19852bae76.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "fe661c02ef0dd9151a6376bde24d7324",
+      "modificado_na_fonte": "2024-08-26T15:20:46-03:00"
     },
     "CMO_SEMIHORARIO_2021.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2021.parquet",
@@ -26,7 +28,9 @@
       "anexo": "CMO_SEMIHORARIO_2021.6ee4340b6ad8.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "2cdcde13728eb63b19a6c1f2d4217889",
+      "modificado_na_fonte": "2024-08-26T15:21:25-03:00"
     },
     "CMO_SEMIHORARIO_2022.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2022.parquet",
@@ -38,7 +42,9 @@
       "anexo": "CMO_SEMIHORARIO_2022.2e4d2b872df4.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "75a5fc5bca54aa95fff7bb0ced5f3ba9",
+      "modificado_na_fonte": "2024-08-26T15:22:11-03:00"
     },
     "CMO_SEMIHORARIO_2023.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2023.parquet",
@@ -50,7 +56,9 @@
       "anexo": "CMO_SEMIHORARIO_2023.20bf295fae16.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "9e694db81761b9da9a3d6b8a1174577c",
+      "modificado_na_fonte": "2025-02-13T15:06:41-03:00"
     },
     "CMO_SEMIHORARIO_2024.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2024.parquet",
@@ -62,7 +70,9 @@
       "anexo": "CMO_SEMIHORARIO_2024.05345ccb0e1f.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "78ee94616385c7044954f5433c098130",
+      "modificado_na_fonte": "2025-02-13T15:07:30-03:00"
     },
     "CMO_SEMIHORARIO_2025.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2025.parquet",
@@ -74,7 +84,9 @@
       "anexo": "CMO_SEMIHORARIO_2025.1e1d7a97ad2f.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "f8735cc3d5137f075b9a12ecb4ff70fc",
+      "modificado_na_fonte": "2026-01-31T19:01:30-03:00"
     },
     "CMO_SEMIHORARIO_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2026.parquet",
@@ -86,7 +98,9 @@
       "anexo": "CMO_SEMIHORARIO_2026.40e8416672fe.parquet",
       "series": [
         "cmo-horario"
-      ]
+      ],
+      "etag": "1ffc892e7172651e7930c6a664def05d",
+      "modificado_na_fonte": "2026-12-25T19:01:12-03:00"
     }
   }
 }

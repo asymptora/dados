@@ -14,7 +14,9 @@
       "anexo": "CURVA_CARGA_2020.f911806f72a6.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "2bdd465bfc1ae1f328ea0db80592b899",
+      "modificado_na_fonte": "2025-10-09T16:36:27-03:00"
     },
     "CURVA_CARGA_2021.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2021.parquet",
@@ -26,7 +28,9 @@
       "anexo": "CURVA_CARGA_2021.016ed285452c.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "052873a4115f7d2786658b92eb350ccf",
+      "modificado_na_fonte": "2025-10-09T16:36:52-03:00"
     },
     "CURVA_CARGA_2022.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2022.parquet",
@@ -38,7 +42,9 @@
       "anexo": "CURVA_CARGA_2022.670962bf091b.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "6ecd8cce2e732c72db8efbb198d40c60",
+      "modificado_na_fonte": "2025-10-09T16:37:14-03:00"
     },
     "CURVA_CARGA_2023.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2023.parquet",
@@ -50,7 +56,9 @@
       "anexo": "CURVA_CARGA_2023.d6f60c6c7b9d.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "2ffdd5f20484e5b81c1485c5c3583f4d",
+      "modificado_na_fonte": "2025-10-09T16:37:38-03:00"
     },
     "CURVA_CARGA_2024.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2024.parquet",
@@ -62,7 +70,9 @@
       "anexo": "CURVA_CARGA_2024.aa1a74db69e3.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "e5fe47a34041e947e25977243e233c23",
+      "modificado_na_fonte": "2025-10-09T16:38:06-03:00"
     },
     "CURVA_CARGA_2025.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2025.parquet",
@@ -74,7 +84,9 @@
       "anexo": "CURVA_CARGA_2025.e317f4c1a4b8.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "610cd374260e688a0cd87bda242c186d",
+      "modificado_na_fonte": "2026-01-31T19:01:29-03:00"
     },
     "CURVA_CARGA_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2026.parquet",
@@ -86,7 +98,9 @@
       "anexo": "CURVA_CARGA_2026.71d42308d0d1.parquet",
       "series": [
         "carga-horaria"
-      ]
+      ],
+      "etag": "0b230e19be82a23a87ce018fc81bb958",
+      "modificado_na_fonte": "2026-12-25T19:01:12-03:00"
     }
   }
 }

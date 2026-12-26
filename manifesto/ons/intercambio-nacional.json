@@ -14,7 +14,9 @@
       "anexo": "INTERCAMBIO_NACIONAL_2023.82bc8b814673.parquet",
       "series": [
         "intercambio-horario"
-      ]
+      ],
+      "etag": "11f2e656bfefab75723ed384534eb117",
+      "modificado_na_fonte": "2025-02-13T15:08:40-03:00"
     },
     "INTERCAMBIO_NACIONAL_2024.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2024.parquet",
@@ -26,7 +28,9 @@
       "anexo": "INTERCAMBIO_NACIONAL_2024.c420eb392e73.parquet",
       "series": [
         "intercambio-horario"
-      ]
+      ],
+      "etag": "d26b721378d74d6f4007a024ce41b04c",
+      "modificado_na_fonte": "2025-02-13T15:09:22-03:00"
     },
     "INTERCAMBIO_NACIONAL_2025.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2025.parquet",
@@ -38,7 +42,9 @@
       "anexo": "INTERCAMBIO_NACIONAL_2025.ff7343de6f03.parquet",
       "series": [
         "intercambio-horario"
-      ]
+      ],
+      "etag": "0c59b833d383938e1a1556c510311399",
+      "modificado_na_fonte": "2026-01-31T19:04:52-03:00"
     },
     "INTERCAMBIO_NACIONAL_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2026.parquet",
@@ -50,7 +56,9 @@
       "anexo": "INTERCAMBIO_NACIONAL_2026.707c8aca4c9e.parquet",
       "series": [
         "intercambio-horario"
-      ]
+      ],
+      "etag": "9bc3be92f09cef9528000cc4350dc0e3",
+      "modificado_na_fonte": "2026-12-25T19:04:49-03:00"
     }
   }
 }

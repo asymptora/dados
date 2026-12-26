@@ -26,12 +26,12 @@
       "url": "https://pda-download.ccee.org.br/korJMXwpSLGyVlpRMQWduA/content"
     },
     "pld_horario_2026": {
-      "coletado_em": "2026-12-24T21:40:02-03:00",
-      "sha256": "4aefe919655dfd35bbb94fe5daecbcfd29ded71b1adeaba9a97fff8c5abe6b05",
+      "coletado_em": "2026-12-25T21:39:05-03:00",
+      "sha256": "6e0c37619f86c1634402bdae49ee0237e0b8fa59fe4f84df68bff3e9c9727668",
       "url": "https://pda-download.ccee.org.br/6A5wq97KTCWv_bvs3CqsQQ/content"
     }
   },
-  "cobre_ate": "2026-12-25",
+  "cobre_ate": "2026-12-26",
   "fonte": "https://dadosabertos.ccee.org.br/dataset/pld_horario",
   "licenca": "CC BY 4.0"
 }
