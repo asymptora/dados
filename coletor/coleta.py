@@ -23,10 +23,10 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import agregacao as ag
-from . import baixar, estado, manifesto, revisoes, saida
+from . import baixar, estado, falhas, manifesto, revisoes, saida
 from . import fontes as f
 from . import series as s
-from .esquema import ErroDeEsquema, validar
+from .esquema import validar
 
 Agregador = Callable[[list[dict]], list[dict]]
 
@@ -273,9 +273,7 @@ def coletar(
             # O conjunto fica como estava; os outros seguem.
             for novo in novos:
                 novo.anexo.unlink(missing_ok=True)
-            tipo = "rede" if isinstance(erro, baixar.ErroDeRede) else "esquema" if isinstance(erro, ErroDeEsquema) else "interno"
-            mensagem = str(erro) if tipo != "interno" else f"{type(erro).__name__}: {erro}"
-            resultado.falhas.append({"conjunto": conjunto.id, "tipo": tipo, "mensagem": mensagem})
+            resultado.falhas.append({"conjunto": conjunto.id, **falhas.descrever(erro)})
             manifestos[conjunto.id] = manifesto.carregar(raiz, conjunto)
             continue
         resultado.gravados += gravados
