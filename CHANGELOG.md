@@ -1,0 +1,28 @@
+# Mudanças nos dados
+
+Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
+As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
+
+## 26/12/2026: arquivos mensais, coluna de qualidade e Parquet fora do git
+
+- **Endereço novo.** As séries do ONS e da CCEE passam de `AAAA.csv` para
+  `AAAA/AAAA-MM.csv`. Exemplo: `series/ons/cmo-horario/2026.csv` virou
+  `series/ons/cmo-horario/2026/2026-12.csv` e os outros meses. As da ANEEL não
+  mudam.
+- **Arquivos antigos.** Os anuais param nos dados de 26/12/2026 e saem do
+  repositório a partir de 27/12/2026. Continuam no histórico do git.
+- **Parquet.** O arquivo do ano inteiro passa a ser anexo da versão
+  [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet),
+  como `cmo-horario-2026.parquet`.
+- **Coluna nova.** `qualidade`, a última de cada arquivo: `completo`, `parcial` ou
+  `suspeito`. O motivo está em `qualidade/AAAA.csv`.
+- **Valores.** Nenhum mudou: as 2.098.062 linhas dos anuais foram comparadas uma a
+  uma com as dos mensais.
+
+Para juntar os meses de um ano: `pandas.concat` dos arquivos da pasta `AAAA/`,
+lidos com `comment="#"`, ou o Parquet do ano.
+
+## 26/12/2026: carga líquida vazia quando falta uma parcela
+
+A carga líquida e a rampa ficam vazias na hora em que falta a eólica, a solar ou a
+MMGD. No histórico, muda só 09/11/2024 e a rampa das 0h do dia seguinte.
