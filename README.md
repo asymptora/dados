@@ -21,6 +21,7 @@ do CSV, metadados chave-valor no Parquet).
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
+| `qualidade/` | Dias em que a fonte publicou dado ausente, parcial ou suspeito | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
 | Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte | A da fonte |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
@@ -79,7 +80,12 @@ histórico de cada valor é o histórico do git deste repositório.
   público do ONS e compara o ETag de cada arquivo com o do manifesto. Só o
   que é novo ou foi trocado na fonte é baixado, de qualquer ano.
 - **Validação.** Cada arquivo da fonte é conferido contra o esquema esperado.
-  Se um deles não passa, ou se a fonte não responde, o conjunto fica como
+  Também bloqueiam o conjunto: linha repetida, número que não é finito, data
+  fora do período do arquivo, menos dias que a versão anterior e menos de 90%
+  das linhas dela. O manifesto guarda as linhas e os dias de cada arquivo. Se a
+  redução for uma correção da fonte, uma carga inicial do conjunto, pedida à
+  mão, aceita a versão menor.
+  Se um arquivo não passa, ou se a fonte não responde, o conjunto fica como
   estava, os outros são gravados e abre-se uma issue, que se fecha sozinha
   quando uma coleta volta a passar.
 - **Revisões.** Quando a fonte muda um dia já coletado,
@@ -89,6 +95,14 @@ histórico de cada valor é o histórico do git deste repositório.
   19/12/2026. Mais de 1% do total de um mês, ou de 0,5 ponto percentual da
   energia armazenada, abre a issue `revisao-fonte`; os últimos sete dias não
   contam, porque o ONS os consolida em toda coleta.
+- **Qualidade.** Dado suspeito é publicado e marcado, nunca apagado.
+  `qualidade/AAAA.csv` tem uma linha por dia, conjunto, grandeza e motivo, com a
+  situação: `ausente` (sem dado), `parcial` (faltam horas ou o valor fica muito
+  abaixo dos dias vizinhos) ou `suspeito` (valor inesperado, como geração
+  negativa, reservatório acima de 115% ou CMO acima de R$ 10.000/MWh).
+  `detectado_em` é quando a coleta viu o caso, e `resolvido_em`, quando a fonte
+  o corrigiu; a linha fica.
+  Na carga líquida, a hora em que falta a eólica, a solar ou a MMGD fica vazia.
 - **Gravação.** Só os workflows de coleta gravam no `main`, com o GitHub App
   `asymptora-dados`, com a mensagem "coleta AAAA-MM-DD 13h" (ou 21h30) e
   ", tentativa N" numa nova tentativa. Toda execução grava, com ou sem dado
@@ -156,6 +170,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
 .venv/bin/python -m coletor situacao          # a situação de cada conjunto, do que a última coleta deixou em .bruto/
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
+.venv/bin/python -m coletor qualidade --tudo  # refaz qualidade/ para todos os anos
 .venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
 
