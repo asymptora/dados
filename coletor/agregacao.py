@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from .fontes import SUBSISTEMAS
 
@@ -153,15 +153,25 @@ def intercambio_horario(linhas: list[dict]) -> list[dict]:
     ]
 
 
-def carga_liquida(carga: list[dict], geracao: list[dict]) -> list[dict]:
+PARCELAS = ("eolica", "solar", "mmgd")
+
+
+def carga_liquida(carga: list[dict], geracao: list[dict], faltas: dict[tuple[date, str, str], str] | None = None) -> list[dict]:
     """Carga líquida e rampa por subsistema e no SIN (método em series.py).
 
-    Uma hora entra só quando há carga e alguma geração do subsistema; uma fonte
-    sem linha naquela hora conta como zero.
+    Uma hora entra só quando há carga e alguma geração do subsistema. `faltas`
+    diz em que dias uma parcela veio ausente ou parcial, por (dia, fonte,
+    subsistema), com o motivo de conferencia.py. Nessas horas a parcela não vale
+    zero: a carga líquida e a rampa ficam vazias. Uma fonte sem linha fora das
+    faltas conta como zero, porque o subsistema não a tem.
     """
+    faltas = faltas or {}
     gerado: dict[tuple, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for linha in geracao:
         gerado[(linha["instante"], linha["subsistema"])][linha["fonte"]] += linha["geracao_mwmed"]
+
+    def subtrair(a: float | None, b: float | None) -> float | None:
+        return None if a is None or b is None else a - b
 
     por_hora: dict[datetime, dict[str, dict]] = defaultdict(dict)
     for linha in carga:
@@ -169,30 +179,30 @@ def carga_liquida(carga: list[dict], geracao: list[dict]) -> list[dict]:
         if instante < INICIO_CARGA_LIQUIDA or (instante, subsistema) not in gerado:
             continue
         fontes = gerado[(instante, subsistema)]
-        valores = {
-            "carga_mwmed": linha["carga_mwmed"],
-            "eolica_mwmed": fontes.get("eolica", 0.0),
-            "solar_mwmed": fontes.get("solar", 0.0),
-            "mmgd_mwmed": fontes.get("mmgd", 0.0),
-        }
-        valores["carga_liquida_mwmed"] = (
-            valores["carga_mwmed"] - valores["eolica_mwmed"] - valores["solar_mwmed"] - valores["mmgd_mwmed"]
-        )
+        valores = {"carga_mwmed": linha["carga_mwmed"]}
+        liquida: float | None = linha["carga_mwmed"]
+        for fonte in PARCELAS:
+            motivo = faltas.get((instante.date(), fonte, subsistema))
+            # O valor da fonte fica na coluna dela, mesmo quando é parcial.
+            valores[f"{fonte}_mwmed"] = fontes.get(fonte, None if motivo else 0.0)
+            falta = motivo in ("ausente", "nivel") or (motivo == "horas" and fonte not in fontes)
+            liquida = subtrair(liquida, None if falta else valores[f"{fonte}_mwmed"])
+        valores["carga_liquida_mwmed"] = liquida
         por_hora[instante][subsistema] = valores
 
-    for instante, subsistemas in por_hora.items():
+    colunas = ("carga_mwmed", *(f"{fonte}_mwmed" for fonte in PARCELAS), "carga_liquida_mwmed")
+    for subsistemas in por_hora.values():
         if all(s in subsistemas for s in SUBSISTEMAS):
-            subsistemas["SIN"] = {
-                chave: sum(subsistemas[s][chave] for s in SUBSISTEMAS)
-                for chave in ("carga_mwmed", "eolica_mwmed", "solar_mwmed", "mmgd_mwmed", "carga_liquida_mwmed")
-            }
+            somas = {}
+            for coluna in colunas:
+                parcelas = [subsistemas[s][coluna] for s in SUBSISTEMAS]
+                somas[coluna] = None if None in parcelas else sum(parcelas)
+            subsistemas["SIN"] = somas
 
     resultado = []
     for instante, subsistemas in por_hora.items():
         anterior = por_hora.get(instante - _UMA_HORA, {})
         for subsistema, valores in subsistemas.items():
-            rampa = None
-            if subsistema in anterior:
-                rampa = valores["carga_liquida_mwmed"] - anterior[subsistema]["carga_liquida_mwmed"]
-            resultado.append({"instante": instante, "subsistema": subsistema, **valores, "rampa_mw_h": rampa})
+            antes = anterior.get(subsistema, {}).get("carga_liquida_mwmed")
+            resultado.append({"instante": instante, "subsistema": subsistema, **valores, "rampa_mw_h": subtrair(valores["carga_liquida_mwmed"], antes)})
     return resultado

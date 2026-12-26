@@ -43,6 +43,9 @@ class Conjunto:
     colunas: dict[str, str]
     # Colunas cujos valores, sem espaços nas pontas, pertencem a uma lista fechada.
     codigos: dict[str, frozenset[str]] = field(default_factory=dict)
+    # Colunas que, juntas, identificam uma linha: a mesma combinação duas vezes
+    # no arquivo é erro, porque contaria em dobro.
+    chave: tuple[str, ...] = ()
     # Coluna que data cada linha, usada para a cobertura da fonte.
     coluna_tempo: str = "din_instante"
     # Intervalo entre linhas, em minutos (1440 para dados diários).
@@ -71,6 +74,7 @@ CMO = Conjunto(
     },
     codigos={"id_subsistema": _SUB},
     passo_minutos=30,
+    chave=("din_instante", "id_subsistema"),
 )
 
 CARGA = Conjunto(
@@ -84,6 +88,7 @@ CARGA = Conjunto(
         "val_cargaenergiahomwmed": NUMERO,
     },
     codigos={"id_subsistema": _SUB},
+    chave=("din_instante", "id_subsistema"),
 )
 
 GERACAO = Conjunto(
@@ -98,6 +103,7 @@ GERACAO = Conjunto(
         "cod_modalidadeoperacao": TEXTO,
         "nom_tipousina": TEXTO,
         "nom_usina": TEXTO,
+        "id_ons": TEXTO,
         "val_geracao": NUMERO,
     },
     codigos={
@@ -106,6 +112,7 @@ GERACAO = Conjunto(
             {"HIDROELÉTRICA", "TÉRMICA", "EOLIELÉTRICA", "FOTOVOLTAICA", "NUCLEAR"}
         ),
     },
+    chave=("din_instante", "id_ons", "nom_usina"),
 )
 
 # Restrições por constrained-off, uma linha por usina (ou conjunto de usinas)
@@ -138,6 +145,7 @@ CORTE_EOLICA = Conjunto(
     colunas=_COLUNAS_CORTE,
     codigos=_CODIGOS_CORTE,
     passo_minutos=30,
+    chave=("din_instante", "id_ons", "nom_usina"),
 )
 
 CORTE_SOLAR = Conjunto(
@@ -148,6 +156,7 @@ CORTE_SOLAR = Conjunto(
     colunas=_COLUNAS_CORTE,
     codigos=_CODIGOS_CORTE,
     passo_minutos=30,
+    chave=("din_instante", "id_ons", "nom_usina"),
 )
 
 EAR = Conjunto(
@@ -165,6 +174,7 @@ EAR = Conjunto(
     codigos={"id_subsistema": _SUB},
     coluna_tempo="ear_data",
     passo_minutos=1440,
+    chave=("ear_data", "id_subsistema"),
 )
 
 ENA = Conjunto(
@@ -183,6 +193,7 @@ ENA = Conjunto(
     codigos={"id_subsistema": _SUB},
     coluna_tempo="ena_data",
     passo_minutos=1440,
+    chave=("ena_data", "id_subsistema"),
 )
 
 INTERCAMBIO = Conjunto(
@@ -200,6 +211,7 @@ INTERCAMBIO = Conjunto(
     codigos={"id_subsistema_origem": _SUB, "id_subsistema_destino": _SUB},
     # O programado só aparece nos arquivos a partir de 2026.
     opcionais_ate={"val_intercambioprogmwmed": date(2026, 1, 1)},
+    chave=("din_instante", "id_subsistema_origem", "id_subsistema_destino"),
 )
 
 CONJUNTOS: tuple[Conjunto, ...] = (

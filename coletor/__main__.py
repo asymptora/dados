@@ -9,6 +9,7 @@
     python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal; sempre sai com 0)
     python -m coletor verificacao --codigo-ons N # registra a verificação (sempre sai com 0)
     python -m coletor situacao                  # a situação de cada conjunto, em estado/fontes.json (sempre sai com 0)
+    python -m coletor qualidade [--tudo]        # tabela qualidade/AAAA.csv dos anos que a coleta mudou, ou de todos
     python -m coletor conferencia [--desde AAAA-MM-DD] [--json arquivo]  # dias suspeitos (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
@@ -25,7 +26,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, situacao, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, qualidade, situacao, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -61,6 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     ver_cmd.add_argument("--codigo-ons", default=None, help="código de saída da coleta do ONS")
     ver_cmd.add_argument("--agendamento", default="", help="cron que disparou a coleta")
     ver_cmd.add_argument("--somente-aneel", action="store_true", help="só a ANEEL, a partir da coleta semanal (.bruto/distribuicao.json)")
+    qual_cmd = comandos.add_parser("qualidade", help="refaz a tabela dos dias ausentes, parciais ou suspeitos")
+    qual_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    qual_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    qual_cmd.add_argument("--tudo", action="store_true", help="todos os anos das séries, e não só os que a última coleta mudou")
     sit_cmd = comandos.add_parser("situacao", help="registra a situação de cada conjunto e o motivo")
     sit_cmd.add_argument("--raiz", type=Path, default=Path("."))
     sit_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
@@ -98,6 +103,13 @@ def main(argv: list[str] | None = None) -> int:
         (raiz / ".bruto").mkdir(exist_ok=True)
         (raiz / ".bruto" / "verificacao.json").write_text(json.dumps({"atrasada": motivos, **registro}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({n: f["resultado"] for n, f in registro["fontes"].items()}, ensure_ascii=False))
+        return 0
+
+    if args.comando == "qualidade":
+        agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
+        raiz = args.raiz.resolve()
+        for arquivo in qualidade.atualizar(raiz, agora, qualidade.anos_a_refazer(raiz, agora, args.tudo)):
+            print(f"Gravada: {arquivo.relative_to(raiz)}")
         return 0
 
     if args.comando == "situacao":

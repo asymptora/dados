@@ -87,6 +87,7 @@ def _geracao(valores):
                 "cod_modalidadeoperacao": ["TIPO I"] * n,
                 "nom_tipousina": ["HIDROELÉTRICA"] * n,
                 "nom_usina": ["Usina"] * n,
+                "id_ons": [f"U{v}" for v in valores],
                 "val_geracao": valores,
             }
         )
@@ -250,12 +251,25 @@ class Revisoes(unittest.TestCase):
         self.somente = (f.GERACAO.id,)
         self.fonte.publicar(f.GERACAO, "GERACAO_2026_12.parquet", _geracao(parcelas), self.agora)
         self.coletar()
+        self.assertEqual([l["geracao_mwmed"] for l in saida.ler(self.raiz, s.GERACAO_HORARIA, 2026)], [471.075])
         antes = {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()}
         self.fonte.publicar(f.GERACAO, "GERACAO_2026_12.parquet", _geracao(parcelas[::-1]), self.agora + timedelta(minutes=5))
         self.coletar()
         self.assertEqual(self.fonte.baixados, ["GERACAO_2026_12.parquet"])
         self.assertFalse((self.raiz / "revisoes" / "2026.csv").exists(), "nenhum valor da fonte mudou")
         self.assertEqual(antes, {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()})
+
+    def test_versao_nova_com_menos_dias_e_recusada_ate_alguem_aceitar(self):
+        self.coletar()
+        antes = {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()}
+        curto = _ear(_dias(date(2026, 1, 1), date(2026, 12, 10)), lambda d: 60)
+        self.fonte.publicar(f.EAR, "EAR_2026.parquet", curto, self.agora + timedelta(minutes=5))
+        resultado = self.coletar()
+        self.assertEqual([(x["conjunto"], x["tipo"]) for x in resultado.falhas], [(f.EAR.id, "esquema")])
+        self.assertIn("344 dias; a versão anterior tinha 358", resultado.falhas[0]["mensagem"])
+        self.assertEqual(antes, {p: p.read_bytes() for p in (self.raiz / "series").rglob("*") if p.is_file()})
+        self.assertEqual(self.coletar(carga_inicial=True).falhas, [], "a carga inicial, pedida à mão, aceita a versão da fonte")
+        self.assertEqual(max(l["data"] for l in saida.ler(self.raiz, s.EAR_DIARIO, 2026)), date(2026, 12, 10))
 
     def test_um_conjunto_com_erro_nao_impede_os_outros(self):
         self.fonte.publicar(f.EAR, "EAR_2026.parquet", _parquet(pa.table({"x": [1]})), self.agora)

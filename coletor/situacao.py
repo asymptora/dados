@@ -8,7 +8,7 @@ uma entrada por conjunto, para o site dizer o que aconteceu e de quem é:
 - nao_publicou: a fonte respondeu, e o dia não está lá depois da última
   tentativa;
 - incompleto: o último dia veio com falta de horas, de parcelas ou com valor
-  muito baixo, pela regra de conferencia.py (geração, carga e CMO);
+  muito baixo, pela regra de conferencia.py;
 - fora_do_ar: nenhuma tentativa da janela teve resposta;
 - falha_nossa: a fonte respondeu e o nosso processo parou, ou recusou o arquivo.
 
@@ -23,9 +23,8 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import ccee, conferencia, distribuicao, estado, falhas, manifesto, saida, verificacao
+from . import ccee, conferencia, distribuicao, estado, falhas, manifesto, verificacao
 from . import fontes as f
-from . import series as s
 
 EM_DIA, AGUARDANDO, NAO_PUBLICOU = "em_dia", "aguardando", "nao_publicou"
 INCOMPLETO, FORA_DO_AR, FALHA_NOSSA = "incompleto", "fora_do_ar", "falha_nossa"
@@ -38,7 +37,15 @@ DEFASAGEM_PLD = {"13h": 0, "21h30": -1}
 #: Dias olhados para trás na conferência do último dia publicado.
 DIAS_CONFERIDOS = 30
 
-_CONJUNTO_DA_GRANDEZA = {"geracao": f.GERACAO.id, "carga": f.CARGA.id, "cmo": f.CMO.id}
+CONJUNTO_DA_GRANDEZA = {
+    "geracao": f.GERACAO.id,
+    "carga": f.CARGA.id,
+    "cmo": f.CMO.id,
+    "pld": PLD,
+    "ear": f.EAR.id,
+    "ena": f.ENA.id,
+    "intercambio": f.INTERCAMBIO.id,
+}
 
 
 def caminho(raiz: Path) -> Path:
@@ -72,18 +79,17 @@ def decidir(cobre_ate: str | None, esperado_ate: str | None, falha: dict | None,
 
 
 def incompletos(raiz: Path, coberturas: dict[str, str | None]) -> dict[str, dict[str, str]]:
-    """Conjunto -> dia -> o que falta, nos últimos DIAS_CONFERIDOS dias de geração, carga e CMO."""
-    dias = [date.fromisoformat(coberturas[c]) for c in _CONJUNTO_DA_GRANDEZA.values() if coberturas.get(c)]
+    """Conjunto -> dia -> o que falta, nos últimos DIAS_CONFERIDOS dias, pela regra de conferencia.py."""
+    dias = [date.fromisoformat(coberturas[c]) for c in CONJUNTO_DA_GRANDEZA.values() if coberturas.get(c)]
     if not dias:
         return {}
     desde = max(dias) - timedelta(days=DIAS_CONFERIDOS)
     # Uma semana a mais para trás: os vizinhos do primeiro dia conferido.
     anos = range((desde - timedelta(days=conferencia.RAIO)).year, max(dias).year + 1)
-    carga, geracao, cmo = ([l for ano in anos for l in saida.ler(raiz, serie, ano)] for serie in (s.CARGA_HORARIA, s.GERACAO_HORARIA, s.CMO_HORARIO))
     achados: dict[str, dict[str, list[str]]] = {}
-    for x in conferencia.suspeitas(carga, geracao, cmo, desde):
-        conjunto, dia = _CONJUNTO_DA_GRANDEZA[x.grandeza.split()[0]], x.dia.isoformat()
-        if dia <= (coberturas.get(conjunto) or ""):
+    for x in conferencia.suspeitas(conferencia.ler_linhas(raiz, anos), desde):
+        conjunto, dia = CONJUNTO_DA_GRANDEZA[x.grandeza.split()[0]], x.dia.isoformat()
+        if conjunto != PLD and dia <= (coberturas.get(conjunto) or ""):
             achados.setdefault(conjunto, {}).setdefault(dia, []).append(conferencia.descricao(x.como_dict()))
     return {c: {d: "; ".join(t) for d, t in por_dia.items()} for c, por_dia in achados.items()}
 

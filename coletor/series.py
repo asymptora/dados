@@ -125,6 +125,7 @@ CARGA_LIQUIDA_HORARIA = Serie(
         "rampa(h) = carga líquida(h) − carga líquida(h − 1), em MW/h; vazia quando falta a hora anterior.",
         "A MMGD é subtraída porque a carga a inclui desde 29/04/2023. A MMGD é estimada pelo ONS com dados meteorológicos de previsão, não medida; a carga líquida e as rampas herdam essa incerteza.",
         "SIN: soma dos quatro subsistemas, só nas horas em que os quatro estão presentes.",
+        "A carga líquida e a rampa ficam vazias na hora em que o ONS não publicou a eólica, a solar ou a MMGD, ou publicou só parte delas; os dias estão em qualidade/AAAA.csv.",
     ),
     (
         (

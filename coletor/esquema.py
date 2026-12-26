@@ -1,12 +1,17 @@
 """Validação de esquema dos arquivos da fonte.
 
 Um arquivo passa só quando todas as colunas declaradas existem com um tipo
-aceito, todos os valores se leem e as colunas codificadas trazem códigos
-conhecidos. O primeiro problema levanta ErroDeEsquema, e a coleta não grava nada.
+aceito, todos os valores se leem, as colunas codificadas trazem códigos
+conhecidos, nenhuma linha se repete e nenhuma data sai do período do arquivo. O
+primeiro problema levanta ErroDeEsquema, e a coleta não grava nada do conjunto.
+
+Um valor estranho, mas possível, não bloqueia: é publicado como veio e marcado
+(ver qualidade.py).
 """
 
 from __future__ import annotations
 
+import math
 from datetime import date, datetime
 
 import pyarrow as pa
@@ -43,15 +48,17 @@ def _aceita(logico: str, tipo: pa.DataType) -> bool:
 def ler_numero(valor: object) -> float | None:
     if valor is None:
         return None
-    if isinstance(valor, (int, float)):
-        return float(valor)
-    texto = str(valor).strip()
-    if texto == "":
-        return None
-    # Alguns arquivos do ONS usam vírgula decimal.
-    if "," in texto and "." not in texto:
-        texto = texto.replace(",", ".")
-    return float(texto)
+    if not isinstance(valor, (int, float)):
+        valor = str(valor).strip()
+        if valor == "":
+            return None
+        # Alguns arquivos do ONS usam vírgula decimal.
+        if "," in valor and "." not in valor:
+            valor = valor.replace(",", ".")
+    numero = float(valor)
+    if not math.isfinite(numero):
+        raise ValueError(f"não é um número finito: {valor!r}")
+    return numero
 
 
 def ler_instante(valor: object) -> datetime:
@@ -89,11 +96,12 @@ _LEITORES = {
 }
 
 
-def validar(conjunto: Conjunto, tabela: pa.Table, origem: str, inicio: date | None = None) -> list[dict]:
+def validar(conjunto: Conjunto, tabela: pa.Table, origem: str, inicio: date | None = None, fim: date | None = None) -> list[dict]:
     """Devolve as linhas das colunas declaradas, já lidas; senão, levanta ErroDeEsquema.
 
     `inicio` é o primeiro dia coberto pelo arquivo: decide se uma coluna de
-    `opcionais_ate` pode faltar.
+    `opcionais_ate` pode faltar. Com `fim` (exclusivo), toda linha precisa estar
+    no período do arquivo.
     """
     nomes = set(tabela.column_names)
     vazias = {
@@ -114,6 +122,7 @@ def validar(conjunto: Conjunto, tabela: pa.Table, origem: str, inicio: date | No
         raise ErroDeEsquema(f"{origem}: arquivo sem linhas")
 
     linhas: list[dict] = []
+    vistas: set[tuple] = set()
     for indice, bruta in enumerate(tabela.select(presentes).to_pylist()):
         linha = dict.fromkeys(vazias)
         for coluna in presentes:
@@ -127,5 +136,13 @@ def validar(conjunto: Conjunto, tabela: pa.Table, origem: str, inicio: date | No
                 raise ErroDeEsquema(
                     f"{origem}: linha {indice}, coluna {coluna} com código desconhecido {linha[coluna]!r}"
                 )
+        momento = linha[conjunto.coluna_tempo]
+        dia = momento.date() if isinstance(momento, datetime) else momento
+        if inicio and fim and not inicio <= dia < fim:
+            raise ErroDeEsquema(f"{origem}: linha {indice} de {dia.isoformat()}, fora do período do arquivo")
+        chave = tuple(linha[c] for c in conjunto.chave)
+        if chave and chave in vistas:
+            raise ErroDeEsquema(f"{origem}: linha {indice} repetida: {', '.join(map(str, chave))}")
+        vistas.add(chave)
         linhas.append(linha)
     return linhas

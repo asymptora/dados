@@ -35,7 +35,7 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 
 from . import originais
 from .esquema import ErroDeEsquema
@@ -128,6 +128,18 @@ def conferir(dados: list[list[str]], ano: int) -> None:
 def carregar(raiz: Path) -> dict:
     caminho = raiz / "estado" / "ccee.json"
     return json.loads(caminho.read_text(encoding="utf-8")) if caminho.exists() else {"arquivos": {}}
+
+
+def ler(raiz: Path, anos: Iterable[int] | None = None) -> list[dict]:
+    """As linhas gravadas do PLD, com os nomes de coluna das outras séries."""
+    linhas_ = []
+    for arquivo in sorted((raiz / "series" / "ccee" / "pld-horario").glob("[0-9][0-9][0-9][0-9].csv")):
+        if anos is not None and int(arquivo.stem) not in anos:
+            continue
+        for r in csv.DictReader(l for l in arquivo.read_text(encoding="utf-8").splitlines() if not l.startswith("#")):
+            instante = datetime.strptime(r["instante"][:16], "%Y-%m-%dT%H:%M")
+            linhas_.append({"instante": instante, "subsistema": r["submercado"], "pld_rs_mwh": float(r["pld_rs_mwh"])})
+    return linhas_
 
 
 def coletar(

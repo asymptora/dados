@@ -4,11 +4,17 @@ Nota de 20/12/2026. Dados até a coleta `16fe720` (20/12/2026, 13h, tentativa 3)
 carga até 18/12/2026, geração e intercâmbio até 19/12/2026, CMO até 20/12/2026.
 O balanço do ONS foi baixado em 20/12/2026 (arquivos de 2024 a 2026).
 
+Atualização de 26/12/2026: a regra passou a cobrir também o PLD, a energia
+armazenada, a afluência, o intercâmbio e a fonte de geração que falta em um só
+subsistema. A coleta a usa em `estado/fontes.json`, na tabela `qualidade/` e na
+carga líquida. As contagens abaixo são as de 20/12/2026; a lista em dia está em
+`qualidade/AAAA.csv`.
+
 ## O que entrou no repositório
 
-Só a regra de completude, no comando `python -m coletor conferencia`
-(`coletor/conferencia.py`). Ele lê as séries gravadas, não grava nada no
-repositório, não usa a rede, nenhum workflow o chama e sai sempre com 0.
+Só a regra de completude (`coletor/conferencia.py`). O comando
+`python -m coletor conferencia` lê as séries gravadas, não grava nada no
+repositório, não usa a rede e sai sempre com 0.
 
 ```bash
 python -m coletor conferencia                       # todo o histórico
@@ -21,7 +27,9 @@ Um dia é suspeito quando:
 - **ausência:** uma grandeza não tem nenhuma linha no dia, mas os dias
   vizinhos têm. Vale para cada fonte de geração (soma do SIN), para a carga e
   para o CMO de cada subsistema. Nuclear com linha de valor 0 é parada real
-  (28 e 29/10/2023, 15/11/2023), não ausência;
+  (28 e 29/10/2023, 15/11/2023), não ausência. Desde 26/12/2026, vale também
+  para o PLD, a energia armazenada e a afluência de cada subsistema, para o
+  intercâmbio e para a fonte de geração que falta em um só subsistema;
 - **horas:** a grandeza tem linhas em menos de 24 horas do dia;
 - **nível:** térmica, hidráulica (soma do SIN) ou carga de um subsistema ficam
   abaixo de 40% da mediana dos vizinhos; MMGD abaixo de 10%. Eólica e solar

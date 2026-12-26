@@ -72,6 +72,21 @@ class Esquema(unittest.TestCase):
         with self.assertRaisesRegex(ErroDeEsquema, "val_cmo"):
             validar(f.CMO, _tabela_cmo(valor="abc"), "teste")
 
+    def test_linha_repetida(self):
+        tabela = pa.concat_tables([_tabela_cmo(), _tabela_cmo().slice(0, 1)])
+        with self.assertRaisesRegex(ErroDeEsquema, "linha 192 repetida"):
+            validar(f.CMO, tabela, "teste")
+
+    def test_valor_infinito_ou_nan(self):
+        for valor in ("nan", "inf"):
+            with self.assertRaisesRegex(ErroDeEsquema, "não é um número finito"):
+                validar(f.CMO, _tabela_cmo(valor=valor), "teste")
+
+    def test_data_fora_do_periodo_do_arquivo(self):
+        validar(f.CMO, _tabela_cmo(), "teste", date(2026, 12, 1), date(2027, 1, 1))
+        with self.assertRaisesRegex(ErroDeEsquema, "2026-12-19, fora do período"):
+            validar(f.CMO, _tabela_cmo(), "teste", date(2026, 11, 1), date(2026, 12, 1))
+
     def _intercambio(self, com_programado: bool) -> pa.Table:
         colunas = {
             "din_instante": pa.array([datetime(2025, 6, 1, 0, 0)]),

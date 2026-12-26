@@ -171,6 +171,13 @@ jobs:
           python -m coletor verificacao --codigo-ons "$CODIGO" --agendamento "$AGENDAMENTO" || true
           echo "resultado=$(jq -r '.resultado // "falha"' .bruto/verificacao.json 2>/dev/null || echo falha)" >> "$GITHUB_OUTPUT"
 
+      # Os dias ausentes, parciais ou suspeitos dos anos que esta coleta mudou
+      # (qualidade/). Um erro aqui não impede a gravação dos dados.
+      - name: Atualizar a tabela de qualidade
+        if: always()
+        continue-on-error: true
+        run: python -m coletor qualidade
+
       # A situação de cada conjunto, com o motivo (estado/fontes.json). Um erro
       # aqui não impede a gravação dos dados, e fica visível na execução.
       - name: Registrar a situação de cada conjunto
@@ -218,7 +225,7 @@ jobs:
           git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
           git config http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git add -A series manifesto estado revisoes
+          git add -A series manifesto estado revisoes qualidade
           if git diff --cached --quiet; then
             echo "enviado=false" >> "$GITHUB_OUTPUT"
             exit 0

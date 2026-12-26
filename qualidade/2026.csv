@@ -1,0 +1,36 @@
+# Asymptora, asymptora/dados: dias em que a fonte publicou dado ausente, parcial ou suspeito
+# Fonte: conferência das séries de series/ (ONS e CCEE), com a regra de coletor/conferencia.py e coletor/qualidade.py
+# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
+# Atribuição: Asymptora, a partir de dados do ONS e da CCEE. Fontes: ONS, Dados Abertos (dados.ons.org.br); CCEE, Dados Abertos (dadosabertos.ccee.org.br)
+# Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.
+# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor inesperado, o valor mais distante do dia e o limite.
+# Método: vizinhos são os dias com dado até sete antes e sete depois. detectado_em é quando esta conferência viu o caso; o histórico anterior a 26/12/2026 foi conferido de uma vez.
+# Horário: Brasília (UTC-03:00).
+data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_em
+2026-01-21,cmo-semi-horario,cmo N,ausente,sem dados,,275.898,2026-12-26T16:44:06-03:00,
+2026-01-21,cmo-semi-horario,cmo NE,ausente,sem dados,,261.4,2026-12-26T16:44:06-03:00,
+2026-01-21,cmo-semi-horario,cmo S,ausente,sem dados,,317.359,2026-12-26T16:44:06-03:00,
+2026-01-21,cmo-semi-horario,cmo SE,ausente,sem dados,,307.058,2026-12-26T16:44:06-03:00,
+2026-05-30,cmo-semi-horario,cmo N,ausente,sem dados,,184.388,2026-12-26T16:44:06-03:00,
+2026-05-30,cmo-semi-horario,cmo NE,ausente,sem dados,,176.964,2026-12-26T16:44:06-03:00,
+2026-05-30,cmo-semi-horario,cmo S,ausente,sem dados,,213.224,2026-12-26T16:44:06-03:00,
+2026-05-30,cmo-semi-horario,cmo SE,ausente,sem dados,,189.966,2026-12-26T16:44:06-03:00,
+2026-08-09,cmo-semi-horario,cmo N,ausente,sem dados,,133.545,2026-12-26T16:44:06-03:00,
+2026-08-09,cmo-semi-horario,cmo NE,ausente,sem dados,,108.956,2026-12-26T16:44:06-03:00,
+2026-08-09,cmo-semi-horario,cmo S,ausente,sem dados,,107.206,2026-12-26T16:44:06-03:00,
+2026-08-09,cmo-semi-horario,cmo SE,ausente,sem dados,,112.102,2026-12-26T16:44:06-03:00,
+2026-09-05,cmo-semi-horario,cmo N,ausente,sem dados,,128.714,2026-12-26T16:44:06-03:00,
+2026-09-05,cmo-semi-horario,cmo NE,ausente,sem dados,,104.951,2026-12-26T16:44:06-03:00,
+2026-09-05,cmo-semi-horario,cmo S,ausente,sem dados,,105.096,2026-12-26T16:44:06-03:00,
+2026-09-05,cmo-semi-horario,cmo SE,ausente,sem dados,,109.149,2026-12-26T16:44:06-03:00,
+2026-09-22,geracao-usina-2,geracao solar NE,suspeito,valor negativo,-0.156,0,2026-12-26T16:44:06-03:00,
+2026-12-06,cmo-semi-horario,cmo N,ausente,sem dados,,42.651,2026-12-26T16:44:06-03:00,
+2026-12-06,cmo-semi-horario,cmo NE,ausente,sem dados,,9.47,2026-12-26T16:44:06-03:00,
+2026-12-06,cmo-semi-horario,cmo S,ausente,sem dados,,7.972,2026-12-26T16:44:06-03:00,
+2026-12-06,cmo-semi-horario,cmo SE,ausente,sem dados,,8.278,2026-12-26T16:44:06-03:00,
+2026-12-24,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-26T16:44:06-03:00,
+2026-12-24,geracao-usina-2,geracao termica,parcial,valor baixo,1957.456,8763.274,2026-12-26T16:44:06-03:00,
+2026-12-25,geracao-usina-2,geracao hidraulica,ausente,sem dados,,49471.371,2026-12-26T16:44:06-03:00,
+2026-12-25,geracao-usina-2,geracao mmgd,ausente,sem dados,,13104.145,2026-12-26T16:44:06-03:00,
+2026-12-25,geracao-usina-2,geracao solar N,ausente,sem dados,,1.126,2026-12-26T16:44:06-03:00,
+2026-12-25,geracao-usina-2,geracao solar S,ausente,sem dados,,0.792,2026-12-26T16:44:06-03:00,
