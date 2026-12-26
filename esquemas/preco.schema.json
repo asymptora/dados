@@ -1,0 +1,1360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/asymptora/dados/main/esquemas/preco.schema.json",
+  "title": "Painel Preço",
+  "$ref": "comum.schema.json#/$defs/pagina",
+  "required": [],
+  "properties": {
+    "pagina": {
+      "const": "preco"
+    },
+    "indicadores": {
+      "type": "object",
+      "required": [
+        "pld_medio",
+        "horas_no_piso",
+        "preco_capturado_solar",
+        "razao_de_captura_solar",
+        "preco_capturado_eolica",
+        "razao_de_captura_eolica"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pld_medio": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "horas_no_piso": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "preco_capturado_solar": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "razao_de_captura_solar": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "preco_capturado_eolica": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "razao_de_captura_eolica": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        }
+      }
+    },
+    "graficos": {
+      "type": "object",
+      "required": [
+        "cmo-por-hora",
+        "razao-de-captura-por-mes",
+        "horas-no-piso-por-mes",
+        "cmo-na-mesma-janela",
+        "cmo-submercado-se-co",
+        "cmo-submercado-s",
+        "cmo-submercado-ne",
+        "cmo-submercado-n",
+        "mapa-de-calor-se-co",
+        "mapa-de-calor-s",
+        "mapa-de-calor-ne",
+        "mapa-de-calor-n",
+        "volatilidade",
+        "ponta-e-vale-se-co",
+        "ponta-e-vale-s",
+        "ponta-e-vale-ne",
+        "ponta-e-vale-n",
+        "permanencia-se-co",
+        "permanencia-s",
+        "permanencia-ne",
+        "permanencia-n",
+        "descolamento-s",
+        "descolamento-ne",
+        "descolamento-n",
+        "cmo-12-meses-se-co",
+        "cmo-12-meses-s",
+        "cmo-12-meses-ne",
+        "cmo-12-meses-n",
+        "armazenamento-12-meses-se-co",
+        "armazenamento-12-meses-s",
+        "armazenamento-12-meses-ne",
+        "armazenamento-12-meses-n"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cmo-por-hora": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "faixa_minima"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "faixa_maxima"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "pld"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "razao-de-captura-por-mes": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "solar"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "eolica"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "horas-no-piso-por-mes": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "horas_no_piso"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-na-mesma-janela": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-submercado-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-submercado-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-submercado-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-submercado-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "mapa-de-calor-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 24,
+              "maxItems": 24,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h00"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h01"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h02"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h03"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h04"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h05"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h06"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h07"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h08"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h09"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h10"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h11"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h12"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h13"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h14"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h15"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h16"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h17"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h18"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h19"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h20"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h21"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h22"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h23"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "mapa-de-calor-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 24,
+              "maxItems": 24,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h00"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h01"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h02"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h03"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h04"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h05"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h06"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h07"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h08"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h09"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h10"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h11"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h12"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h13"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h14"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h15"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h16"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h17"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h18"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h19"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h20"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h21"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h22"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h23"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "mapa-de-calor-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 24,
+              "maxItems": 24,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h00"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h01"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h02"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h03"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h04"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h05"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h06"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h07"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h08"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h09"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h10"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h11"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h12"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h13"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h14"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h15"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h16"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h17"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h18"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h19"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h20"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h21"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h22"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h23"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "mapa-de-calor-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 24,
+              "maxItems": 24,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h00"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h01"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h02"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h03"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h04"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h05"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h06"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h07"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h08"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h09"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h10"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h11"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h12"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h13"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h14"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h15"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h16"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h17"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h18"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h19"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h20"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h21"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h22"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "h23"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "volatilidade": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ponta-e-vale-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "diferenca"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ponta-e-vale-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "diferenca"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ponta-e-vale-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "diferenca"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "ponta-e-vale-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "diferenca"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "permanencia-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "permanencia-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "permanencia-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "permanencia-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "descolamento-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "horas"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "descolamento-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "horas"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "descolamento-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "horas"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-12-meses-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "armazenamento"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-12-meses-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "armazenamento"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-12-meses-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "armazenamento"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-12-meses-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "armazenamento"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tabelas": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    }
+  },
+  "unevaluatedProperties": false
+}

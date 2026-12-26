@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/asymptora/dados/main/esquemas/hidrologia.schema.json",
+  "title": "Painel Hidrologia",
+  "$ref": "comum.schema.json#/$defs/pagina",
+  "required": [],
+  "properties": {
+    "pagina": {
+      "const": "hidrologia"
+    },
+    "indicadores": {
+      "type": "object",
+      "required": [
+        "armazenamento_sin",
+        "mediana_da_data",
+        "afluencia_se_co",
+        "afluencia_ne"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "armazenamento_sin": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "mediana_da_data": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "afluencia_se_co": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "afluencia_ne": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        }
+      }
+    },
+    "graficos": {
+      "type": "object",
+      "required": [
+        "armazenamento-sin",
+        "armazenamento-se-co",
+        "armazenamento-s",
+        "armazenamento-ne",
+        "armazenamento-n",
+        "afluencia-30-dias",
+        "afluencia-no-ano",
+        "cmo-12-meses-se-co",
+        "cmo-12-meses-s",
+        "cmo-12-meses-ne",
+        "cmo-12-meses-n",
+        "afluencia-diaria-se-co",
+        "afluencia-diaria-s",
+        "afluencia-diaria-ne",
+        "afluencia-diaria-n"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "armazenamento-sin": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "armazenamento-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "mediana"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-30-dias": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "afluencia"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-no-ano": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "se_co"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ne"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-12-meses-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-diaria-se-co": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "afluencia"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-diaria-s": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "afluencia"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-diaria-ne": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "afluencia"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "afluencia-diaria-n": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "afluencia"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tabelas": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/asymptora/dados/main/esquemas/dia.schema.json",
+  "title": "SIN no dia: um arquivo por dia fechado, em dia/AAAA-MM-DD.json",
+  "$ref": "comum.schema.json#/$defs/pagina",
+  "required": [
+    "fechamento",
+    "revisao"
+  ],
+  "properties": {
+    "pagina": {
+      "const": "dia"
+    },
+    "indicadores": {
+      "type": "object",
+      "required": [
+        "pld_medio",
+        "horas_no_piso",
+        "carga_media",
+        "corte_eolico_solar",
+        "energia_armazenada"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pld_medio": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "horas_no_piso": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "carga_media": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "corte_eolico_solar": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "energia_armazenada": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        }
+      }
+    },
+    "graficos": {
+      "type": "object",
+      "required": [
+        "carga-e-carga-liquida",
+        "corte-por-fonte",
+        "cmo-e-pld"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "carga-e-carga-liquida": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "carga"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "carga_liquida"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "corte-por-fonte": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "eolica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "solar"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "cmo-e-pld": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo_se_co"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "cmo_n"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "pld_se_co"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tabelas": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "fechamento": {
+      "type": "object",
+      "required": [
+        "versao",
+        "fechado_em",
+        "origem",
+        "lacunas",
+        "anteriores"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "versao": {
+          "description": "1 no fechamento, 2 sete dias depois, 3 aos 30 dias; as seguintes, por revisão relevante",
+          "type": "integer",
+          "minimum": 1
+        },
+        "fechado_em": {
+          "$ref": "comum.schema.json#/$defs/instante"
+        },
+        "origem": {
+          "description": "montado_depois: o dia não foi gravado na época",
+          "enum": [
+            "no_fechamento",
+            "montado_depois"
+          ]
+        },
+        "lacunas": {
+          "description": "O que faltava, num dia que não fechou em sete dias",
+          "type": "array",
+          "items": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          }
+        },
+        "anteriores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "versao",
+              "fechado_em",
+              "mudou"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "versao": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "fechado_em": {
+                "$ref": "comum.schema.json#/$defs/instante"
+              },
+              "mudou": {
+                "type": "array",
+                "items": {
+                  "$ref": "comum.schema.json#/$defs/texto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "revisao": {
+      "type": "object",
+      "required": [
+        "unidade",
+        "fonte",
+        "metodo",
+        "dias"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unidade": {
+          "$ref": "comum.schema.json#/$defs/texto"
+        },
+        "fonte": {
+          "$ref": "comum.schema.json#/$defs/fonte"
+        },
+        "metodo": {
+          "$ref": "comum.schema.json#/$defs/metodo"
+        },
+        "dias": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "data",
+              "primeira_coleta",
+              "valor_atual",
+              "coletado_em"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "data": {
+                "$ref": "comum.schema.json#/$defs/data"
+              },
+              "primeira_coleta": {
+                "type": "number"
+              },
+              "valor_atual": {
+                "type": "number"
+              },
+              "variacao": {
+                "description": "Do primeiro ao atual, em %",
+                "type": "number"
+              },
+              "coletado_em": {
+                "$ref": "comum.schema.json#/$defs/instante",
+                "description": "Coleta do valor atual"
+              }
+            }
+          }
+        }
+      },
+      "description": "Corte eólico e solar: primeira publicação contra o valor atual"
+    }
+  },
+  "unevaluatedProperties": false
+}
