@@ -178,7 +178,7 @@ def _conferir_tamanho(nome: str, linhas: int, dias: int, anterior: dict) -> None
 
 
 def _preparar(raiz: Path, conjunto: f.Conjunto, arquivo: baixar.ArquivoFonte, conteudo: bytes, sha: str, release: str, anterior: dict) -> Novo:
-    """Valida e agrega um arquivo, e guarda o bruto em .bruto/, sem tocar nas séries."""
+    """Valida e agrega um arquivo, e guarda o original em .bruto/, sem tocar nas séries."""
     tabela = pq.read_table(io.BytesIO(conteudo))
     linhas = validar(conjunto, tabela, arquivo.nome, arquivo.inicio.date(), arquivo.fim.date())
     produtos = [(serie, agregar(linhas), escopo) for serie, agregar, escopo in PRODUTOS[conjunto.id]]
@@ -188,7 +188,7 @@ def _preparar(raiz: Path, conjunto: f.Conjunto, arquivo: baixar.ArquivoFonte, co
     _conferir_tamanho(arquivo.nome, len(linhas), dias, anterior)
     destino = raiz / ".bruto" / release / manifesto.nome_do_anexo(arquivo.nome, sha)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(tabela, destino, compression="zstd")
+    destino.write_bytes(conteudo)
     return Novo(arquivo, sha, len(conteudo), len(linhas), dias, estado.ultimo_dia_completo(instantes, conjunto.passo_minutos), destino, produtos)
 
 

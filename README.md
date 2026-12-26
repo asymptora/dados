@@ -65,14 +65,15 @@ histórico de cada valor é o histórico do git deste repositório.
 - **Só agregados no git.** Os arquivos por usina do ONS têm dezenas de MB por
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
-  bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
-  só quando o hash muda. Os originais da CCEE e da ANEEL vão para a mesma
+  original vai como anexo da release mensal `dados-AAAA-MM`, só quando o hash
+  muda. Até 26/12/2026, o do ONS era regravado em Parquet (zstd) antes de ir:
+  os valores são os mesmos, mas o SHA-256 do manifesto não confere com o anexo. Os originais da CCEE e da ANEEL vão para a mesma
   release, e o nome do anexo e o SHA-256 ficam em
   [`estado/ccee.json`](estado/ccee.json) e
   [`estado/distribuicao.json`](estado/distribuicao.json). O original é
   guardado inteiro, mesmo quando o cálculo usa poucas colunas. O arquivo de
   geração distribuída vem da ANEEL com o nome das pessoas físicas oculto e com
-  CPF e CEP parciais; os de antes de 28/12/2026 não foram guardados.
+  CPF e CEP parciais; os coletados até 20/12/2026 não foram guardados.
 - **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,

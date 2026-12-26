@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import hashlib
 import json
 import re
 import tempfile
@@ -342,10 +343,10 @@ class Coleta(unittest.TestCase):
         self.assertIn("series/ons/cmo-horario/2026.csv", self._arquivos())
         manif = json.loads((self.raiz / "manifesto/ons/cmo-semi-horario.json").read_text(encoding="utf-8"))
         entrada = manif["arquivos"]["CMO_SEMIHORARIO_2026.parquet"]
+        anexo = (self.raiz / ".bruto" / entrada["release"] / entrada["anexo"]).read_bytes()
+        self.assertEqual(hashlib.sha256(anexo).hexdigest(), entrada["sha256"], "o original é guardado byte a byte")
         self.assertEqual(entrada["cobre_ate"], "2026-12-19")
         self.assertEqual(entrada["release"], "dados-2026-12")
-        bruto = pq.read_metadata(self.raiz / ".bruto" / "dados-2026-12" / entrada["anexo"])
-        self.assertEqual(bruto.row_group(0).column(0).compression, "ZSTD")
         situacao = json.loads((self.raiz / "estado/coleta.json").read_text(encoding="utf-8"))
         self.assertTrue(situacao["conjuntos"]["cmo-semi-horario"]["em_dia"])
 
