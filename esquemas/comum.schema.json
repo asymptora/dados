@@ -300,7 +300,7 @@
               "maximum": 100
             }
           },
-          "description": "Posição do valor na faixa"
+          "description": "Posição do valor na faixa. Obrigatória quando o indicador tem valor e faixa"
         },
         "aviso": {
           "$ref": "#/$defs/texto",
@@ -373,18 +373,50 @@
           "description": "Por que o valor falta"
         }
       },
-      "if": {
-        "properties": {
-          "valor": {
-            "type": "null"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "valor": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "motivo"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "referencia"
+            ],
+            "properties": {
+              "valor": {
+                "type": "number"
+              },
+              "referencia": {
+                "properties": {
+                  "mediana": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "referencia": {
+                "required": [
+                  "posicao"
+                ]
+              }
+            }
           }
         }
-      },
-      "then": {
-        "required": [
-          "motivo"
-        ]
-      }
+      ]
     },
     "serie": {
       "type": "object",

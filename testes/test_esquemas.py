@@ -71,6 +71,13 @@ class Esquemas(unittest.TestCase):
         self.assertTrue(definicao("referencia", vazia))
         self.assertEqual(definicao("referencia", vazia | {"motivo": "cálculo ainda não existe"}), [])
 
+    def test_valor_com_faixa_diz_a_posicao(self):
+        faixa = {"descricao": "30 dias até a data", "minimo": 9.8, "mediana": 12.1, "maximo": 15.0, "amostra": 30}
+        posicao = {"posicao": {"situacao": "dentro", "percentil": 40}}
+        self.assertTrue(definicao("indicador", {"valor": 11.29, **BASE, "referencia": faixa}))
+        self.assertEqual(definicao("indicador", {"valor": 11.29, **BASE, "referencia": faixa | posicao}), [])
+        self.assertEqual(definicao("indicador", {"valor": None, "motivo": "a fonte não publicou o dia", **BASE, "referencia": faixa}), [])
+
     def test_serie_toda_vazia_diz_o_motivo(self):
         serie = {"id": "carga", "rotulo": "carga", "valores": [75.1, None]}
         self.assertEqual(definicao("serie", serie), [])

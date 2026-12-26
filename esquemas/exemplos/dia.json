@@ -158,6 +158,10 @@
         "mediana": 77.442104,
         "maximo": 252.631604,
         "amostra": 30,
+        "posicao": {
+          "situacao": "dentro",
+          "percentil": 43.333333
+        },
         "aviso": "os dias da faixa estão em estágios diferentes de revisão pela fonte"
       }
     },

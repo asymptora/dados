@@ -30,6 +30,8 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
   começo de nome: `armazenamento-se-co`, `armazenamento-s`, `armazenamento-ne` e
   `armazenamento-n`. A escala comum é da página.
 - **Faixa:** as séries `minimo`, `mediana` e `maximo`, ao lado de `atual`.
+- **Posição na faixa:** todo indicador com valor e faixa traz `posicao`, porque a
+  página não calcula. `percentil` é a parcela da amostra com valor menor.
 - **`linhas`** traz as linhas fixas: piso, limite, média.
 - **`metodo`** é o endereço da ficha, `/metodo/<nome>/`, ou `null` se ela não
   existir.
