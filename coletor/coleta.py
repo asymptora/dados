@@ -54,6 +54,8 @@ class Resultado:
     data: str
     tentativa: int | None
     release: str
+    #: Conjuntos verificados nesta coleta: todos, ou só os pedidos.
+    conjuntos: list[str] = field(default_factory=list)
     gravados: list[str] = field(default_factory=list)
     anexos: list[str] = field(default_factory=list)
     atrasados: list[str] = field(default_factory=list)
@@ -97,6 +99,7 @@ class Resultado:
             "ultima_tentativa": self.tentativa == estado.TENTATIVAS,
             "rotulo": estado.rotulo(date.fromisoformat(self.data), self.janela, self.tentativa),
             "release": self.release,
+            "conjuntos": self.conjuntos,
             "mudou": self.mudou,
             "gravados": self.gravados,
             "anexos": self.anexos,
@@ -251,6 +254,7 @@ def coletar(
     local = agora.astimezone(estado.BRASILIA)
     resultado = Resultado(rotulo, dia.isoformat(), tentativa, f"dados-{local:%Y-%m}")
     conjuntos = [c for c in f.CONJUNTOS if not somente or c.id in somente]
+    resultado.conjuntos = [c.id for c in conjuntos]
     manifestos = {c.id: manifesto.carregar(raiz, c) for c in f.CONJUNTOS}
     anos_carga_liquida: set[int] = set()
     mudancas: list[dict] = []

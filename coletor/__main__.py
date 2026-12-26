@@ -6,8 +6,9 @@
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
     python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
-    python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal)
+    python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal; sempre sai com 0)
     python -m coletor verificacao --codigo-ons N # registra a verificação (sempre sai com 0)
+    python -m coletor situacao                  # a situação de cada conjunto, em estado/fontes.json (sempre sai com 0)
     python -m coletor conferencia [--desde AAAA-MM-DD] [--json arquivo]  # dias suspeitos (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
@@ -24,7 +25,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, situacao, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -60,6 +61,10 @@ def main(argv: list[str] | None = None) -> int:
     ver_cmd.add_argument("--codigo-ons", default=None, help="código de saída da coleta do ONS")
     ver_cmd.add_argument("--agendamento", default="", help="cron que disparou a coleta")
     ver_cmd.add_argument("--somente-aneel", action="store_true", help="só a ANEEL, a partir da coleta semanal (.bruto/distribuicao.json)")
+    sit_cmd = comandos.add_parser("situacao", help="registra a situação de cada conjunto e o motivo")
+    sit_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    sit_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
+    sit_cmd.add_argument("--somente-aneel", action="store_true", help="só a ANEEL, depois da coleta semanal")
     conf_cmd = comandos.add_parser("conferencia", help="lista os dias em que uma fonte do ONS veio incompleta (só lê)")
     conf_cmd.add_argument("--raiz", type=Path, default=Path("."))
     conf_cmd.add_argument("--desde", type=date.fromisoformat, default=None, help="primeiro dia conferido, AAAA-MM-DD")
@@ -95,9 +100,19 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({n: f["resultado"] for n, f in registro["fontes"].items()}, ensure_ascii=False))
         return 0
 
+    if args.comando == "situacao":
+        agora = datetime.fromisoformat(args.agora) if args.agora else datetime.now(timezone.utc)
+        registro = situacao.registrar(args.raiz.resolve(), agora, args.somente_aneel)
+        for c in registro["conjuntos"]:
+            print(f"{c['conjunto']}: {c['situacao']}" + (f" ({c['motivo']})" if c["motivo"] else ""))
+        return 0
+
     if args.comando == "distribuicao":
         raiz = args.raiz.resolve()
-        resumo = distribuicao.coletar(raiz, datetime.now(timezone.utc))
+        try:
+            resumo = distribuicao.coletar(raiz, datetime.now(timezone.utc))
+        except Exception as erro:  # o workflow registra a situação antes de falhar
+            resumo = {"mudou": False, "erro": falhas.descrever(erro)}
         (raiz / ".bruto").mkdir(exist_ok=True)
         (raiz / ".bruto" / "distribuicao.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(resumo, ensure_ascii=False))

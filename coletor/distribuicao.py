@@ -37,6 +37,7 @@ from typing import Callable, Iterable
 
 from . import originais
 from .ccee import AGENTE, INTERVALO
+from .esquema import ErroDeEsquema
 from .estado import BRASILIA
 
 PORTAL = "https://dadosabertos.aneel.gov.br/dataset/"
@@ -291,6 +292,8 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
         primeiro = False
         achados = links(obter(PORTAL + conjunto).decode("utf-8"))
         for nome in nomes:
+            if nome not in achados:
+                raise ErroDeEsquema(f"{PORTAL}{conjunto}: o arquivo {nome} não está na página do conjunto")
             esperar(INTERVALO)
             urls[nome] = achados[nome]
             brutos[nome] = obter(achados[nome])

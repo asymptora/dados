@@ -105,4 +105,5 @@ def verificar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter
         "avisar": not no_ar and horas_fora >= LIMITE.total_seconds() / 3600,
         "erro": erro,
         "mudou": mudou,
+        "conjuntos": conjuntos,
     }

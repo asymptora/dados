@@ -171,6 +171,13 @@ jobs:
           python -m coletor verificacao --codigo-ons "$CODIGO" --agendamento "$AGENDAMENTO" || true
           echo "resultado=$(jq -r '.resultado // "falha"' .bruto/verificacao.json 2>/dev/null || echo falha)" >> "$GITHUB_OUTPUT"
 
+      # A situação de cada conjunto, com o motivo (estado/fontes.json). Um erro
+      # aqui não impede a gravação dos dados, e fica visível na execução.
+      - name: Registrar a situação de cada conjunto
+        if: always()
+        continue-on-error: true
+        run: python -m coletor situacao
+
       # Os brutos do ONS e da CCEE vão para a release antes do commit: o
       # manifesto e o estado nunca apontam para um anexo que não existe.
       # Mesmo com a falha de um conjunto: os outros foram gravados.
