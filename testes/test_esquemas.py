@@ -90,6 +90,8 @@ class Esquemas(unittest.TestCase):
 def desencontros(o: dict) -> list[str]:
     """As regras que o JSON Schema não expressa."""
     achados = []
+    if (com := sorted(x["fonte"] for x in o["licencas"])) != (pede := sorted({x["fonte"] for x in o["situacao"]})):
+        achados.append(f"licenças de {com} para as fontes {pede}")
     for nome, g in o["graficos"].items():
         achados += [f"{nome}, {s['id']}: {len(s['valores'])} valores para {len(g['eixo'])} itens" for s in g["series"] if len(s["valores"]) != len(g["eixo"])]
     for nome, t in o["tabelas"].items():
@@ -127,6 +129,8 @@ class Exemplos(unittest.TestCase):
 
         for nome, achados in {
             "sem o commit": muda("dia", "commit_dos_dados"),
+            "sem a licença": muda("dia", "licencas"),
+            "ANEEL fora da ODbL": muda("distribuicao", "licencas", 0, "endereco", valor="https://creativecommons.org/licenses/by/4.0/"),
             "página trocada": muda("preco", "pagina", valor="hidrologia"),
             "indicador que falta": muda("operacao", "indicadores", "maior_rampa"),
             "indicador a mais": muda("operacao", "indicadores", "outro", valor=self.exemplos["operacao"]["indicadores"]["maior_rampa"]),
@@ -142,6 +146,7 @@ class Exemplos(unittest.TestCase):
 
     def test_desencontros_sao_percebidos(self):
         for pagina, estraga in {
+            "recentes": lambda o: o["licencas"].pop(),
             "dia": lambda o: o["graficos"]["corte-por-fonte"]["series"][0]["valores"].pop(),
             "distribuicao": lambda o: o["tabelas"]["continuidade-por-estado"]["linhas"][0].pop(),
             "preco": lambda o: o["indicadores"]["pld_medio"]["periodo"].update(fim="2025-01-01"),

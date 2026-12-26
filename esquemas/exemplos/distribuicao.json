@@ -3,6 +3,14 @@
   "pagina": "distribuicao",
   "commit_dos_dados": "1f04902",
   "gerado_em": "2026-12-26T19:18:41-03:00",
+  "licencas": [
+    {
+      "fonte": "ANEEL",
+      "licenca": "Open Database License (ODbL) 1.0; esta base derivada sai na mesma licença",
+      "endereco": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "atribuicao": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados"
+    }
+  ],
   "dia": "2026-07-31",
   "verificacao": {
     "ultima": "2026-12-26T16:08:10-03:00",

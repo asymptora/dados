@@ -21,6 +21,8 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 
 - **Valor que falta é `null`**, nunca zero. Indicador, referência, série ou tabela
   sem nenhum valor traz `motivo`.
+- **`licencas`** tem um item por fonte da página, com a atribuição. O que deriva da
+  ANEEL sai em ODbL.
 - **Etiqueta:** `publicado`, `preliminar`, `estimado` ou `calculado`.
 - **Unidade separada do nome.** Potência em GW, energia em GWh, preço em R$/MWh.
 - **Até seis casas decimais.** Quem arredonda para o leitor é a página.
@@ -34,8 +36,8 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **Nomes** em português, minúsculas, sem acento. Os textos (`rotulo`, `recorte`,
   `descricao`, `motivo`) têm acento e podem ir para a tela.
 
-O JSON Schema não expressa três regras, conferidas em `testes/test_esquemas.py`:
-cada série tem um valor por item do eixo; cada linha de tabela tem uma célula por
+O JSON Schema não expressa quatro regras, conferidas em `testes/test_esquemas.py`:
+as fontes de `licencas` são as de `situacao`; cada série tem um valor por item do eixo; cada linha de tabela tem uma célula por
 coluna; o período não termina antes de começar, e a faixa vai do mínimo ao máximo.
 
 ## Exemplos

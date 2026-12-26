@@ -189,6 +189,54 @@
       },
       "description": "Hora da última e da próxima verificação das fontes"
     },
+    "licenca": {
+      "type": "object",
+      "required": [
+        "fonte",
+        "licenca",
+        "endereco",
+        "atribuicao"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fonte": {
+          "enum": [
+            "ONS",
+            "CCEE",
+            "ANEEL"
+          ]
+        },
+        "licenca": {
+          "$ref": "#/$defs/texto"
+        },
+        "endereco": {
+          "description": "Texto da licença; nulo quando a fonte não indica",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "atribuicao": {
+          "$ref": "#/$defs/texto"
+        }
+      },
+      "description": "Licença dos valores que vêm de uma fonte. O que deriva da ANEEL sai em ODbL",
+      "if": {
+        "properties": {
+          "fonte": {
+            "const": "ANEEL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "endereco": {
+            "const": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        }
+      }
+    },
     "referencia": {
       "type": "object",
       "required": [
@@ -549,6 +597,7 @@
         "pagina",
         "commit_dos_dados",
         "gerado_em",
+        "licencas",
         "dia",
         "verificacao",
         "situacao",
@@ -575,6 +624,14 @@
         },
         "gerado_em": {
           "$ref": "#/$defs/instante"
+        },
+        "licencas": {
+          "description": "Um item por fonte da página",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/licenca"
+          }
         },
         "dia": {
           "$ref": "#/$defs/data",

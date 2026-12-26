@@ -3,6 +3,14 @@
   "pagina": "hidrologia",
   "commit_dos_dados": "1f04902",
   "gerado_em": "2026-12-26T19:18:41-03:00",
+  "licencas": [
+    {
+      "fonte": "ONS",
+      "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS; cálculos da Asymptora em CC BY 4.0",
+      "endereco": "https://creativecommons.org/licenses/by/4.0/",
+      "atribuicao": "Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+    }
+  ],
   "dia": "2026-12-23",
   "verificacao": {
     "ultima": "2026-12-26T16:08:10-03:00",

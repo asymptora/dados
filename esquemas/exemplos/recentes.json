@@ -3,6 +3,26 @@
   "pagina": "recentes",
   "commit_dos_dados": "1f04902",
   "gerado_em": "2026-12-26T19:18:41-03:00",
+  "licencas": [
+    {
+      "fonte": "ONS",
+      "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS; cálculos da Asymptora em CC BY 4.0",
+      "endereco": "https://creativecommons.org/licenses/by/4.0/",
+      "atribuicao": "Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+    },
+    {
+      "fonte": "CCEE",
+      "licenca": "Creative Commons Atribuição 4.0 Internacional (CC BY 4.0); cálculos da Asymptora na mesma licença",
+      "endereco": "https://creativecommons.org/licenses/by/4.0/",
+      "atribuicao": "Asymptora, a partir de dados da CCEE. Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)"
+    },
+    {
+      "fonte": "ANEEL",
+      "licenca": "Open Database License (ODbL) 1.0; esta base derivada sai na mesma licença",
+      "endereco": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "atribuicao": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados"
+    }
+  ],
   "dia": "2026-12-26",
   "verificacao": {
     "ultima": "2026-12-26T16:08:10-03:00",
