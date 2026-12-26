@@ -632,7 +632,7 @@
         },
         "motivo": {
           "$ref": "#/$defs/texto",
-          "description": "Por que a tabela está vazia"
+          "description": "Por que a tabela, ou parte dela, está vazia"
         }
       },
       "if": {

@@ -47,6 +47,8 @@
         "geracao-eolica",
         "geracao-solar",
         "geracao-mmgd",
+        "carga-liquida-segunda-a-sexta",
+        "carga-liquida-domingo",
         "carga-12-meses",
         "corte-12-meses",
         "janela-12-meses"
@@ -57,8 +59,8 @@
           "$ref": "comum.schema.json#/$defs/grafico",
           "properties": {
             "series": {
-              "minItems": 2,
-              "maxItems": 2,
+              "minItems": 5,
+              "maxItems": 5,
               "prefixItems": [
                 {
                   "properties": {
@@ -71,6 +73,27 @@
                   "properties": {
                     "id": {
                       "const": "carga_liquida"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "minimo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "maximo"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "carga_liquida_menos_corte"
                     }
                   }
                 }
@@ -283,6 +306,70 @@
             }
           }
         },
+        "carga-liquida-segunda-a-sexta": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "um_ano_antes"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dois_anos_antes"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "carga-liquida-domingo": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "atual"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "um_ano_antes"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dois_anos_antes"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
         "carga-12-meses": {
           "$ref": "comum.schema.json#/$defs/grafico",
           "properties": {
@@ -356,6 +443,8 @@
     "tabelas": {
       "type": "object",
       "required": [
+        "rampa-por-ano",
+        "carga-liquida-7-dias",
         "corte-por-estado",
         "corte-por-estado-e-mes",
         "intercambio",
@@ -363,6 +452,91 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "rampa-por-ano": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 6,
+              "maxItems": 6,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "tipo_de_dia"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ano"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "media"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_inferior"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_superior"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dias"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "carga-liquida-7-dias": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "data"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "hora"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "carga_liquida"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
         "corte-por-estado": {
           "$ref": "comum.schema.json#/$defs/tabela",
           "properties": {

@@ -24,7 +24,8 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **`licencas`** tem um item por fonte da página, com a atribuição. O que deriva da
   ANEEL sai em ODbL.
 - **Etiqueta:** `publicado`, `preliminar`, `estimado` ou `calculado`.
-- **Unidade separada do nome.** Potência em GW, energia em GWh, preço em R$/MWh.
+- **Unidade separada do nome.** Potência em GW, energia em GWh, preço em R$/MWh. A
+  tabela `carga-liquida-7-dias` fica em MWmed, como o CSV público que ela mantém.
 - **Até seis casas decimais.** Quem arredonda para o leitor é a página.
 - **Um gráfico por quadro.** Quatro submercados são quatro gráficos, com o mesmo
   começo de nome: `armazenamento-se-co`, `armazenamento-s`, `armazenamento-ne` e
@@ -47,10 +48,10 @@ coluna; o período não termina antes de começar, e a faixa vai do mínimo ao m
 [`exemplos/`](exemplos/) tem um arquivo por página, para a página ser montada antes
 de o cálculo existir. Os valores são de 23/12/2026, o último dia com todas as séries
 completas em 26/12/2026; em Valores mais recentes, os de 26/12. Saíram do cálculo do
-site atual sobre os dados `1f04902`, menos o PLD médio de 26/12 e a carga média de
-24/12, que são a média das 24 horas da série. Todos foram refeitos por outro caminho,
-com diferença máxima de 0,000005. O que o site atual não calcula está como `null`, com
-o motivo. Não são atualizados e não servem de fonte.
+site atual sobre os dados `1f04902`, menos três: o PLD médio de 26/12 e a carga média
+de 24/12, que são a média das 24 horas da série, e a rampa de 3 horas, calculada pelos
+dois autores, cada um por um caminho. Todos foram refeitos, com diferença máxima de
+0,000005. O que ainda não é calculado está como `null`, com o motivo. Não são atualizados e não servem de fonte.
 
 ## Mudar o formato
 

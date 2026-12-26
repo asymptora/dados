@@ -85,7 +85,7 @@
       "metodo": "carga-liquida",
       "recorte": "às 10h",
       "referencia": {
-        "descricao": "30 dias até a data",
+        "descricao": "13 quartas-feiras anteriores",
         "minimo": null,
         "mediana": null,
         "maximo": null,
@@ -94,8 +94,8 @@
       }
     },
     "maior_rampa": {
-      "valor": 11.294427,
-      "unidade": "GW em 1 hora",
+      "valor": 28.286751,
+      "unidade": "GW em 3 horas",
       "periodo": {
         "inicio": "2026-12-23",
         "fim": "2026-12-23"
@@ -103,14 +103,17 @@
       "etiqueta": "calculado",
       "fonte": "ONS",
       "metodo": "carga-liquida",
-      "recorte": "das 16h às 17h",
+      "recorte": "das 15h às 18h",
       "referencia": {
-        "descricao": "30 dias até a data",
-        "minimo": null,
-        "mediana": null,
-        "maximo": null,
-        "amostra": null,
-        "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        "descricao": "13 quartas-feiras anteriores",
+        "minimo": 21.133315,
+        "mediana": 25.408594,
+        "maximo": 32.43342,
+        "amostra": 13,
+        "posicao": {
+          "situacao": "dentro",
+          "percentil": 84.615385
+        }
       }
     },
     "corte_30_dias": {
@@ -160,6 +163,24 @@
           "id": "carga_liquida",
           "rotulo": "carga líquida",
           "valores": [76.00449, 70.76516, 67.224471, 64.586518, 62.645878, 60.543396, 50.906686, 47.181874, 44.625099, 43.344425, 43.20545, 43.481356, 44.091006, 46.566946, 51.67541, 58.067105, 67.087243, 78.38167, 86.353856, 89.707129, 89.087388, 88.943601, 87.230231, 84.044732]
+        },
+        {
+          "id": "minimo",
+          "rotulo": "mínima da hora em 13 quartas-feiras",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "maximo",
+          "rotulo": "máxima da hora em 13 quartas-feiras",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "carga_liquida_menos_corte",
+          "rotulo": "carga líquida menos o corte",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
         }
       ]
     },
@@ -376,6 +397,70 @@
         }
       ]
     },
+    "carga-liquida-segunda-a-sexta": {
+      "unidade": "GW, média da hora",
+      "recorte": "SIN, segunda a sexta, 91 dias de cada ano",
+      "periodo": {
+        "inicio": "2026-09-24",
+        "fim": "2026-12-23"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "series": [
+        {
+          "id": "atual",
+          "rotulo": "2026",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "um_ano_antes",
+          "rotulo": "2025",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "dois_anos_antes",
+          "rotulo": "2024",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        }
+      ]
+    },
+    "carga-liquida-domingo": {
+      "unidade": "GW, média da hora",
+      "recorte": "SIN, domingo, 91 dias de cada ano",
+      "periodo": {
+        "inicio": "2026-09-24",
+        "fim": "2026-12-23"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "series": [
+        {
+          "id": "atual",
+          "rotulo": "2026",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "um_ano_antes",
+          "rotulo": "2025",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        },
+        {
+          "id": "dois_anos_antes",
+          "rotulo": "2024",
+          "valores": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+          "motivo": "cálculo ainda não existe; o site atual não publica este valor"
+        }
+      ]
+    },
     "carga-12-meses": {
       "unidade": "GW",
       "periodo": {
@@ -443,6 +528,252 @@
     }
   },
   "tabelas": {
+    "rampa-por-ano": {
+      "periodo": {
+        "inicio": "2026-09-24",
+        "fim": "2026-12-23"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "colunas": [
+        {
+          "id": "tipo_de_dia",
+          "rotulo": "tipo de dia",
+          "unidade": null
+        },
+        {
+          "id": "ano",
+          "rotulo": "ano",
+          "unidade": null
+        },
+        {
+          "id": "media",
+          "rotulo": "média da maior rampa de 3 horas do dia",
+          "unidade": "GW"
+        },
+        {
+          "id": "limite_inferior",
+          "rotulo": "limite inferior do intervalo de 95%",
+          "unidade": "GW"
+        },
+        {
+          "id": "limite_superior",
+          "rotulo": "limite superior do intervalo de 95%",
+          "unidade": "GW"
+        },
+        {
+          "id": "dias",
+          "rotulo": "dias",
+          "unidade": "dias"
+        }
+      ],
+      "linhas": [
+        ["segunda a sexta", "2024", 15.661954, null, null, 65],
+        ["segunda a sexta", "2025", 20.632471, null, null, 65],
+        ["segunda a sexta", "2026", 25.988585, null, null, 65],
+        ["domingo", "2024", 21.501895, null, null, 12],
+        ["domingo", "2025", 25.34391, null, null, 13],
+        ["domingo", "2026", 30.401831, null, null, 13]
+      ],
+      "motivo": "o intervalo entra quando o método dele estiver escrito"
+    },
+    "carga-liquida-7-dias": {
+      "periodo": {
+        "inicio": "2026-12-17",
+        "fim": "2026-12-23"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "colunas": [
+        {
+          "id": "data",
+          "rotulo": "dia",
+          "unidade": null
+        },
+        {
+          "id": "hora",
+          "rotulo": "hora",
+          "unidade": null
+        },
+        {
+          "id": "carga_liquida",
+          "rotulo": "carga líquida",
+          "unidade": "MWmed"
+        }
+      ],
+      "linhas": [
+        ["2026-12-17", "0h", 77019.4],
+        ["2026-12-17", "1h", 74742.856],
+        ["2026-12-17", "2h", 72785.483],
+        ["2026-12-17", "3h", 71463.415],
+        ["2026-12-17", "4h", 71291.581],
+        ["2026-12-17", "5h", 70263.091],
+        ["2026-12-17", "6h", 60999.442],
+        ["2026-12-17", "7h", 52651.212],
+        ["2026-12-17", "8h", 47379.737],
+        ["2026-12-17", "9h", 43674.997],
+        ["2026-12-17", "10h", 43234.118],
+        ["2026-12-17", "11h", 43169.218],
+        ["2026-12-17", "12h", 44212.674],
+        ["2026-12-17", "13h", 47818.291],
+        ["2026-12-17", "14h", 53336.304],
+        ["2026-12-17", "15h", 59242.897],
+        ["2026-12-17", "16h", 68600.943],
+        ["2026-12-17", "17h", 76423.985],
+        ["2026-12-17", "18h", 81726.213],
+        ["2026-12-17", "19h", 84215.938],
+        ["2026-12-17", "20h", 83442.889],
+        ["2026-12-17", "21h", 83050.491],
+        ["2026-12-17", "22h", 80548.321],
+        ["2026-12-17", "23h", 77028.546],
+        ["2026-12-18", "0h", 73025.597],
+        ["2026-12-18", "1h", 69867.153],
+        ["2026-12-18", "2h", 68048.463],
+        ["2026-12-18", "3h", 67243.266],
+        ["2026-12-18", "4h", 66654.308],
+        ["2026-12-18", "5h", 65796.646],
+        ["2026-12-18", "6h", 59139.248],
+        ["2026-12-18", "7h", 51847.598],
+        ["2026-12-18", "8h", 48306.611],
+        ["2026-12-18", "9h", 44786.742],
+        ["2026-12-18", "10h", 44532.069],
+        ["2026-12-18", "11h", 44468.445],
+        ["2026-12-18", "12h", 43579.257],
+        ["2026-12-18", "13h", 46615.817],
+        ["2026-12-18", "14h", 50876.227],
+        ["2026-12-18", "15h", 56458.938],
+        ["2026-12-18", "16h", 63317.193],
+        ["2026-12-18", "17h", 71594.825],
+        ["2026-12-18", "18h", 78922.644],
+        ["2026-12-18", "19h", 81696.798],
+        ["2026-12-18", "20h", 81097.426],
+        ["2026-12-18", "21h", 80390.102],
+        ["2026-12-18", "22h", 78885.308],
+        ["2026-12-18", "23h", 75898.999],
+        ["2026-12-19", "0h", 71900.452],
+        ["2026-12-19", "1h", 68864.571],
+        ["2026-12-19", "2h", 67144.223],
+        ["2026-12-19", "3h", 66385.712],
+        ["2026-12-19", "4h", 64604.285],
+        ["2026-12-19", "5h", 60128.258],
+        ["2026-12-19", "6h", 50028.704],
+        ["2026-12-19", "7h", 44791.081],
+        ["2026-12-19", "8h", 42724.502],
+        ["2026-12-19", "9h", 41002.766],
+        ["2026-12-19", "10h", 40279.542],
+        ["2026-12-19", "11h", 40652.879],
+        ["2026-12-19", "12h", 40393.074],
+        ["2026-12-19", "13h", 40676.298],
+        ["2026-12-19", "14h", 41449.65],
+        ["2026-12-19", "15h", 43696.34],
+        ["2026-12-19", "16h", 51501.259],
+        ["2026-12-19", "17h", 63685.137],
+        ["2026-12-19", "18h", 72127.73],
+        ["2026-12-19", "19h", 73850.5],
+        ["2026-12-19", "20h", 72926.808],
+        ["2026-12-19", "21h", 71743.965],
+        ["2026-12-19", "22h", 69362.462],
+        ["2026-12-19", "23h", 67247.914],
+        ["2026-12-20", "0h", 64921.019],
+        ["2026-12-20", "1h", 61487.866],
+        ["2026-12-20", "2h", 59892.274],
+        ["2026-12-20", "3h", 58474.229],
+        ["2026-12-20", "4h", 57385.715],
+        ["2026-12-20", "5h", 52801.052],
+        ["2026-12-20", "6h", 44774.968],
+        ["2026-12-20", "7h", 38653.797],
+        ["2026-12-20", "8h", 37519.498],
+        ["2026-12-20", "9h", 37381.262],
+        ["2026-12-20", "10h", 37768.889],
+        ["2026-12-20", "11h", 37865.937],
+        ["2026-12-20", "12h", 37579.49],
+        ["2026-12-20", "13h", 38204.814],
+        ["2026-12-20", "14h", 38725.0],
+        ["2026-12-20", "15h", 41175.053],
+        ["2026-12-20", "16h", 47105.308],
+        ["2026-12-20", "17h", 61100.119],
+        ["2026-12-20", "18h", 69554.078],
+        ["2026-12-20", "19h", 72525.051],
+        ["2026-12-20", "20h", 72586.768],
+        ["2026-12-20", "21h", 72479.833],
+        ["2026-12-20", "22h", 71427.886],
+        ["2026-12-20", "23h", 68223.02],
+        ["2026-12-21", "0h", 64289.077],
+        ["2026-12-21", "1h", 60847.027],
+        ["2026-12-21", "2h", 58819.415],
+        ["2026-12-21", "3h", 57260.194],
+        ["2026-12-21", "4h", 56854.005],
+        ["2026-12-21", "5h", 54840.604],
+        ["2026-12-21", "6h", 48439.289],
+        ["2026-12-21", "7h", 43897.16],
+        ["2026-12-21", "8h", 42000.157],
+        ["2026-12-21", "9h", 41837.595],
+        ["2026-12-21", "10h", 41451.067],
+        ["2026-12-21", "11h", 41014.864],
+        ["2026-12-21", "12h", 40377.193],
+        ["2026-12-21", "13h", 41426.57],
+        ["2026-12-21", "14h", 46258.632],
+        ["2026-12-21", "15h", 53146.718],
+        ["2026-12-21", "16h", 63224.663],
+        ["2026-12-21", "17h", 74440.598],
+        ["2026-12-21", "18h", 82352.158],
+        ["2026-12-21", "19h", 86240.326],
+        ["2026-12-21", "20h", 86119.623],
+        ["2026-12-21", "21h", 86128.778],
+        ["2026-12-21", "22h", 83792.041],
+        ["2026-12-21", "23h", 78531.485],
+        ["2026-12-22", "0h", 72868.443],
+        ["2026-12-22", "1h", 68292.152],
+        ["2026-12-22", "2h", 64963.822],
+        ["2026-12-22", "3h", 62694.186],
+        ["2026-12-22", "4h", 61674.476],
+        ["2026-12-22", "5h", 59121.403],
+        ["2026-12-22", "6h", 51179.964],
+        ["2026-12-22", "7h", 45292.014],
+        ["2026-12-22", "8h", 43283.259],
+        ["2026-12-22", "9h", 42711.957],
+        ["2026-12-22", "10h", 43102.017],
+        ["2026-12-22", "11h", 42948.334],
+        ["2026-12-22", "12h", 42659.897],
+        ["2026-12-22", "13h", 43901.811],
+        ["2026-12-22", "14h", 48981.774],
+        ["2026-12-22", "15h", 56915.644],
+        ["2026-12-22", "16h", 67659.934],
+        ["2026-12-22", "17h", 77823.818],
+        ["2026-12-22", "18h", 84735.998],
+        ["2026-12-22", "19h", 86760.49],
+        ["2026-12-22", "20h", 86682.313],
+        ["2026-12-22", "21h", 87324.022],
+        ["2026-12-22", "22h", 85418.854],
+        ["2026-12-22", "23h", 80535.2],
+        ["2026-12-23", "0h", 76004.49],
+        ["2026-12-23", "1h", 70765.16],
+        ["2026-12-23", "2h", 67224.471],
+        ["2026-12-23", "3h", 64586.518],
+        ["2026-12-23", "4h", 62645.878],
+        ["2026-12-23", "5h", 60543.396],
+        ["2026-12-23", "6h", 50906.686],
+        ["2026-12-23", "7h", 47181.874],
+        ["2026-12-23", "8h", 44625.099],
+        ["2026-12-23", "9h", 43344.425],
+        ["2026-12-23", "10h", 43205.45],
+        ["2026-12-23", "11h", 43481.356],
+        ["2026-12-23", "12h", 44091.006],
+        ["2026-12-23", "13h", 46566.946],
+        ["2026-12-23", "14h", 51675.41],
+        ["2026-12-23", "15h", 58067.105],
+        ["2026-12-23", "16h", 67087.243],
+        ["2026-12-23", "17h", 78381.67],
+        ["2026-12-23", "18h", 86353.856],
+        ["2026-12-23", "19h", 89707.129],
+        ["2026-12-23", "20h", 89087.388],
+        ["2026-12-23", "21h", 88943.601],
+        ["2026-12-23", "22h", 87230.231],
+        ["2026-12-23", "23h", 84044.732]
+      ]
+    },
     "corte-por-estado": {
       "periodo": {
         "inicio": "2026-11-24",
