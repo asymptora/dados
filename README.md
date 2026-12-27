@@ -216,6 +216,11 @@ normal já percebe sozinha quando a fonte republica períodos antigos.
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
 
+O método da parcela cortada e do volume de cortes, com as alternativas comparadas,
+está em [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
+As contas de `indicadores/operacao.py` estão em
+[`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md).
+
 Os cálculos de `indicadores/`, e os testes deles, pedem também
 `.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.
 
