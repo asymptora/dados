@@ -23,7 +23,7 @@ from . import series as s
 
 COLUNAS = [
     "detectada_em", "conjunto", "serie", "arquivo", "sha_antes", "sha_depois", "primeiro_dia", "ultimo_dia",
-    "dias_alterados", "grandeza", "soma_antes", "soma_depois", "maior_diferenca",
+    "dias_alterados", "grandeza", "soma_antes", "soma_depois", "maior_diferenca", "relevante",
 ]
 CABECALHO = [
     "# Asymptora, asymptora/dados: revisões da fonte em dias já coletados",
@@ -32,6 +32,7 @@ CABECALHO = [
     "# Atribuição: Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)",
     "# Método: dias_alterados conta os dias, já cobertos pela coleta anterior, em que a grandeza mudou; soma_antes e soma_depois somam as linhas só desses dias.",
     "# Método: maior_diferenca é a maior mudança, em módulo, de uma linha da série, na unidade da grandeza; uma linha que não existia conta como zero.",
+    "# Método: relevante: sim quando muda mais de 1% do total de um mês ou mais de 0,5 ponto percentual da energia armazenada, fora dos últimos 7 dias; vazio nos registros anteriores a 27/12/2026.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 
@@ -89,6 +90,8 @@ def comparar(serie: s.Serie, antes: list[dict], depois: list[dict], hoje: date) 
         def soma(linhas: dict, dias) -> float:
             return sum(l[coluna.nome] or 0.0 for l in linhas.values() if _dia(l, serie) in dias)
 
+        relevantes = _relevantes(serie, coluna, a, b, {d: v for d, v in diferencas.items() if (hoje - d).days > DIAS_EM_CONSOLIDACAO})
+        motivos += relevantes
         mudancas.append(
             {
                 "serie": serie.slug,
@@ -99,9 +102,9 @@ def comparar(serie: s.Serie, antes: list[dict], depois: list[dict], hoje: date) 
                 "soma_antes": round(soma(a, diferencas), coluna.casas),
                 "soma_depois": round(soma(b, diferencas), coluna.casas),
                 "maior_diferenca": round(max(diferencas.values()), coluna.casas),
+                "relevante": "sim" if relevantes else "não",
             }
         )
-        motivos += _relevantes(serie, coluna, a, b, {d: v for d, v in diferencas.items() if (hoje - d).days > DIAS_EM_CONSOLIDACAO})
     return mudancas, motivos
 
 

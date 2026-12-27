@@ -196,6 +196,7 @@ class Revisoes(unittest.TestCase):
         self.assertEqual((linha["soma_antes"], linha["soma_depois"], linha["maior_diferenca"]), (str(50.0 * 4 * 31), str(52.0 * 4 * 31), "2.0"))
         self.assertNotEqual(linha["sha_antes"], linha["sha_depois"])
         self.assertTrue(any("2,00 pontos percentuais" in r for r in resultado.revisoes_relevantes))
+        self.assertEqual(linha["relevante"], "sim")
 
     def test_dia_novo_nao_e_revisao_e_buraco_preenchido_e(self):
         dias = [d for d in _dias(date(2026, 1, 1), date(2026, 12, 23)) if d != date(2026, 5, 30)]
@@ -237,6 +238,7 @@ class Revisoes(unittest.TestCase):
         dias[date(2026, 12, 23)] = 400
         self.fonte.publicar(f.CORTE_EOLICA, "CORTE_2026_12.parquet", _cortes(dias), self.agora + timedelta(minutes=5))
         self.assertEqual(self.coletar().revisoes_relevantes, [], "o ONS revisa os cortes dos últimos dias em toda coleta")
+        self.assertEqual({l["relevante"] for l in self.ler("revisoes/2026.csv")}, {"não"})
         dias[date(2026, 12, 5)] = 400
         self.fonte.publicar(f.CORTE_EOLICA, "CORTE_2026_12.parquet", _cortes(dias), self.agora + timedelta(minutes=5))
         motivos = self.coletar().revisoes_relevantes
