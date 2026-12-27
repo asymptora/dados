@@ -3,52 +3,55 @@
 # Licença: Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS
 # Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 # Método: Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.
+# Método: energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
+# Método: A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
+# Método: energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
 # Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
 # Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
 # Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
 # Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
 # Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
-instante,subsistema,fonte,razao,energia_nao_gerada_mwh,qualidade
-2022-11-05T20:00-03:00,NE,eolica,REL,30.988,completo
-2022-11-05T21:00-03:00,NE,eolica,REL,53.000,completo
-2022-11-05T22:00-03:00,NE,eolica,REL,67.567,completo
-2022-11-05T23:00-03:00,NE,eolica,REL,80.991,completo
-2022-11-06T00:00-03:00,NE,eolica,REL,73.996,completo
-2022-11-06T01:00-03:00,NE,eolica,REL,63.931,completo
-2022-11-06T02:00-03:00,NE,eolica,REL,67.528,completo
-2022-11-06T03:00-03:00,NE,eolica,REL,63.325,completo
-2022-11-06T04:00-03:00,NE,eolica,REL,61.773,completo
-2022-11-06T05:00-03:00,NE,eolica,REL,71.647,completo
-2022-11-06T06:00-03:00,NE,eolica,REL,73.000,completo
-2022-11-06T07:00-03:00,NE,eolica,ENE,74.939,completo
-2022-11-06T07:00-03:00,NE,eolica,REL,94.174,completo
-2022-11-06T08:00-03:00,N,eolica,ENE,0.000,completo
-2022-11-06T08:00-03:00,NE,eolica,ENE,202.127,completo
-2022-11-06T08:00-03:00,NE,eolica,REL,76.215,completo
-2022-11-06T08:00-03:00,S,eolica,ENE,4.957,completo
-2022-11-06T09:00-03:00,N,eolica,ENE,0.000,completo
-2022-11-06T09:00-03:00,NE,eolica,ENE,176.040,completo
-2022-11-06T09:00-03:00,NE,eolica,REL,57.301,completo
-2022-11-06T09:00-03:00,S,eolica,ENE,32.877,completo
-2022-11-06T10:00-03:00,N,eolica,ENE,0.000,completo
-2022-11-06T10:00-03:00,NE,eolica,ENE,146.299,completo
-2022-11-06T10:00-03:00,NE,eolica,REL,32.715,completo
-2022-11-06T10:00-03:00,S,eolica,ENE,42.585,completo
-2022-11-06T11:00-03:00,N,eolica,ENE,0.000,completo
-2022-11-06T11:00-03:00,NE,eolica,ENE,134.094,completo
-2022-11-06T11:00-03:00,NE,eolica,REL,8.979,completo
-2022-11-06T11:00-03:00,S,eolica,ENE,127.475,completo
-2022-11-06T12:00-03:00,N,eolica,ENE,0.000,completo
-2022-11-06T12:00-03:00,NE,eolica,ENE,67.513,completo
-2022-11-06T12:00-03:00,NE,eolica,REL,4.233,completo
-2022-11-06T12:00-03:00,S,eolica,ENE,7.759,completo
-2022-11-06T13:00-03:00,NE,eolica,ENE,0.000,completo
-2022-11-06T13:00-03:00,NE,eolica,REL,4.163,completo
-2022-11-06T14:00-03:00,NE,eolica,REL,0.793,completo
-2022-11-19T14:00-03:00,NE,eolica,REL,65.457,completo
-2022-11-19T15:00-03:00,NE,eolica,REL,134.706,completo
-2022-11-19T16:00-03:00,NE,eolica,REL,133.958,completo
-2022-11-19T17:00-03:00,NE,eolica,REL,28.972,completo
-2022-11-20T02:00-03:00,NE,eolica,REL,4.040,completo
-2022-11-20T03:00-03:00,NE,eolica,REL,138.503,completo
-2022-11-20T04:00-03:00,NE,eolica,REL,31.157,completo
+instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,qualidade
+2022-11-05T20:00-03:00,NE,eolica,REL,30.988,3.122,completo
+2022-11-05T21:00-03:00,NE,eolica,REL,53.000,13.619,completo
+2022-11-05T22:00-03:00,NE,eolica,REL,67.567,17.934,completo
+2022-11-05T23:00-03:00,NE,eolica,REL,80.991,18.869,completo
+2022-11-06T00:00-03:00,NE,eolica,REL,73.996,12.324,completo
+2022-11-06T01:00-03:00,NE,eolica,REL,63.931,17.078,completo
+2022-11-06T02:00-03:00,NE,eolica,REL,67.528,18.344,completo
+2022-11-06T03:00-03:00,NE,eolica,REL,63.325,18.204,completo
+2022-11-06T04:00-03:00,NE,eolica,REL,61.773,18.173,completo
+2022-11-06T05:00-03:00,NE,eolica,REL,71.647,19.563,completo
+2022-11-06T06:00-03:00,NE,eolica,REL,73.000,19.123,completo
+2022-11-06T07:00-03:00,NE,eolica,ENE,74.939,51.574,completo
+2022-11-06T07:00-03:00,NE,eolica,REL,94.174,18.195,completo
+2022-11-06T08:00-03:00,N,eolica,ENE,0.000,0.000,completo
+2022-11-06T08:00-03:00,NE,eolica,ENE,202.127,103.484,completo
+2022-11-06T08:00-03:00,NE,eolica,REL,76.215,17.172,completo
+2022-11-06T08:00-03:00,S,eolica,ENE,4.957,0.000,completo
+2022-11-06T09:00-03:00,N,eolica,ENE,0.000,0.000,completo
+2022-11-06T09:00-03:00,NE,eolica,ENE,176.040,59.377,completo
+2022-11-06T09:00-03:00,NE,eolica,REL,57.301,13.591,completo
+2022-11-06T09:00-03:00,S,eolica,ENE,32.877,28.811,completo
+2022-11-06T10:00-03:00,N,eolica,ENE,0.000,0.000,completo
+2022-11-06T10:00-03:00,NE,eolica,ENE,146.299,44.685,completo
+2022-11-06T10:00-03:00,NE,eolica,REL,32.715,2.965,completo
+2022-11-06T10:00-03:00,S,eolica,ENE,42.585,32.658,completo
+2022-11-06T11:00-03:00,N,eolica,ENE,0.000,0.000,completo
+2022-11-06T11:00-03:00,NE,eolica,ENE,134.094,32.919,completo
+2022-11-06T11:00-03:00,NE,eolica,REL,8.979,0.000,completo
+2022-11-06T11:00-03:00,S,eolica,ENE,127.475,100.366,completo
+2022-11-06T12:00-03:00,N,eolica,ENE,0.000,0.000,completo
+2022-11-06T12:00-03:00,NE,eolica,ENE,67.513,12.932,completo
+2022-11-06T12:00-03:00,NE,eolica,REL,4.233,0.000,completo
+2022-11-06T12:00-03:00,S,eolica,ENE,7.759,0.000,completo
+2022-11-06T13:00-03:00,NE,eolica,ENE,0.000,0.000,completo
+2022-11-06T13:00-03:00,NE,eolica,REL,4.163,0.000,completo
+2022-11-06T14:00-03:00,NE,eolica,REL,0.793,0.000,completo
+2022-11-19T14:00-03:00,NE,eolica,REL,65.457,48.309,completo
+2022-11-19T15:00-03:00,NE,eolica,REL,134.706,134.706,completo
+2022-11-19T16:00-03:00,NE,eolica,REL,133.958,133.958,completo
+2022-11-19T17:00-03:00,NE,eolica,REL,28.972,0.604,completo
+2022-11-20T02:00-03:00,NE,eolica,REL,4.040,4.040,completo
+2022-11-20T03:00-03:00,NE,eolica,REL,138.503,138.503,completo
+2022-11-20T04:00-03:00,NE,eolica,REL,31.157,31.157,completo

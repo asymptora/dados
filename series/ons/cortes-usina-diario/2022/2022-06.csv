@@ -4,34 +4,37 @@
 # Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 # Método: energia_nao_gerada_mwh = soma da geração não realizada apurada (GNRa, em MWmed por meia hora) × 0,5 h.
 # Método: GNRa: diferença entre a geração de referência e a verificada nos períodos com limitação, zero quando negativa (dicionário de dados do ONS).
+# Método: energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que parte da geração de referência final: não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
+# Método: A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
+# Método: energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
 # Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).
 # Método: Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.
 # Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
 # Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
 # Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
 # Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
-data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,minutos_restricao,qualidade
-2022-06-19,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,19.598,63,completo
-2022-06-19,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,34.158,65,completo
-2022-06-19,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,12.306,66,completo
-2022-06-19,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,25.046,66,completo
-2022-06-19,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,42.419,64,completo
-2022-06-19,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,0.000,62,completo
-2022-06-19,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,1.794,65,completo
-2022-06-19,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,0.000,64,completo
-2022-06-19,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,25.465,59,completo
-2022-06-19,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,20.553,63,completo
-2022-06-19,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,119.567,65,completo
-2022-06-19,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,149.812,63,completo
-2022-06-19,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,37.153,64,completo
-2022-06-19,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,0.000,64,completo
-2022-06-19,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,0.000,61,completo
-2022-06-22,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,REL,LOC,0.000,26,completo
-2022-06-22,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,REL,LOC,0.000,26,completo
-2022-06-22,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,REL,LOC,0.000,26,completo
-2022-06-22,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,REL,LOC,0.000,27,completo
-2022-06-22,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,REL,LOC,23.373,27,completo
-2022-06-25,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,REL,LOC,86.767,185,completo
-2022-06-25,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,REL,LOC,213.750,182,completo
-2022-06-25,eolica,NE,RN,Conj. Carcará II,CJU_RNCAD,-,REL,LOC,90.839,182,completo
-2022-06-25,eolica,NE,RN,Conj. Filgueira,CJU_RNFIG,-,REL,LOC,95.252,182,completo
+data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,minutos_restricao,qualidade
+2022-06-19,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,19.598,14.825,63,completo
+2022-06-19,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,34.158,19.982,65,completo
+2022-06-19,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,12.306,0.000,66,completo
+2022-06-19,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,25.046,17.974,66,completo
+2022-06-19,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,42.419,36.942,64,completo
+2022-06-19,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,0.000,0.000,62,completo
+2022-06-19,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,1.794,0.000,65,completo
+2022-06-19,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,0.000,0.000,64,completo
+2022-06-19,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,25.465,9.322,59,completo
+2022-06-19,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,20.553,11.294,63,completo
+2022-06-19,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,119.567,0.000,65,completo
+2022-06-19,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,149.812,81.622,63,completo
+2022-06-19,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,37.153,21.352,64,completo
+2022-06-19,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,0.000,0.000,64,completo
+2022-06-19,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,0.000,0.000,61,completo
+2022-06-22,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,REL,LOC,0.000,0.000,26,completo
+2022-06-22,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,REL,LOC,0.000,0.000,26,completo
+2022-06-22,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,REL,LOC,0.000,0.000,26,completo
+2022-06-22,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,REL,LOC,0.000,0.000,27,completo
+2022-06-22,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,REL,LOC,23.373,0.000,27,completo
+2022-06-25,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,REL,LOC,86.767,4.012,185,completo
+2022-06-25,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,REL,LOC,213.750,137.979,182,completo
+2022-06-25,eolica,NE,RN,Conj. Carcará II,CJU_RNCAD,-,REL,LOC,90.839,81.200,182,completo
+2022-06-25,eolica,NE,RN,Conj. Filgueira,CJU_RNFIG,-,REL,LOC,95.252,8.809,182,completo
