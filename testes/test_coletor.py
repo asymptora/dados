@@ -199,6 +199,21 @@ class Agregacao(unittest.TestCase):
         linha.update(din_instante=datetime(2025, 8, 1), val_geracaolimitada=100.0, val_disponibilidade=0.0, val_geracaoreferencia=200.0)
         self.assertEqual(ag.cortes_horario([linha], "solar")[0]["energia_nao_gerada_regra_atual_mwh"], 3.5)
 
+    def test_regra_atual_vale_tambem_em_setembro_de_2026(self):
+        # O ONS publicou 7 MW, sem o teto da disponibilidade; com o teto, sobram 2 MW.
+        (linha,) = self._meias_horas((99.0, 7.0, 100.0))
+        linha.update(val_geracaolimitada=100.0, val_disponibilidade=102.0, val_geracaoreferencia=107.0)
+        for quando, esperado in {
+            datetime(2026, 8, 31, 23, 30): 3.5,
+            datetime(2026, 9, 1, 0, 0): 1.0,
+            datetime(2026, 9, 30, 23, 30): 1.0,
+            datetime(2026, 10, 1, 0, 0): 3.5,
+            datetime(2025, 9, 15, 12, 0): 3.5,
+        }.items():
+            with self.subTest(quando):
+                horario = ag.cortes_horario([linha | {"din_instante": quando}], "solar")[0]
+                self.assertEqual((horario["energia_nao_gerada_regra_atual_mwh"], horario["energia_nao_gerada_final_mwh"]), (esperado, 3.5))
+
     def test_geracao_apurada_conta_as_horas_sem_corte(self):
         linhas = self._meias_horas((0.0, 0.0, 10.0), (0.0, 0.0, 30.0), (5.0, 5.0, 4.0), (5.0, 5.0, None))
         linhas[0]["cod_razaorestricao"] = linhas[1]["cod_razaorestricao"] = ""

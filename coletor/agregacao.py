@@ -88,6 +88,8 @@ def _energia_final(linha: dict) -> float | None:
 
 #: Primeiro dia em que a GNRaf do ONS segue a regra atual (RO-AO.BR.13, revisão 08).
 REGRA_ATUAL = datetime(2025, 8, 1)
+#: Mês em que o ONS publicou parte das linhas sem o teto da disponibilidade (docs/notas/parcela-cortada.md).
+SEM_TETO = (2026, 9)
 #: Tolerância da geração abaixo do limite: 5% do limite ou 5 MW, o que for menor (item 4.13, revisão 09).
 TOLERANCIA_RELATIVA, TOLERANCIA_MW = 0.05, 5.0
 #: Em binário, uma diferença igual à tolerância pode passar dela na última casa.
@@ -97,11 +99,12 @@ FOLGA = 1e-9
 def _energia_pela_regra_atual(linha: dict) -> float | None:
     """GNRaf × 0,5 h com a mesma regra em todo o período, ou None se falta algum valor.
 
-    Desde 01/08/2025 é a do ONS. Antes, a referência final ia a zero quando a usina
-    gerava abaixo do limite além da tolerância; aqui ela é refeita pelo item
-    5.2.2.10 da revisão 09, que desconta só a diferença até o limite.
+    Desde 01/08/2025 é a do ONS, menos em 09/2026. Antes, a referência final ia a zero
+    quando a usina gerava abaixo do limite além da tolerância; aqui ela é refeita pelo
+    item 5.2.2.10 da revisão 09, que desconta só a diferença até o limite.
     """
-    if linha["din_instante"] >= REGRA_ATUAL:
+    quando = linha["din_instante"]
+    if quando >= REGRA_ATUAL and (quando.year, quando.month) != SEM_TETO:
         return _energia_final(linha)
     geracao, limite = linha["val_geracao"], linha["val_geracaolimitada"]
     disponibilidade, referencia = linha["val_disponibilidade"], linha["val_geracaoreferencia"]
