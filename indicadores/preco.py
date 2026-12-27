@@ -346,7 +346,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     se, destaque = s.cmo["SE"], NOMES[DESTAQUE][0]
 
     hora, hora_do_pld = por_hora(janela(se, dia)), por_hora(janela(s.pld["SE"], dia))
-    razoes = {f: captura_por_mes(s.geracao[f, DESTAQUE], s.cmo[DESTAQUE], dia)["razao"] for f in ("solar", "eolica")}
+    razoes = {f: captura_por_mes(s.geracao[f, DESTAQUE], s.pld[DESTAQUE], dia)["razao"] for f in ("solar", "eolica")}
     cada_ano = mesma_janela(se, dia)
     desvio = volatilidade(se)
     faixa = faixa_da_volatilidade(desvio, pd.DatetimeIndex(eixo_do_ano))
@@ -358,7 +358,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
             serie("faixa_maxima", "10% das horas acima", hora["superior"]),
             serie("pld", "PLD, mediana da hora", hora_do_pld["mediana"]),
         ], recorte="SE/CO", linhas=piso),
-        "razao-de-captura-por-mes": grafico("preço capturado sobre o CMO médio", doze, "calculado", "ONS", "preco-capturado", eixo_de_meses, [
+        "razao-de-captura-por-mes": grafico("preço capturado sobre o PLD médio", doze, "calculado", "CCEE e ONS", "preco-capturado", eixo_de_meses, [
             serie("solar", "solar", razoes["solar"]), serie("eolica", "eólica", razoes["eolica"]),
         ], recorte=destaque, linhas=[linha("media", "média", 1)]),
         "horas-no-piso-por-mes": grafico("% das horas", doze, "publicado", "CCEE", "cmo-e-pld", eixo_de_meses, [
