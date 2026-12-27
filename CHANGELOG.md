@@ -3,6 +3,22 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 27/12/2026: energia não gerada final e geração das usinas apuradas
+
+- **Coluna nova.** `energia_nao_gerada_final_mwh`, em `cortes-horario` e em
+  `cortes-usina-diario`, ao lado de `energia_nao_gerada_mwh`, que não muda. Usa o campo
+  final do ONS, que não conta o que a usina não tinha como entregar.
+- **A regra da fonte mudou em 01/08/2025.** Até 31/07/2025, a coluna nova fica cerca de
+  15% abaixo do que a regra atual daria. O porquê e o tamanho estão em
+  [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
+- **Coluna para comparar anos.** `energia_nao_gerada_regra_atual_mwh`, nas mesmas duas
+  séries: a regra atual em todo o período. Até 31/07/2025 e em 09/2026 é calculada pela
+  Asymptora, e não publicada pelo ONS; nos outros meses é igual à energia final.
+- **Série nova.** `geracao-apurada-horaria`: a geração verificada das usinas em que o ONS
+  apura restrição, em todas as horas.
+- **Quem lê pela posição da coluna** precisa ajustar: em `cortes-usina-diario`,
+  `minutos_restricao` passa da 11ª para a 13ª coluna; `qualidade` continua a última.
+
 ## 27/12/2026: os arquivos anuais saem do repositório
 
 - **O que saiu.** Os 98 CSV anuais do ONS e da CCEE (`series/ons/<serie>/AAAA.csv` e

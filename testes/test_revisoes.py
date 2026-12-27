@@ -68,7 +68,12 @@ def _cortes(por_dia):
                 "din_instante": pa.array([datetime(d.year, d.month, d.day, 23, 30) for d in dias], pa.timestamp("ns")),
                 "cod_razaorestricao": ["ENE"] * n,
                 "cod_origemrestricao": ["SIS"] * n,
+                "val_geracao": ["10"] * n,
+                "val_geracaolimitada": ["10"] * n,
+                "val_disponibilidade": ["1000"] * n,
+                "val_geracaoreferencia": [str(10 + 2 * por_dia[d]) for d in dias],
                 "val_geracaonaorealizadaapurada": [str(2 * por_dia[d]) for d in dias],
+                "val_geracaonaorealizadaapuradafinal": [str(2 * por_dia[d]) for d in dias],
                 "num_minutos_restricao": [30] * n,
             }
         )
@@ -222,7 +227,9 @@ class Revisoes(unittest.TestCase):
         self.assertEqual(self.coletar().revisoes_relevantes, [], "o ONS revisa os cortes dos últimos dias em toda coleta")
         dias[date(2026, 12, 5)] = 400
         self.fonte.publicar(f.CORTE_EOLICA, "CORTE_2026_12.parquet", _cortes(dias), self.agora + timedelta(minutes=5))
-        self.assertEqual(len(self.coletar().revisoes_relevantes), 1)
+        motivos = self.coletar().revisoes_relevantes
+        # As duas medidas do corte mudaram; a geração das usinas, não.
+        self.assertEqual([m.split(",")[1].split(":")[0].strip() for m in motivos], ["energia_nao_gerada_mwh", "energia_nao_gerada_final_mwh"])
 
     def test_mesmo_conteudo_publicado_de_novo_nao_e_revisao(self):
         self.coletar()

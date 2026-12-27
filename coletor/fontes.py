@@ -126,7 +126,12 @@ _COLUNAS_CORTE = {
     "din_instante": INSTANTE,
     "cod_razaorestricao": TEXTO,
     "cod_origemrestricao": TEXTO,
+    "val_geracao": NUMERO,
+    "val_geracaolimitada": NUMERO,
+    "val_disponibilidade": NUMERO,
+    "val_geracaoreferencia": NUMERO,
     "val_geracaonaorealizadaapurada": NUMERO,
+    "val_geracaonaorealizadaapuradafinal": NUMERO,
     "num_minutos_restricao": INTEIRO,
 }
 _CODIGOS_CORTE = {

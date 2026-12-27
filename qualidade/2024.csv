@@ -3,7 +3,7 @@
 # Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
 # Atribuição: Asymptora, a partir de dados do ONS e da CCEE. Fontes: ONS, Dados Abertos (dados.ons.org.br); CCEE, Dados Abertos (dadosabertos.ccee.org.br)
 # Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.
-# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor inesperado, o valor mais distante do dia e o limite.
+# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor vazio na fonte, as linhas vazias da série no dia e o total delas; valor inesperado, o valor mais distante do dia e o limite.
 # Método: vizinhos são os dias com dado até sete antes e sete depois. detectado_em é quando esta conferência viu o caso; o histórico anterior a 26/12/2026 foi conferido de uma vez.
 # Horário: Brasília (UTC-03:00).
 data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_em
@@ -19,6 +19,12 @@ data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_e
 2024-07-13,cmo-semi-horario,cmo NE,ausente,sem dados,,60.36,2026-12-26T16:44:06-03:00,
 2024-07-13,cmo-semi-horario,cmo S,ausente,sem dados,,75.518,2026-12-26T16:44:06-03:00,
 2024-07-13,cmo-semi-horario,cmo SE,ausente,sem dados,,75.446,2026-12-26T16:44:06-03:00,
+2024-08-08,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,2,15,2026-12-27T07:26:38-03:00,
+2024-08-09,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,4,10,2026-12-27T07:26:38-03:00,
+2024-08-11,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,9,11,2026-12-27T07:26:38-03:00,
+2024-08-13,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,4,11,2026-12-27T07:26:38-03:00,
+2024-08-15,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,8,10,2026-12-27T07:26:38-03:00,
+2024-08-16,restricao_coff_fotovoltaica,cortes finais solar NE,parcial,a fonte deixou o valor vazio,8,16,2026-12-27T07:26:38-03:00,
 2024-11-09,geracao-usina-2,geracao mmgd,parcial,valor baixo,67.252,6014.949,2026-12-26T16:44:06-03:00,
 2024-12-29,cmo-semi-horario,cmo N,ausente,sem dados,,12.266,2026-12-26T16:44:06-03:00,
 2024-12-29,cmo-semi-horario,cmo NE,ausente,sem dados,,6.209,2026-12-26T16:44:06-03:00,
