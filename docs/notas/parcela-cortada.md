@@ -10,7 +10,8 @@ e nenhum número desta nota está no ar.
 
 A série longa usa a regra atual em todo o período, escolha dos dois autores em
 27/12/2026. Até 31/07/2025, o número é calculado pela Asymptora. Antes de publicar,
-faltam a conferência de Janaína Cazuza e a decisão dos dois sobre 09/2026.
+falta a decisão dos dois sobre 09/2026. Janaína Cazuza conferiu os números com código
+próprio.
 
 ## A pergunta
 
@@ -209,8 +210,10 @@ também para trás, mas com a regra de cada época:
 
 - A quebra é exata: 01/08/2025 já segue a regra nova, nas duas fontes. Não há
   quebra em 18/06/2026.
-- É o que dizem os trechos lidos das revisões 07 e 08. Na 07, a usina nessa situação
-  não fazia jus à apuração; a 08, de 01/08/2025, passou a descontar a diferença.
+- É o que dizem os documentos. Na revisão 07, de 12/05/2025, a usina nessa situação não
+  faz jus à apuração (5.2.1.2), e a referência final é zero. O motivo da revisão 08, de
+  01/08/2025, registra a troca do cálculo nos itens 5.2.2.10 e 5.2.2.11. A revisão 09, de
+  18/06/2026, não lista mudança nesses itens.
 - **Efeito.** De 10/2021 a 07/2025, o GNRaf publicado da eólica soma 13.452 GWh. Com
   a regra de hoje seriam 15.861 GWh: o publicado fica 15% abaixo. Na solar, de
   04/2024 a 07/2025, 3.630 contra 4.243 GWh, 14% abaixo.
@@ -237,11 +240,18 @@ se falta > min(5% da geração limitada, 5 MW):  base = base - falta
 energia = max(base - geração verificada, 0) × 0,5 h
 ```
 
-Desde 01/08/2025 a regra já é a do ONS, e refazer a conta não acrescenta nada. Em
-09/2026, tiraria 286 GWh da solar: em dois terços das linhas que saíram sem o teto, a
-disponibilidade publicada é menor que a geração, e por isso não serve de teto. O mês
-soma 1.283,4 GWh pelo ONS e 997,4 pela regra na solar; na eólica, 2.499,1 e 2.485,5.
-Nos outros meses, a escolha muda até 0,1%.
+Desde 01/08/2025 a regra já é a do ONS. Fora 09/2026, refazer a conta muda o mês em até
+0,1%. Em 09/2026, a coluna traz o valor publicado, em que parte das linhas saiu sem o
+teto da disponibilidade:
+
+| 09/2026, GWh | Publicado pelo ONS | Pela regra |
+|---|---:|---:|
+| Eólica | 2.499,1 | 2.485,5 |
+| Solar | 1.283,4 | 997,4 |
+
+De 08/2025 a 12/2026, nos outros meses, o ONS aplicou o teto em 99,9% das linhas em que
+ele pesa, e em todas as que têm disponibilidade menor que a geração. A exceção é o mês, e
+a causa não é conhecida.
 
 ### Quanto muda
 
@@ -285,8 +295,12 @@ O volume e a parcela da janela desta nota não mudam: 2.526,7 GWh e 15,21% no SI
   a coluna não serve para conferir ressarcimento.
 - **Disponibilidade menor que a geração.** Acontece em 9% a 48% das linhas de cada mês
   da eólica até 07/2025, e em 26% a 48% das da solar. A regra dá corte zero ali, como
-  o ONS faz hoje. Sem o teto nessas linhas, a eólica teria mais 637 GWh até 07/2025
-  (4,0%) e a solar, mais 103 GWh (2,4%).
+  o ONS faz hoje. Sem o teto nessas linhas, a eólica teria mais 646 GWh até 07/2025
+  (4,1%) e a solar, mais 103 GWh (2,4%).
+- **O período de 09/2023 a 10/02/2025 pode mudar.** A Portaria Normativa MME 140/2026,
+  no art. 5º, deixa os agentes corrigirem medição, geração verificada e disponibilidade
+  dessas datas. O ONS analisa os dados e divulga uma base nova. Se ela entrar nos
+  arquivos públicos, a série é refeita.
 - **A referência continua sendo uma estimativa.** O erro medido na janela de 30 dias
   não foi medido nos anos anteriores.
 - **A cobertura cresce.** A eólica começa em 10/2021 e a solar, em 04/2024. Uma soma
@@ -316,12 +330,15 @@ numerador. Os dois arquivos concordam nos meses conferidos depois.
 
 ## O que não foi conferido
 
-- As revisões 07 e 08 da rotina por inteiro. Da 07, só um trecho de uma cópia
-  comentada, em página de terceiros; da 08, trechos em páginas de terceiros. A regra
-  de cada período foi conferida nos dados, linha a linha.
+- As revisões 07 e 08 da rotina no site do ONS. A 07 foi lida por inteiro em cópia de
+  terceiros; a 08, em parte, sem a fórmula nova. A regra de cada período foi conferida
+  nos dados, linha a linha.
+- A Portaria Normativa MME 140/2026 por inteiro: só o art. 5º e os prazos dele.
 - Por que parte de 09/2026 saiu sem o teto da disponibilidade.
 - O erro da estimativa e a sensibilidade fora da janela de 30 dias.
-- Para quais razões a referência final é apurada: a rotina não diz.
+- Por que o ONS preencheu a referência final de todas as razões antes de 01/08/2025: na
+  revisão 07, o item 5.2.2.1 a restringe à indisponibilidade externa; na 09, não há essa
+  restrição.
 - O SHA-256 dos quatro arquivos difere do que a fonte tinha: até o dados #39, a
   coleta regravava o arquivo ao guardar. Os valores foram conferidos refazendo as
   séries, com diferença de até 0,03 MWh.
@@ -369,6 +386,8 @@ Lidas em 26 e 27/12/2026.
   and quantitative measure to evaluate wind and solar curtailment. *Renewable and
   Sustainable Energy Reviews*, 160, 112212.
   [doi:10.1016/j.rser.2022.112212](https://doi.org/10.1016/j.rser.2022.112212).
+- MME, [Portaria Normativa 140, de 18/07/2026](https://www.gov.br/mme/pt-br/acesso-a-informacao/legislacao/portarias/2026/portaria-normativa-mme-n-140-2026.pdf),
+  publicada em 21/07/2026: art. 5º.
 - De terceiros, sobre a mudança de regra em 01/08/2025: [cópia comentada da revisão
   07](https://pt.scribd.com/document/948188338/Ro-Ao-br-13-rev-07-Comentado-Jps) e
   [relatório de janeiro de 2026](https://canalsolar.com.br/wp-content/uploads/2026/02/1770861861387LP_Curtailment_Eol_Ufv_jan26_rv00.pdf),
