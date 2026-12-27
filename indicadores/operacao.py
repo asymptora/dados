@@ -20,10 +20,10 @@ from pathlib import Path
 import pandas as pd
 
 from indicadores import estatistica, leitura
+from indicadores.leitura import HORAS, faltas, grade
 
 SUBMERCADOS = ("SE", "S", "NE", "N")
 SIN = "SIN"
-HORAS = range(24)
 FONTES = ("hidraulica", "termica", "nuclear", "eolica", "solar", "mmgd")
 FONTES_CORTADAS = ("eolica", "solar")
 #: REL, indisponibilidade externa; CNF, confiabilidade elétrica; ENE, razão energética; PAR, parecer de acesso.
@@ -40,22 +40,6 @@ HORAS_DA_BATERIA = (2, 4)
 
 _CONJUNTOS_DO_DIA = ("curva-carga", "geracao-usina-2")
 _CONJUNTO_DO_CORTE = {"eolica": "restricao_coff_eolica_usi", "solar": "restricao_coff_fotovoltaica"}
-
-
-def grade(tabela: pd.DataFrame, coluna: str) -> pd.DataFrame:
-    """Dia por hora, com todos os dias do primeiro ao último. A hora que falta fica vazia."""
-    por_hora = tabela.pivot(index="dia", columns="hora", values=coluna).reindex(columns=HORAS).astype(float)
-    return por_hora if por_hora.empty else por_hora.reindex(pd.date_range(por_hora.index.min(), por_hora.index.max(), freq="D"))
-
-
-def faltas(raiz: Path = leitura.RAIZ, desde: int | None = None) -> pd.DataFrame:
-    """O que a fonte deixou de publicar e ainda não corrigiu, de qualidade/AAAA.csv."""
-    arquivos = [p for p in sorted((raiz / "qualidade").glob("[0-9]*.csv")) if desde is None or int(p.stem) >= desde]
-    if not arquivos:
-        raise FileNotFoundError(f"não há tabela de qualidade em {raiz / 'qualidade'}")
-    tabela = pd.concat([pd.read_csv(p, comment="#", parse_dates=["data"]) for p in arquivos], ignore_index=True)
-    # "suspeito" é valor inesperado, e não falta: o dia tem todas as horas.
-    return tabela[tabela.situacao.isin(["ausente", "parcial"]) & tabela.resolvido_em.isna()]
 
 
 @dataclass(frozen=True)

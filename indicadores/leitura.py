@@ -67,9 +67,21 @@ def ler(serie: str, desde: int | None = None, ate: int | None = None, raiz: Path
 
 
 def grade(tabela: pd.DataFrame, coluna: str) -> pd.DataFrame:
-    """Dia por hora, com todos os dias do primeiro ao último. Dia incompleto fica vazio."""
-    por_hora = tabela.pivot(index="dia", columns="hora", values=coluna).reindex(columns=HORAS)
-    if por_hora.empty:
-        return por_hora
-    por_hora = por_hora.reindex(pd.date_range(por_hora.index.min(), por_hora.index.max(), freq="D"))
+    """Dia por hora, com todos os dias do primeiro ao último. A hora que falta fica vazia."""
+    por_hora = tabela.pivot(index="dia", columns="hora", values=coluna).reindex(columns=HORAS).astype(float)
+    return por_hora if por_hora.empty else por_hora.reindex(pd.date_range(por_hora.index.min(), por_hora.index.max(), freq="D"))
+
+
+def dias_completos(por_hora: pd.DataFrame) -> pd.DataFrame:
+    """A mesma grade, com o dia sem as 24 horas todo vazio."""
     return por_hora.where(por_hora.notna().all(axis=1))
+
+
+def faltas(raiz: Path = RAIZ, desde: int | None = None) -> pd.DataFrame:
+    """O que a fonte deixou de publicar e ainda não corrigiu, de qualidade/AAAA.csv."""
+    arquivos = [p for p in sorted((raiz / "qualidade").glob("[0-9]*.csv")) if desde is None or int(p.stem) >= desde]
+    if not arquivos:
+        raise FileNotFoundError(f"não há tabela de qualidade em {raiz / 'qualidade'}")
+    tabela = pd.concat([pd.read_csv(p, comment="#", parse_dates=["data"]) for p in arquivos], ignore_index=True)
+    # "suspeito" é valor inesperado, e não falta: o dia tem todas as horas.
+    return tabela[tabela.situacao.isin(["ausente", "parcial"]) & tabela.resolvido_em.isna()]

@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from indicadores import estatistica, hidrologia, leitura, pagina
-from indicadores.leitura import HORAS, grade
+from indicadores.leitura import HORAS, dias_completos, grade
 from indicadores.pagina import SUBMERCADOS as NOMES
 from indicadores.pagina import grafico, indicador, linha, serie
 
@@ -53,10 +53,10 @@ def carregar(raiz: Path = leitura.RAIZ, fontes: tuple[str, ...] = ("solar", "eol
     pld = leitura.ler("ccee/pld-horario", desde=PLD_DESDE, raiz=raiz)
     geracao = leitura.ler("ons/geracao-horaria", desde=GERACAO_DESDE, raiz=raiz)
     return Series(
-        cmo={s: grade(cmo[cmo.subsistema == s], "cmo_rs_mwh") for s in SUBMERCADOS},
-        pld={s: grade(pld[pld.submercado == s], "pld_rs_mwh") for s in SUBMERCADOS},
+        cmo={s: dias_completos(grade(cmo[cmo.subsistema == s], "cmo_rs_mwh")) for s in SUBMERCADOS},
+        pld={s: dias_completos(grade(pld[pld.submercado == s], "pld_rs_mwh")) for s in SUBMERCADOS},
         geracao={
-            (f, s): t.pivot(index="dia", columns="hora", values="geracao_mwmed").reindex(columns=HORAS).astype(float)
+            (f, s): grade(t, "geracao_mwmed")
             for (f, s), t in geracao[geracao.fonte.isin(fontes)].groupby(["fonte", "subsistema"])
         },
         limites=limites_do_pld(raiz),
