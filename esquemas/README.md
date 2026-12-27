@@ -36,6 +36,9 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **Intervalo de uma média** traz o método, o número de sorteios e a semente. Os três
   são fixos: o mesmo dado dá sempre o mesmo intervalo.
 - **`linhas`** traz as linhas fixas: piso, limite, média.
+- **Piso na virada do ano:** quando os 30 dias cruzam dois anos, `linhas` traz `piso`, do ano
+  do dia da página, e `piso_AAAA`, do ano anterior. Cada dia vale pelo piso do seu ano.
+- **`dia`** é o último dia em que todos os conjuntos da página estão completos.
 - **`metodo`** é o endereço da ficha, `/metodo/<nome>/`, ou `null` se ela não
   existir.
 - **Nomes** em português, minúsculas, sem acento. Os textos (`rotulo`, `recorte`,
@@ -50,9 +53,11 @@ coluna; o período não termina antes de começar, e a faixa vai do mínimo ao m
 [`exemplos/`](exemplos/) tem um arquivo por página, para a página ser montada antes
 de o cálculo existir. Os valores são de 23/12/2026, o último dia com todas as séries
 completas em 26/12/2026; em Valores mais recentes, os de 26/12. Saíram do cálculo do
-site atual sobre os dados `1f04902`, menos três: o PLD médio de 26/12 e a carga média
-de 24/12, que são a média das 24 horas da série, e a rampa de 3 horas, calculada pelos
-dois autores, cada um por um caminho. Todos foram refeitos, com diferença máxima de
+site atual sobre os dados `1f04902`, menos cinco: o PLD médio de 26/12 e a carga média
+de 24/12, que são a média das 24 horas da série; a rampa de 3 horas, calculada pelos
+dois autores, cada um por um caminho; e a razão de captura por mês, sobre o PLD, e a
+afluência de 30 dias, sobre a MLT do período, que saem de `indicadores/` sobre os
+mesmos dados. Todos foram refeitos, com diferença máxima de
 0,000005. O que ainda não é calculado está como `null`, com o motivo. Não são
 atualizados e não servem de fonte.
 
