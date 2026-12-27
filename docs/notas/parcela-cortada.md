@@ -3,8 +3,9 @@
 Nota de 27/12/2026. Dados de 24/11 a 23/12/2026 (30 dias), dos arquivos do ONS
 de novembro e dezembro guardados na release `dados-2026-12`.
 
-Situação: conta aprovada por Janaína Cazuza em 27/12/2026. Falta a conferência
-de Higor Cazuza. As séries deste repositório ainda usam o campo anterior, e
+Situação: conta aprovada por Janaína Cazuza em 27/12/2026. Higor Cazuza conferiu
+os números no mesmo dia, com código próprio; falta a aprovação dele para trocar o
+campo do volume de cortes. As séries deste repositório ainda usam o campo anterior, e
 nenhum número desta nota está no site.
 
 ## A pergunta
@@ -55,8 +56,9 @@ irradiância (item 4.11).
 
 A tolerância tem duas redações na mesma rotina. O item 4.13 diz 5% ou 5 MW, "o
 que for menor"; o item 5.2.1.2 diz "o que ocorrer primeiro". Os dados seguem a
-primeira: ela explica 99,6% das meias horas, contra 84,8% se valesse o maior dos
-dois.
+primeira. Com o menor dos dois limites, a regra dá a referência final publicada em
+99,95% das meias horas; com o maior, em 85,0%. A conta aplica o item 5.2.2.10 a
+cada linha com referência final e aceita diferença de até 0,01 MWmed.
 
 ## Por que o campo final
 
@@ -125,7 +127,11 @@ solares, sem linha repetida; 128.348 linhas com razão de restrição.
   GNRa também soma zero.
 - **A regra do item 5.2.2.10 explica o dado.** A referência final é o menor
   valor entre referência e disponibilidade em 54,9% das linhas, e esse valor com
-  o desconto em 45,1%. Ficam sem explicação 0,02%, com 0,65 GWh.
+  o desconto em 45,1%. Em 28 linhas (0,02%) não é nenhum dos dois; a diferença até
+  o mais próximo soma 0,21 GWh.
+- **A tolerância decide certo entre os dois.** Com o menor limite, 60 linhas
+  (0,05%) saem diferentes do publicado, contadas as 28 acima. A diferença soma
+  0,91 GWh, 0,04% do GNRaf.
 - **Segundo caminho.** Refeita só com a referência, a disponibilidade, o limite e
   a geração verificada, a parcela é 17,22 (SE), 10,55 (S), 15,11 (NE), 7,37 (N) e
   15,21 (SIN).
@@ -142,9 +148,11 @@ ser igual à geração verificada. Foram 127.919 linhas da eólica e 85.925 da s
 | Eólica | +6,8% | 16,6% | 10,5% |
 | Solar | -3,7% | 12,7% | 4,3% |
 
-As duas primeiras colunas são em relação à geração verificada. A última aplica
-`max(referência - verificada, 0)` onde não houve restrição: como a conta só soma
-as diferenças positivas, o erro da estimativa vira corte.
+As duas primeiras colunas são em relação à geração verificada. A última é uma
+parcela, com a mesma conta desta nota: `corte / (corte + geração verificada)`, em
+que o corte é `max(referência - verificada, 0)` onde não houve restrição. Como só
+as diferenças positivas são somadas, o erro da estimativa vira corte. Dividido só
+pela geração, dá 11,7% na eólica e 4,5% na solar.
 
 Referência dividida pela geração verificada, sem restrição:
 
