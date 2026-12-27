@@ -77,11 +77,16 @@ def dias_completos(por_hora: pd.DataFrame) -> pd.DataFrame:
     return por_hora.where(por_hora.notna().all(axis=1))
 
 
-def faltas(raiz: Path = RAIZ, desde: int | None = None) -> pd.DataFrame:
-    """O que a fonte deixou de publicar e ainda não corrigiu, de qualidade/AAAA.csv."""
+def qualidade(raiz: Path = RAIZ, desde: int | None = None) -> pd.DataFrame:
+    """As linhas de qualidade/AAAA.csv: tudo o que a conferência marcou, corrigido ou não."""
     arquivos = [p for p in sorted((raiz / "qualidade").glob("[0-9]*.csv")) if desde is None or int(p.stem) >= desde]
     if not arquivos:
         raise FileNotFoundError(f"não há tabela de qualidade em {raiz / 'qualidade'}")
-    tabela = pd.concat([pd.read_csv(p, comment="#", parse_dates=["data"]) for p in arquivos], ignore_index=True)
+    return pd.concat([pd.read_csv(p, comment="#", parse_dates=["data"]) for p in arquivos], ignore_index=True)
+
+
+def faltas(raiz: Path = RAIZ, desde: int | None = None) -> pd.DataFrame:
+    """O que a fonte deixou de publicar e ainda não corrigiu, de qualidade/AAAA.csv."""
+    tabela = qualidade(raiz, desde)
     # "suspeito" é valor inesperado, e não falta: o dia tem todas as horas.
     return tabela[tabela.situacao.isin(["ausente", "parcial"]) & tabela.resolvido_em.isna()]

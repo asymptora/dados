@@ -51,6 +51,7 @@ origem precisa ser pedida à própria fonte.
 | [`series/ons/carga-liquida-horaria/`](series/ons/carga-liquida-horaria/) | Carga líquida e rampa por subsistema e no SIN | `curva-carga`, `geracao-usina-2` |
 | [`series/ons/cortes-usina-diario/`](series/ons/cortes-usina-diario/) | Cortes eólicos e solares por usina e dia | `restricao_coff_eolica_usi`, `restricao_coff_fotovoltaica` |
 | [`series/ons/cortes-horario/`](series/ons/cortes-horario/) | Cortes por subsistema, hora e razão | os mesmos |
+| [`series/ons/geracao-apurada-horaria/`](series/ons/geracao-apurada-horaria/) | Geração verificada das usinas eólicas e solares com apuração de restrição | os mesmos |
 | [`series/ons/ear-diario/`](series/ons/ear-diario/) | Energia armazenada diária por subsistema | `ear-diario-por-subsistema` |
 | [`series/ons/ena-diario/`](series/ons/ena-diario/) | Energia natural afluente diária por subsistema | `ena-diario-por-subsistema` |
 | [`series/ons/intercambio-horario/`](series/ons/intercambio-horario/) | Intercâmbio horário entre subsistemas | `intercambio-nacional` |
@@ -71,9 +72,9 @@ como anexo da versão
 com o nome `<serie>-AAAA.parquet`. Os anexos são trocados a cada coleta com dado
 novo.
 
-**Mudança de endereço em 26/12/2026.** Os arquivos anuais das séries do ONS e da
-CCEE (`AAAA.csv` e `AAAA.parquet`) deixaram de ser atualizados e saem do
-repositório a partir de 27/12/2026. Ver [`CHANGELOG.md`](CHANGELOG.md).
+**Mudança de endereço.** Os arquivos anuais das séries do ONS e da CCEE (`AAAA.csv` e
+`AAAA.parquet`) saíram do repositório em 27/12/2026, sem perda de linhas. Ver
+[`CHANGELOG.md`](CHANGELOG.md).
 
 Valores sujeitos a revisão pela fonte: o ONS revisa dados já publicados. O
 histórico de cada valor é o histórico do git deste repositório.
@@ -230,8 +231,9 @@ Para gerar os arquivos das páginas, no formato de [`esquemas/`](esquemas/):
 .venv/bin/python -m indicadores montar --destino paginas
 ```
 
-Hoje são três, `preco.json`, `operacao.json` e `hidrologia.json`. Eles não ficam no git. `--dia AAAA-MM-DD`
-refaz a página de outro dia, com as séries atuais.
+Hoje são quatro, `preco.json`, `operacao.json`, `hidrologia.json` e `recentes.json`. Eles
+não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com as séries atuais;
+`recentes.json` é sempre o de hoje.
 
 ## Contribuir
 

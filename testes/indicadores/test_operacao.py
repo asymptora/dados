@@ -249,6 +249,10 @@ class Cortes(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "razao desconhecido nos cortes: XYZ"):
             operacao.corte_por_razao(series(cortes=linhas), date(2026, 12, 13), 3)
 
+    def test_linha_sem_a_energia_final_nao_tira_o_mes(self):
+        falta = [("2026-12-12", "restricao_coff_fotovoltaica", "cortes finais solar NE", "parcial", None)]
+        self.assertEqual(len(apurados(self.linhas, falta)["solar"]), len(apurados(self.linhas, [])["solar"]))
+
     def test_mes_sem_arquivo_esvazia_a_janela_so_da_fonte(self):
         falta = [("2026-12-01", "restricao_coff_fotovoltaica", "cortes solar", "ausente", None)]
         s = series(cortes=self.linhas, apurados=apurados(self.linhas, falta))

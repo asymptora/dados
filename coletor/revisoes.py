@@ -62,7 +62,7 @@ def _dia(linha: dict, serie: s.Serie) -> date:
 
 
 def _numeros(serie: s.Serie) -> list[s.Coluna]:
-    return [c for c in serie.colunas if c.tipo == s.NUMERO]
+    return [c for c in serie.colunas if c.tipo == s.NUMERO and not c.derivada]
 
 
 def comparar(serie: s.Serie, antes: list[dict], depois: list[dict], hoje: date) -> tuple[list[dict], list[str]]:

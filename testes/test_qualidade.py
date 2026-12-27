@@ -164,6 +164,16 @@ class Tabela(unittest.TestCase):
         (linha,) = self.atualizar()
         self.assertEqual((linha["data"], linha["grandeza"], linha["motivo"]), ("2026-03-01", "cortes eolica", "sem o arquivo do mês"))
 
+    def test_corte_sem_a_energia_final_e_parcial(self):
+        def linha(hora, final):
+            return {"instante": datetime(2026, 12, 10, hora), "subsistema": "NE", "fonte": "solar", "razao": "ENE", "energia_nao_gerada_mwh": 5.0, "energia_nao_gerada_final_mwh": final}
+
+        saida.gravar(self.raiz, s.CORTES_HORARIO, 2026, [linha(10, 4.0), linha(11, None)])
+        qualidade.marcar_series(self.raiz, [2026])
+        self.assertEqual([l["qualidade"] for l in saida.ler(self.raiz, s.CORTES_HORARIO, 2026)], ["completo", "parcial"])
+        (marca,) = qualidade.cortes_sem_valor(self.raiz, 2026)
+        self.assertEqual((marca.data, marca.conjunto, marca.grandeza, marca.situacao, marca.valor, marca.referencia), ("2026-12-10", f.CORTE_SOLAR.id, "cortes finais solar NE", "parcial", 1, 2))
+
     def test_anos_a_refazer(self):
         (self.raiz / ".bruto").mkdir()
         (self.raiz / ".bruto/resumo.json").write_text(json.dumps({"anos": [2023]}), encoding="utf-8")

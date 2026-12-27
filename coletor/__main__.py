@@ -11,7 +11,7 @@
     python -m coletor situacao                  # a situação de cada conjunto, em estado/fontes.json (sempre sai com 0)
     python -m coletor qualidade [--tudo]        # tabela qualidade/AAAA.csv dos anos que a coleta mudou, ou de todos
     python -m coletor parquet [--destino pasta]  # o Parquet anual de cada série do ONS, fora do git
-    python -m coletor divisao [--conferir]      # divide os CSV anuais em mensais, ou confere um contra o outro
+    python -m coletor refazer CONJUNTO... --originais pasta  # as séries de novo, dos originais já guardados
     python -m coletor conferencia [--desde AAAA-MM-DD] [--json arquivo]  # dias suspeitos (sempre sai com 0)
 
 Códigos de saída: 0 coleta em dia; 10 coleta feita, mas algum conjunto ainda
@@ -28,7 +28,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, divisao, estado, falhas, fichas, fontes, parquet, qualidade, situacao, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, parquet, qualidade, refazer, situacao, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -68,12 +68,13 @@ def main(argv: list[str] | None = None) -> int:
     qual_cmd.add_argument("--raiz", type=Path, default=Path("."))
     qual_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
     qual_cmd.add_argument("--tudo", action="store_true", help="todos os anos das séries, e não só os que a última coleta mudou")
-    div_cmd = comandos.add_parser("divisao", help="divide os CSV anuais das séries em mensais")
-    div_cmd.add_argument("--raiz", type=Path, default=Path("."))
-    div_cmd.add_argument("--conferir", action="store_true", help="só confere linha a linha; falha se houver diferença")
     parq_cmd = comandos.add_parser("parquet", help="gera o Parquet anual de cada série do ONS, fora do git")
     parq_cmd.add_argument("--raiz", type=Path, default=Path("."))
     parq_cmd.add_argument("--destino", type=Path, default=Path(".bruto/series-parquet"))
+    ref_cmd = comandos.add_parser("refazer", help="refaz as séries de um conjunto do ONS a partir dos originais guardados")
+    ref_cmd.add_argument("conjuntos", nargs="+", metavar="CONJUNTO", help="ids de coletor/fontes.py")
+    ref_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    ref_cmd.add_argument("--originais", type=Path, required=True, help="pasta com os anexos da release, com o nome que têm nela")
     sit_cmd = comandos.add_parser("situacao", help="registra a situação de cada conjunto e o motivo")
     sit_cmd.add_argument("--raiz", type=Path, default=Path("."))
     sit_cmd.add_argument("--agora", help="instante ISO 8601, para testes")
@@ -120,15 +121,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Gravada: {arquivo.relative_to(raiz)}")
         return 0
 
-    if args.comando == "divisao":
+    if args.comando == "refazer":
         raiz = args.raiz.resolve()
-        if not args.conferir:
-            print(f"{divisao.dividir(raiz)} arquivos mensais")
-        linhas, diferencas = divisao.conferir(raiz)
-        print(f"{linhas} linhas iguais, {len(diferencas)} diferenças")
-        for d in diferencas:
-            print(d, file=sys.stderr)
-        return 1 if diferencas else 0
+        gravados, diferentes = refazer.refazer(raiz, args.originais, fontes.conferir_ids(args.conjuntos))
+        print(f"{len(gravados)} arquivos gravados; {len(diferentes)} originais com SHA-256 diferente do manifesto")
+        return 0
 
     if args.comando == "parquet":
         gerados = parquet.gerar(args.raiz.resolve(), args.destino)

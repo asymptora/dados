@@ -3,52 +3,56 @@
 # Licença: Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS
 # Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 # Método: Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.
+# Método: energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
+# Método: A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
+# Método: energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
+# Método: energia_nao_gerada_regra_atual_mwh = a energia final com a regra atual do ONS em todo o período, para comparar datas dos dois lados de 01/08/2025. Até 31/07/2025 e em 09/2026 é CALCULADA pela Asymptora, e não publicada pelo ONS: referência final = menor valor entre a geração de referência e a disponibilidade, menos (geração limitada - geração verificada) quando a usina gerou abaixo do limite além de 5% ou 5 MW, o que for menor (RO-AO.BR.13, revisão 09, item 5.2.2.10). Nos outros meses é igual a energia_nao_gerada_final_mwh.
 # Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
 # Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
 # Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
 # Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
 # Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
-instante,subsistema,fonte,razao,energia_nao_gerada_mwh,qualidade
-2022-05-01T05:00-03:00,NE,eolica,ENE,84.282,completo
-2022-05-01T06:00-03:00,NE,eolica,ENE,754.005,completo
-2022-05-01T07:00-03:00,NE,eolica,ENE,904.682,completo
-2022-05-01T07:00-03:00,NE,eolica,REL,5.918,completo
-2022-05-01T08:00-03:00,NE,eolica,ENE,1262.699,completo
-2022-05-01T08:00-03:00,NE,eolica,REL,105.483,completo
-2022-05-01T09:00-03:00,NE,eolica,ENE,1443.631,completo
-2022-05-01T09:00-03:00,NE,eolica,REL,786.591,completo
-2022-05-01T10:00-03:00,NE,eolica,ENE,1225.492,completo
-2022-05-01T10:00-03:00,NE,eolica,REL,721.782,completo
-2022-05-01T11:00-03:00,NE,eolica,ENE,968.820,completo
-2022-05-01T11:00-03:00,NE,eolica,REL,633.565,completo
-2022-05-01T12:00-03:00,NE,eolica,ENE,732.442,completo
-2022-05-01T12:00-03:00,NE,eolica,REL,576.150,completo
-2022-05-01T13:00-03:00,NE,eolica,ENE,261.926,completo
-2022-05-01T13:00-03:00,NE,eolica,REL,476.806,completo
-2022-05-01T14:00-03:00,NE,eolica,ENE,137.450,completo
-2022-05-01T14:00-03:00,NE,eolica,REL,375.755,completo
-2022-05-01T15:00-03:00,NE,eolica,ENE,135.219,completo
-2022-05-01T15:00-03:00,NE,eolica,REL,302.654,completo
-2022-05-01T16:00-03:00,NE,eolica,ENE,64.244,completo
-2022-05-01T16:00-03:00,NE,eolica,REL,129.239,completo
-2022-05-01T17:00-03:00,NE,eolica,REL,0.000,completo
-2022-05-01T18:00-03:00,NE,eolica,REL,0.000,completo
-2022-05-15T08:00-03:00,NE,eolica,REL,0.000,completo
-2022-05-15T09:00-03:00,NE,eolica,REL,0.000,completo
-2022-05-15T10:00-03:00,NE,eolica,REL,35.241,completo
-2022-05-15T11:00-03:00,NE,eolica,REL,111.641,completo
-2022-05-15T12:00-03:00,NE,eolica,REL,96.622,completo
-2022-05-15T13:00-03:00,NE,eolica,REL,98.667,completo
-2022-05-17T09:00-03:00,S,eolica,REL,37.679,completo
-2022-05-17T10:00-03:00,S,eolica,REL,65.454,completo
-2022-05-17T11:00-03:00,S,eolica,REL,74.842,completo
-2022-05-17T12:00-03:00,S,eolica,REL,77.876,completo
-2022-05-17T13:00-03:00,S,eolica,REL,68.891,completo
-2022-05-17T14:00-03:00,S,eolica,REL,66.554,completo
-2022-05-17T22:00-03:00,S,eolica,REL,0.000,completo
-2022-05-17T23:00-03:00,S,eolica,REL,3.280,completo
-2022-05-18T00:00-03:00,S,eolica,REL,1.833,completo
-2022-05-27T09:00-03:00,NE,eolica,REL,173.857,completo
-2022-05-27T10:00-03:00,NE,eolica,REL,318.932,completo
-2022-05-27T11:00-03:00,NE,eolica,REL,244.816,completo
-2022-05-27T12:00-03:00,NE,eolica,REL,73.954,completo
+instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,energia_nao_gerada_regra_atual_mwh,qualidade
+2022-05-01T05:00-03:00,NE,eolica,ENE,84.282,20.824,31.282,completo
+2022-05-01T06:00-03:00,NE,eolica,ENE,754.005,335.449,446.299,completo
+2022-05-01T07:00-03:00,NE,eolica,ENE,904.682,430.736,584.264,completo
+2022-05-01T07:00-03:00,NE,eolica,REL,5.918,0.000,0.000,completo
+2022-05-01T08:00-03:00,NE,eolica,ENE,1262.699,550.475,871.394,completo
+2022-05-01T08:00-03:00,NE,eolica,REL,105.483,54.523,70.628,completo
+2022-05-01T09:00-03:00,NE,eolica,ENE,1443.631,743.371,1016.522,completo
+2022-05-01T09:00-03:00,NE,eolica,REL,786.591,381.135,381.135,completo
+2022-05-01T10:00-03:00,NE,eolica,ENE,1225.492,630.393,914.058,completo
+2022-05-01T10:00-03:00,NE,eolica,REL,721.782,360.094,373.452,completo
+2022-05-01T11:00-03:00,NE,eolica,ENE,968.820,421.479,666.942,completo
+2022-05-01T11:00-03:00,NE,eolica,REL,633.565,330.336,330.336,completo
+2022-05-01T12:00-03:00,NE,eolica,ENE,732.442,351.514,470.055,completo
+2022-05-01T12:00-03:00,NE,eolica,REL,576.150,284.175,284.175,completo
+2022-05-01T13:00-03:00,NE,eolica,ENE,261.926,64.880,89.084,completo
+2022-05-01T13:00-03:00,NE,eolica,REL,476.806,258.276,258.276,completo
+2022-05-01T14:00-03:00,NE,eolica,ENE,137.450,55.502,55.502,completo
+2022-05-01T14:00-03:00,NE,eolica,REL,375.755,214.525,214.525,completo
+2022-05-01T15:00-03:00,NE,eolica,ENE,135.219,48.540,57.091,completo
+2022-05-01T15:00-03:00,NE,eolica,REL,302.654,166.672,166.672,completo
+2022-05-01T16:00-03:00,NE,eolica,ENE,64.244,0.000,15.315,completo
+2022-05-01T16:00-03:00,NE,eolica,REL,129.239,18.234,39.490,completo
+2022-05-01T17:00-03:00,NE,eolica,REL,0.000,0.000,0.000,completo
+2022-05-01T18:00-03:00,NE,eolica,REL,0.000,0.000,0.000,completo
+2022-05-15T08:00-03:00,NE,eolica,REL,0.000,0.000,0.000,completo
+2022-05-15T09:00-03:00,NE,eolica,REL,0.000,0.000,0.000,completo
+2022-05-15T10:00-03:00,NE,eolica,REL,35.241,30.597,30.597,completo
+2022-05-15T11:00-03:00,NE,eolica,REL,111.641,103.130,103.130,completo
+2022-05-15T12:00-03:00,NE,eolica,REL,96.622,58.632,71.240,completo
+2022-05-15T13:00-03:00,NE,eolica,REL,98.667,0.000,0.000,completo
+2022-05-17T09:00-03:00,S,eolica,REL,37.679,0.000,0.000,completo
+2022-05-17T10:00-03:00,S,eolica,REL,65.454,35.804,35.804,completo
+2022-05-17T11:00-03:00,S,eolica,REL,74.842,10.955,51.474,completo
+2022-05-17T12:00-03:00,S,eolica,REL,77.876,7.198,47.252,completo
+2022-05-17T13:00-03:00,S,eolica,REL,68.891,23.174,43.024,completo
+2022-05-17T14:00-03:00,S,eolica,REL,66.554,5.280,33.713,completo
+2022-05-17T22:00-03:00,S,eolica,REL,0.000,0.000,0.000,completo
+2022-05-17T23:00-03:00,S,eolica,REL,3.280,0.545,0.545,completo
+2022-05-18T00:00-03:00,S,eolica,REL,1.833,0.000,0.000,completo
+2022-05-27T09:00-03:00,NE,eolica,REL,173.857,97.438,129.858,completo
+2022-05-27T10:00-03:00,NE,eolica,REL,318.932,273.773,301.676,completo
+2022-05-27T11:00-03:00,NE,eolica,REL,244.816,101.347,228.010,completo
+2022-05-27T12:00-03:00,NE,eolica,REL,73.954,14.523,32.916,completo

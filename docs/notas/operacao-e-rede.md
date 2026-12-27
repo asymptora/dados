@@ -55,7 +55,7 @@ onde a tabela diz outra coisa.
 ## Limites
 
 - A MMGD é estimada pelo ONS. A carga líquida e a rampa herdam essa incerteza.
-- O corte usa o campo GNRa, que inclui geração que a usina não tinha como
+- O corte ainda usa o campo GNRa, que inclui geração que a usina não tinha como
   entregar. A troca pelo campo final está em
   [`parcela-cortada.md`](parcela-cortada.md).
 - O corte por estado cresce com o parque do estado. Não diz quem perdeu a maior
