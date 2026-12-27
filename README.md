@@ -72,9 +72,9 @@ como anexo da versão
 com o nome `<serie>-AAAA.parquet`. Os anexos são trocados a cada coleta com dado
 novo.
 
-**Mudança de endereço em 26/12/2026.** Os arquivos anuais das séries do ONS e da
-CCEE (`AAAA.csv` e `AAAA.parquet`) deixaram de ser atualizados e saem do
-repositório a partir de 27/12/2026. Ver [`CHANGELOG.md`](CHANGELOG.md).
+**Mudança de endereço.** Os arquivos anuais das séries do ONS e da CCEE (`AAAA.csv` e
+`AAAA.parquet`) saíram do repositório em 27/12/2026, sem perda de linhas. Ver
+[`CHANGELOG.md`](CHANGELOG.md).
 
 Valores sujeitos a revisão pela fonte: o ONS revisa dados já publicados. O
 histórico de cada valor é o histórico do git deste repositório.
