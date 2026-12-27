@@ -1,7 +1,7 @@
 # Cálculos de operação e rede
 
 Nota de 27/12/2026. Descreve `indicadores/operacao.py`, que entrou na `main` com
-o dados #46.
+o dados #46, e o arquivo `operacao.json`, gerado por `python -m indicadores montar`.
 
 ## O que cada conta faz
 
@@ -14,6 +14,11 @@ onde a tabela diz outra coisa.
 | Média do dia | média das 24 horas, da carga e da carga líquida | MWmed | `media_por_dia` |
 | Menor carga líquida | menor `L(h)` do dia, e a primeira hora em que ocorre | MWmed | `menor_carga_liquida` |
 | Maior rampa | maior `L(h) - L(h - n)` do dia, e a hora em que termina; `n` é 1 por padrão | MWmed | `maior_rampa` |
+| Faixa por hora | menor e maior `L(h)` nos 13 dias iguais da semana anteriores | MWmed | `faixa_por_hora` |
+| Maior rampa de cada dia | maior `L(h) - L(h - 3)` do dia inteiro, para a faixa e a média | MWmed | `maiores_rampas` |
+| Perfil de 91 dias | média de `L(h)` de segunda a sexta e de domingo, em três anos | MWmed | `perfil` |
+| Rampa por ano | média das maiores rampas dos 91 dias e intervalo de 95% | MWmed | `rampa_por_ano` |
+| Carga líquida menos o corte | `L(h)` - energia não gerada por corte na hora | MWmed | `menos_o_corte` |
 | Geração | soma por fonte, em cada hora | MWmed | `geracao_do_dia` |
 | Corte por dia, razão, submercado, estado e mês | soma da energia não gerada, por fonte | MWh | `corte_por_*` |
 | Corte por hora do dia | soma de cada hora na janela, dividida pelo número de dias dela | MWh | `corte_por_hora` |
@@ -29,6 +34,13 @@ onde a tabela diz outra coisa.
   procura o último dia completo até 7 dias para trás e informa os que pulou.
 - **Rampa na virada do dia.** As primeiras horas usam o dia anterior. Se ele
   falta, essas horas não entram.
+- **Dias iguais da semana.** A comparação usa os 13 anteriores, sem o próprio dia.
+  Feriado conta como o dia que é. Dia incompleto não entra, e a página diz quantos
+  entraram. Na rampa, sai também o dia sem a véspera: faltam as primeiras horas.
+- **Três anos.** As janelas de 91 dias são deslocadas em 364, para manter os dias da
+  semana. O sábado não entra em nenhum dos dois tipos de dia.
+- **Intervalo da rampa média.** Sorteio de semanas inteiras, com reposição, entre as
+  13 da janela: 5.000 sorteios, semente 1, percentis 2,5 e 97,5.
 - **Corte zero e corte desconhecido.** Dia coletado e sem corte vale zero. Mês sem
   arquivo e dia depois da última coleta ficam vazios. O último dia de cada fonte
   vem de `estado/coleta.json`. O ONS apura a solar desde 04/2024.
@@ -58,8 +70,14 @@ onde a tabela diz outra coisa.
 - **Contra o arquivo publicado:** 1.908 valores do `dados.json` do site, iguais.
 - **Por outra pessoa:** Higor Cazuza refez 42.838 comparações em 177 datas, sem
   diferença.
-- **Testes:** 29, em `testes/indicadores/test_operacao.py`.
+- **Arquivo da página:** em 23/12/2026, 2.243 valores iguais aos do exemplo do
+  contrato, com diferença de até 0,000001. Os que o exemplo não trazia foram refeitos
+  por outro caminho, a partir das séries: faixa da menor carga líquida, faixa por hora,
+  carga líquida menos o corte, corte por hora e por submercado, perfis de três anos e
+  corte por estado e mês. Falta a conferência de Higor Cazuza.
+- **Testes:** 42, em `testes/indicadores/test_operacao.py`.
 
-As contas são as do painel atual. A comparação prova que o porte está certo, e
-não que cada método seja o melhor: a rampa de 3 horas, a referência de 13 dias
-iguais da semana e o campo final do corte são mudanças à parte.
+A comparação com o painel atual prova que o porte está certo, e não que cada método
+seja o melhor. A rampa de 3 horas e os 13 dias iguais da semana são contas novas. O
+campo final do corte e a parcela cortada entram quando as séries deles estiverem na
+`main`.
