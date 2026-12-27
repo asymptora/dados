@@ -42,10 +42,12 @@ PRODUTOS: dict[str, list[tuple[s.Serie, Agregador, dict | None]]] = {
     f.CORTE_EOLICA.id: [
         (s.CORTES_USINA_DIARIO, lambda l: ag.cortes_usina_diario(l, "eolica"), {"fonte": "eolica"}),
         (s.CORTES_HORARIO, lambda l: ag.cortes_horario(l, "eolica"), {"fonte": "eolica"}),
+        (s.GERACAO_APURADA_HORARIA, lambda l: ag.geracao_apurada_horaria(l, "eolica"), {"fonte": "eolica"}),
     ],
     f.CORTE_SOLAR.id: [
         (s.CORTES_USINA_DIARIO, lambda l: ag.cortes_usina_diario(l, "solar"), {"fonte": "solar"}),
         (s.CORTES_HORARIO, lambda l: ag.cortes_horario(l, "solar"), {"fonte": "solar"}),
+        (s.GERACAO_APURADA_HORARIA, lambda l: ag.geracao_apurada_horaria(l, "solar"), {"fonte": "solar"}),
     ],
     f.EAR.id: [(s.EAR_DIARIO, ag.ear_diario, None)],
     f.ENA.id: [(s.ENA_DIARIO, ag.ena_diario, None)],

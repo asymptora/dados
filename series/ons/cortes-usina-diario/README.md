@@ -32,7 +32,8 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `ceg` | Código Único do Empreendimento de Geração (ANEEL); '-' para conjuntos |
 | `razao` | Razão da restrição: REL, CNF, ENE ou PAR |
 | `origem` | Origem da restrição: LOC (local) ou SIS (sistêmica) |
-| `energia_nao_gerada_mwh` | Energia não gerada por restrição no dia, em MWh |
+| `energia_nao_gerada_mwh` | Energia não gerada por restrição no dia, em MWh, pela geração de referência (GNRa) |
+| `energia_nao_gerada_final_mwh` | Energia não gerada por restrição no dia, em MWh, pela geração de referência final (GNRaf) |
 | `minutos_restricao` | Minutos com restrição no dia |
 | `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
@@ -42,6 +43,9 @@ Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 
 - energia_nao_gerada_mwh = soma da geração não realizada apurada (GNRa, em MWmed por meia hora) × 0,5 h.
 - GNRa: diferença entre a geração de referência e a verificada nos períodos com limitação, zero quando negativa (dicionário de dados do ONS).
+- energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que parte da geração de referência final: não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
+- A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
+- energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
 - razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).
 - Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.
 

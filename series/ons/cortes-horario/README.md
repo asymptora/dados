@@ -27,7 +27,8 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `fonte` | Fonte da usina com restrição: eolica ou solar |
 | `razao` | Razão da restrição: REL, CNF, ENE ou PAR |
-| `energia_nao_gerada_mwh` | Energia não gerada por restrição na hora, em MWh |
+| `energia_nao_gerada_mwh` | Energia não gerada por restrição na hora, em MWh, pela geração de referência (GNRa) |
+| `energia_nao_gerada_final_mwh` | Energia não gerada por restrição na hora, em MWh, pela geração de referência final (GNRaf) |
 | `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
@@ -35,6 +36,9 @@ Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 ## Método
 
 - Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.
+- energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
+- A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
+- energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
 - razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
 
 ## Revisões

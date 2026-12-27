@@ -74,8 +74,26 @@ def _energia(linha: dict) -> float:
     return (linha["val_geracaonaorealizadaapurada"] or 0.0) * 0.5
 
 
+def _energia_final(linha: dict) -> float | None:
+    """GNRaf × 0,5 h, ou None quando a fonte não a publicou e não dá para saber.
+
+    A referência final nunca passa da referência inicial. Com a GNRa zero, a
+    GNRaf que não veio também é zero.
+    """
+    final = linha["val_geracaonaorealizadaapuradafinal"]
+    if final is None:
+        return 0.0 if linha["val_geracaonaorealizadaapurada"] == 0 else None
+    return final * 0.5
+
+
+def _somar(valores: list[float | None]) -> float | None:
+    """A soma, ou None se falta alguma parcela: uma soma parcial pareceria inteira."""
+    return None if None in valores else math.fsum(valores)
+
+
 def cortes_usina_diario(linhas: list[dict], fonte: str) -> list[dict]:
     energia: dict[tuple, list[float]] = defaultdict(list)
+    final: dict[tuple, list[float | None]] = defaultdict(list)
     minutos: dict[tuple, int] = defaultdict(int)
     for linha in linhas:
         if not linha["cod_razaorestricao"]:
@@ -92,24 +110,40 @@ def cortes_usina_diario(linhas: list[dict], fonte: str) -> list[dict]:
             linha["cod_origemrestricao"],
         )
         energia[chave].append(_energia(linha))
+        final[chave].append(_energia_final(linha))
         minutos[chave] += linha["num_minutos_restricao"] or 0
     nomes = ("data", "fonte", "subsistema", "uf", "usina", "id_ons", "ceg", "razao", "origem")
     return [
-        dict(zip(nomes, chave), energia_nao_gerada_mwh=math.fsum(valores), minutos_restricao=minutos[chave])
+        dict(zip(nomes, chave), energia_nao_gerada_mwh=math.fsum(valores), energia_nao_gerada_final_mwh=_somar(final[chave]), minutos_restricao=minutos[chave])
         for chave, valores in energia.items()
     ]
 
 
 def cortes_horario(linhas: list[dict], fonte: str) -> list[dict]:
     energia: dict[tuple, list[float]] = defaultdict(list)
+    final: dict[tuple, list[float | None]] = defaultdict(list)
     for linha in linhas:
         if not linha["cod_razaorestricao"]:
             continue
         chave = (_hora(linha["din_instante"]), linha["id_subsistema"], fonte, linha["cod_razaorestricao"])
         energia[chave].append(_energia(linha))
+        final[chave].append(_energia_final(linha))
+    nomes = ("instante", "subsistema", "fonte", "razao")
     return [
-        {"instante": i, "subsistema": s, "fonte": fo, "razao": r, "energia_nao_gerada_mwh": math.fsum(v)}
-        for (i, s, fo, r), v in energia.items()
+        dict(zip(nomes, chave), energia_nao_gerada_mwh=math.fsum(v), energia_nao_gerada_final_mwh=_somar(final[chave]))
+        for chave, v in energia.items()
+    ]
+
+
+def geracao_apurada_horaria(linhas: list[dict], fonte: str) -> list[dict]:
+    """Geração verificada das usinas em que o ONS apura restrição, com ou sem corte na hora."""
+    energia: dict[tuple, list[float | None]] = defaultdict(list)
+    for linha in linhas:
+        geracao = linha["val_geracao"]
+        energia[_hora(linha["din_instante"]), linha["id_subsistema"]].append(None if geracao is None else geracao * 0.5)
+    return [
+        {"instante": i, "subsistema": s, "fonte": fonte, "geracao_verificada_mwh": _somar(v)}
+        for (i, s), v in energia.items()
     ]
 
 

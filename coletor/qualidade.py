@@ -41,7 +41,7 @@ CABECALHO = [
     "# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora",
     "# Atribuição: Asymptora, a partir de dados do ONS e da CCEE. Fontes: ONS, Dados Abertos (dados.ons.org.br); CCEE, Dados Abertos (dadosabertos.ccee.org.br)",
     "# Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.",
-    "# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor inesperado, o valor mais distante do dia e o limite.",
+    "# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor vazio na fonte, as linhas vazias da série no dia e o total delas; valor inesperado, o valor mais distante do dia e o limite.",
     "# Método: vizinhos são os dias com dado até sete antes e sete depois. detectado_em é quando esta conferência viu o caso; o histórico anterior a 26/12/2026 foi conferido de uma vez.",
     "# Horário: Brasília (UTC-03:00).",
 ]
@@ -73,6 +73,8 @@ VALORES = (
     Regra(s.GERACAO_HORARIA, "geracao_mwmed", ("geracao", "fonte", "subsistema"), 0, None),
     Regra(s.CARGA_HORARIA, "carga_mwmed", ("carga", "subsistema"), 0, None),
     Regra(s.CORTES_HORARIO, "energia_nao_gerada_mwh", ("cortes", "fonte", "subsistema"), 0, None),
+    Regra(s.CORTES_HORARIO, "energia_nao_gerada_final_mwh", ("cortes finais", "fonte", "subsistema"), 0, None),
+    Regra(s.GERACAO_APURADA_HORARIA, "geracao_verificada_mwh", ("geracao apurada", "fonte", "subsistema"), 0, None),
     Regra(s.CORTES_USINA_DIARIO, "minutos_restricao", ("minutos de corte", "fonte", "subsistema"), None, MINUTOS_DO_DIA),
     Regra(s.ENA_DIARIO, "ena_bruta_mwmed", ("ena", "subsistema"), 0, None),
     Regra(s.ENA_DIARIO, "ena_armazenavel_mwmed", ("ena armazenavel", "subsistema"), 0, None),
@@ -80,6 +82,14 @@ VALORES = (
     # CMO negativo existe na fonte (251 horas desde 2020) e não é marcado.
     Regra(s.CMO_HORARIO, "cmo_rs_mwh", ("cmo", "subsistema"), None, MAXIMO_CMO),
 )
+
+
+#: Séries dos dois conjuntos de restrição, com a coluna que pode vir vazia em cada uma.
+DOS_CORTES = {
+    s.CORTES_HORARIO: "energia_nao_gerada_final_mwh",
+    s.CORTES_USINA_DIARIO: "energia_nao_gerada_final_mwh",
+    s.GERACAO_APURADA_HORARIA: "geracao_verificada_mwh",
+}
 
 
 @dataclass(frozen=True)
@@ -126,7 +136,7 @@ def fora_dos_limites(regra: Regra, linhas: list[dict]) -> list[Marca]:
             piores[dia, grandeza] = (valor, limite, motivo)
 
     def conjunto(grandeza: str) -> str:
-        if regra.serie in (s.CORTES_HORARIO, s.CORTES_USINA_DIARIO):
+        if regra.serie in DOS_CORTES:
             return f.CORTE_EOLICA.id if " eolica " in grandeza else f.CORTE_SOLAR.id
         return regra.serie.conjuntos[0]
 
@@ -145,13 +155,32 @@ def meses_sem_corte(raiz: Path, ano: int) -> list[Marca]:
     return marcas
 
 
+def cortes_sem_valor(raiz: Path, ano: int) -> list[Marca]:
+    """Dias com corte em que a fonte não publicou a energia final ou a geração das usinas.
+
+    valor e referencia: as linhas vazias do dia e o total de linhas.
+    """
+    marcas = []
+    for serie, grandeza in ((s.CORTES_HORARIO, "cortes finais"), (s.GERACAO_APURADA_HORARIA, "geracao apurada")):
+        contagem: dict[tuple[str, str], list[int]] = {}
+        for l in saida.ler(raiz, serie, ano):
+            c = contagem.setdefault((l["instante"].date().isoformat(), f"{grandeza} {l['fonte']} {l['subsistema']}"), [0, 0])
+            c[0] += l[DOS_CORTES[serie]] is None
+            c[1] += 1
+        for (dia, nome), (vazias, total) in contagem.items():
+            if vazias:
+                conjunto = f.CORTE_EOLICA if " eolica " in nome else f.CORTE_SOLAR
+                marcas.append(Marca(dia, conjunto.id, nome, PARCIAL, "a fonte deixou o valor vazio", vazias, total))
+    return marcas
+
+
 def marcas(raiz: Path, ano: int) -> list[Marca]:
     """Tudo o que se marca num ano, das séries gravadas em raiz."""
     linhas = conferencia.ler_linhas(raiz, (ano - 1, ano, ano + 1))
     achadas = [_da_conferencia(x) for x in conferencia.suspeitas(linhas, date(ano, 1, 1), date(ano, 12, 31))]
     for regra in VALORES:
         achadas += fora_dos_limites(regra, saida.ler(raiz, regra.serie, ano))
-    return sorted(achadas + meses_sem_corte(raiz, ano), key=lambda m: m.chave)
+    return sorted(achadas + meses_sem_corte(raiz, ano) + cortes_sem_valor(raiz, ano), key=lambda m: m.chave)
 
 
 def _fora(regra: Regra, linha: dict) -> bool:
@@ -167,6 +196,8 @@ _PIOR = {COMPLETO: 0, PARCIAL: 1, SUSPEITO: 2}
 def _da_linha(serie: s.Serie, linha: dict, parciais: set[tuple[date, str]]) -> str:
     if any(_fora(regra, linha) for regra in VALORES if regra.serie is serie):
         return SUSPEITO
+    if serie in DOS_CORTES:
+        return PARCIAL if linha[DOS_CORTES[serie]] is None else COMPLETO
     tempo = linha[serie.coluna_tempo]
     dia, nome = tempo.date() if isinstance(tempo, datetime) else tempo, _NOME.get(serie)
     if serie is s.GERACAO_HORARIA:

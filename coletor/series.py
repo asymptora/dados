@@ -153,6 +153,7 @@ CORTES_USINA_DIARIO = _ons(
         Coluna("razao", TEXTO),
         Coluna("origem", TEXTO),
         Coluna("energia_nao_gerada_mwh", NUMERO, 3),
+        Coluna("energia_nao_gerada_final_mwh", NUMERO, 3),
         Coluna("minutos_restricao", INTEIRO),
     ],
     ["data", "fonte", "subsistema", "id_ons", "usina", "razao", "origem"],
@@ -161,13 +162,17 @@ CORTES_USINA_DIARIO = _ons(
     [
         "energia_nao_gerada_mwh = soma da geração não realizada apurada (GNRa, em MWmed por meia hora) × 0,5 h.",
         "GNRa: diferença entre a geração de referência e a verificada nos períodos com limitação, zero quando negativa (dicionário de dados do ONS).",
+        "energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que parte da geração de referência final: não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.",
+        "A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).",
+        "energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.",
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).",
         "Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.",
     ],
     [
         ("fonte", "Fonte da usina com restrição: eolica ou solar"),
         ("origem", "Origem da restrição: LOC (local) ou SIS (sistêmica)"),
-        ("energia_nao_gerada_mwh", "Energia não gerada por restrição no dia, em MWh"),
+        ("energia_nao_gerada_mwh", "Energia não gerada por restrição no dia, em MWh, pela geração de referência (GNRa)"),
+        ("energia_nao_gerada_final_mwh", "Energia não gerada por restrição no dia, em MWh, pela geração de referência final (GNRaf)"),
     ],
 )
 
@@ -180,18 +185,38 @@ CORTES_HORARIO = _ons(
         Coluna("fonte", TEXTO),
         Coluna("razao", TEXTO),
         Coluna("energia_nao_gerada_mwh", NUMERO, 3),
+        Coluna("energia_nao_gerada_final_mwh", NUMERO, 3),
     ],
     ["instante", "subsistema", "fonte", "razao"],
     "instante",
     [f.CORTE_EOLICA.id, f.CORTE_SOLAR.id],
     [
         "Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.",
+        "energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.",
+        "A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).",
+        "energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.",
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).",
     ],
     [
         ("fonte", "Fonte da usina com restrição: eolica ou solar"),
-        ("energia_nao_gerada_mwh", "Energia não gerada por restrição na hora, em MWh"),
+        ("energia_nao_gerada_mwh", "Energia não gerada por restrição na hora, em MWh, pela geração de referência (GNRa)"),
+        ("energia_nao_gerada_final_mwh", "Energia não gerada por restrição na hora, em MWh, pela geração de referência final (GNRaf)"),
     ],
+)
+
+GERACAO_APURADA_HORARIA = _ons(
+    "geracao-apurada-horaria",
+    "Geração verificada das usinas eólicas e solares com apuração de restrição, por subsistema e hora",
+    [Coluna("instante", INSTANTE), Coluna("subsistema", TEXTO), Coluna("fonte", TEXTO), Coluna("geracao_verificada_mwh", NUMERO, 3)],
+    ["instante", "subsistema", "fonte"],
+    "instante",
+    [f.CORTE_EOLICA.id, f.CORTE_SOLAR.id],
+    [
+        "Soma da geração verificada (em MWmed por meia hora) × 0,5 h das usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, em todas as horas, com restrição ou sem.",
+        "São as mesmas usinas de cortes-horario. É o denominador da parcela cortada: energia não gerada ÷ (energia não gerada + geração verificada), somadas antes de dividir (docs/notas/parcela-cortada.md).",
+        "Não é toda a geração eólica e solar do subsistema, que está em geracao-horaria.",
+    ],
+    [("fonte", "Fonte da usina: eolica ou solar")],
 )
 
 EAR_DIARIO = _ons(
@@ -272,6 +297,7 @@ SERIES: tuple[Serie, ...] = (
     CARGA_LIQUIDA_HORARIA,
     CORTES_USINA_DIARIO,
     CORTES_HORARIO,
+    GERACAO_APURADA_HORARIA,
     EAR_DIARIO,
     ENA_DIARIO,
     INTERCAMBIO_HORARIO,
@@ -298,6 +324,8 @@ DESCRICOES = {
     "ceg": "Código Único do Empreendimento de Geração (ANEEL); '-' para conjuntos",
     "razao": "Razão da restrição: REL, CNF, ENE ou PAR",
     "energia_nao_gerada_mwh": "Energia não gerada por restrição, em MWh",
+    "energia_nao_gerada_final_mwh": "Energia não gerada por restrição, em MWh, pela geração de referência final",
+    "geracao_verificada_mwh": "Geração verificada das usinas com apuração de restrição, em MWh",
     "minutos_restricao": "Minutos com restrição no dia",
     "ear_max_mwmes": "EAR máxima do subsistema, em MWmês",
     "ear_mwmes": "EAR verificada, em MWmês",

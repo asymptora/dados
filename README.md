@@ -51,6 +51,7 @@ origem precisa ser pedida à própria fonte.
 | [`series/ons/carga-liquida-horaria/`](series/ons/carga-liquida-horaria/) | Carga líquida e rampa por subsistema e no SIN | `curva-carga`, `geracao-usina-2` |
 | [`series/ons/cortes-usina-diario/`](series/ons/cortes-usina-diario/) | Cortes eólicos e solares por usina e dia | `restricao_coff_eolica_usi`, `restricao_coff_fotovoltaica` |
 | [`series/ons/cortes-horario/`](series/ons/cortes-horario/) | Cortes por subsistema, hora e razão | os mesmos |
+| [`series/ons/geracao-apurada-horaria/`](series/ons/geracao-apurada-horaria/) | Geração verificada das usinas eólicas e solares com apuração de restrição | os mesmos |
 | [`series/ons/ear-diario/`](series/ons/ear-diario/) | Energia armazenada diária por subsistema | `ear-diario-por-subsistema` |
 | [`series/ons/ena-diario/`](series/ons/ena-diario/) | Energia natural afluente diária por subsistema | `ena-diario-por-subsistema` |
 | [`series/ons/intercambio-horario/`](series/ons/intercambio-horario/) | Intercâmbio horário entre subsistemas | `intercambio-nacional` |

@@ -65,7 +65,10 @@ class Leitura(unittest.TestCase):
     def test_todas_as_series_publicadas_sao_lidas(self):
         for pasta in sorted((RAIZ / "series").glob("*/*")):
             with self.subTest(pasta.name):
-                ano = max(int(p.stem[:4]) for p in pasta.iterdir() if p.name[:4].isdigit())
+                anos = [int(p.stem[:4]) for p in pasta.iterdir() if p.name[:4].isdigit()]
+                if not anos:
+                    continue  # série nova: a ficha entra com o código, e os dados depois
+                ano = max(anos)
                 t = leitura.ler(f"{pasta.parent.name}/{pasta.name}", desde=ano)
                 self.assertGreater(len(t), 0)
                 self.assertIn("qualidade", t)
