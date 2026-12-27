@@ -1,16 +1,28 @@
 {
   "arquivos": {
     "empreendimento-geracao-distribuida.parquet": {
-      "coletado_em": "2026-12-20T09:00:00-03:00",
-      "sha256": "07ca2af209a2318555b16ab321689fe0fafde128474838acd14760687ebb5fe9"
+      "anexo": "empreendimento-geracao-distribuida.7ef629ed2d51.parquet",
+      "bytes": 112522815,
+      "coletado_em": "2026-12-27T13:30:59-03:00",
+      "release": "dados-2026-12",
+      "sha256": "7ef629ed2d5144c7b48b968221b6daa361c738aeb8b4aee19af164c33d0ad0d8",
+      "url": "https://dadosabertos.aneel.gov.br/dataset/5e0fafd2-21b9-4d5b-b622-40438d40aba2/resource/cd29f6eb-e08d-4db7-b6fb-ed6e3b682d27/download/empreendimento-geracao-distribuida.parquet"
     },
     "indicadores-continuidade-coletivos-2020-2029.parquet": {
+      "anexo": "indicadores-continuidade-coletivos-2020-2029.834d3679f589.parquet",
+      "bytes": 50582031,
       "coletado_em": "2026-12-20T09:00:00-03:00",
-      "sha256": "834d3679f589b7072469d5799657d4d7ba02585d42b372f1dc102762ea1cfedb"
+      "release": "dados-2026-12",
+      "sha256": "834d3679f589b7072469d5799657d4d7ba02585d42b372f1dc102762ea1cfedb",
+      "url": "https://dadosabertos.aneel.gov.br/dataset/d5f0712e-62f6-4736-8dff-9991f10758a7/resource/d7f70fb1-725c-4748-afeb-65c6a78df550/download/indicadores-continuidade-coletivos-2020-2029.parquet"
     },
     "indicadores-continuidade-coletivos-limite.csv": {
+      "anexo": "indicadores-continuidade-coletivos-limite.b04c7f457987.csv.gz",
+      "bytes": 42051914,
       "coletado_em": "2026-12-20T09:00:00-03:00",
-      "sha256": "b04c7f4579870443b70b2a3c016d88baad9d77d9c686ce079cd1d31daedfa80a"
+      "release": "dados-2026-12",
+      "sha256": "b04c7f4579870443b70b2a3c016d88baad9d77d9c686ce079cd1d31daedfa80a",
+      "url": "https://dadosabertos.aneel.gov.br/dataset/d5f0712e-62f6-4736-8dff-9991f10758a7/resource/fd69e1dd-fd66-4269-b60c-cc0b7eb221b4/download/indicadores-continuidade-coletivos-limite.csv"
     }
   },
   "continuidade_ate": "2026-07",

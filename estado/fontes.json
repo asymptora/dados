@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-27T13:09:17-03:00",
+  "verificado_em": "2026-12-27T13:32:19-03:00",
   "janela": "13h",
   "data": "2026-12-27",
   "conjuntos": [
@@ -155,12 +155,13 @@
       "esperado_ate": null,
       "cobre_ate": "2026-07",
       "ultimo_completo": "2026-07",
-      "verificado_em": "2026-12-27T13:09:17-03:00",
-      "tentativas": 1,
+      "verificado_em": "2026-12-27T13:32:19-03:00",
+      "tentativas": 2,
       "tentativas_em": [
-        "2026-12-27T13:09:17-03:00"
+        "2026-12-27T13:09:17-03:00",
+        "2026-12-27T13:32:19-03:00"
       ],
-      "respostas": 1,
+      "respostas": 2,
       "proxima_tentativa": "2026-12-27T14:07:00-03:00"
     },
     {
@@ -171,12 +172,13 @@
       "esperado_ate": null,
       "cobre_ate": "2026-12",
       "ultimo_completo": "2026-12",
-      "verificado_em": "2026-12-27T13:09:17-03:00",
-      "tentativas": 1,
+      "verificado_em": "2026-12-27T13:32:19-03:00",
+      "tentativas": 2,
       "tentativas_em": [
-        "2026-12-27T13:09:17-03:00"
+        "2026-12-27T13:09:17-03:00",
+        "2026-12-27T13:32:19-03:00"
       ],
-      "respostas": 1,
+      "respostas": 2,
       "proxima_tentativa": "2026-12-27T14:07:00-03:00"
     }
   ]
