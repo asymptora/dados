@@ -17,9 +17,9 @@ import numpy as np
 import pandas as pd
 
 from indicadores import estatistica, leitura
+from indicadores.leitura import HORAS, grade
 
 SUBMERCADOS = ("SE", "S", "NE", "N")
-HORAS = range(24)
 #: Primeiro ano de cada série na conta: o começo do CMO, da geração por fonte e do PLD.
 CMO_DESDE, GERACAO_DESDE, PLD_DESDE = 2020, 2023, 2021
 
@@ -30,15 +30,6 @@ DESCOLADO = 1.0
 MINIMO_DE_VARIACOES = 20
 #: Dias com dado para um mês ter preço capturado.
 MINIMO_DE_DIAS_NO_MES = 10
-
-
-def grade(tabela: pd.DataFrame, coluna: str) -> pd.DataFrame:
-    """Dia por hora, com todos os dias do primeiro ao último. Dia incompleto fica vazio."""
-    por_hora = tabela.pivot(index="dia", columns="hora", values=coluna).reindex(columns=HORAS)
-    if por_hora.empty:
-        return por_hora
-    por_hora = por_hora.reindex(pd.date_range(por_hora.index.min(), por_hora.index.max(), freq="D"))
-    return por_hora.where(por_hora.notna().all(axis=1))
 
 
 def limites_do_pld(raiz: Path = leitura.RAIZ) -> pd.DataFrame:

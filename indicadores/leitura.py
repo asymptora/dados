@@ -22,6 +22,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 QUALIDADE = "qualidade"
 FUSO = "-03:00"
+HORAS = range(24)
 
 _ANUAL = re.compile(r"\d{4}\.csv")
 _MENSAL = re.compile(r"\d{4}-\d{2}\.csv")
@@ -63,3 +64,12 @@ def ler(serie: str, desde: int | None = None, ate: int | None = None, raiz: Path
     if "data" in tabela:
         tabela["data"] = pd.to_datetime(tabela["data"], format="%Y-%m-%d")
     return tabela
+
+
+def grade(tabela: pd.DataFrame, coluna: str) -> pd.DataFrame:
+    """Dia por hora, com todos os dias do primeiro ao último. Dia incompleto fica vazio."""
+    por_hora = tabela.pivot(index="dia", columns="hora", values=coluna).reindex(columns=HORAS)
+    if por_hora.empty:
+        return por_hora
+    por_hora = por_hora.reindex(pd.date_range(por_hora.index.min(), por_hora.index.max(), freq="D"))
+    return por_hora.where(por_hora.notna().all(axis=1))
