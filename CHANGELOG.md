@@ -3,6 +3,18 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 27/12/2026: os arquivos anuais saem do repositório
+
+- **O que saiu.** Os 98 CSV anuais do ONS e da CCEE (`series/ons/<serie>/AAAA.csv` e
+  `series/ccee/pld-horario/AAAA.csv`) e os 92 Parquet do ONS. As séries da ANEEL não
+  mudam.
+- **O que usar.** Os CSV mensais, `AAAA/AAAA-MM.csv`, com as mesmas 2.098.158 linhas e a
+  coluna `qualidade`. O Parquet do ano inteiro é anexo da versão
+  [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet),
+  que nasce na primeira coleta com dado novo.
+- **Quem usa um endereço antigo.** Fixar o commit `00d14e5`, o último com eles, ou trocar
+  para os mensais.
+
 ## 26/12/2026: arquivos mensais, coluna de qualidade e Parquet fora do git
 
 - **Endereço novo.** As séries do ONS e da CCEE passam de `AAAA.csv` para
