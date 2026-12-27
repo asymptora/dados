@@ -29,6 +29,7 @@ class Coluna:
     nome: str
     tipo: str
     casas: int = 0  # casas decimais, para NUMERO
+    derivada: bool = False  # sai de outra coluna: não conta como revisão à parte
 
 
 @dataclass(frozen=True)
@@ -154,6 +155,7 @@ CORTES_USINA_DIARIO = _ons(
         Coluna("origem", TEXTO),
         Coluna("energia_nao_gerada_mwh", NUMERO, 3),
         Coluna("energia_nao_gerada_final_mwh", NUMERO, 3),
+        Coluna("energia_nao_gerada_regra_atual_mwh", NUMERO, 3, derivada=True),
         Coluna("minutos_restricao", INTEIRO),
     ],
     ["data", "fonte", "subsistema", "id_ons", "usina", "razao", "origem"],
@@ -165,6 +167,7 @@ CORTES_USINA_DIARIO = _ons(
         "energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que parte da geração de referência final: não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.",
         "A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).",
         "energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.",
+        "energia_nao_gerada_regra_atual_mwh = a energia final com a regra atual do ONS em todo o período, para comparar datas dos dois lados de 01/08/2025. Até 31/07/2025 é CALCULADA pela Asymptora, e não publicada pelo ONS: referência final = menor valor entre a geração de referência e a disponibilidade, menos (geração limitada - geração verificada) quando a usina gerou abaixo do limite além de 5% ou 5 MW, o que for menor (RO-AO.BR.13, revisão 09, item 5.2.2.10). Desde 01/08/2025 é igual a energia_nao_gerada_final_mwh.",
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).",
         "Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.",
     ],
@@ -173,6 +176,7 @@ CORTES_USINA_DIARIO = _ons(
         ("origem", "Origem da restrição: LOC (local) ou SIS (sistêmica)"),
         ("energia_nao_gerada_mwh", "Energia não gerada por restrição no dia, em MWh, pela geração de referência (GNRa)"),
         ("energia_nao_gerada_final_mwh", "Energia não gerada por restrição no dia, em MWh, pela geração de referência final (GNRaf)"),
+        ("energia_nao_gerada_regra_atual_mwh", "A energia final com a regra atual em todo o período, em MWh; calculada pela Asymptora até 31/07/2025"),
     ],
 )
 
@@ -186,6 +190,7 @@ CORTES_HORARIO = _ons(
         Coluna("razao", TEXTO),
         Coluna("energia_nao_gerada_mwh", NUMERO, 3),
         Coluna("energia_nao_gerada_final_mwh", NUMERO, 3),
+        Coluna("energia_nao_gerada_regra_atual_mwh", NUMERO, 3, derivada=True),
     ],
     ["instante", "subsistema", "fonte", "razao"],
     "instante",
@@ -195,12 +200,14 @@ CORTES_HORARIO = _ons(
         "energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.",
         "A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).",
         "energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.",
+        "energia_nao_gerada_regra_atual_mwh = a energia final com a regra atual do ONS em todo o período, para comparar datas dos dois lados de 01/08/2025. Até 31/07/2025 é CALCULADA pela Asymptora, e não publicada pelo ONS: referência final = menor valor entre a geração de referência e a disponibilidade, menos (geração limitada - geração verificada) quando a usina gerou abaixo do limite além de 5% ou 5 MW, o que for menor (RO-AO.BR.13, revisão 09, item 5.2.2.10). Desde 01/08/2025 é igual a energia_nao_gerada_final_mwh.",
         "razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).",
     ],
     [
         ("fonte", "Fonte da usina com restrição: eolica ou solar"),
         ("energia_nao_gerada_mwh", "Energia não gerada por restrição na hora, em MWh, pela geração de referência (GNRa)"),
         ("energia_nao_gerada_final_mwh", "Energia não gerada por restrição na hora, em MWh, pela geração de referência final (GNRaf)"),
+        ("energia_nao_gerada_regra_atual_mwh", "A energia final com a regra atual em todo o período, em MWh; calculada pela Asymptora até 31/07/2025"),
     ],
 )
 
@@ -325,6 +332,7 @@ DESCRICOES = {
     "razao": "Razão da restrição: REL, CNF, ENE ou PAR",
     "energia_nao_gerada_mwh": "Energia não gerada por restrição, em MWh",
     "energia_nao_gerada_final_mwh": "Energia não gerada por restrição, em MWh, pela geração de referência final",
+    "energia_nao_gerada_regra_atual_mwh": "Energia não gerada final com a regra atual do ONS em todo o período, em MWh; calculada pela Asymptora até 31/07/2025",
     "geracao_verificada_mwh": "Geração verificada das usinas com apuração de restrição, em MWh",
     "minutos_restricao": "Minutos com restrição no dia",
     "ear_max_mwmes": "EAR máxima do subsistema, em MWmês",

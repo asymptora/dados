@@ -75,6 +75,7 @@ VALORES = (
     Regra(s.CORTES_HORARIO, "energia_nao_gerada_mwh", ("cortes", "fonte", "subsistema"), 0, None),
     Regra(s.CORTES_HORARIO, "energia_nao_gerada_final_mwh", ("cortes finais", "fonte", "subsistema"), 0, None),
     Regra(s.GERACAO_APURADA_HORARIA, "geracao_verificada_mwh", ("geracao apurada", "fonte", "subsistema"), 0, None),
+    Regra(s.CORTES_HORARIO, "energia_nao_gerada_regra_atual_mwh", ("cortes pela regra atual", "fonte", "subsistema"), 0, None),
     Regra(s.CORTES_USINA_DIARIO, "minutos_restricao", ("minutos de corte", "fonte", "subsistema"), None, MINUTOS_DO_DIA),
     Regra(s.ENA_DIARIO, "ena_bruta_mwmed", ("ena", "subsistema"), 0, None),
     Regra(s.ENA_DIARIO, "ena_armazenavel_mwmed", ("ena armazenavel", "subsistema"), 0, None),

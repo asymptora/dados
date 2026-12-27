@@ -168,6 +168,34 @@ class Agregacao(unittest.TestCase):
         self.assertEqual([(l["energia_nao_gerada_mwh"], l["energia_nao_gerada_final_mwh"]) for l in horario], [(4.0, 3.0), (8.0, None)])
         self.assertIsNone(ag.cortes_usina_diario(linhas, "solar")[0]["energia_nao_gerada_final_mwh"])
 
+    def test_regra_atual_ate_julho_de_2025(self):
+        def energia(geracao, limite, disponibilidade, referencia, quando=datetime(2025, 7, 31, 23, 30)):
+            linha = {**self._meias_horas((99.0, 0.0, geracao))[0], "din_instante": quando, "val_geracaolimitada": limite, "val_disponibilidade": disponibilidade, "val_geracaoreferencia": referencia}
+            (diario,), (horario,) = ag.cortes_usina_diario([linha], "eolica"), ag.cortes_horario([linha], "eolica")
+            self.assertEqual(diario["energia_nao_gerada_regra_atual_mwh"], horario["energia_nao_gerada_regra_atual_mwh"])
+            return horario["energia_nao_gerada_regra_atual_mwh"]
+
+        # Gerou o limite: vale a referência inteira. (200 - 100) × 0,5 h.
+        self.assertEqual(energia(100.0, 100.0, 500.0, 200.0), 50.0)
+        # A disponibilidade é o teto da referência.
+        self.assertEqual(energia(100.0, 100.0, 150.0, 200.0), 25.0)
+        # 10 MW abaixo do limite: só os 10 saem.
+        self.assertEqual(energia(90.0, 100.0, 500.0, 200.0), 50.0)
+        # Na tolerância exata, nada sai: 5 MW em 100, e 1 MW em 20 (5% é menor que 5 MW).
+        self.assertEqual(energia(95.0, 100.0, 500.0, 200.0), 52.5)
+        self.assertEqual(energia(19.0, 20.0, 500.0, 40.0), 10.5)
+        self.assertEqual(energia(18.0, 20.0, 500.0, 40.0), 10.0)
+        # Num limite de 400, valem os 5 MW, e não os 20 de 5%.
+        self.assertEqual(energia(390.0, 400.0, 900.0, 500.0), 50.0)
+        # Resultado negativo vale zero; valor que falta não vira zero.
+        self.assertEqual(energia(50.0, 100.0, 500.0, 80.0), 0.0)
+        self.assertIsNone(energia(90.0, 100.0, None, 200.0))
+
+    def test_regra_atual_desde_agosto_de_2025_e_a_do_ons(self):
+        (linha,) = self._meias_horas((99.0, 7.0, 100.0))
+        linha.update(din_instante=datetime(2025, 8, 1), val_geracaolimitada=100.0, val_disponibilidade=0.0, val_geracaoreferencia=200.0)
+        self.assertEqual(ag.cortes_horario([linha], "solar")[0]["energia_nao_gerada_regra_atual_mwh"], 3.5)
+
     def test_geracao_apurada_conta_as_horas_sem_corte(self):
         linhas = self._meias_horas((0.0, 0.0, 10.0), (0.0, 0.0, 30.0), (5.0, 5.0, 4.0), (5.0, 5.0, None))
         linhas[0]["cod_razaorestricao"] = linhas[1]["cod_razaorestricao"] = ""
