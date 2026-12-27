@@ -12,6 +12,7 @@ das contas de carga e geração. Dia sem corte vale zero; mês sem arquivo fica 
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -77,10 +78,17 @@ class Series:
     cmo: dict[str, pd.DataFrame]
 
 
-def dias_apurados(cortes: pd.DataFrame, falta: pd.DataFrame) -> dict[str, pd.DatetimeIndex]:
-    """Do primeiro mês de cada fonte ao último dia da série, menos os meses sem arquivo.
+def coletado_ate(raiz: Path = leitura.RAIZ) -> dict[str, pd.Timestamp]:
+    """O último dia que o arquivo de cortes de cada fonte cobre, com ou sem corte nele."""
+    conjuntos = json.loads((raiz / "estado" / "coleta.json").read_text(encoding="utf-8"))["conjuntos"]
+    return {f: pd.Timestamp(conjuntos[c]["cobre_ate"]) for f, c in _CONJUNTO_DO_CORTE.items()}
 
-    O ONS apura a solar desde 04/2024. Antes disso não há dado, e zero seria falso.
+
+def dias_apurados(cortes: pd.DataFrame, falta: pd.DataFrame, ate: dict[str, pd.Timestamp]) -> dict[str, pd.DatetimeIndex]:
+    """Do primeiro mês de cada fonte ao último dia coletado dela, menos os meses sem arquivo.
+
+    O ONS apura a solar desde 04/2024. Antes disso não há dado, e zero seria falso. As
+    duas fontes vêm em arquivos separados, e uma pode atrasar em relação à outra.
     """
     dias = {}
     for fonte in FONTES_CORTADAS:
@@ -88,7 +96,7 @@ def dias_apurados(cortes: pd.DataFrame, falta: pd.DataFrame) -> dict[str, pd.Dat
         if da_fonte.empty:
             dias[fonte] = pd.DatetimeIndex([])
             continue
-        todos = pd.date_range(da_fonte.min().replace(day=1), cortes.dia.max(), freq="D")
+        todos = pd.date_range(da_fonte.min().replace(day=1), ate[fonte], freq="D")
         meses = falta.data[falta.conjunto == _CONJUNTO_DO_CORTE[fonte]].dt.to_period("M")
         dias[fonte] = todos[~todos.to_period("M").isin(meses)]
     return dias
@@ -109,7 +117,7 @@ def carregar(raiz: Path = leitura.RAIZ, desde: int | None = None) -> Series:
         incompletos=frozenset(falta.data[falta.conjunto.isin(_CONJUNTOS_DO_DIA)]),
         cortes=cortes,
         usinas=leitura.ler("ons/cortes-usina-diario", desde=desde, raiz=raiz),
-        apurados=dias_apurados(cortes, falta),
+        apurados=dias_apurados(cortes, falta, coletado_ate(raiz)),
         intercambio=leitura.ler("ons/intercambio-horario", desde=desde, raiz=raiz),
         cmo={s: grade(cmo[cmo.subsistema == s], "cmo_rs_mwh") for s in SUBMERCADOS},
     )
@@ -211,6 +219,9 @@ def _apurada(series: Series, dias: pd.DatetimeIndex) -> dict[str, bool]:
 def _somar(series: Series, tabela: pd.DataFrame, tempo: str, dias: pd.DatetimeIndex, por: str, linhas=None) -> pd.DataFrame:
     """MWh na janela, por uma coluna e por fonte. Vazio na fonte sem todos os dias apurados."""
     recorte = tabela[tabela[tempo].isin(dias)]
+    # Um código novo sairia da soma sem aviso.
+    if linhas is not None and (novos := set(recorte[por]) - set(linhas)):
+        raise ValueError(f"{por} desconhecido nos cortes: {', '.join(map(str, sorted(novos)))}")
     soma = recorte.pivot_table(index=por, columns="fonte", values="energia_nao_gerada_mwh", aggfunc="sum")
     soma = soma.reindex(index=linhas, columns=FONTES_CORTADAS).astype(float).fillna(0.0)
     for fonte, sim in _apurada(series, dias).items():
@@ -259,13 +270,20 @@ def corte_por_estado(series: Series, dia: date, dias: int = JANELA) -> pd.DataFr
 
 
 def corte_por_estado_e_mes(series: Series, dia: date, meses: int = 12) -> pd.DataFrame:
-    """MWh por fonte, com o mês e o estado no índice. O mês do dia vai só até ele."""
+    """MWh por fonte, com o mês e o estado no índice. O mês do dia vai só até ele.
+
+    O mês sem arquivo de nenhuma das fontes tem uma linha vazia, sem estado.
+    """
     fim = pd.Timestamp(dia)
     primeiros = pd.date_range(end=fim.replace(day=1), periods=meses, freq="MS")
     tabelas = {}
     for p in primeiros:
         ultimo = min(p + pd.offsets.MonthEnd(0), fim)
-        tabelas[f"{p:%Y-%m}"] = corte_por_estado(series, ultimo, ultimo.day)[list(FONTES_CORTADAS)].sort_index()
+        if any(_apurada(series, janela(ultimo, ultimo.day)).values()):
+            tabela = corte_por_estado(series, ultimo, ultimo.day)[list(FONTES_CORTADAS)].sort_index()
+        else:
+            tabela = pd.DataFrame([[float("nan")] * 2], index=[None], columns=FONTES_CORTADAS)
+        tabelas[f"{p:%Y-%m}"] = tabela
     return pd.concat(tabelas, names=["mes", "uf"])
 
 

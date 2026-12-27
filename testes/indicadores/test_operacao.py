@@ -1,5 +1,6 @@
 """Casos feitos à mão para indicadores/operacao.py."""
 
+import json
 import math
 import tempfile
 import unittest
@@ -29,6 +30,11 @@ def tabela(colunas: list[str], linhas: list) -> pd.DataFrame:
     return t
 
 
+def apurados(cortes: pd.DataFrame, faltas: list, eolica: str = "2026-12-13", solar: str = "2026-12-13") -> dict:
+    ate = {"eolica": pd.Timestamp(eolica), "solar": pd.Timestamp(solar)}
+    return operacao.dias_apurados(cortes, tabela(FALTAS, faltas), ate)
+
+
 def series(**partes) -> operacao.Series:
     vazia = dias("2026-12-01", [1])
     cortes = partes.pop("cortes", tabela(CORTES, []))
@@ -39,7 +45,7 @@ def series(**partes) -> operacao.Series:
         "incompletos": frozenset(),
         "cortes": cortes,
         "usinas": tabela(USINAS, []),
-        "apurados": operacao.dias_apurados(cortes, tabela(FALTAS, [])),
+        "apurados": apurados(cortes, []),
         "intercambio": tabela(FLUXOS, []),
         "cmo": {},
     }
@@ -155,9 +161,31 @@ class Cortes(unittest.TestCase):
         self.assertEqual(int(d.solar.isna().sum()), 1)
         self.assertTrue(math.isnan(d.solar.loc["2026-11-30"]))
 
+    def test_a_fonte_que_atrasa_fica_vazia_e_nao_zero(self):
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, [], solar="2026-12-12"))
+        d = operacao.corte_por_dia(s, date(2026, 12, 13), 2)
+        self.assertEqual(d.eolica.tolist(), [0, 6])
+        self.assertEqual(d.solar.isna().tolist(), [False, True])
+
+    def test_dia_coletado_sem_corte_nenhum_e_zero(self):
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, [], "2026-12-14", "2026-12-14"))
+        self.assertEqual(operacao.corte_por_dia(s, date(2026, 12, 14), 1).iloc[0].tolist(), [0, 0])
+
+    def test_o_ultimo_dia_de_cada_fonte_vem_do_estado_da_coleta(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            (Path(pasta) / "estado").mkdir()
+            conjuntos = {"restricao_coff_eolica_usi": {"cobre_ate": "2026-12-25"}, "restricao_coff_fotovoltaica": {"cobre_ate": "2026-12-24"}}
+            (Path(pasta) / "estado" / "coleta.json").write_text(json.dumps({"conjuntos": conjuntos}), encoding="utf-8")
+            self.assertEqual({f: d.day for f, d in operacao.coletado_ate(Path(pasta)).items()}, {"eolica": 25, "solar": 24})
+
+    def test_razao_que_nao_se_conhece_e_erro(self):
+        linhas = self.linhas.replace({"razao": {"REL": "XYZ"}})
+        with self.assertRaisesRegex(ValueError, "razao desconhecido nos cortes: XYZ"):
+            operacao.corte_por_razao(series(cortes=linhas), date(2026, 12, 13), 3)
+
     def test_mes_sem_arquivo_esvazia_a_janela_so_da_fonte(self):
-        falta = tabela(FALTAS, [("2026-12-01", "restricao_coff_fotovoltaica", "cortes solar", "ausente", None)])
-        s = series(cortes=self.linhas, apurados=operacao.dias_apurados(self.linhas, falta))
+        falta = [("2026-12-01", "restricao_coff_fotovoltaica", "cortes solar", "ausente", None)]
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, falta))
         soma = operacao.corte_por_razao(s, date(2026, 12, 13), 3)
         self.assertEqual(soma.eolica.to_dict(), {"REL": 0, "CNF": 0, "ENE": 36, "PAR": 0})
         self.assertTrue(soma.solar.isna().all())
@@ -185,6 +213,14 @@ class Cortes(unittest.TestCase):
         t = operacao.corte_por_estado_e_mes(self.s, date(2026, 12, 12), 2)
         self.assertEqual(list(t.index), [("2026-11", "BA"), ("2026-12", "MG"), ("2026-12", "RN")])
         self.assertEqual(t.loc[("2026-11", "BA"), "eolica"], 100)
+
+    def test_mes_sem_arquivo_das_duas_fontes_aparece_vazio(self):
+        falta = [("2026-11-01", c, "cortes", "ausente", None) for c in ("restricao_coff_eolica_usi", "restricao_coff_fotovoltaica")]
+        s = series(cortes=self.linhas, usinas=self.usinas, apurados=apurados(self.linhas, falta))
+        t = operacao.corte_por_estado_e_mes(s, date(2026, 12, 13), 2)
+        self.assertEqual(t.index.get_level_values("mes").tolist(), ["2026-11"] + ["2026-12"] * 3)
+        self.assertTrue(t.iloc[0].isna().all())
+        self.assertTrue(pd.isna(t.index[0][1]))
 
 
 class Intercambio(unittest.TestCase):
