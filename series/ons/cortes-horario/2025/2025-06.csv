@@ -595,7 +595,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-06-08T09:00-03:00,SE,solar,ENE,1158.097,447.742,826.452,completo
 2025-06-08T09:00-03:00,SE,solar,REL,442.709,442.709,442.709,completo
 2025-06-08T10:00-03:00,N,eolica,ENE,16.066,0.000,8.874,completo
-2025-06-08T10:00-03:00,NE,eolica,ENE,8090.203,7294.993,7876.698,completo
+2025-06-08T10:00-03:00,NE,eolica,ENE,8090.203,7294.993,7876.791,completo
 2025-06-08T10:00-03:00,NE,solar,ENE,2575.985,1899.258,2519.157,completo
 2025-06-08T10:00-03:00,S,eolica,ENE,41.322,0.795,9.218,completo
 2025-06-08T10:00-03:00,SE,solar,ENE,740.505,157.445,444.961,completo
@@ -1237,7 +1237,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-06-18T13:00-03:00,NE,solar,CNF,71.492,7.419,62.188,completo
 2025-06-18T13:00-03:00,NE,solar,ENE,764.096,358.474,619.113,completo
 2025-06-18T13:00-03:00,SE,solar,ENE,1112.188,694.323,980.909,completo
-2025-06-18T14:00-03:00,NE,eolica,ENE,3453.521,1128.013,2486.807,completo
+2025-06-18T14:00-03:00,NE,eolica,ENE,3453.521,1128.013,2487.041,completo
 2025-06-18T14:00-03:00,NE,solar,CNF,183.315,0.000,61.333,completo
 2025-06-18T14:00-03:00,NE,solar,ENE,45.758,2.223,2.223,completo
 2025-06-18T14:00-03:00,SE,solar,CNF,1216.862,743.995,743.995,completo
@@ -1499,7 +1499,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-06-22T11:00-03:00,SE,solar,ENE,897.098,804.694,804.694,completo
 2025-06-22T11:00-03:00,SE,solar,REL,2.549,2.549,2.549,completo
 2025-06-22T12:00-03:00,N,eolica,ENE,1.099,0.000,0.000,completo
-2025-06-22T12:00-03:00,NE,eolica,ENE,5497.735,3819.566,5085.208,completo
+2025-06-22T12:00-03:00,NE,eolica,ENE,5497.735,3819.566,5085.258,completo
 2025-06-22T12:00-03:00,NE,solar,ENE,2671.825,2456.705,2635.630,completo
 2025-06-22T12:00-03:00,S,eolica,ENE,80.495,35.649,57.112,completo
 2025-06-22T12:00-03:00,SE,solar,ENE,472.583,363.117,367.353,completo

@@ -730,7 +730,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2024-05-31T11:00-03:00,NE,solar,ENE,875.636,518.071,787.557,completo
 2024-05-31T11:00-03:00,SE,solar,ENE,52.099,23.868,23.868,completo
 2024-05-31T12:00-03:00,N,eolica,ENE,90.589,43.237,85.027,completo
-2024-05-31T12:00-03:00,NE,eolica,ENE,2059.508,849.120,1597.439,completo
+2024-05-31T12:00-03:00,NE,eolica,ENE,2059.508,849.120,1597.540,completo
 2024-05-31T12:00-03:00,NE,solar,ENE,775.817,511.597,672.383,completo
 2024-05-31T12:00-03:00,SE,solar,ENE,40.345,12.029,16.588,completo
 2024-05-31T13:00-03:00,NE,eolica,ENE,1412.378,546.105,988.405,completo

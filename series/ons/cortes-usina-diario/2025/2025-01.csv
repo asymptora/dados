@@ -21,7 +21,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-01-01,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,647,completo
 2025-01-01,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,478.621,456.391,469.404,646,completo
 2025-01-01,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,282.308,208.415,208.415,644,completo
-2025-01-01,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,545.959,293.389,477.894,644,completo
+2025-01-01,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,545.959,293.389,478.911,644,completo
 2025-01-01,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,335.471,307.541,320.471,645,completo
 2025-01-01,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,318.698,210.887,271.793,645,completo
 2025-01-01,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,42.086,42.086,42.085,645,completo
@@ -2336,7 +2336,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-01-24,eolica,NE,PB,Conj. Umari,CJU_RNUMR,-,REL,SIS,0.000,0.000,0.000,1034,completo
 2025-01-24,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,REL,SIS,1235.473,255.554,332.918,1034,completo
 2025-01-24,solar,NE,RN,Flor de Mandacaru,CEFFDM,UFV.RS.CE.047255-7.01,REL,SIS,0.000,0.000,0.000,651,completo
-2025-01-24,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,REL,SIS,339.296,252.016,338.947,648,completo
+2025-01-24,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,REL,SIS,339.296,252.016,338.972,648,completo
 2025-01-24,solar,NE,BA,Conj. BJL,CJU_BABJL,-,REL,SIS,242.069,236.860,238.584,651,completo
 2025-01-24,solar,NE,BA,Conj. Bom Jesus,CJU_BABJU,-,REL,SIS,92.701,0.000,0.000,653,completo
 2025-01-24,solar,NE,BA,Conj. Barreiras II 500 kV,CJU_BABRD,-,REL,SIS,1625.417,1523.917,1591.299,509,completo

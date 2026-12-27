@@ -5645,7 +5645,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-07-28,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,REL,SIS,1117.844,15.610,15.609,480,completo
 2024-07-28,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,REL,SIS,1.669,1.669,1.669,468,completo
 2024-07-28,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,REL,LOC,937.058,937.058,937.058,428,completo
-2024-07-28,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,REL,SIS,486.875,368.324,485.317,209,completo
+2024-07-28,solar,NE,CE,Conj. Banabuiú,CJU_CEPTN,-,REL,SIS,486.875,368.324,485.341,209,completo
 2024-07-28,solar,NE,CE,Conj. Alex,CJU_CEUFAL,-,REL,SIS,718.053,678.001,708.836,467,completo
 2024-07-28,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,CNF,LOC,0.000,0.000,0.000,332,completo
 2024-07-28,solar,NE,PE,Conj. Brígida,CJU_PEBRI,-,REL,SIS,0.000,0.000,0.000,59,completo
@@ -5838,7 +5838,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-07-29,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,CNF,SIS,0.000,0.000,0.000,310,completo
 2024-07-29,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,CNF,LOC,394.309,284.388,284.388,660,completo
 2024-07-29,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,CNF,SIS,85.902,74.165,74.165,310,completo
-2024-07-29,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,LOC,159.005,54.699,84.888,660,completo
+2024-07-29,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,LOC,159.005,54.699,85.108,660,completo
 2024-07-29,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,SIS,29.535,23.532,25.704,310,completo
 2024-07-29,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,CNF,LOC,174.472,173.185,173.185,591,completo
 2024-07-29,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,CNF,SIS,242.086,206.278,235.501,310,completo

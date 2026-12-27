@@ -551,7 +551,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-05-03,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,CNF,SIS,0.000,0.000,0.000,360,completo
 2025-05-03,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,0.000,0.000,1080,completo
 2025-05-03,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,CNF,SIS,22.614,22.614,22.614,360,completo
-2025-05-03,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,109.531,72.906,101.864,1080,completo
+2025-05-03,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,109.531,72.906,101.889,1080,completo
 2025-05-03,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,CNF,SIS,0.000,0.000,0.000,360,completo
 2025-05-03,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,1080,completo
 2025-05-03,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,CNF,SIS,52.066,49.237,49.694,360,completo
@@ -676,7 +676,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-05-03,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,912.083,832.530,890.077,1204,completo
 2025-05-03,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,194.763,135.095,155.877,1208,completo
 2025-05-03,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,327.603,290.365,293.038,1208,completo
-2025-05-03,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,183.481,124.309,143.477,1208,completo
+2025-05-03,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,183.481,124.309,143.917,1208,completo
 2025-05-03,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,CNF,LOC,456.693,456.693,456.693,360,completo
 2025-05-03,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,1391.752,1391.752,1391.752,1080,completo
 2025-05-03,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,384.171,383.587,383.587,1204,completo
@@ -5244,7 +5244,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-05-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,ENE,SIS,1788.281,1641.028,1783.030,450,completo
 2025-05-18,eolica,NE,RN,Conj. Caju,CJU_RNCAJ1,-,REL,LOC,668.784,668.784,668.784,281,completo
 2025-05-18,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,204.330,202.739,202.937,608,completo
-2025-05-18,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,542.762,321.003,530.341,560,completo
+2025-05-18,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,542.762,321.003,531.817,560,completo
 2025-05-18,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,551.370,384.717,548.187,450,completo
 2025-05-18,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,REL,LOC,241.854,128.413,207.179,273,completo
 2025-05-18,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,CNF,LOC,294.026,285.522,286.253,645,completo
@@ -6860,7 +6860,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-05-25,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,245.087,228.373,236.358,606,completo
 2025-05-25,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,205.762,0.000,157.150,608,completo
 2025-05-25,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,124.810,112.267,116.169,597,completo
-2025-05-25,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,168.295,10.622,164.976,580,completo
+2025-05-25,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,168.295,10.622,165.001,580,completo
 2025-05-25,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,CNF,LOC,124.799,124.799,124.799,217,completo
 2025-05-25,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,241.787,194.161,227.405,608,completo
 2025-05-25,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,359.027,248.079,340.938,607,completo
@@ -8634,7 +8634,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-05-31,eolica,S,RS,Conj. Viamão 3,CJU_RSVIA3,-,ENE,SIS,1.260,0.000,0.298,110,completo
 2025-05-31,eolica,S,SC,Conj. Água Doce,CJU_SCCEAD,-,ENE,SIS,0.000,0.000,0.000,110,completo
 2025-05-31,eolica,S,SC,Conj. Bom Jardim,CJU_SCCEBJ,-,ENE,SIS,3.422,0.000,1.370,110,completo
-2025-05-31,eolica,S,RS,Elebrás Cidreira 1,RSUECI,EOL.CV.RS.028712-1.01,ENE,SIS,1.968,1.968,1.919,110,completo
+2025-05-31,eolica,S,RS,Elebrás Cidreira 1,RSUECI,EOL.CV.RS.028712-1.01,ENE,SIS,1.968,1.968,1.968,110,completo
 2025-05-31,eolica,S,RS,Xangri-lá,RSUEXG,EOL.CV.RS.031302-5.01,ENE,SIS,4.028,0.000,3.321,110,completo
 2025-05-31,solar,NE,RN,Flor de Mandacaru,CEFFDM,UFV.RS.CE.047255-7.01,ENE,SIS,0.000,0.000,0.000,501,completo
 2025-05-31,solar,NE,CE,Pitombeira,CEUPTM,UFV.RS.CE.034037-5.01,ENE,SIS,63.068,58.527,61.612,501,completo

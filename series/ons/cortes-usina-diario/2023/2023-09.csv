@@ -1442,7 +1442,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2023-09-11,eolica,NE,RN,Conj. Aventura,CJU_RNAVD,-,CNF,SIS,554.957,0.000,436.117,1440,completo
 2023-09-11,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,CNF,LOC,0.000,0.000,0.000,419,completo
 2023-09-11,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,CNF,SIS,109.792,97.258,100.681,1020,completo
-2023-09-11,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,CNF,SIS,1063.652,701.710,763.459,1440,completo
+2023-09-11,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,CNF,SIS,1063.652,701.710,764.234,1440,completo
 2023-09-11,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,CNF,SIS,1370.564,1138.165,1340.378,1440,completo
 2023-09-11,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,CNF,SIS,10.139,0.000,0.000,22,completo
 2023-09-11,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,37.135,0.000,0.000,210,completo

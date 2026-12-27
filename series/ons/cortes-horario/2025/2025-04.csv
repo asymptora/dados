@@ -189,7 +189,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-04-05T08:00-03:00,SE,solar,ENE,732.372,711.343,711.343,completo
 2025-04-05T08:00-03:00,SE,solar,REL,0.000,0.000,0.000,completo
 2025-04-05T09:00-03:00,N,eolica,ENE,155.091,0.000,149.289,completo
-2025-04-05T09:00-03:00,NE,eolica,ENE,2634.853,1900.603,2281.537,completo
+2025-04-05T09:00-03:00,NE,eolica,ENE,2634.853,1900.603,2281.812,completo
 2025-04-05T09:00-03:00,NE,eolica,REL,13.941,13.941,13.941,completo
 2025-04-05T09:00-03:00,NE,solar,ENE,2429.891,1932.148,2387.133,completo
 2025-04-05T09:00-03:00,SE,solar,ENE,944.079,811.259,815.338,completo

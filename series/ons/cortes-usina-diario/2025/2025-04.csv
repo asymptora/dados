@@ -531,7 +531,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-04-05,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,0.000,0.000,647,completo
 2025-04-05,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,45.298,0.000,36.742,633,completo
 2025-04-05,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,652,completo
-2025-04-05,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,113.048,81.577,105.338,652,completo
+2025-04-05,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,113.048,81.577,105.612,652,completo
 2025-04-05,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,22.227,0.000,0.000,643,completo
 2025-04-05,eolica,NE,BA,Conj. Igaporã III 500 kV,CJU_BA5EIGT,-,ENE,SIS,114.524,0.000,5.989,643,completo
 2025-04-05,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,17.440,0.000,0.152,653,completo

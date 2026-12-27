@@ -726,7 +726,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-09-04,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,CNF,SIS,711.790,454.146,687.019,642,completo
 2024-09-04,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,CNF,SIS,54.347,54.347,54.347,223,completo
 2024-09-04,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,CNF,SIS,178.740,178.352,178.352,224,completo
-2024-09-04,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,CNF,SIS,309.093,249.746,299.360,602,completo
+2024-09-04,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,CNF,SIS,309.093,249.746,299.460,602,completo
 2024-09-04,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,CNF,SIS,213.106,185.492,200.673,641,completo
 2024-09-04,eolica,NE,BA,Conj. Tanque Novo,CJU_BATQN,-,CNF,SIS,1074.190,524.625,591.088,596,completo
 2024-09-04,eolica,NE,BA,Conj. Ventos da Bahia,CJU_BAVBA,-,CNF,SIS,262.867,211.525,224.180,224,completo
@@ -1686,7 +1686,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-09-08,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,0.000,0.000,0.000,544,completo
 2024-09-08,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,106.636,104.452,104.452,538,completo
 2024-09-08,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,REL,SIS,5.320,5.320,5.320,60,completo
-2024-09-08,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,177.190,133.365,164.278,575,completo
+2024-09-08,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,177.190,133.365,164.358,575,completo
 2024-09-08,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,SIS,13.461,12.650,12.650,111,completo
 2024-09-08,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,120.663,0.000,0.000,554,completo
 2024-09-08,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,73.402,7.025,7.025,126,completo
@@ -4651,7 +4651,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-09-17,eolica,NE,BA,Conj. Ourolândia II,CJU_BAOUR,-,CNF,SIS,210.361,1.530,7.688,820,completo
 2024-09-17,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,CNF,SIS,72.873,10.717,16.139,816,completo
 2024-09-17,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,CNF,SIS,83.300,38.563,43.753,813,completo
-2024-09-17,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,CNF,SIS,303.603,150.063,262.649,814,completo
+2024-09-17,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,CNF,SIS,303.603,150.063,264.596,814,completo
 2024-09-17,eolica,NE,BA,Conj. Serra do Assuruá,CJU_BASAR,-,CNF,SIS,0.000,0.000,0.000,816,completo
 2024-09-17,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,CNF,SIS,17.900,5.027,5.027,816,completo
 2024-09-17,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,CNF,SIS,7.845,0.000,0.000,815,completo
@@ -5404,7 +5404,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-09-20,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,CNF,SIS,84.836,82.873,82.873,1027,completo
 2024-09-20,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,CNF,SIS,0.000,0.000,0.000,888,completo
 2024-09-20,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,CNF,LOC,22.690,22.690,22.690,30,completo
-2024-09-20,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,CNF,SIS,231.967,87.321,209.105,858,completo
+2024-09-20,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,CNF,SIS,231.967,87.321,209.130,858,completo
 2024-09-20,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,CNF,SIS,262.385,262.385,262.386,879,completo
 2024-09-20,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,CNF,SIS,0.000,0.000,0.000,1027,completo
 2024-09-20,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,CNF,SIS,0.000,0.000,0.000,1027,completo

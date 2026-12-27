@@ -107,7 +107,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2023-03-07T05:00-03:00,NE,eolica,REL,335.123,38.653,225.213,completo
 2023-03-07T06:00-03:00,NE,eolica,REL,365.416,45.469,275.267,completo
 2023-03-07T07:00-03:00,NE,eolica,REL,333.827,40.804,253.243,completo
-2023-03-07T08:00-03:00,NE,eolica,REL,387.816,98.563,318.421,completo
+2023-03-07T08:00-03:00,NE,eolica,REL,387.816,98.563,319.770,completo
 2023-03-07T09:00-03:00,NE,eolica,REL,410.894,73.019,311.276,completo
 2023-03-07T10:00-03:00,NE,eolica,REL,1005.845,520.255,849.487,completo
 2023-03-07T11:00-03:00,NE,eolica,REL,1497.439,700.700,1248.652,completo

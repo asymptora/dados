@@ -3083,7 +3083,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-05-31,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,CNF,LOC,180.395,91.450,135.073,289,completo
 2024-05-31,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,85.232,18.438,27.547,522,completo
 2024-05-31,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,CNF,SIS,15.446,6.322,15.133,135,completo
-2024-05-31,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,112.885,59.971,111.942,508,completo
+2024-05-31,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,112.885,59.971,112.042,508,completo
 2024-05-31,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,53.220,53.144,53.144,100,completo
 2024-05-31,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,CNF,SIS,93.726,54.513,73.387,135,completo
 2024-05-31,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,206.529,183.207,188.741,508,completo

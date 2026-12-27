@@ -278,7 +278,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2023-03-07,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,REL,SIS,163.109,142.898,151.023,316,completo
 2023-03-07,eolica,NE,BA,Conj. Folha Larga Sul,CJU_BAFLS,-,REL,SIS,160.989,148.234,151.317,306,completo
 2023-03-07,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,REL,SIS,171.092,13.127,119.921,339,completo
-2023-03-07,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,193.642,116.633,149.910,1365,completo
+2023-03-07,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,193.642,116.633,151.260,1365,completo
 2023-03-07,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,1960.835,1847.641,1887.752,911,completo
 2023-03-07,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,REL,SIS,2.921,2.921,2.921,913,completo
 2023-03-07,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,REL,SIS,0.000,0.000,0.000,520,completo

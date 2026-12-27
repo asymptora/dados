@@ -2111,7 +2111,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-06-08,eolica,NE,CE,Conj. Serra do Mato,CJU_CESEM,-,ENE,SIS,856.846,239.451,817.081,980,completo
 2025-06-08,eolica,NE,CE,Conj. Serrote A,CJU_CESERA,-,ENE,SIS,1028.609,1002.106,1003.071,983,completo
 2025-06-08,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,178.254,144.599,148.846,980,completo
-2025-06-08,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,364.805,230.627,315.858,978,completo
+2025-06-08,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,364.805,230.627,315.951,978,completo
 2025-06-08,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,1508.349,195.698,1281.240,994,completo
 2025-06-08,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,566.197,371.476,409.718,994,completo
 2025-06-08,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,671.752,312.705,368.142,997,completo
@@ -4721,7 +4721,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-06-18,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,CNF,SIS,376.070,250.593,253.920,156,completo
 2025-06-18,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,ENE,SIS,445.744,258.805,338.999,450,completo
 2025-06-18,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,CNF,SIS,63.286,62.720,62.720,327,completo
-2025-06-18,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,236.715,189.082,229.200,450,completo
+2025-06-18,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,236.715,189.082,229.434,450,completo
 2025-06-18,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,215.409,163.672,178.045,453,completo
 2025-06-18,eolica,NE,BA,Conj. Campo Largo,CJU_BAE4CLA,-,CNF,LOC,247.832,157.260,225.777,509,completo
 2025-06-18,eolica,NE,BA,Conj. Campo Largo,CJU_BAE4CLA,-,ENE,SIS,852.245,425.792,820.526,450,completo
@@ -6084,7 +6084,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-06-22,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,CNF,LOC,16.330,2.499,7.486,247,completo
 2025-06-22,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,58.516,36.281,46.884,551,completo
 2025-06-22,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,CNF,LOC,29.044,10.654,21.876,247,completo
-2025-06-22,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,124.325,56.094,115.911,551,completo
+2025-06-22,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,124.325,56.094,115.961,551,completo
 2025-06-22,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,CNF,LOC,20.727,17.072,18.614,247,completo
 2025-06-22,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,75.537,59.346,73.132,551,completo
 2025-06-22,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,CNF,LOC,34.997,29.577,33.433,247,completo

@@ -140,7 +140,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-05-03T03:00-03:00,N,eolica,ENE,60.045,0.000,50.105,completo
 2025-05-03T03:00-03:00,NE,eolica,ENE,1799.109,1353.090,1610.234,completo
 2025-05-03T04:00-03:00,N,eolica,ENE,52.141,0.000,41.795,completo
-2025-05-03T04:00-03:00,NE,eolica,ENE,2087.941,1431.995,1864.119,completo
+2025-05-03T04:00-03:00,NE,eolica,ENE,2087.941,1431.995,1864.143,completo
 2025-05-03T05:00-03:00,N,eolica,ENE,32.357,0.000,21.151,completo
 2025-05-03T05:00-03:00,NE,eolica,ENE,2496.378,1676.427,2114.491,completo
 2025-05-03T06:00-03:00,N,eolica,ENE,24.004,0.000,13.431,completo
@@ -172,7 +172,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-05-03T12:00-03:00,NE,solar,ENE,2184.300,1881.111,2161.481,completo
 2025-05-03T12:00-03:00,SE,solar,ENE,1211.967,916.417,930.744,completo
 2025-05-03T13:00-03:00,N,eolica,ENE,174.126,0.000,164.354,completo
-2025-05-03T13:00-03:00,NE,eolica,ENE,6692.603,4142.782,6109.426,completo
+2025-05-03T13:00-03:00,NE,eolica,ENE,6692.603,4142.782,6109.866,completo
 2025-05-03T13:00-03:00,NE,solar,ENE,1547.607,1185.867,1498.784,completo
 2025-05-03T13:00-03:00,SE,solar,ENE,867.773,668.806,669.742,completo
 2025-05-03T14:00-03:00,N,eolica,ENE,22.297,0.000,19.001,completo
@@ -1122,7 +1122,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-05-18T03:00-03:00,NE,eolica,REL,375.067,375.067,375.067,completo
 2025-05-18T04:00-03:00,NE,eolica,CNF,570.099,437.229,522.115,completo
 2025-05-18T04:00-03:00,NE,eolica,REL,256.658,256.164,256.164,completo
-2025-05-18T05:00-03:00,NE,eolica,CNF,461.113,426.868,442.165,completo
+2025-05-18T05:00-03:00,NE,eolica,CNF,461.113,426.868,443.639,completo
 2025-05-18T05:00-03:00,NE,eolica,REL,793.505,744.575,768.971,completo
 2025-05-18T05:00-03:00,SE,solar,REL,0.000,0.000,0.000,completo
 2025-05-18T06:00-03:00,NE,eolica,CNF,83.115,76.307,76.307,completo
@@ -1529,7 +1529,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-05-25T08:00-03:00,NE,solar,ENE,1696.251,1566.626,1633.364,completo
 2025-05-25T08:00-03:00,SE,solar,ENE,906.653,812.997,812.997,completo
 2025-05-25T09:00-03:00,N,eolica,ENE,83.743,0.000,79.947,completo
-2025-05-25T09:00-03:00,NE,eolica,ENE,10890.737,9469.394,9863.072,completo
+2025-05-25T09:00-03:00,NE,eolica,ENE,10890.737,9469.394,9863.096,completo
 2025-05-25T09:00-03:00,NE,solar,ENE,1859.774,1730.840,1787.381,completo
 2025-05-25T09:00-03:00,SE,solar,ENE,1146.137,1005.268,1005.268,completo
 2025-05-25T10:00-03:00,N,eolica,ENE,141.828,30.198,61.969,completo
@@ -1938,7 +1938,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2025-05-31T12:00-03:00,N,eolica,ENE,109.942,109.430,109.430,completo
 2025-05-31T12:00-03:00,NE,eolica,ENE,3033.809,1967.392,2707.231,completo
 2025-05-31T12:00-03:00,NE,solar,ENE,984.004,617.367,872.695,completo
-2025-05-31T12:00-03:00,S,eolica,ENE,202.784,86.290,117.709,completo
+2025-05-31T12:00-03:00,S,eolica,ENE,202.784,86.290,117.758,completo
 2025-05-31T12:00-03:00,SE,solar,ENE,450.655,186.983,271.134,completo
 2025-05-31T12:00-03:00,SE,solar,REL,370.549,288.500,314.921,completo
 2025-05-31T13:00-03:00,N,eolica,ENE,74.278,74.278,74.278,completo

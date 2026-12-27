@@ -1199,7 +1199,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2024-07-28T14:00-03:00,SE,solar,REL,760.524,491.856,491.856,completo
 2024-07-28T15:00-03:00,NE,eolica,REL,5079.510,2254.463,3450.947,completo
 2024-07-28T15:00-03:00,NE,solar,CNF,3.258,0.000,0.000,completo
-2024-07-28T15:00-03:00,NE,solar,REL,746.903,229.869,670.481,completo
+2024-07-28T15:00-03:00,NE,solar,REL,746.903,229.869,670.506,completo
 2024-07-28T15:00-03:00,SE,solar,REL,625.089,390.088,390.088,completo
 2024-07-28T16:00-03:00,NE,eolica,CNF,308.476,0.000,145.272,completo
 2024-07-28T16:00-03:00,NE,eolica,REL,3454.776,1298.060,2164.044,completo
@@ -1215,7 +1215,7 @@ instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_
 2024-07-28T23:00-03:00,NE,eolica,CNF,2279.148,1760.741,1934.383,completo
 2024-07-29T00:00-03:00,NE,eolica,CNF,1967.062,1488.803,1621.058,completo
 2024-07-29T01:00-03:00,NE,eolica,CNF,2385.823,1743.161,1945.528,completo
-2024-07-29T02:00-03:00,NE,eolica,CNF,1814.342,1401.683,1525.864,completo
+2024-07-29T02:00-03:00,NE,eolica,CNF,1814.342,1401.683,1526.084,completo
 2024-07-29T03:00-03:00,NE,eolica,CNF,1424.516,1122.631,1159.619,completo
 2024-07-29T04:00-03:00,NE,eolica,CNF,845.970,580.687,586.196,completo
 2024-07-29T05:00-03:00,NE,eolica,CNF,615.485,353.267,357.346,completo

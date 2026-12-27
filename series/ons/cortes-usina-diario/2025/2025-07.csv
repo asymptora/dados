@@ -1691,7 +1691,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-06,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,111.704,60.966,97.335,692,completo
 2025-07-06,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,111.931,106.393,106.393,691,completo
 2025-07-06,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,CNF,LOC,25.642,24.173,24.173,226,completo
-2025-07-06,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,193.619,139.833,183.965,692,completo
+2025-07-06,eolica,NE,RN,Conj. Santo Inácio,CJU_CEESTI,-,ENE,SIS,193.619,139.833,183.975,692,completo
 2025-07-06,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,288.152,244.326,279.887,692,completo
 2025-07-06,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,92.364,84.182,84.182,691,completo
 2025-07-06,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,305.285,172.786,283.921,692,completo
@@ -4696,7 +4696,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-13,solar,NE,BA,Conj. Sertão Solar Barreiras,CJU_BASSB,-,ENE,SIS,88.781,88.781,88.781,560,completo
 2025-07-13,solar,NE,BA,Conj. Sertão Solar Barreiras,CJU_BASSB,-,REL,SIS,0.549,0.549,0.549,26,completo
 2025-07-13,solar,NE,BA,Conj. Sol do Sertão,CJU_BASSD,-,ENE,SIS,1728.991,1449.972,1693.485,566,completo
-2025-07-13,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,ENE,SIS,1170.520,1041.736,1155.137,559,completo
+2025-07-13,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,ENE,SIS,1170.520,1041.736,1155.457,559,completo
 2025-07-13,solar,NE,BA,Conj. Ituverava,CJU_BATBV,-,REL,SIS,3.868,3.868,3.868,26,completo
 2025-07-13,solar,NE,CE,Conj. Abaiara 230 kV,CJU_CEAB2,-,ENE,SIS,1037.296,985.508,1013.839,561,completo
 2025-07-13,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.000,0.000,0.000,567,completo
@@ -5002,7 +5002,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-14,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,250.341,243.381,247.876,450,completo
 2025-07-14,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,CNF,LOC,278.065,278.065,278.065,900,completo
 2025-07-14,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,CNF,SIS,56.453,56.453,56.453,90,completo
-2025-07-14,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,255.411,99.430,248.518,450,completo
+2025-07-14,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,255.411,99.430,248.793,450,completo
 2025-07-14,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,LOC,437.692,406.674,406.854,900,completo
 2025-07-14,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,CNF,SIS,64.735,64.735,64.735,90,completo
 2025-07-14,eolica,NE,RN,Conj. Jandaíra III,CJU_RNJDT,-,ENE,SIS,285.742,250.177,250.177,450,completo
@@ -7551,7 +7551,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-19,solar,SE,SP,Conj. Dracena,CJU_SPUFD,-,ENE,SIS,1.902,1.902,1.902,430,completo
 2025-07-20,eolica,N,MA,Conj. Paulino Neves,CJU_MAPLN,-,ENE,SIS,1638.402,1257.179,1529.244,507,completo
 2025-07-20,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,0.000,0.000,617,completo
-2025-07-20,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,105.169,99.076,103.469,624,completo
+2025-07-20,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,105.169,99.076,103.478,624,completo
 2025-07-20,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,604,completo
 2025-07-20,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,275.171,186.395,265.715,616,completo
 2025-07-20,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,294.113,278.131,287.604,625,completo
@@ -7706,7 +7706,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-20,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,CNF,LOC,208.520,206.627,206.627,649,completo
 2025-07-20,eolica,NE,RN,Conj. Mundo Novo,CJU_RNMNV,-,ENE,SIS,80.124,80.124,80.124,625,completo
 2025-07-20,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,CNF,LOC,209.024,154.691,192.286,810,completo
-2025-07-20,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,159.600,130.870,153.144,608,completo
+2025-07-20,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,159.600,130.870,153.195,608,completo
 2025-07-20,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,CNF,LOC,105.953,86.910,96.788,810,completo
 2025-07-20,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,436.856,178.969,415.382,620,completo
 2025-07-20,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,CNF,LOC,44.226,44.226,44.226,810,completo
@@ -8865,7 +8865,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-07-23,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,75.829,49.734,74.258,410,completo
 2025-07-23,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,CNF,SIS,0.000,0.000,0.000,130,completo
 2025-07-23,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,389,completo
-2025-07-23,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,CNF,SIS,16.394,10.769,15.162,130,completo
+2025-07-23,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,CNF,SIS,16.394,10.769,15.361,130,completo
 2025-07-23,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,160.362,119.648,149.394,397,completo
 2025-07-23,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,CNF,SIS,0.000,0.000,0.000,129,completo
 2025-07-23,eolica,NE,BA,Conj. Pindaí II 230 kV,CJU_BA4EPND,-,ENE,SIS,2.029,0.000,0.000,410,completo

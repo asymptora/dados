@@ -1235,7 +1235,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-03-04,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,693.737,447.532,677.801,660,completo
 2025-03-04,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,40.843,37.148,38.343,31,completo
 2025-03-04,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,CNF,SIS,177.992,8.508,19.541,330,completo
-2025-03-04,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,245.157,70.570,119.283,630,completo
+2025-03-04,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,245.157,70.570,119.333,630,completo
 2025-03-04,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,209.428,124.431,136.485,480,completo
 2025-03-04,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,CNF,SIS,295.515,245.200,293.707,330,completo
 2025-03-04,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,398.146,254.316,394.969,630,completo
@@ -1404,7 +1404,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-03-04,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,CNF,LOC,50.256,37.841,40.774,479,completo
 2025-03-04,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,166.257,162.951,164.376,581,completo
 2025-03-04,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,CNF,LOC,309.824,268.995,276.740,490,completo
-2025-03-04,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,852.869,811.193,849.221,720,completo
+2025-03-04,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,852.869,811.193,850.520,720,completo
 2025-03-04,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,CNF,LOC,128.809,85.392,94.652,476,completo
 2025-03-04,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,401.665,387.046,387.046,720,completo
 2025-03-04,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,CNF,LOC,0.000,0.000,0.000,490,completo

@@ -736,7 +736,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-02-05,eolica,NE,BA,Conj. Campo Largo 2,CJU_BACLA2,-,REL,SIS,373.819,291.572,366.808,417,completo
 2025-02-05,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,SIS,894.582,740.544,854.601,954,completo
 2025-02-05,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,820.423,790.253,804.682,766,completo
-2025-02-05,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,305.682,83.444,87.806,1440,completo
+2025-02-05,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,305.682,83.444,87.832,1440,completo
 2025-02-05,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,1152.985,967.946,1151.611,1440,completo
 2025-02-05,eolica,NE,BA,Conj. Caetité Norte,CJU_BACTN,-,REL,SIS,3190.573,3073.747,3189.188,1440,completo
 2025-02-05,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,718.275,663.402,716.715,1440,completo
@@ -1572,7 +1572,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-02-08,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,0.000,0.000,0.000,239,completo
 2025-02-08,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,CNF,LOC,8.466,5.106,5.592,83,completo
 2025-02-08,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,29.294,0.000,0.000,248,completo
-2025-02-08,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,LOC,6.672,4.575,4.643,83,completo
+2025-02-08,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,CNF,LOC,6.672,4.575,5.493,83,completo
 2025-02-08,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,5.672,0.000,1.239,248,completo
 2025-02-08,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,110.486,90.034,92.736,375,completo
 2025-02-08,eolica,NE,RN,Conj. Rio do Vento Expansão,CJU_RNRVE,-,ENE,SIS,9.344,0.000,0.000,239,completo
@@ -4970,7 +4970,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2025-02-23,eolica,NE,BA,Conj. Serra do Assuruá,CJU_BASAR,-,ENE,SIS,1376.762,156.044,215.821,626,completo
 2025-02-23,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,307.011,253.449,286.415,611,completo
 2025-02-23,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,REL,SIS,22.989,13.785,18.423,73,completo
-2025-02-23,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,868.961,637.150,830.173,611,completo
+2025-02-23,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,868.961,637.150,831.149,611,completo
 2025-02-23,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,REL,SIS,51.490,39.596,48.607,71,completo
 2025-02-23,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,CNF,LOC,0.000,0.000,0.000,178,completo
 2025-02-23,eolica,NE,BA,Conj. Ventos de São Vitor,CJU_BASVT,-,ENE,SIS,173.259,173.259,173.259,628,completo

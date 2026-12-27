@@ -2781,7 +2781,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-08-11,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,178.947,109.525,159.225,571,completo
 2024-08-11,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,27.385,6.150,15.767,571,completo
 2024-08-11,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,13.360,13.360,13.360,563,completo
-2024-08-11,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,71.496,26.669,70.532,563,completo
+2024-08-11,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,71.496,26.669,70.632,563,completo
 2024-08-11,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,112.889,0.000,95.978,571,completo
 2024-08-11,eolica,NE,BA,Conj. Canudos I,CJU_BACAN,-,ENE,SIS,65.255,0.157,0.341,568,completo
 2024-08-11,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,CNF,LOC,0.000,0.000,0.000,299,completo
@@ -7421,7 +7421,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2024-08-28,eolica,NE,CE,Conj. Serra do Mato,CJU_CESEM,-,CNF,SIS,138.780,138.780,138.780,607,completo
 2024-08-28,eolica,NE,CE,Conj. Serrote A,CJU_CESERA,-,CNF,SIS,30.299,30.299,30.299,609,completo
 2024-08-28,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,CNF,SIS,53.126,8.737,18.202,607,completo
-2024-08-28,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,CNF,SIS,53.172,46.781,49.493,606,completo
+2024-08-28,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,CNF,SIS,53.172,46.781,50.268,606,completo
 2024-08-28,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,CNF,SIS,619.664,584.195,604.590,609,completo
 2024-08-28,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,CNF,SIS,113.157,21.175,21.194,606,completo
 2024-08-28,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,CNF,SIS,0.000,0.000,0.000,606,completo
