@@ -124,6 +124,41 @@ class Rampa(unittest.TestCase):
         self.assertEqual(operacao.menor_carga_liquida(s, date(2026, 12, 1)), operacao.NaHora(3, 10))
 
 
+class DiasIguais(unittest.TestCase):
+    """Quinze quartas-feiras, com o dia anterior de cada uma, terminando em 23/12/2026."""
+
+    def setUp(self):
+        linhas = [0] * 99
+        for i in range(15):
+            linhas[98 - 7 * i] = [0] * 15 + [100 + i] * 9
+        self.dia = date(2026, 12, 23)
+        self.liquida = dias("2026-09-16", linhas)
+
+    def test_sao_os_treze_anteriores_sem_o_proprio_dia(self):
+        d = operacao.dias_iguais(self.dia)
+        self.assertEqual((len(d), str(d[0].date()), str(d[-1].date())), (13, "2026-09-23", "2026-12-16"))
+        self.assertEqual({x.weekday() for x in d}, {2})
+
+    def test_faixa_por_hora_ignora_o_dia_incompleto_e_conta_a_amostra(self):
+        self.liquida.loc["2026-12-16", 3] = math.nan
+        f = operacao.faixa_por_hora(series(liquida=self.liquida), self.dia)
+        self.assertEqual((f.amostra, f.minimo[20], f.maximo[20], f.maximo[3]), (12, 102, 113, 0))
+
+    def test_sem_nenhum_dia_igual_a_faixa_fica_vazia(self):
+        f = operacao.faixa_por_hora(series(liquida=self.liquida.loc["2026-12-22":]), self.dia)
+        self.assertEqual(f.amostra, 0)
+        self.assertTrue(f.minimo.isna().all() and f.maximo.isna().all())
+
+    def test_maior_rampa_de_cada_dia_igual(self):
+        r = operacao.maiores_rampas(series(liquida=self.liquida), operacao.dias_iguais(self.dia))
+        self.assertEqual(r.tolist(), [float(100 + i) for i in range(13, 0, -1)])
+
+    def test_dia_sem_a_vespera_fica_fora_porque_a_rampa_dele_nao_e_inteira(self):
+        self.liquida.loc["2026-12-15", 22] = math.nan
+        r = operacao.maiores_rampas(series(liquida=self.liquida), operacao.dias_iguais(self.dia))
+        self.assertEqual(r.isna().tolist(), [False] * 12 + [True])
+
+
 class Geracao(unittest.TestCase):
     def test_uma_coluna_por_fonte_e_nada_em_dia_incompleto(self):
         g = {f: dias("2026-12-01", [i, i]) for i, f in enumerate(operacao.FONTES)}

@@ -31,6 +31,10 @@ RAZOES = ("REL", "CNF", "ENE", "PAR")
 
 JANELA = 30
 ANO = 365
+#: Um trimestre de dias iguais da semana.
+DIAS_IGUAIS = 13
+#: A rampa da página, como no contrato em esquemas/.
+HORAS_DA_RAMPA = 3
 #: Quantos dias para trás se procura um dia completo.
 PROCURA = 7
 #: Eficiência de ida e volta de uma bateria: NREL, Annual Technology Baseline 2024,
@@ -180,6 +184,39 @@ def maior_rampa(series: Series, dia: date, horas: int = 1) -> NaHora | None:
         return None
     dois_dias = series.liquida.reindex(janela(dia, 2))
     return _extremo(rampas(dois_dias, horas).loc[pd.Timestamp(dia)], "maior")
+
+
+# ---------------------------------------------------------------- comparação com dias iguais da semana
+
+
+def dias_iguais(dia: date, quantos: int = DIAS_IGUAIS) -> pd.DatetimeIndex:
+    """Os `quantos` dias iguais da semana antes de `dia`, sem ele. Feriado conta como o dia que é."""
+    return pd.date_range(end=pd.Timestamp(dia) - pd.Timedelta(days=7), periods=quantos, freq="7D")
+
+
+@dataclass(frozen=True)
+class FaixaPorHora:
+    minimo: pd.Series
+    maximo: pd.Series
+    #: Dias completos na comparação.
+    amostra: int
+
+
+def faixa_por_hora(series: Series, dia: date) -> FaixaPorHora:
+    """A menor e a maior carga líquida de cada hora nos dias iguais da semana, só com dias completos."""
+    valores = so_completos(series, series.liquida, dias_iguais(dia)).dropna(how="all")
+    return FaixaPorHora(valores.min(), valores.max(), len(valores))
+
+
+def maiores_rampas(series: Series, dias: pd.DatetimeIndex, horas: int = HORAS_DA_RAMPA) -> pd.Series:
+    """A maior rampa de cada dia, para comparar dias inteiros.
+
+    Fica vazia no dia incompleto e no dia em que falta a véspera: sem ela, as primeiras
+    horas não têm rampa, e a maior do dia pode ser outra.
+    """
+    corridos = pd.date_range(dias.min() - pd.Timedelta(days=1), dias.max(), freq="D")
+    por_hora = rampas(series.liquida.reindex(corridos), horas).reindex(dias)
+    return so_completos(series, por_hora, dias).max(axis=1, skipna=False)
 
 
 # ---------------------------------------------------------------- geração
