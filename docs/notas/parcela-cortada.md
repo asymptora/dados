@@ -66,7 +66,7 @@ cada linha com referência final e aceita diferença de até 0,01 MWmed.
 
 ## Por que o campo final
 
-O campo que as séries usam hoje, `val_geracaonaorealizadaapurada` (GNRa), é
+O campo que os cálculos usavam, `val_geracaonaorealizadaapurada` (GNRa), é
 `max(geração de referência - geração verificada, 0)`. Ele conta como corte duas
 coisas que não são restrição do ONS:
 
