@@ -1,6 +1,6 @@
 # PLD horário por submercado
 
-Arquivos: `AAAA.csv`, um por ano, sem Parquet.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês, sem Parquet.
 
 O CSV traz no topo, em linhas que começam com `#`, a licença, a atribuição e
 o método. Esta ficha é gerada desse cabeçalho.
@@ -24,6 +24,7 @@ Atribuição: Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)
 | `instante` | Início da hora, em horário de Brasília (UTC-03:00) |
 | `submercado` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `pld_rs_mwh` | PLD horário, em R$/MWh |
+| `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 - Horário: Brasília (UTC-03:00); cada instante marca o início da hora.
 

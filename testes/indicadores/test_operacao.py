@@ -1,0 +1,269 @@
+"""Casos feitos à mão para indicadores/operacao.py."""
+
+import json
+import math
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+from indicadores import operacao
+
+
+def dias(inicio: str, linhas: list) -> pd.DataFrame:
+    """Uma grade: cada item é um número (as 24 horas iguais), uma lista de 24 ou None (dia vazio)."""
+    valores = [[math.nan] * 24 if v is None else v if isinstance(v, list) else [float(v)] * 24 for v in linhas]
+    return pd.DataFrame(valores, index=pd.date_range(inicio, periods=len(linhas), freq="D"), columns=range(24), dtype=float)
+
+
+CORTES = ["dia", "hora", "subsistema", "fonte", "razao", "energia_nao_gerada_mwh"]
+USINAS = ["data", "uf", "fonte", "energia_nao_gerada_mwh"]
+FLUXOS = ["dia", "origem", "destino", "verificado_mwmed", "programado_mwmed"]
+FALTAS = ["data", "conjunto", "grandeza", "situacao", "resolvido_em"]
+
+
+def tabela(colunas: list[str], linhas: list) -> pd.DataFrame:
+    t = pd.DataFrame(linhas, columns=colunas)
+    t[colunas[0]] = pd.to_datetime(t[colunas[0]])
+    return t
+
+
+def apurados(cortes: pd.DataFrame, faltas: list, eolica: str = "2026-12-13", solar: str = "2026-12-13") -> dict:
+    ate = {"eolica": pd.Timestamp(eolica), "solar": pd.Timestamp(solar)}
+    return operacao.dias_apurados(cortes, tabela(FALTAS, faltas), ate)
+
+
+def series(**partes) -> operacao.Series:
+    vazia = dias("2026-12-01", [1])
+    cortes = partes.pop("cortes", tabela(CORTES, []))
+    todas = {
+        "carga": partes.get("liquida", vazia),
+        "liquida": vazia,
+        "geracao": {},
+        "incompletos": frozenset(),
+        "cortes": cortes,
+        "usinas": tabela(USINAS, []),
+        "apurados": apurados(cortes, []),
+        "intercambio": tabela(FLUXOS, []),
+        "cmo": {},
+    }
+    return operacao.Series(**(todas | partes))
+
+
+class Leitura(unittest.TestCase):
+    def test_hora_que_falta_fica_vazia_e_dia_que_falta_aparece(self):
+        t = pd.DataFrame([{"dia": pd.Timestamp(d), "hora": h, "v": 1} for d, h in (("2026-12-01", 0), ("2026-12-03", 5))])
+        g = operacao.grade(t, "v")
+        self.assertEqual(g.shape, (3, 24))
+        self.assertEqual(int(g.notna().sum().sum()), 2)
+
+    def test_so_a_falta_que_a_fonte_nao_corrigiu_conta(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            (Path(pasta) / "qualidade").mkdir()
+            (Path(pasta) / "qualidade" / "2026.csv").write_text(
+                "# nota\ndata,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_em\n"
+                "2026-12-01,curva-carga,carga N,ausente,sem dados,,,x,\n"
+                "2026-12-02,geracao-usina-2,geracao termica,parcial,valor baixo,,,x,\n"
+                "2026-12-03,geracao-usina-2,geracao solar NE,suspeito,valor negativo,,,x,\n"
+                "2026-12-04,curva-carga,carga N,ausente,sem dados,,,x,2026-12-05T13:07:00-03:00\n",
+                encoding="utf-8",
+            )
+            self.assertEqual([d.day for d in operacao.faltas(Path(pasta)).data], [1, 2])
+            with self.assertRaises(FileNotFoundError):
+                operacao.faltas(Path(pasta), desde=2027)
+
+
+class DiaCompleto(unittest.TestCase):
+    def setUp(self):
+        self.s = series(
+            liquida=dias("2026-12-20", [10, 20, [math.nan] + [30] * 23, 40]),
+            carga=dias("2026-12-20", [10, 20, 30, 40]),
+            incompletos=frozenset([pd.Timestamp("2026-12-23")]),
+        )
+
+    def test_falta_de_hora_ou_marca_da_fonte_deixam_o_dia_incompleto(self):
+        self.assertEqual([operacao.completo(self.s, date(2026, 12, d)) for d in range(19, 25)], [False, True, True, False, False, False])
+
+    def test_procura_o_ultimo_dia_completo_e_diz_o_que_pulou(self):
+        self.assertEqual(operacao.ultimo_dia_completo(self.s, date(2026, 12, 23)), (date(2026, 12, 21), [date(2026, 12, 23), date(2026, 12, 22)]))
+        self.assertIsNone(operacao.ultimo_dia_completo(self.s, date(2026, 12, 23), procura=1))
+
+    def test_dia_incompleto_fica_vazio_e_nao_zero(self):
+        m = operacao.media_por_dia(self.s, date(2026, 12, 23), 4)
+        self.assertEqual(m.carga.dropna().tolist(), [10, 20])
+        self.assertEqual(m.carga_liquida.isna().tolist(), [False, False, True, True])
+        self.assertTrue(operacao.carga_liquida_dos_ultimos_dias(self.s, date(2026, 12, 23), 2).isna().all().all())
+        self.assertIsNone(operacao.menor_carga_liquida(self.s, date(2026, 12, 23)))
+        self.assertIsNone(operacao.maior_rampa(self.s, date(2026, 12, 22)))
+
+
+class Rampa(unittest.TestCase):
+    def test_a_primeira_hora_usa_o_dia_anterior(self):
+        r = operacao.rampas(dias("2026-12-01", [10, 25]))
+        self.assertTrue(math.isnan(r.iloc[0, 0]))
+        self.assertEqual(r.iloc[1].tolist(), [15] + [0] * 23)
+
+    def test_maior_subida_e_a_hora_em_que_termina(self):
+        s = series(liquida=dias("2026-12-01", [0, [0] * 15 + [5, 12, 20, 21] + [21] * 5]))
+        self.assertEqual(operacao.maior_rampa(s, date(2026, 12, 2)), operacao.NaHora(8, 17))
+        self.assertEqual(operacao.maior_rampa(s, date(2026, 12, 2), horas=3), operacao.NaHora(20, 17))
+
+    def test_a_maior_subida_pode_ser_na_virada_do_dia(self):
+        s = series(liquida=dias("2026-12-01", [10, [40] + [41] * 23]))
+        self.assertEqual(operacao.maior_rampa(s, date(2026, 12, 2)), operacao.NaHora(30, 0))
+
+    def test_sem_o_dia_anterior_as_primeiras_horas_nao_entram(self):
+        s = series(liquida=dias("2026-12-01", [None, [0, 50, 90] + [91] * 21]))
+        self.assertEqual(operacao.maior_rampa(s, date(2026, 12, 2)), operacao.NaHora(50, 1))
+        self.assertEqual(operacao.maior_rampa(s, date(2026, 12, 2), horas=3), operacao.NaHora(91, 3))
+
+    def test_menor_carga_liquida_na_primeira_hora_do_empate(self):
+        s = series(liquida=dias("2026-12-01", [[9] * 10 + [3, 3] + [9] * 12]))
+        self.assertEqual(operacao.menor_carga_liquida(s, date(2026, 12, 1)), operacao.NaHora(3, 10))
+
+
+class Geracao(unittest.TestCase):
+    def test_uma_coluna_por_fonte_e_nada_em_dia_incompleto(self):
+        g = {f: dias("2026-12-01", [i, i]) for i, f in enumerate(operacao.FONTES)}
+        s = series(liquida=dias("2026-12-01", [1, 1]), geracao=g, incompletos=frozenset([pd.Timestamp("2026-12-02")]))
+        self.assertEqual(operacao.geracao_do_dia(s, date(2026, 12, 1)).iloc[5].to_dict(), dict(zip(operacao.FONTES, range(6))))
+        self.assertIsNone(operacao.geracao_do_dia(s, date(2026, 12, 2)))
+
+
+class Cortes(unittest.TestCase):
+    def setUp(self):
+        self.linhas = tabela(
+            CORTES,
+            [
+                ("2026-11-05", 10, "NE", "eolica", "ENE", 100.0),
+                ("2026-12-10", 10, "NE", "solar", "CNF", 7.0),
+                ("2026-12-11", 10, "NE", "eolica", "ENE", 30.0),
+                ("2026-12-11", 11, "SE", "solar", "REL", 12.0),
+                ("2026-12-13", 10, "S", "eolica", "ENE", 6.0),
+            ],
+        )
+        self.usinas = tabela(
+            USINAS,
+            [("2026-11-05", "BA", "eolica", 100.0), ("2026-12-11", "RN", "eolica", 30.0), ("2026-12-11", "MG", "solar", 12.0), ("2026-12-13", "RS", "eolica", 6.0), ("2026-12-13", "PI", "solar", 0.0)],
+        )
+        self.s = series(cortes=self.linhas, usinas=self.usinas)
+
+    def test_dia_sem_corte_e_zero_e_dia_nao_apurado_e_vazio(self):
+        d = operacao.corte_por_dia(self.s, date(2026, 12, 14), 4)
+        self.assertEqual(d.eolica.tolist()[:3], [30, 0, 6])
+        self.assertTrue(d.iloc[3].isna().all())
+
+    def test_a_solar_comeca_no_primeiro_mes_dela(self):
+        d = operacao.corte_por_dia(self.s, date(2026, 12, 13), 14)
+        self.assertEqual(int(d.eolica.isna().sum()), 0)
+        self.assertEqual(int(d.solar.isna().sum()), 1)
+        self.assertTrue(math.isnan(d.solar.loc["2026-11-30"]))
+
+    def test_a_fonte_que_atrasa_fica_vazia_e_nao_zero(self):
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, [], solar="2026-12-12"))
+        d = operacao.corte_por_dia(s, date(2026, 12, 13), 2)
+        self.assertEqual(d.eolica.tolist(), [0, 6])
+        self.assertEqual(d.solar.isna().tolist(), [False, True])
+
+    def test_dia_coletado_sem_corte_nenhum_e_zero(self):
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, [], "2026-12-14", "2026-12-14"))
+        self.assertEqual(operacao.corte_por_dia(s, date(2026, 12, 14), 1).iloc[0].tolist(), [0, 0])
+
+    def test_o_ultimo_dia_de_cada_fonte_vem_do_estado_da_coleta(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            (Path(pasta) / "estado").mkdir()
+            conjuntos = {"restricao_coff_eolica_usi": {"cobre_ate": "2026-12-25"}, "restricao_coff_fotovoltaica": {"cobre_ate": "2026-12-24"}}
+            (Path(pasta) / "estado" / "coleta.json").write_text(json.dumps({"conjuntos": conjuntos}), encoding="utf-8")
+            self.assertEqual({f: d.day for f, d in operacao.coletado_ate(Path(pasta)).items()}, {"eolica": 25, "solar": 24})
+
+    def test_razao_que_nao_se_conhece_e_erro(self):
+        linhas = self.linhas.replace({"razao": {"REL": "XYZ"}})
+        with self.assertRaisesRegex(ValueError, "razao desconhecido nos cortes: XYZ"):
+            operacao.corte_por_razao(series(cortes=linhas), date(2026, 12, 13), 3)
+
+    def test_mes_sem_arquivo_esvazia_a_janela_so_da_fonte(self):
+        falta = [("2026-12-01", "restricao_coff_fotovoltaica", "cortes solar", "ausente", None)]
+        s = series(cortes=self.linhas, apurados=apurados(self.linhas, falta))
+        soma = operacao.corte_por_razao(s, date(2026, 12, 13), 3)
+        self.assertEqual(soma.eolica.to_dict(), {"REL": 0, "CNF": 0, "ENE": 36, "PAR": 0})
+        self.assertTrue(soma.solar.isna().all())
+
+    def test_por_razao_por_submercado_e_por_hora(self):
+        d = date(2026, 12, 13)
+        self.assertEqual(operacao.corte_por_razao(self.s, d, 3).sum(axis=1).to_dict(), {"REL": 12, "CNF": 0, "ENE": 36, "PAR": 0})
+        self.assertEqual(operacao.corte_por_submercado(self.s, d, 3).sum(axis=1).to_dict(), {"SE": 12, "S": 6, "NE": 30, "N": 0})
+        por_hora = operacao.corte_por_hora(self.s, d, 3)
+        # 36 MWh às 10h em três dias, um deles sem corte: média de 12, e não de 18.
+        self.assertEqual((por_hora.eolica[10], por_hora.solar[11], por_hora.solar[10]), (12, 4, 0))
+
+    def test_por_razao_e_dia(self):
+        t = operacao.corte_por_razao_e_dia(self.s, date(2026, 12, 13), 3)
+        self.assertEqual(len(t), 12)
+        self.assertEqual(t.loc[(pd.Timestamp("2026-12-11"), "REL"), "solar"], 12)
+        self.assertEqual(t.loc[pd.Timestamp("2026-12-12")].sum().sum(), 0)
+
+    def test_por_estado_deixa_fora_quem_nao_teve_corte(self):
+        t = operacao.corte_por_estado(self.s, date(2026, 12, 13), 3)
+        self.assertEqual(t.total.to_dict(), {"RN": 30, "MG": 12, "RS": 6})
+        self.assertEqual(list(t.index), ["RN", "MG", "RS"])
+
+    def test_por_estado_e_mes_vai_so_ate_o_dia(self):
+        t = operacao.corte_por_estado_e_mes(self.s, date(2026, 12, 12), 2)
+        self.assertEqual(list(t.index), [("2026-11", "BA"), ("2026-12", "MG"), ("2026-12", "RN")])
+        self.assertEqual(t.loc[("2026-11", "BA"), "eolica"], 100)
+
+    def test_mes_sem_arquivo_das_duas_fontes_aparece_vazio(self):
+        falta = [("2026-11-01", c, "cortes", "ausente", None) for c in ("restricao_coff_eolica_usi", "restricao_coff_fotovoltaica")]
+        s = series(cortes=self.linhas, usinas=self.usinas, apurados=apurados(self.linhas, falta))
+        t = operacao.corte_por_estado_e_mes(s, date(2026, 12, 13), 2)
+        self.assertEqual(t.index.get_level_values("mes").tolist(), ["2026-11"] + ["2026-12"] * 3)
+        self.assertTrue(t.iloc[0].isna().all())
+        self.assertTrue(pd.isna(t.index[0][1]))
+
+
+class Intercambio(unittest.TestCase):
+    def test_as_duas_convencoes_dao_o_mesmo_fluxo(self):
+        par_fixo = tabela(FLUXOS, [("2025-01-01", "NE", "SE", 100.0, None), ("2025-01-01", "NE", "SE", -40.0, None)])
+        par_do_fluxo = tabela(FLUXOS, [("2025-01-01", "NE", "SE", 100.0, None), ("2025-01-01", "SE", "NE", 40.0, None)])
+        esperado = [operacao.Fluxo("NE", "SE", 30, None)]
+        self.assertEqual(operacao.intercambio(par_fixo, date(2025, 1, 1)), esperado)
+        self.assertEqual(operacao.intercambio(par_do_fluxo, date(2025, 1, 1)), esperado)
+
+    def test_programado_no_sentido_oposto_fica_negativo(self):
+        t = tabela(FLUXOS, [("2026-01-01", "N", "SE", 10.0, 5.0), ("2026-01-01", "SE", "N", 4.0, 25.0), ("2026-01-01", "S", "SE", 90.0, 80.0)])
+        self.assertEqual(operacao.intercambio(t, date(2026, 1, 1)), [operacao.Fluxo("S", "SE", 90, 80), operacao.Fluxo("N", "SE", 3, -10)])
+        self.assertIsNone(operacao.intercambio(t, date(2026, 1, 2)))
+
+    def test_programado_em_parte_do_dia_nao_vira_media(self):
+        t = tabela(FLUXOS, [("2026-01-01", "N", "SE", 10.0, 5.0), ("2026-01-01", "N", "SE", 20.0, None)])
+        self.assertEqual(operacao.intercambio(t, date(2026, 1, 1)), [operacao.Fluxo("N", "SE", 15, None)])
+
+
+class Armazenamento(unittest.TestCase):
+    def test_a_bateria_paga_a_perda(self):
+        precos = pd.Series([10.0, 20.0, 100.0, 200.0])
+        self.assertEqual(operacao.margem_da_bateria(precos, 1, 0.8), 200 - 10 / 0.8)
+        self.assertEqual(operacao.margem_da_bateria(precos, 2, 1), 150 - 15)
+        self.assertLess(operacao.margem_da_bateria(pd.Series([100.0] * 4), 1), 0)
+        with self.assertRaises(ValueError):
+            operacao.margem_da_bateria(precos, 3)
+
+    def test_uma_linha_por_submercado_com_a_primeira_hora_do_empate(self):
+        horas = [50.0] * 24
+        horas[3] = horas[4] = 0.0
+        horas[18] = horas[19] = 200.0
+        s = series(cmo={x: dias("2026-12-01", [horas]) for x in operacao.SUBMERCADOS})
+        t = operacao.janela_para_armazenamento(s, date(2026, 12, 1))
+        self.assertEqual(t.loc["N", ["diferenca", "hora_mais_cara", "hora_mais_barata", "bateria_2h"]].tolist(), [200, 18, 3, 200])
+        self.assertEqual(t.loc["N", "bateria_4h"], 125 - 25 / 0.85)
+
+    def test_sem_uma_hora_em_um_submercado_nao_ha_tabela(self):
+        cmo = {x: dias("2026-12-01", [10]) for x in operacao.SUBMERCADOS} | {"S": dias("2026-12-01", [[math.nan] + [10] * 23])}
+        self.assertIsNone(operacao.janela_para_armazenamento(series(cmo=cmo), date(2026, 12, 1)))
+        self.assertTrue(operacao.diferenca_no_dia(cmo["S"]).isna().all())
+
+
+if __name__ == "__main__":
+    unittest.main()

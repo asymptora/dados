@@ -133,6 +133,30 @@ class Tabela(unittest.TestCase):
         saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao(mmgd=50.0))
         self.assertEqual([bool(l["resolvido_em"]) for l in self.atualizar()], [True, False])
 
+    def marcas(self, serie):
+        qualidade.marcar_series(self.raiz, [2026])
+        return {(l["instante"], l["subsistema"], l.get("fonte")): l["qualidade"] for l in saida.ler(self.raiz, serie, 2026)}
+
+    def test_coluna_da_geracao(self):
+        linhas = geracao(sem=[("solar", "S")], mmgd=50.0)
+        next(l for l in linhas if l["instante"] == datetime(2026, 12, 3, 19) and (l["fonte"], l["subsistema"]) == ("solar", "NE"))["geracao_mwmed"] = -0.156
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
+        marcas = self.marcas(s.GERACAO_HORARIA)
+        self.assertEqual({k[0].date() for k, v in marcas.items() if v == "parcial"}, {ALVO})
+        self.assertEqual({k[2] for k, v in marcas.items() if v == "parcial"}, {"mmgd"})
+        self.assertEqual([k for k, v in marcas.items() if v == "suspeito"], [(datetime(2026, 12, 3, 19), "NE", "solar")])
+        self.assertEqual(qualidade.marcar_series(self.raiz, [2026]), [], "sem mudança, nada é regravado")
+
+    def test_coluna_da_carga_liquida_segue_as_parcelas(self):
+        linhas = geracao(sem=[("solar", "S")])
+        next(l for l in linhas if l["instante"] == datetime(2026, 12, 3, 19) and (l["fonte"], l["subsistema"]) == ("solar", "NE"))["geracao_mwmed"] = -0.156
+        saida.gravar(self.raiz, s.CARGA_HORARIA, 2026, carga())
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
+        saida.gravar(self.raiz, s.CARGA_LIQUIDA_HORARIA, 2026, ag.carga_liquida(carga(), linhas, conferencia.faltas_da_geracao(linhas, ag.PARCELAS)))
+        marcas = {k[:2]: v for k, v in self.marcas(s.CARGA_LIQUIDA_HORARIA).items() if v != "completo"}
+        esperado = {(i, sub): "parcial" for i in horas(ALVO) for sub in ("S", "SIN")}
+        self.assertEqual(marcas, esperado | {(datetime(2026, 12, 3, 19), sub): "suspeito" for sub in ("NE", "SIN")})
+
     def test_mes_de_cortes_sem_arquivo(self):
         destino = self.raiz / "manifesto/ons" / f"{f.CORTE_EOLICA.id}.json"
         destino.parent.mkdir(parents=True)

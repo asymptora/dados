@@ -6,7 +6,7 @@ import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from coletor import distribuicao, estado, falhas, saida
+from coletor import conferencia, distribuicao, estado, falhas, saida
 from coletor import fontes as f
 from coletor import series as s
 from coletor import situacao as sit
@@ -18,6 +18,21 @@ ESQUEMA = {"tipo": falhas.ESQUEMA, "mensagem": "colunas ausentes"}
 
 def br(dia, hora, minuto):
     return datetime(2026, 12, dia, hora, minuto, tzinfo=BR)
+
+
+class Motivo(unittest.TestCase):
+    def test_o_motivo_vai_para_a_tela_com_acento(self):
+        dia = date(2026, 12, 25)
+        for suspeita, texto in {
+            conferencia.Suspeita(dia, "geracao hidraulica", "ausente", 0, None, 49471.4): "geração hidráulica sem dados",
+            conferencia.Suspeita(dia, "geracao mmgd", "ausente", 0, None, 13104.1): "geração de MMGD sem dados",
+            conferencia.Suspeita(dia, "geracao solar N", "ausente", 0, None, 1.1): "geração solar no N sem dados",
+            conferencia.Suspeita(dia, "cmo SE", "ausente", 0, None, 8.3): "CMO do SE/CO sem dados",
+            conferencia.Suspeita(dia, "carga NE", "horas", 23, 14000.0, 14100.0): "carga do NE com 23 de 24 horas",
+            conferencia.Suspeita(dia, "geracao termica", "nivel", 24, 1957.5, 8763.3): "geração térmica em 22% da mediana dos dias vizinhos",
+        }.items():
+            with self.subTest(suspeita.grandeza):
+                self.assertEqual(sit.motivo_para_a_tela(suspeita), texto)
 
 
 class Decidir(unittest.TestCase):
@@ -110,6 +125,22 @@ class Registrar(unittest.TestCase):
         self.assertEqual((ultima["situacao"], ultima["tentativas"]), (sit.NAO_PUBLICOU, 2))
         self.assertEqual(self.registrar(br(26, 21, 39))[f.CMO.id]["tentativas"], 1)
 
+    def test_o_horario_de_cada_tentativa_da_janela_fica_registrado(self):
+        self.registrar(br(26, 13, 9))
+        visto = self.registrar(br(26, 14, 9))[f.CMO.id]
+        self.assertEqual(visto["tentativas_em"], ["2026-12-26T13:09:00-03:00", "2026-12-26T14:09:00-03:00"])
+        self.assertEqual(self.registrar(br(26, 21, 39))[f.CMO.id]["tentativas_em"], ["2026-12-26T21:39:00-03:00"])
+
+    def test_registro_anterior_sem_os_horarios_nao_quebra(self):
+        self.registrar(br(26, 13, 9))
+        arquivo = sit.caminho(self.raiz)
+        antigo = json.loads(arquivo.read_text(encoding="utf-8"))
+        for c in antigo["conjuntos"]:
+            del c["tentativas_em"]
+        arquivo.write_text(json.dumps(antigo), encoding="utf-8")
+        visto = self.registrar(br(26, 14, 9))[f.CMO.id]
+        self.assertEqual((visto["tentativas"], visto["tentativas_em"]), (2, ["2026-12-26T14:09:00-03:00"]))
+
     def test_o_pld_do_dia_seguinte_e_esperado_a_noite(self):
         noite = self.registrar(br(26, 21, 39))[sit.PLD]
         self.assertEqual((noite["esperado_ate"], noite["situacao"]), ("2026-12-27", sit.AGUARDANDO))
@@ -142,7 +173,7 @@ class Registrar(unittest.TestCase):
                         linhas.append({"instante": instante, "subsistema": "SE", "fonte": fonte, "geracao_mwmed": mw})
         saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
         geracao = self.registrar(br(26, 13, 9))[f.GERACAO.id]
-        self.assertEqual((geracao["situacao"], geracao["motivo"]), (sit.INCOMPLETO, "geracao nuclear sem linhas"))
+        self.assertEqual((geracao["situacao"], geracao["motivo"]), (sit.INCOMPLETO, "geração nuclear sem dados"))
         self.assertEqual((geracao["cobre_ate"], geracao["ultimo_completo"]), ("2026-12-25", "2026-12-24"))
 
 

@@ -16,9 +16,11 @@ links vêm da página pública de cada conjunto, com 10 segundos entre pedidos.
 Os arquivos são grandes (cerca de 280 MB juntos) e mudam no máximo uma vez por
 mês; o workflow distribuicao.yml roda uma vez por semana.
 
-Os originais vão para a release do mês (originais.py). O de geração distribuída
-traz nome e documento de titulares, CEP e coordenadas: dele ficam só as colunas
-que o cálculo usa (COLUNAS_GD), com o SHA-256 do arquivo inteiro no estado.
+Os originais vão inteiros, byte a byte, para a release do mês (originais.py). O
+portal troca o arquivo de geração distribuída sem guardar o anterior: o original
+é o único jeito de refazer o número de um mês passado. A ANEEL oculta o nome e
+parte do CPF e do CEP das pessoas físicas; o nome empresarial de parte dos
+microempreendedores individuais traz o CPF. O cálculo não lê esses campos.
 """
 
 from __future__ import annotations
@@ -47,9 +49,8 @@ ARQUIVOS = {
     CONTINUIDADE: ["indicadores-continuidade-coletivos-2020-2029.parquet", "indicadores-continuidade-coletivos-limite.csv"],
     GD: ["empreendimento-geracao-distribuida.parquet"],
 }
-#: As colunas do arquivo de geração distribuída que entram no cálculo e no
-#: anexo guardado. Nenhuma identifica pessoa, endereço ou empreendimento; o CNPJ
-#: é o da distribuidora.
+#: As colunas do arquivo de geração distribuída que entram no cálculo. O CNPJ é o
+#: da distribuidora.
 COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoGeracao", "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito"]
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
@@ -258,25 +259,6 @@ def novo_mes_em(anterior: dict, continuidade_ate: str, agora: str) -> str:
     return agora
 
 
-def _guardar(raiz: Path, agora: datetime, nome: str, conteudo: bytes, sha256: str) -> dict:
-    """Prepara o anexo de um original; o de geração distribuída, só com COLUNAS_GD."""
-    import pyarrow.parquet as pq
-
-    if nome != ARQUIVOS[GD][0]:
-        return originais.guardar(raiz, agora, nome, conteudo, sha256)
-    anexo = originais.nome_do_anexo(nome.replace(".parquet", ".colunas.parquet"), sha256)
-    tabela = pq.read_table(io.BytesIO(conteudo), columns=COLUNAS_GD).replace_schema_metadata(
-        {
-            "licenca": LICENCA[0].removeprefix("# Licença: "),
-            "atribuicao": LICENCA[1].removeprefix("# Atribuição: "),
-            "sha256_do_original": sha256,
-            "nota": "Só as colunas usadas no cálculo; as que identificam titular, endereço e empreendimento ficaram de fora.",
-        }
-    )
-    pq.write_table(tabela, originais.destino(raiz, agora, anexo), compression="zstd")
-    return {"release": originais.release(agora), "anexo": anexo, "colunas": COLUNAS_GD}
-
-
 def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, esperar: Callable[[float], None] = time.sleep) -> dict:
     """Baixa os arquivos, agrega e grava as séries; só regrava o que mudou na fonte."""
     import pyarrow.parquet as pq
@@ -304,7 +286,7 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
         antes = estado["arquivos"].get(nome, {})
         arquivos[nome] = dict(antes) if antes.get("sha256") == sha else {"sha256": sha, "coletado_em": local}
         if not arquivos[nome].get("anexo"):
-            arquivos[nome] |= {"url": urls[nome], "bytes": len(brutos[nome]), **_guardar(raiz, agora, nome, brutos[nome], sha)}
+            arquivos[nome] |= {"url": urls[nome], "bytes": len(brutos[nome]), **originais.guardar(raiz, agora, nome, brutos[nome], sha)}
     guardados = [a["anexo"] for n, a in arquivos.items() if a != estado["arquivos"].get(n)]
     if all(estado["arquivos"].get(n, {}).get("sha256") == s for n, s in shas.items()):
         if guardados:
