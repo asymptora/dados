@@ -6,6 +6,7 @@ comando termina com erro e diz qual falhou.
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -44,4 +45,14 @@ def montar(destino: Path, raiz: Path = leitura.RAIZ, dia: date | None = None, co
         parcial.write_text(conteudo, encoding="utf-8")
         parcial.replace(destino / f"{nome}.json")
         print(f"{nome}: {destino / f'{nome}.json'}")
+    if paginas is None:
+        print(f"dia: {len(copiar_dias(raiz, destino))} dias fechados")
     return falhas
+
+
+def copiar_dias(raiz: Path, destino: Path) -> list[Path]:
+    """Copia os dias fechados, byte a byte. Eles já estão prontos: nada é calculado de novo."""
+    dias = sorted((raiz / "dias").glob("*.json"))
+    if dias:
+        (destino / "dia").mkdir(exist_ok=True)
+    return [Path(shutil.copyfile(p, destino / "dia" / p.name)) for p in dias]
