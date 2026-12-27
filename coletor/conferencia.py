@@ -203,9 +203,7 @@ def ler_linhas(raiz: Path, anos: Iterable[int] | None = None) -> Linhas:
     """As séries gravadas em raiz; todos os anos, ou só os pedidos."""
 
     def ler(serie: Serie) -> list[dict]:
-        pasta = saida.caminho(raiz, serie, 2000, "csv").parent
-        existentes = sorted(int(p.stem) for p in pasta.glob("[0-9][0-9][0-9][0-9].csv"))
-        return [x for ano in existentes if anos is None or ano in anos for x in saida.ler(raiz, serie, ano)]
+        return [x for ano in saida.anos_gravados(raiz / serie.pasta) if anos is None or ano in anos for x in saida.ler(raiz, serie, ano)]
 
     return Linhas(
         ler(CARGA_HORARIA), ler(GERACAO_HORARIA), ler(CMO_HORARIO), ccee.ler(raiz, anos), ler(EAR_DIARIO), ler(ENA_DIARIO), ler(INTERCAMBIO_HORARIO)

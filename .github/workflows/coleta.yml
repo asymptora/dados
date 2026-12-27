@@ -256,6 +256,26 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: gh workflow run deploy.yml --repo "${{ github.repository_owner }}/site" --ref main
 
+      # O Parquet anual, fora do git (.github/scripts/parquet.sh). Uma falha aqui
+      # deixa a execução vermelha e abre um aviso; a próxima coleta refaz o envio.
+      - name: Publicar o Parquet anual
+        id: parquet
+        if: always() && steps.commit.outputs.enviado == 'true'
+        run: .github/scripts/parquet.sh
+
+      - name: Aviso do Parquet
+        if: always() && steps.parquet.outcome != 'skipped'
+        env:
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "${{ steps.parquet.outcome }}" = success ]; then
+            .github/scripts/avisos.sh fechar parquet-anual "O Parquet anual voltou a ser publicado: $EXECUCAO"
+            exit 0
+          fi
+          corpo=$(mktemp)
+          echo "Os dados entraram, mas os anexos da versão series-parquet não foram atualizados. A próxima coleta tenta de novo. Execução: $EXECUCAO" > "$corpo"
+          .github/scripts/avisos.sh abrir parquet-anual "Parquet anual desatualizado" "$corpo"
+
       # Uma issue "coleta-atrasada" (uma só) pela regra de
       # coletor/verificacao.py: 36 horas sem dado novo, ou prazo da janela
       # (última tentativa mais 1 h) vencido sem verificação ou com falha.

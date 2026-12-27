@@ -1,25 +1,20 @@
-"""Leitura e gravação das séries: um CSV e um Parquet por série e ano.
+"""Leitura e gravação das séries: um CSV por série e mês, AAAA/AAAA-MM.csv.
 
 Cada arquivo traz dentro dele a licença, a atribuição, o método e o
-apontamento para o manifesto: linhas de comentário no topo do CSV e
-metadados chave-valor no Parquet. Um arquivo só é regravado quando o
-conteúdo muda.
+apontamento para o manifesto, em linhas de comentário no topo. Um arquivo só
+é regravado quando o conteúdo muda. O Parquet anual não fica no git: sai das
+mesmas linhas, em parquet.py.
 """
 
 from __future__ import annotations
 
 import csv
 import io
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import pyarrow as pa
-import pyarrow.parquet as pq
-
 from .fontes import NOTA_REVISAO, POR_ID
-from .series import DATA, FUSO, INSTANTE, INTEIRO, NUMERO, TEXTO, Serie
-
-BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
+from .series import DATA, FUSO, INSTANTE, INTEIRO, NOTA_QUALIDADE, NUMERO, Serie
 
 
 def _formatar(valor, tipo: str, casas: int) -> str:
@@ -60,6 +55,7 @@ def cabecalho(serie: Serie) -> list[str]:
     ]
     linhas += [f"Método: {m}" for m in serie.metodo]
     linhas += [
+        f"Qualidade: {NOTA_QUALIDADE}",
         NOTA_REVISAO,
         "Manifesto: " + "; ".join(f"manifesto/ons/{c}.json" for c in serie.conjuntos)
         + " (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)",
@@ -68,24 +64,30 @@ def cabecalho(serie: Serie) -> list[str]:
     return linhas
 
 
-def caminho(raiz: Path, serie: Serie, ano: int, extensao: str) -> Path:
-    return raiz / serie.pasta / f"{ano}.{extensao}"
+def caminho(raiz: Path, serie: Serie, ano: int, mes: int) -> Path:
+    return raiz / serie.pasta / f"{ano}" / f"{ano}-{mes:02d}.csv"
 
 
-def ler(raiz: Path, serie: Serie, ano: int) -> list[dict]:
-    arquivo = caminho(raiz, serie, ano, "csv")
-    if not arquivo.exists():
-        return []
+def arquivos(pasta: Path, ano: int) -> list[Path]:
+    """Os arquivos mensais de um ano numa pasta de série, em ordem."""
+    return sorted((pasta / f"{ano}").glob(f"{ano}-[0-9][0-9].csv"))
+
+
+def anos_gravados(pasta: Path) -> list[int]:
+    return sorted(int(p.name) for p in pasta.glob("[0-9][0-9][0-9][0-9]") if arquivos(pasta, int(p.name)))
+
+
+def ler_arquivo(serie: Serie, arquivo: Path) -> list[dict]:
     texto = "".join(l for l in arquivo.read_text(encoding="utf-8").splitlines(keepends=True) if not l.startswith("#"))
     tipos = {c.nome: c.tipo for c in serie.colunas}
     return [{k: _ler_valor(v, tipos[k]) for k, v in linha.items()} for linha in csv.DictReader(io.StringIO(texto))]
 
 
-def _ano(valor) -> int:
-    return valor.year
+def ler(raiz: Path, serie: Serie, ano: int) -> list[dict]:
+    return [l for arquivo in arquivos(raiz / serie.pasta, ano) for l in ler_arquivo(serie, arquivo)]
 
 
-def _ordenar(serie: Serie, linhas: list[dict]) -> list[dict]:
+def ordenar(serie: Serie, linhas: list[dict]) -> list[dict]:
     return sorted(linhas, key=lambda l: tuple("" if l[k] is None else str(l[k]) for k in serie.chaves))
 
 
@@ -95,51 +97,29 @@ def texto_csv(serie: Serie, linhas: list[dict]) -> str:
         saida.write(f"# {linha}\n")
     escritor = csv.writer(saida, lineterminator="\n")
     escritor.writerow(serie.nomes())
-    for linha in _ordenar(serie, linhas):
+    for linha in ordenar(serie, linhas):
         escritor.writerow([_formatar(linha.get(c.nome), c.tipo, c.casas) for c in serie.colunas])
     return saida.getvalue()
 
 
-def _tabela(serie: Serie, linhas: list[dict]) -> pa.Table:
-    tipos_arrow = {
-        INSTANTE: pa.timestamp("s", tz="-03:00"),
-        DATA: pa.date32(),
-        NUMERO: pa.float64(),
-        INTEIRO: pa.int64(),
-        TEXTO: pa.string(),
-    }
-    ordenadas = _ordenar(serie, linhas)
-    colunas = {}
-    for c in serie.colunas:
-        valores = [l.get(c.nome) for l in ordenadas]
-        if c.tipo == INSTANTE:
-            valores = [None if v is None else v.replace(tzinfo=BRASILIA) for v in valores]
-        if c.tipo == NUMERO:
-            valores = [None if v is None else round(v, c.casas) for v in valores]
-        colunas[c.nome] = pa.array(valores, type=tipos_arrow[c.tipo])
-    metadados = {
-        "titulo": serie.titulo,
-        "licenca": serie.licenca,
-        "atribuicao": serie.atribuicao,
-        "metodo": " ".join(serie.metodo),
-        "nota_revisao": NOTA_REVISAO,
-        "manifesto": "; ".join(f"manifesto/ons/{c}.json" for c in serie.conjuntos),
-        "horario": FUSO,
-    }
-    return pa.table(colunas).replace_schema_metadata({k: v.encode("utf-8") for k, v in metadados.items()})
-
-
 def gravar(raiz: Path, serie: Serie, ano: int, linhas: list[dict]) -> list[Path]:
-    """Grava o ano da série se o conteúdo mudou; devolve os arquivos gravados."""
-    novo = texto_csv(serie, linhas)
-    csv_ = caminho(raiz, serie, ano, "csv")
-    if csv_.exists() and csv_.read_text(encoding="utf-8") == novo:
-        return []
-    csv_.parent.mkdir(parents=True, exist_ok=True)
-    csv_.write_text(novo, encoding="utf-8")
-    parquet = caminho(raiz, serie, ano, "parquet")
-    pq.write_table(_tabela(serie, linhas), parquet, compression="zstd")
-    return [csv_, parquet]
+    """Grava os meses do ano cujo conteúdo mudou; devolve os arquivos gravados.
+
+    Um mês que já tinha arquivo e ficou sem linhas continua, só com o
+    cabeçalho: um dia sem corte é possível, e o arquivo não some.
+    """
+    por_mes: dict[int, list[dict]] = {int(p.stem[5:]): [] for p in arquivos(raiz / serie.pasta, ano)}
+    for linha in linhas:
+        por_mes.setdefault(linha[serie.coluna_tempo].month, []).append(linha)
+    gravados = []
+    for mes, do_mes in sorted(por_mes.items()):
+        destino, novo = caminho(raiz, serie, ano, mes), texto_csv(serie, do_mes)
+        if destino.exists() and destino.read_text(encoding="utf-8") == novo:
+            continue
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(novo, encoding="utf-8")
+        gravados.append(destino)
+    return gravados
 
 
 def no_periodo(serie: Serie, linha: dict, inicio: datetime, fim: datetime, escopo: dict | None = None) -> bool:
@@ -170,7 +150,7 @@ def substituir_periodo(
     novas: list[dict],
     escopo: dict | None = None,
 ) -> list[Path]:
-    """Troca, nos arquivos anuais, as linhas do período [inicio, fim) pelas novas.
+    """Troca, nos arquivos da série, as linhas do período [inicio, fim) pelas novas.
 
     É assim que um arquivo mensal ou anual da fonte atualiza só o seu período
     nas séries, sem apagar o resto do ano. Com escopo (por exemplo
@@ -180,7 +160,7 @@ def substituir_periodo(
     gravados: list[Path] = []
     por_ano: dict[int, list[dict]] = {}
     for linha in novas:
-        por_ano.setdefault(_ano(linha[serie.coluna_tempo]), []).append(linha)
+        por_ano.setdefault(linha[serie.coluna_tempo].year, []).append(linha)
     for ano in anos(inicio, fim):
         mantidas = [l for l in ler(raiz, serie, ano) if not no_periodo(serie, l, inicio, fim, escopo)]
         linhas = mantidas + por_ano.get(ano, [])

@@ -1,8 +1,9 @@
 # Cortes de geração eólica e solar por subsistema, hora e razão
 
-Arquivos: `AAAA.csv` e `AAAA.parquet`, um par por ano. O CSV traz no topo,
-em linhas que começam com `#`, a licença, a atribuição e o método; o Parquet
-traz o mesmo nos metadados.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês. O CSV traz no topo, em linhas que
+começam com `#`, a licença, a atribuição e o método. O ano inteiro em Parquet,
+`cortes-horario-AAAA.parquet`, com as mesmas linhas e o mesmo texto nos metadados,
+é anexo da versão [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet).
 
 ## Fonte
 
@@ -27,6 +28,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `fonte` | Fonte da usina com restrição: eolica ou solar |
 | `razao` | Razão da restrição: REL, CNF, ENE ou PAR |
 | `energia_nao_gerada_mwh` | Energia não gerada por restrição na hora, em MWh |
+| `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 
