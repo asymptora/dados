@@ -8,9 +8,9 @@ por Higor Cazuza em 27/12/2026. Higor Cazuza conferiu os números com código pr
 As séries trazem os dois campos, o anterior e o final. A troca vale para o site novo,
 e nenhum número desta nota está no ar.
 
-A série longa usa a regra atual em todo o período, escolha de Higor Cazuza em
-27/12/2026. Até 31/07/2025, o número é calculado pela Asymptora, e a publicação espera
-a aprovação de Janaína Cazuza.
+A série longa usa a regra atual em todo o período, escolha dos dois autores em
+27/12/2026. Até 31/07/2025, o número é calculado pela Asymptora. Antes de publicar,
+faltam a conferência de Janaína Cazuza e a decisão dos dois sobre 09/2026.
 
 ## A pergunta
 
@@ -209,8 +209,8 @@ também para trás, mas com a regra de cada época:
 
 - A quebra é exata: 01/08/2025 já segue a regra nova, nas duas fontes. Não há
   quebra em 18/06/2026.
-- É o que diz a rotina. Na revisão 07, a usina nessa situação não fazia jus à
-  apuração; a revisão 08, de 01/08/2025, passou a descontar a diferença.
+- É o que dizem os trechos lidos das revisões 07 e 08. Na 07, a usina nessa situação
+  não fazia jus à apuração; a 08, de 01/08/2025, passou a descontar a diferença.
 - **Efeito.** De 10/2021 a 07/2025, o GNRaf publicado da eólica soma 13.452 GWh. Com
   a regra de hoje seriam 15.861 GWh: o publicado fica 15% abaixo. Na solar, de
   04/2024 a 07/2025, 3.630 contra 4.243 GWh, 14% abaixo.
@@ -239,7 +239,9 @@ energia = max(base - geração verificada, 0) × 0,5 h
 
 Desde 01/08/2025 a regra já é a do ONS, e refazer a conta não acrescenta nada. Em
 09/2026, tiraria 286 GWh da solar: em dois terços das linhas que saíram sem o teto, a
-disponibilidade publicada é menor que a geração, e por isso não serve de teto.
+disponibilidade publicada é menor que a geração, e por isso não serve de teto. O mês
+soma 1.283,4 GWh pelo ONS e 997,4 pela regra na solar; na eólica, 2.499,1 e 2.485,5.
+Nos outros meses, a escolha muda até 0,1%.
 
 ### Quanto muda
 
