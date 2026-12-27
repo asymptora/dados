@@ -36,6 +36,9 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **Intervalo de uma média** traz o método, o número de sorteios e a semente. Os três
   são fixos: o mesmo dado dá sempre o mesmo intervalo.
 - **`linhas`** traz as linhas fixas: piso, limite, média.
+- **Piso na virada do ano:** quando os 30 dias cruzam dois anos, `linhas` traz `piso`, do ano
+  do dia da página, e `piso_AAAA`, do ano anterior. Cada dia vale pelo piso do seu ano.
+- **`dia`** é o último dia em que todos os conjuntos da página estão completos.
 - **`metodo`** é o endereço da ficha, `/metodo/<nome>/`, ou `null` se ela não
   existir.
 - **Nomes** em português, minúsculas, sem acento. Os textos (`rotulo`, `recorte`,
