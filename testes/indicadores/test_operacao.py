@@ -18,8 +18,8 @@ def dias(inicio: str, linhas: list) -> pd.DataFrame:
     return pd.DataFrame(valores, index=pd.date_range(inicio, periods=len(linhas), freq="D"), columns=range(24), dtype=float)
 
 
-CORTES = ["dia", "hora", "subsistema", "fonte", "razao", "energia_nao_gerada_mwh"]
-USINAS = ["data", "uf", "fonte", "energia_nao_gerada_mwh"]
+CORTES = ["dia", "hora", "subsistema", "fonte", "razao", operacao.CORTE]
+USINAS = ["data", "uf", "fonte", operacao.CORTE]
 FLUXOS = ["dia", "origem", "destino", "verificado_mwmed", "programado_mwmed"]
 FALTAS = ["data", "conjunto", "grandeza", "situacao", "resolvido_em"]
 
@@ -236,6 +236,27 @@ class Cortes(unittest.TestCase):
     def test_dia_coletado_sem_corte_nenhum_e_zero(self):
         s = series(cortes=self.linhas, apurados=apurados(self.linhas, [], "2026-12-14", "2026-12-14"))
         self.assertEqual(operacao.corte_por_dia(s, date(2026, 12, 14), 1).iloc[0].tolist(), [0, 0])
+
+    def test_o_volume_usa_a_energia_final_da_regra_atual(self):
+        antigas = {"energia_nao_gerada_mwh": 9e9, "energia_nao_gerada_final_mwh": 8e9}
+        s = series(cortes=self.linhas.assign(**antigas), usinas=self.usinas.assign(**antigas))
+        dia = date(2026, 12, 13)
+        self.assertEqual(operacao.CORTE, "energia_nao_gerada_regra_atual_mwh")
+        self.assertEqual(operacao.corte_por_dia(s, dia, 3).eolica.tolist(), [30, 0, 6])
+        self.assertEqual(operacao.corte_por_razao(s, dia, 3).sum().tolist(), [36, 12])
+        self.assertEqual(operacao.corte_por_estado(s, dia, 3).total.sum(), 48)
+
+    def test_a_etiqueta_diz_quando_o_valor_e_conta_da_asymptora(self):
+        def etiqueta(inicio, fim):
+            return operacao.etiqueta_do_corte({"inicio": inicio, "fim": fim}, "preliminar")
+
+        self.assertEqual(etiqueta("2026-11-24", "2026-12-23"), "preliminar")
+        self.assertEqual(etiqueta("2025-08-01", "2026-08-31"), "preliminar")
+        self.assertEqual(etiqueta("2025-07-31", "2025-08-29"), "calculado")
+        self.assertEqual(etiqueta("2026-08-02", "2026-09-01"), "calculado")
+        self.assertEqual(etiqueta("2026-09-30", "2026-10-29"), "calculado")
+        self.assertEqual(etiqueta("2026-10-01", "2026-10-30"), "preliminar")
+        self.assertEqual(etiqueta("2025-12-24", "2026-12-23"), "calculado")
 
     def test_o_ultimo_dia_de_cada_fonte_vem_do_estado_da_coleta(self):
         with tempfile.TemporaryDirectory() as pasta:
