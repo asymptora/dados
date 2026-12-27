@@ -2,7 +2,7 @@
 
 Para cada arquivo da fonte, o manifesto guarda a URL, o SHA-256, o tamanho, a
 data e hora da coleta dessa versão, o dia até o qual ela cobre a série e onde o
-bruto está guardado: um anexo Parquet (zstd) da release mensal dados-AAAA-MM.
+bruto está guardado: um anexo da release mensal dados-AAAA-MM.
 Uma nova entrada só aparece quando o hash muda, então o histórico do git é o
 histórico das versões da fonte.
 """
