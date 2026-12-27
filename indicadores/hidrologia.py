@@ -196,10 +196,10 @@ def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
             serie("maximo", "máxima da data em dez anos", faixa["maximo"]),
         ], recorte=nome)
     g["afluencia-30-dias"] = grafico("% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", [NOMES[sub][0] for sub in SUBMERCADOS], [
-        serie("afluencia", "energia natural afluente bruta, média de 30 dias", [valor_no_dia(movel[sub], dia) for sub in SUBMERCADOS]),
+        serie("afluencia", "energia natural afluente bruta, soma de 30 dias", [valor_no_dia(movel[sub], dia) for sub in SUBMERCADOS]),
     ], linhas=mlt)
     desde_janeiro = {sub: no_ano(movel[sub], dia) for sub in ("SE", "NE")}
-    g["afluencia-no-ano"] = grafico("% da MLT, média móvel de 30 dias", {"inicio": f"{dia.year}-01-01", "fim": str(dia)}, "calculado", "ONS", "energia-natural-afluente", [str(d.date()) for d in desde_janeiro["SE"].index], [
+    g["afluencia-no-ano"] = grafico("% da MLT, soma móvel de 30 dias", {"inicio": f"{dia.year}-01-01", "fim": str(dia)}, "calculado", "ONS", "energia-natural-afluente", [str(d.date()) for d in desde_janeiro["SE"].index], [
         serie("se_co", "SE/CO", desde_janeiro["SE"]), serie("ne", "NE", desde_janeiro["NE"]),
     ], linhas=mlt)
     for sub, (nome, final) in pagina.SUBMERCADOS.items():
