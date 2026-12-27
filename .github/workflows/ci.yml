@@ -28,6 +28,10 @@ jobs:
       - name: Dependências
         run: pip install --require-hashes -r requirements.txt
 
+      # Só o pacote indicadores/ usa o pandas; a coleta não o instala.
+      - name: Dependências dos indicadores
+        run: pip install --require-hashes -r requirements-indicadores.txt
+
       - name: Testes
         run: python -m unittest discover -s testes -t . -v
 
