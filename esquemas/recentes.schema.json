@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/asymptora/dados/main/esquemas/recentes.schema.json",
+  "title": "Valores mais recentes e situação das fontes",
+  "$ref": "comum.schema.json#/$defs/pagina",
+  "required": [
+    "series",
+    "lacunas"
+  ],
+  "properties": {
+    "pagina": {
+      "const": "recentes"
+    },
+    "indicadores": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "graficos": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "tabelas": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "series": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rotulo",
+          "valor",
+          "unidade",
+          "etiqueta",
+          "fonte",
+          "conjunto",
+          "dado_ate",
+          "esperado_ate",
+          "situacao"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "comum.schema.json#/$defs/nome"
+          },
+          "rotulo": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          },
+          "valor": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unidade": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          },
+          "etiqueta": {
+            "$ref": "comum.schema.json#/$defs/etiqueta"
+          },
+          "fonte": {
+            "$ref": "comum.schema.json#/$defs/fonte"
+          },
+          "conjunto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dado_ate": {
+            "$ref": "comum.schema.json#/$defs/data_ou_mes"
+          },
+          "esperado_ate": {
+            "anyOf": [
+              {
+                "$ref": "comum.schema.json#/$defs/data"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "situacao": {
+            "$ref": "comum.schema.json#/$defs/situacao_do_conjunto/properties/situacao"
+          },
+          "motivo": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          }
+        },
+        "if": {
+          "properties": {
+            "valor": {
+              "type": "null"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "motivo"
+          ]
+        }
+      }
+    },
+    "lacunas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "data",
+          "fonte",
+          "conjunto",
+          "situacao",
+          "aconteceu",
+          "fizemos",
+          "detectado_em",
+          "resolvido_em"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "comum.schema.json#/$defs/data"
+          },
+          "fonte": {
+            "$ref": "comum.schema.json#/$defs/fonte"
+          },
+          "conjunto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "situacao": {
+            "description": "Como em qualidade/AAAA.csv",
+            "enum": [
+              "ausente",
+              "parcial",
+              "suspeito"
+            ]
+          },
+          "aconteceu": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          },
+          "fizemos": {
+            "$ref": "comum.schema.json#/$defs/texto"
+          },
+          "detectado_em": {
+            "$ref": "comum.schema.json#/$defs/instante"
+          },
+          "resolvido_em": {
+            "anyOf": [
+              {
+                "$ref": "comum.schema.json#/$defs/instante"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

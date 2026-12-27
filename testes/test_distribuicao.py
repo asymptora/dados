@@ -2,6 +2,7 @@
 consumidores, limites, meses incompletos de fora e GD por estado e fonte."""
 
 import gzip
+import hashlib
 import io
 import json
 import tempfile
@@ -134,14 +135,12 @@ class Originais(unittest.TestCase):
         self.assertEqual(resumo["originais"], [self.estado()[self.gd]["anexo"]])
         self.assertEqual({n: e for n, e in self.estado().items() if n != self.gd}, {n: e for n, e in antes.items() if n != self.gd})
 
-    def test_anexo_de_gd_nao_identifica_ninguem(self):
+    def test_original_de_gd_fica_inteiro_e_confere_com_o_sha256(self):
         self.coletar()
         entrada = self.estado()[self.gd]
-        anexo = self.raiz / ".bruto/dados-2026-12" / entrada["anexo"]
-        self.assertEqual(pq.read_table(anexo).column_names, d.COLUNAS_GD)
-        self.assertNotIn(b"Fulana", anexo.read_bytes())
-        self.assertEqual(entrada["colunas"], d.COLUNAS_GD)
-        self.assertEqual(pq.read_schema(anexo).metadata[b"sha256_do_original"].decode(), entrada["sha256"])
+        anexo = (self.raiz / ".bruto/dados-2026-12" / entrada["anexo"]).read_bytes()
+        self.assertEqual(anexo, self.arquivos[self.gd], "byte a byte, com todas as colunas")
+        self.assertEqual(hashlib.sha256(anexo).hexdigest(), entrada["sha256"])
 
 
 if __name__ == "__main__":

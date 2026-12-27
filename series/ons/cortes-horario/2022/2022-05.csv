@@ -1,0 +1,54 @@
+# Asymptora, asymptora/dados: Cortes de geração eólica e solar por subsistema, hora e razão
+# Fonte: ONS, Restrição de operação por constrained-off de usinas eólicas (https://dados.ons.org.br/dataset/restricao_coff_eolica_usi); ONS, Restrição de operação por constrained-off de usinas fotovoltaicas (https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica)
+# Licença: Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS
+# Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
+# Método: Soma da energia não gerada (GNRa × 0,5 h) por subsistema, hora, fonte e razão.
+# Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
+# Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
+# Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
+# Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
+# Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
+instante,subsistema,fonte,razao,energia_nao_gerada_mwh,qualidade
+2022-05-01T05:00-03:00,NE,eolica,ENE,84.282,completo
+2022-05-01T06:00-03:00,NE,eolica,ENE,754.005,completo
+2022-05-01T07:00-03:00,NE,eolica,ENE,904.682,completo
+2022-05-01T07:00-03:00,NE,eolica,REL,5.918,completo
+2022-05-01T08:00-03:00,NE,eolica,ENE,1262.699,completo
+2022-05-01T08:00-03:00,NE,eolica,REL,105.483,completo
+2022-05-01T09:00-03:00,NE,eolica,ENE,1443.631,completo
+2022-05-01T09:00-03:00,NE,eolica,REL,786.591,completo
+2022-05-01T10:00-03:00,NE,eolica,ENE,1225.492,completo
+2022-05-01T10:00-03:00,NE,eolica,REL,721.782,completo
+2022-05-01T11:00-03:00,NE,eolica,ENE,968.820,completo
+2022-05-01T11:00-03:00,NE,eolica,REL,633.565,completo
+2022-05-01T12:00-03:00,NE,eolica,ENE,732.442,completo
+2022-05-01T12:00-03:00,NE,eolica,REL,576.150,completo
+2022-05-01T13:00-03:00,NE,eolica,ENE,261.926,completo
+2022-05-01T13:00-03:00,NE,eolica,REL,476.806,completo
+2022-05-01T14:00-03:00,NE,eolica,ENE,137.450,completo
+2022-05-01T14:00-03:00,NE,eolica,REL,375.755,completo
+2022-05-01T15:00-03:00,NE,eolica,ENE,135.219,completo
+2022-05-01T15:00-03:00,NE,eolica,REL,302.654,completo
+2022-05-01T16:00-03:00,NE,eolica,ENE,64.244,completo
+2022-05-01T16:00-03:00,NE,eolica,REL,129.239,completo
+2022-05-01T17:00-03:00,NE,eolica,REL,0.000,completo
+2022-05-01T18:00-03:00,NE,eolica,REL,0.000,completo
+2022-05-15T08:00-03:00,NE,eolica,REL,0.000,completo
+2022-05-15T09:00-03:00,NE,eolica,REL,0.000,completo
+2022-05-15T10:00-03:00,NE,eolica,REL,35.241,completo
+2022-05-15T11:00-03:00,NE,eolica,REL,111.641,completo
+2022-05-15T12:00-03:00,NE,eolica,REL,96.622,completo
+2022-05-15T13:00-03:00,NE,eolica,REL,98.667,completo
+2022-05-17T09:00-03:00,S,eolica,REL,37.679,completo
+2022-05-17T10:00-03:00,S,eolica,REL,65.454,completo
+2022-05-17T11:00-03:00,S,eolica,REL,74.842,completo
+2022-05-17T12:00-03:00,S,eolica,REL,77.876,completo
+2022-05-17T13:00-03:00,S,eolica,REL,68.891,completo
+2022-05-17T14:00-03:00,S,eolica,REL,66.554,completo
+2022-05-17T22:00-03:00,S,eolica,REL,0.000,completo
+2022-05-17T23:00-03:00,S,eolica,REL,3.280,completo
+2022-05-18T00:00-03:00,S,eolica,REL,1.833,completo
+2022-05-27T09:00-03:00,NE,eolica,REL,173.857,completo
+2022-05-27T10:00-03:00,NE,eolica,REL,318.932,completo
+2022-05-27T11:00-03:00,NE,eolica,REL,244.816,completo
+2022-05-27T12:00-03:00,NE,eolica,REL,73.954,completo

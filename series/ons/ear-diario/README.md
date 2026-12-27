@@ -1,8 +1,9 @@
 # Energia armazenada (EAR) diária por subsistema
 
-Arquivos: `AAAA.csv` e `AAAA.parquet`, um par por ano. O CSV traz no topo,
-em linhas que começam com `#`, a licença, a atribuição e o método; o Parquet
-traz o mesmo nos metadados.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês. O CSV traz no topo, em linhas que
+começam com `#`, a licença, a atribuição e o método. O ano inteiro em Parquet,
+`ear-diario-AAAA.parquet`, com as mesmas linhas e o mesmo texto nos metadados,
+é anexo da versão [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet).
 
 ## Fonte
 
@@ -26,6 +27,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `ear_max_mwmes` | EAR máxima do subsistema, em MWmês |
 | `ear_mwmes` | EAR verificada, em MWmês |
 | `ear_percentual` | EAR verificada, em % da máxima |
+| `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 
