@@ -8,6 +8,10 @@ por Higor Cazuza em 27/12/2026. Higor Cazuza conferiu os números com código pr
 As séries trazem os dois campos, o anterior e o final. A troca vale para o site novo,
 e nenhum número desta nota está no ar.
 
+A série longa usa a regra atual em todo o período, escolha de Higor Cazuza em
+27/12/2026. Até 31/07/2025, o número é calculado pela Asymptora, e a publicação espera
+a aprovação de Janaína Cazuza.
+
 ## A pergunta
 
 De toda a energia que as usinas eólicas e solares poderiam ter gerado, que
@@ -215,15 +219,84 @@ também para trás, mas com a regra de cada época:
   aceita a referência sem esse teto. Na solar, são 1.283 GWh publicados contra 997
   pela regra. Falta saber se o ONS vai corrigir.
 
-Uma série que atravesse 01/08/2025 precisa de aviso, ou da regra atual aplicada a
-todo o período. A segunda opção é um número da Asymptora, e não o do ONS, e pede a
-aprovação dos dois autores.
+## A série longa: a regra atual em todo o período
+
+Somar o GNRaf publicado dos dois lados de 01/08/2025 mistura duas regras, e parte da
+alta de 2025 seria só a troca. A coluna `energia_nao_gerada_regra_atual_mwh` tira
+essa diferença:
+
+| Período | De onde vem |
+|---|---|
+| Até 31/07/2025 | Calculado pela Asymptora: o item 5.2.2.10 da revisão 09 aplicado a cada meia hora, com a referência, a disponibilidade, o limite e a geração publicados pelo ONS |
+| Desde 01/08/2025 | O GNRaf do ONS, sem mudança |
+
+```text
+base  = min(geração de referência, disponibilidade)
+falta = geração limitada - geração verificada
+se falta > min(5% da geração limitada, 5 MW):  base = base - falta
+energia = max(base - geração verificada, 0) × 0,5 h
+```
+
+Desde 01/08/2025 a regra já é a do ONS, e refazer a conta não acrescenta nada. Em
+09/2026, tiraria 286 GWh da solar: em dois terços das linhas que saíram sem o teto, a
+disponibilidade publicada é menor que a geração, e por isso não serve de teto.
+
+### Quanto muda
+
+Energia em GWh, com a parcela `corte / (corte + geração das usinas apuradas)` entre
+parênteses:
+
+| Fonte e ano | GNRa | GNRaf publicado | Regra atual |
+|---|---:|---:|---:|
+| Eólica, 2021 (desde outubro) | 22,9 (0,13%) | 12,6 (0,07%) | 15,8 (0,09%) |
+| Eólica, 2022 | 303,2 (0,39%) | 165,1 (0,21%) | 203,2 (0,26%) |
+| Eólica, 2023 | 2.815,9 (3,00%) | 1.653,6 (1,78%) | 1.972,9 (2,12%) |
+| Eólica, 2024 | 8.041,4 (7,28%) | 5.292,2 (4,92%) | 6.197,5 (5,71%) |
+| Eólica, 2025 | 22.505,5 (16,86%) | 18.379,5 (14,21%) | 19.522,2 (14,96%) |
+| Eólica, 2026 (até 25/12) | 22.962,6 (18,16%) | 19.943,2 (16,16%) | 19.943,2 (16,16%) |
+| Solar, 2024 (desde abril) | 2.031,4 (8,80%) | 1.448,1 (6,44%) | 1.740,9 (7,64%) |
+| Solar, 2025 | 6.016,0 (15,97%) | 5.158,4 (14,01%) | 5.478,5 (14,75%) |
+| Solar, 2026 (até 25/12) | 9.737,1 (20,35%) | 9.094,8 (19,26%) | 9.094,8 (19,26%) |
+
+As somas do GNRaf são dos arquivos do ONS. Na série, a energia final da solar em 2024
+soma 1.419,1 GWh, porque a coluna fica vazia nas horas em que falta uma parcela.
+
+O volume e a parcela da janela desta nota não mudam: 2.526,7 GWh e 15,21% no SIN.
+
+### Por que a conta é confiável
+
+- **Refaz o que o ONS publica com a regra atual.** De 08/2025 a 12/2026, fora 09/2026,
+  a conta dá o GNRaf publicado em 99,96% das 1.953.275 linhas, e o total de cada mês
+  difere até 0,1%.
+- **Antes, só a regra trocada difere.** Até 07/2025, onde a usina gerou o limite ou
+  ficou na tolerância, a conta dá o publicado em 99,98% das 856.336 linhas. Nas outras
+  632.151, o publicado é zero em 99,99%: é essa parte que a regra atual recupera.
+- **Nenhum insumo falta.** Os quatro valores estão preenchidos em todas as linhas com
+  razão. As 61 meias horas de 08/2024 sem GNRaf também têm valor na coluna nova.
+- **Segundo código.** As 65.346 linhas por hora e as 273.436 por usina foram
+  conferidas com os 96 originais, com diferença de até 0,001 MWh, que é o arredondamento.
+
+### O que ler com cuidado
+
+- **Não é um valor do ONS.** Até 31/07/2025, a etiqueta é "Calculado", e o texto diz
+  que é a regra atual aplicada ao passado. O ONS apurou esse período com outra regra;
+  a coluna não serve para conferir ressarcimento.
+- **Disponibilidade menor que a geração.** Acontece em 9% a 48% das linhas de cada mês
+  da eólica até 07/2025, e em 26% a 48% das da solar. A regra dá corte zero ali, como
+  o ONS faz hoje. Sem o teto nessas linhas, a eólica teria mais 637 GWh até 07/2025
+  (4,0%) e a solar, mais 103 GWh (2,4%).
+- **A referência continua sendo uma estimativa.** O erro medido na janela de 30 dias
+  não foi medido nos anos anteriores.
+- **A cobertura cresce.** A eólica começa em 10/2021 e a solar, em 04/2024. Uma soma
+  das duas só vale para comparar desde 04/2024.
 
 ## O que mudou nas séries
 
 1. `cortes-horario` e `cortes-usina-diario` ganham `energia_nao_gerada_final_mwh`, a
    soma do GNRaf, ao lado da coluna antiga.
-2. `geracao-apurada-horaria`, nova, tem a geração verificada das usinas apuradas em
+2. As duas ganham também `energia_nao_gerada_regra_atual_mwh`, para comparar datas dos
+   dois lados de 01/08/2025.
+3. `geracao-apurada-horaria`, nova, tem a geração verificada das usinas apuradas em
    todas as horas, com corte ou sem.
 
 Onde o GNRaf não veio e o GNRa é zero, a energia final é zero, porque a referência

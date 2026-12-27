@@ -11,10 +11,13 @@ As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 - **A regra da fonte mudou em 01/08/2025.** Até 31/07/2025, a coluna nova fica cerca de
   15% abaixo do que a regra atual daria. O porquê e o tamanho estão em
   [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
+- **Coluna para comparar anos.** `energia_nao_gerada_regra_atual_mwh`, nas mesmas duas
+  séries: a regra atual em todo o período. Até 31/07/2025 é calculada pela Asymptora, e
+  não publicada pelo ONS; desde 01/08/2025 é igual à energia final.
 - **Série nova.** `geracao-apurada-horaria`: a geração verificada das usinas em que o ONS
   apura restrição, em todas as horas.
 - **Quem lê pela posição da coluna** precisa ajustar: em `cortes-usina-diario`,
-  `minutos_restricao` passa da 11ª para a 12ª coluna; `qualidade` continua a última.
+  `minutos_restricao` passa da 11ª para a 13ª coluna; `qualidade` continua a última.
 
 ## 26/12/2026: arquivos mensais, coluna de qualidade e Parquet fora do git
 
