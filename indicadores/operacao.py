@@ -97,7 +97,9 @@ def dias_apurados(cortes: pd.DataFrame, falta: pd.DataFrame, ate: dict[str, pd.T
             dias[fonte] = pd.DatetimeIndex([])
             continue
         todos = pd.date_range(da_fonte.min().replace(day=1), ate[fonte], freq="D")
-        meses = falta.data[falta.conjunto == _CONJUNTO_DO_CORTE[fonte]].dt.to_period("M")
+        # Só a ausência do arquivo tira o mês. Uma linha vazia não diz nada dos outros dias.
+        sem_arquivo = (falta.conjunto == _CONJUNTO_DO_CORTE[fonte]) & (falta.situacao == "ausente")
+        meses = falta.data[sem_arquivo].dt.to_period("M")
         dias[fonte] = todos[~todos.to_period("M").isin(meses)]
     return dias
 
