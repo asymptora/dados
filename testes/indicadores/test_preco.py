@@ -25,19 +25,21 @@ class Grade(unittest.TestCase):
 
     def test_dia_sem_uma_hora_fica_todo_vazio(self):
         linhas = [("2026-12-01", h, 1.0) for h in range(24)] + [("2026-12-02", h, 1.0) for h in range(23)]
-        g = preco.grade(self.tabela(linhas), "v")
+        por_hora = leitura.grade(self.tabela(linhas), "v")
+        self.assertEqual(int(por_hora.iloc[1].notna().sum()), 23)
+        g = leitura.dias_completos(por_hora)
         self.assertEqual(g.notna().all(axis=1).tolist(), [True, False])
         self.assertTrue(g.iloc[1].isna().all())
 
     def test_dia_que_falta_na_fonte_aparece_vazio(self):
         linhas = [(d, h, 1.0) for d in ("2026-12-05", "2026-12-07") for h in range(24)]
-        g = preco.grade(self.tabela(linhas), "v")
+        g = leitura.grade(self.tabela(linhas), "v")
         self.assertEqual(len(g), 3)
         self.assertTrue(g.loc["2026-12-06"].isna().all())
 
     def test_hora_repetida_e_erro(self):
         with self.assertRaises(ValueError):
-            preco.grade(self.tabela([("2026-12-01", 0, 1.0), ("2026-12-01", 0, 2.0)]), "v")
+            leitura.grade(self.tabela([("2026-12-01", 0, 1.0), ("2026-12-01", 0, 2.0)]), "v")
 
 
 class Recortes(unittest.TestCase):

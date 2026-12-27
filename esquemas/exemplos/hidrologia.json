@@ -82,7 +82,7 @@
       "recorte": "SIN, mesma data, 2016 a 2025"
     },
     "afluencia_se_co": {
-      "valor": 142.662817,
+      "valor": 141.341957,
       "unidade": "% da MLT",
       "periodo": {
         "inicio": "2026-11-24",
@@ -94,7 +94,7 @@
       "recorte": "SE/CO"
     },
     "afluencia_ne": {
-      "valor": 57.21027,
+      "valor": 53.806031,
       "unidade": "% da MLT",
       "periodo": {
         "inicio": "2026-11-24",
@@ -290,8 +290,8 @@
       "series": [
         {
           "id": "afluencia",
-          "rotulo": "energia natural afluente bruta, média de 30 dias",
-          "valores": [142.662817, 239.41463, 57.21027, 54.788627]
+          "rotulo": "energia natural afluente bruta, soma de 30 dias",
+          "valores": [141.341957, 243.863245, 53.806031, 49.59363]
         }
       ],
       "linhas": [
@@ -303,7 +303,7 @@
       ]
     },
     "afluencia-no-ano": {
-      "unidade": "% da MLT, média móvel de 30 dias",
+      "unidade": "% da MLT, soma móvel de 30 dias",
       "periodo": {
         "inicio": "2026-01-01",
         "fim": "2026-12-23"
