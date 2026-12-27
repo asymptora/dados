@@ -9,9 +9,8 @@ As séries trazem os dois campos, o anterior e o final. A troca vale para o site
 e nenhum número desta nota está no ar.
 
 A série longa usa a regra atual em todo o período, escolha dos dois autores em
-27/12/2026. Até 31/07/2025, o número é calculado pela Asymptora. Antes de publicar,
-falta a decisão dos dois sobre 09/2026. Janaína Cazuza conferiu os números com código
-próprio.
+27/12/2026. Até 31/07/2025 e em 09/2026, o número é calculado pela Asymptora. Janaína
+Cazuza conferiu os números com código próprio.
 
 ## A pergunta
 
@@ -231,7 +230,8 @@ essa diferença:
 | Período | De onde vem |
 |---|---|
 | Até 31/07/2025 | Calculado pela Asymptora: o item 5.2.2.10 da revisão 09 aplicado a cada meia hora, com a referência, a disponibilidade, o limite e a geração publicados pelo ONS |
-| Desde 01/08/2025 | O GNRaf do ONS, sem mudança |
+| Desde 01/08/2025, menos 09/2026 | O GNRaf do ONS, sem mudança |
+| 09/2026 | Calculado pela Asymptora, com a mesma regra |
 
 ```text
 base  = min(geração de referência, disponibilidade)
@@ -240,8 +240,8 @@ se falta > min(5% da geração limitada, 5 MW):  base = base - falta
 energia = max(base - geração verificada, 0) × 0,5 h
 ```
 
-Desde 01/08/2025 a regra já é a do ONS. Fora 09/2026, refazer a conta muda o mês em até
-0,1%. Em 09/2026, a coluna traz o valor publicado, em que parte das linhas saiu sem o
+Desde 01/08/2025 a regra já é a do ONS. Refazer a conta mudaria o mês em até 0,1%, e a
+coluna repete o valor publicado. A exceção é 09/2026, em que parte das linhas saiu sem o
 teto da disponibilidade:
 
 | 09/2026, GWh | Publicado pelo ONS | Pela regra |
@@ -249,9 +249,11 @@ teto da disponibilidade:
 | Eólica | 2.499,1 | 2.485,5 |
 | Solar | 1.283,4 | 997,4 |
 
-De 08/2025 a 12/2026, nos outros meses, o ONS aplicou o teto em 99,9% das linhas em que
+Nos outros meses, de 08/2025 a 12/2026, o ONS aplicou o teto em 99,9% das linhas em que
 ele pesa, e em todas as que têm disponibilidade menor que a geração. A exceção é o mês, e
-a causa não é conhecida.
+não o tipo de linha. Por isso a série usa a regra também em 09/2026, por decisão dos dois
+autores. O valor do ONS continua em `energia_nao_gerada_final_mwh`. A causa não é
+conhecida; se o ONS corrigir o mês, a coluna volta a repetir o valor dele.
 
 ### Quanto muda
 
@@ -265,10 +267,10 @@ parênteses:
 | Eólica, 2023 | 2.815,9 (3,00%) | 1.653,6 (1,78%) | 1.972,9 (2,12%) |
 | Eólica, 2024 | 8.041,4 (7,28%) | 5.292,2 (4,92%) | 6.197,5 (5,71%) |
 | Eólica, 2025 | 22.505,5 (16,86%) | 18.379,5 (14,21%) | 19.522,2 (14,96%) |
-| Eólica, 2026 (até 25/12) | 22.962,6 (18,16%) | 19.943,2 (16,16%) | 19.943,2 (16,16%) |
+| Eólica, 2026 (até 25/12) | 22.962,6 (18,16%) | 19.943,2 (16,16%) | 19.929,6 (16,15%) |
 | Solar, 2024 (desde abril) | 2.031,4 (8,80%) | 1.448,1 (6,44%) | 1.740,9 (7,64%) |
 | Solar, 2025 | 6.016,0 (15,97%) | 5.158,4 (14,01%) | 5.478,5 (14,75%) |
-| Solar, 2026 (até 25/12) | 9.737,1 (20,35%) | 9.094,8 (19,26%) | 9.094,8 (19,26%) |
+| Solar, 2026 (até 25/12) | 9.737,1 (20,35%) | 9.094,8 (19,26%) | 8.808,8 (18,77%) |
 
 As somas do GNRaf são dos arquivos do ONS. Na série, a energia final da solar em 2024
 soma 1.419,1 GWh, porque a coluna fica vazia nas horas em que falta uma parcela.
@@ -290,9 +292,9 @@ O volume e a parcela da janela desta nota não mudam: 2.526,7 GWh e 15,21% no SI
 
 ### O que ler com cuidado
 
-- **Não é um valor do ONS.** Até 31/07/2025, a etiqueta é "Calculado", e o texto diz
-  que é a regra atual aplicada ao passado. O ONS apurou esse período com outra regra;
-  a coluna não serve para conferir ressarcimento.
+- **Não é um valor do ONS.** Até 31/07/2025 e em 09/2026, a etiqueta é "Calculado", e o
+  texto diz que é a regra atual. O ONS apurou o primeiro período com outra regra; a
+  coluna não serve para conferir ressarcimento.
 - **Disponibilidade menor que a geração.** Acontece em 9% a 48% das linhas de cada mês
   da eólica até 07/2025, e em 26% a 48% das da solar. A regra dá corte zero ali, como
   o ONS faz hoje. Sem o teto nessas linhas, a eólica teria mais 646 GWh até 07/2025

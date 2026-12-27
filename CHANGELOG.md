@@ -12,8 +12,8 @@ As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
   15% abaixo do que a regra atual daria. O porquê e o tamanho estão em
   [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
 - **Coluna para comparar anos.** `energia_nao_gerada_regra_atual_mwh`, nas mesmas duas
-  séries: a regra atual em todo o período. Até 31/07/2025 é calculada pela Asymptora, e
-  não publicada pelo ONS; desde 01/08/2025 é igual à energia final.
+  séries: a regra atual em todo o período. Até 31/07/2025 e em 09/2026 é calculada pela
+  Asymptora, e não publicada pelo ONS; nos outros meses é igual à energia final.
 - **Série nova.** `geracao-apurada-horaria`: a geração verificada das usinas em que o ONS
   apura restrição, em todas as horas.
 - **Quem lê pela posição da coluna** precisa ajustar: em `cortes-usina-diario`,
