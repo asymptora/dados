@@ -12,11 +12,12 @@ from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from indicadores import hidrologia, leitura, pagina, preco
+from indicadores import hidrologia, leitura, operacao, pagina, preco
 
 BRASILIA = timezone(timedelta(hours=-3))
 PAGINAS: dict[str, Callable[[pagina.Contexto], dict]] = {
     "preco": preco.montar,
+    "operacao": operacao.montar,
     "hidrologia": hidrologia.montar,
 }
 

@@ -331,5 +331,72 @@ class Armazenamento(unittest.TestCase):
         self.assertTrue(operacao.diferenca_no_dia(cmo["S"]).isna().all())
 
 
+class Montagem(unittest.TestCase):
+    """O arquivo da página, com dados pequenos. O formato inteiro é conferido em test_montar.py."""
+
+    dia = date(2026, 12, 23)
+
+    def test_a_hora_vai_para_a_tela_com_o_artigo_certo(self):
+        self.assertEqual([operacao.na_hora(h) for h in (0, 1, 10)], ["às 0h", "à 1h", "às 10h"])
+        self.assertEqual(operacao.das_horas(18, 3), "das 15h às 18h")
+        self.assertEqual(operacao.das_horas(1, 3), "das 22h do dia anterior à 1h")
+        self.assertEqual(operacao.das_horas(4, 3), "da 1h às 4h")
+        self.assertEqual(operacao.das_horas(3, 3), "das 0h às 3h")
+
+    def test_unidades_parcelas_e_ordem_das_series(self):
+        d = pd.date_range(end="2026-12-23", periods=830, freq="D")
+        # Em MWmed: 20.000 até as 15h; depois, 20 mil a mais e 100 por dia da série.
+        liquida = pd.DataFrame([[20000.0] * 15 + [40000.0 + 100 * i] * 9 for i in range(830)], index=d, columns=range(24))
+        liquida.iloc[:, 3] = [10000.0 + i for i in range(830)]
+        cortes = tabela(CORTES, [("2026-12-01", 10, "NE", "eolica", "ENE", 3000.0), ("2026-12-02", 11, "SE", "solar", "CNF", 1000.0)])
+        s = series(liquida=liquida, cortes=cortes, geracao={f: liquida for f in operacao.FONTES}, cmo={x: liquida for x in operacao.SUBMERCADOS},
+                   apurados={f: pd.date_range("2026-01-01", "2026-12-23") for f in operacao.FONTES_CORTADAS})
+        i, g = operacao._indicadores(s, self.dia), operacao._graficos(s, self.dia)
+        self.assertEqual((i["menor_carga_liquida"]["valor"], i["menor_carga_liquida"]["recorte"]), (10.829, "às 3h"))
+        self.assertEqual([i["menor_carga_liquida"]["referencia"][k] for k in ("minimo", "maximo", "amostra", "descricao")], [10.738, 10.822, 13, "13 quartas-feiras anteriores"])
+        self.assertEqual((i["maior_rampa"]["valor"], i["maior_rampa"]["recorte"]), (102.9, "das 12h às 15h"))
+        self.assertEqual([i["maior_rampa"]["referencia"][k] for k in ("minimo", "maximo")], [93.8, 102.2])
+        self.assertEqual(i["corte_30_dias"]["valor"], 4)
+        self.assertEqual(g["corte-por-razao"]["series"][0]["valores"], [3, 0, 1, 0])
+        self.assertEqual(g["parcela-por-razao"]["series"][0]["valores"], [75, 0, 25, 0])
+        self.assertEqual(g["corte-por-submercado"]["series"][0]["valores"], [1, 0, 3, 0])
+        self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
+        self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
+
+    def test_dia_incompleto_tem_motivo_e_nenhum_zero(self):
+        s = series(incompletos=frozenset([pd.Timestamp(self.dia)]), geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS})
+        blocos = operacao._indicadores(s, self.dia)
+        for nome in ("menor_carga_liquida", "maior_rampa", "corte_30_dias"):
+            with self.subTest(nome):
+                self.assertIsNone(blocos[nome]["valor"])
+                self.assertTrue(blocos[nome]["motivo"])
+        g = operacao._graficos(s, self.dia)
+        for nome in ("carga-e-carga-liquida", "geracao-solar", "corte-por-razao", "parcela-por-razao"):
+            with self.subTest(nome):
+                self.assertTrue(all(v is None for x in g[nome]["series"] for v in x["valores"]))
+        t = operacao._tabelas(s, self.dia)
+        for nome in ("intercambio", "janela-para-armazenamento", "corte-por-estado"):
+            with self.subTest(nome):
+                self.assertEqual(t[nome]["linhas"], [])
+                self.assertTrue(t[nome]["motivo"])
+
+    def test_total_do_estado_fica_vazio_sem_uma_das_fontes(self):
+        usinas = pd.DataFrame([(pd.Timestamp("2026-12-23"), "RN", "eolica", 3000.0)], columns=USINAS)
+        cortes = tabela(CORTES, [("2026-12-01", 10, "NE", f, "ENE", 1.0) for f in operacao.FONTES_CORTADAS])
+        # Só a eólica cobre os 30 dias.
+        s = series(liquida=dias("2026-12-01", [1]), usinas=usinas, cortes=cortes, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS},
+                   apurados={"eolica": pd.date_range("2026-01-01", "2026-12-23"), "solar": pd.DatetimeIndex([])})
+        self.assertEqual(operacao._tabelas(s, self.dia)["corte-por-estado"]["linhas"], [["RN", 3.0, None, None]])
+
+    def test_carga_liquida_menos_o_corte_desconta_cada_hora(self):
+        cortes = tabela(CORTES, [("2026-12-23", 10, "NE", "eolica", "ENE", 3000.0), ("2026-12-23", 10, "SE", "solar", "REL", 2000.0)])
+        ate = {"eolica": "2026-12-23", "solar": "2026-12-23"}
+        s = series(liquida=dias("2026-12-22", [50000, 50000]), cortes=cortes, apurados=apurados(cortes, [], **ate))
+        self.assertEqual(operacao.menos_o_corte(s, self.dia).tolist(), [50000] * 10 + [45000] + [50000] * 13)
+        # Sem o arquivo da solar, não se sabe quanto descontar.
+        s = series(liquida=dias("2026-12-22", [50000, 50000]), cortes=cortes, apurados=apurados(cortes, [], eolica="2026-12-23", solar="2026-12-20"))
+        self.assertTrue(operacao.menos_o_corte(s, self.dia).isna().all())
+
+
 if __name__ == "__main__":
     unittest.main()
