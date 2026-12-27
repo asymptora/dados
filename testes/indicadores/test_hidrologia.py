@@ -1,8 +1,10 @@
 """Casos feitos à mão para indicadores/hidrologia.py."""
 
 import math
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 
@@ -26,6 +28,15 @@ class Armazenamento(unittest.TestCase):
         p, _ = h.armazenamento(pd.DataFrame(ear("2026-12-01", {"SE": 100.0, "S": 20.0, "NE": 50.0}, self.capacidade)))
         self.assertTrue(math.isnan(p.loc["2026-12-01", "SIN"]))
         self.assertEqual(p.loc["2026-12-01", "NE"], 100)
+
+    def test_sin_vazio_se_a_energia_ou_a_capacidade_de_um_vem_vazia(self):
+        cheia = {"SE": 100.0, "S": 20.0, "NE": 50.0, "N": 30.0}
+        for coluna in ("ear_mwmes", "ear_max_mwmes"):
+            with self.subTest(coluna):
+                tabela = pd.DataFrame(ear("2026-12-01", cheia, self.capacidade))
+                tabela.loc[tabela.subsistema == "N", coluna] = math.nan
+                p, _ = h.armazenamento(tabela)
+                self.assertTrue(math.isnan(p.loc["2026-12-01", "SIN"]))
 
     def test_dia_que_falta_aparece_vazio(self):
         linhas = [x for d in ("2026-12-01", "2026-12-03") for x in ear(d, {"SE": 1.0, "S": 1.0, "NE": 1.0, "N": 1.0}, self.capacidade)]
@@ -91,17 +102,51 @@ class Capacidade(unittest.TestCase):
 
 
 class Afluencia(unittest.TestCase):
-    def test_media_de_trinta_dias(self):
-        s = pd.Series([0.0] + [100.0] * 15 + [200.0] * 15, index=pd.date_range("2026-01-01", periods=31, freq="D"))
-        m = h.afluencia_movel(s)
-        self.assertEqual(m.iloc[30], 150)
+    def dias(self, valores: list) -> pd.Series:
+        return pd.Series(valores, index=pd.date_range("2026-01-01", periods=len(valores), freq="D"), dtype=float)
+
+    def test_soma_da_energia_sobre_soma_da_mlt(self):
+        # Quinze dias a 200% de uma MLT de 10 e quinze a 50% de uma MLT de 40. A média dos
+        # percentuais daria 125%; a energia do período é 600 sobre uma MLT de 750.
+        energia, mlt = self.dias([9e9] + [20] * 30), self.dias([1] + [10] * 15 + [40] * 15)
+        m = h.afluencia_movel(energia, mlt)
+        self.assertAlmostEqual(m.iloc[30], 80)
         self.assertTrue(m.iloc[:29].isna().all())
 
+    def test_mlt_constante_da_a_media_dos_percentuais(self):
+        energia = self.dias([5] * 15 + [15] * 15)
+        self.assertAlmostEqual(h.afluencia_movel(energia, self.dias([10] * 30)).iloc[29], 100)
+
+    def test_dia_sem_uma_das_parcelas_sai_das_duas_somas(self):
+        energia, mlt = self.dias([10] * 30), self.dias([10] * 30)
+        energia.iloc[3], mlt.iloc[3] = math.nan, 1000
+        energia.iloc[4], mlt.iloc[4] = 1000, math.nan
+        self.assertAlmostEqual(h.afluencia_movel(energia, mlt).iloc[29], 100)
+
     def test_pede_quinze_dias_com_valor(self):
-        s = pd.Series([1.0] * 15 + [math.nan] * 15, index=pd.date_range("2026-01-01", periods=30, freq="D"))
-        self.assertEqual(h.afluencia_movel(s).iloc[29], 1)
-        s.iloc[0] = math.nan
-        self.assertTrue(math.isnan(h.afluencia_movel(s).iloc[29]))
+        energia, mlt = self.dias([1] * 15 + [math.nan] * 15), self.dias([1] * 30)
+        self.assertEqual(h.afluencia_movel(energia, mlt).iloc[29], 100)
+        mlt.iloc[0] = math.nan
+        self.assertTrue(math.isnan(h.afluencia_movel(energia, mlt).iloc[29]))
+
+    def test_mlt_sai_da_energia_e_do_percentual(self):
+        mlt = h.media_de_longo_termo(pd.DataFrame({"S": [30.0, 5.0, 5.0]}), pd.DataFrame({"S": [150.0, 0.0, math.nan]}))
+        self.assertEqual(mlt["S"].iloc[0], 20)
+        self.assertTrue(mlt["S"].iloc[1:].isna().all())
+
+    def test_carregar_usa_a_afluencia_bruta(self):
+        arquivos = {
+            "ear-diario": ("data,subsistema,ear_mwmes,ear_max_mwmes,ear_percentual,qualidade", "50,100,50,completo"),
+            "ena-diario": ("data,subsistema,ena_bruta_mwmed,ena_bruta_percentual_mlt,ena_armazenavel_mwmed,ena_armazenavel_percentual_mlt,qualidade", "300,150,80,40,completo"),
+        }
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            for serie, (cabecalho, valores) in arquivos.items():
+                arquivo = raiz / "series" / "ons" / serie / "2026" / "2026-12.csv"
+                arquivo.parent.mkdir(parents=True)
+                arquivo.write_text("\n".join(["# comentário", cabecalho, *(f"2026-12-01,{s},{valores}" for s in h.SUBMERCADOS)]) + "\n", encoding="utf-8")
+            s = h.carregar(raiz)
+        self.assertEqual([t.loc["2026-12-01", "NE"] for t in (s.afluencia, s.energia_afluente, s.mlt)], [150, 300, 200])
 
     def test_no_ano(self):
         s = pd.Series(range(10), index=pd.date_range("2025-12-30", periods=10, freq="D"), dtype=float)

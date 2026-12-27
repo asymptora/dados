@@ -33,7 +33,10 @@ class Series:
 
     armazenamento: pd.DataFrame  # % da capacidade
     capacidade: pd.DataFrame  # MWmês
-    afluencia: pd.DataFrame  # % da média de longo termo, bruta, só dos submercados
+    # Afluência bruta, só dos submercados: % da média de longo termo (MLT), energia e MLT.
+    afluencia: pd.DataFrame  # % da MLT, como o ONS publica
+    energia_afluente: pd.DataFrame  # MWmed
+    mlt: pd.DataFrame  # MWmed
 
 
 def _por_dia(tabela: pd.DataFrame, coluna: str) -> pd.DataFrame:
@@ -52,7 +55,8 @@ def armazenamento(ear: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def carregar(raiz: Path = leitura.RAIZ, desde: int | None = None) -> Series:
     percentual, capacidade = armazenamento(leitura.ler("ons/ear-diario", desde=desde, raiz=raiz))
     ena = leitura.ler("ons/ena-diario", desde=desde, raiz=raiz)
-    return Series(percentual, capacidade, _por_dia(ena, "ena_bruta_percentual_mlt"))
+    da_mlt, energia = _por_dia(ena, "ena_bruta_percentual_mlt"), _por_dia(ena, "ena_bruta_mwmed")
+    return Series(percentual, capacidade, da_mlt, energia, media_de_longo_termo(energia, da_mlt))
 
 
 # ---------------------------------------------------------------- armazenamento
@@ -127,13 +131,25 @@ def aviso_de_capacidade(area: str, mudancas: list[MudancaDeCapacidade]) -> str |
 # ---------------------------------------------------------------- afluência
 
 
-def afluencia_movel(serie: pd.Series) -> pd.Series:
-    """Média de 30 dias da afluência, em % da média de longo termo (MLT), em cada dia.
+def media_de_longo_termo(energia: pd.DataFrame, percentual: pd.DataFrame) -> pd.DataFrame:
+    """A MLT de cada dia, em MWmed, tirada da própria série: energia sobre percentual.
 
-    É a média dos percentuais diários publicados pelo ONS. Um dia de muita água pesa
-    igual a um dia seco. Com menos de 15 dias com valor, fica vazia.
+    O ONS publica a afluência em MWmed e em % da MLT, e não a MLT. Com percentual
+    zero não há como tirá-la, e o dia fica vazio.
     """
-    return estatistica.janela_movel(serie, JANELA, MINIMO)
+    return 100 * energia / percentual.where(percentual > 0)
+
+
+def afluencia_movel(energia: pd.Series, mlt: pd.Series) -> pd.Series:
+    """Afluência de 30 dias, em % da média de longo termo (MLT) do período, em cada dia.
+
+    É a energia somada nos 30 dias sobre a MLT somada nos mesmos dias. A MLT muda de
+    mês para mês: a média dos percentuais diários daria peso demais ao mês de MLT
+    menor quando a janela pega dois meses. Com menos de 15 dias com valor, fica vazia.
+    """
+    existe = energia.notna() & mlt.notna()
+    # As duas médias têm os mesmos dias: a razão entre elas é a razão entre as somas.
+    return 100 * estatistica.janela_movel(energia.where(existe), JANELA, MINIMO) / estatistica.janela_movel(mlt.where(existe), JANELA, MINIMO)
 
 
 def no_ano(serie: pd.Series, dia: date) -> pd.Series:
@@ -160,7 +176,7 @@ def _indicadores(s: Series, dia: date) -> dict:
         "mediana_da_data": indicador(faixa["mediana"], "%", datas, "calculado", "ONS", "energia-armazenada", recorte=f"{SIN}, {comparacao}"),
     }
     for sub, nome in (("SE", "afluencia_se_co"), ("NE", "afluencia_ne")):
-        blocos[nome] = indicador(valor_no_dia(afluencia_movel(s.afluencia[sub]), dia), "% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", recorte=NOMES[sub][0])
+        blocos[nome] = indicador(valor_no_dia(afluencia_movel(s.energia_afluente[sub], s.mlt[sub]), dia), "% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", recorte=NOMES[sub][0])
     return blocos
 
 
@@ -169,7 +185,7 @@ def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
     dias = pd.date_range(end=pd.Timestamp(dia), periods=365, freq="D")
     eixo = [str(d.date()) for d in dias]
     mlt = [linha("mlt", "média de longo termo", 100)]
-    movel = {sub: afluencia_movel(s.afluencia[sub]) for sub in SUBMERCADOS}
+    movel = {sub: afluencia_movel(s.energia_afluente[sub], s.mlt[sub]) for sub in SUBMERCADOS}
     g = {}
     for area, (nome, final) in NOMES.items():
         faixa = contra_a_faixa(s.armazenamento[area], dia)
