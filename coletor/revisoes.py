@@ -5,7 +5,7 @@
   foi percebida. Um dia novo no fim da série não é revisão; um dia que faltava
   no meio dela é.
 - revisoes/cortes-por-dia.csv: cada valor que o corte de um dia de operação já
-  teve, um registro quando o valor muda. O primeiro de cada dia é a primeira
+  teve, um registro quando o valor muda, na energia não gerada e na final. O primeiro de cada dia é a primeira
   publicação vista aqui; por isso o arquivo começa em 19/12/2026, o primeiro
   dia de operação acompanhado desde a publicação.
 """
@@ -35,14 +35,16 @@ CABECALHO = [
     "# Horário: Brasília (UTC-03:00).",
 ]
 
-COLUNAS_CORTES = ["data", "fonte", "coletado_em", "valor_mwh", "commit"]
+COLUNAS_CORTES = ["data", "fonte", "coletado_em", "valor_mwh", "commit", "valor_final_mwh"]
 CABECALHO_CORTES = [
     "# Asymptora, asymptora/dados: cada valor já publicado do corte eólico e solar, por dia de operação",
     "# Fonte: ONS, restrição de operação por constrained-off (series/ons/cortes-horario), em coletas sucessivas",
     "# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora",
     "# Atribuição: Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)",
-    "# Método: um registro quando o total do dia e da fonte muda. O primeiro de cada dia é a primeira publicação vista por esta coleta.",
+    "# Método: valor_mwh soma energia_nao_gerada_mwh; valor_final_mwh, energia_nao_gerada_final_mwh, vazio quando a fonte deixou uma meia hora sem o valor final.",
+    "# Método: um registro quando um dos dois totais do dia e da fonte muda. O primeiro de cada dia é a primeira publicação vista por esta coleta.",
     "# Método: commit: o commit deste repositório que trouxe o valor, nos registros refeitos a partir do histórico; vazio nos gravados pela própria coleta.",
+    "# Método: o ONS publica a energia final desde 23/12/2026; antes, valor_final_mwh fica vazio. Até 26/12/2026 ele foi calculado depois, dos originais que cada coleta guardou na release dados-2026-12.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 #: Primeiro dia de operação acompanhado desde a primeira publicação.
@@ -164,28 +166,38 @@ def registrar(raiz: Path, novas: list[dict], detectada_em: datetime) -> Path | N
     return _gravar(caminho, CABECALHO, COLUNAS, _corpo(caminho) + [{"detectada_em": quando, **n} for n in novas])
 
 
-def totais_por_dia(linhas: list[dict]) -> dict[tuple[str, str], float]:
-    """MWh cortados por (dia, fonte), das linhas de cortes-horario."""
-    total: dict[tuple[str, str], float] = defaultdict(float)
+#: MWh cortados por (dia, fonte): a energia não gerada e a final.
+Totais = dict[tuple[str, str], tuple[float, float | None]]
+
+
+def totais_por_dia(linhas: list[dict]) -> Totais:
+    """Os totais das linhas de cortes-horario, desde INICIO_CORTES. O final fica vazio se falta em uma linha."""
+    total: dict[tuple[str, str], list[list[float | None]]] = defaultdict(lambda: [[], []])
     for l in linhas:
         if l["instante"].date() >= INICIO_CORTES:
-            total[l["instante"].date().isoformat(), l["fonte"]] += l["energia_nao_gerada_mwh"] or 0.0
-    return {k: round(v, 3) for k, v in total.items()}
+            valores, finais = total[l["instante"].date().isoformat(), l["fonte"]]
+            valores.append(l["energia_nao_gerada_mwh"] or 0.0)
+            finais.append(l["energia_nao_gerada_final_mwh"])
+    return {k: (round(sum(v), 3), None if None in f else round(sum(f), 3)) for k, (v, f) in total.items()}
 
 
-def acrescentar(historico: list[dict], totais: dict[tuple[str, str], float], coletado_em: str, commit: str = "") -> list[dict]:
+def acrescentar(historico: list[dict], totais: Totais, coletado_em: str, commit: str = "") -> list[dict]:
     """Registros novos: os totais que diferem do último registro do dia e da fonte."""
-    ultimo = {(l["data"], l["fonte"]): float(l["valor_mwh"]) for l in historico}
+
+    def numero(texto) -> float | None:
+        return None if texto in ("", None) else float(texto)
+
+    ultimo = {(l["data"], l["fonte"]): (numero(l["valor_mwh"]), numero(l["valor_final_mwh"])) for l in historico}
     return [
-        {"data": dia, "fonte": fonte, "coletado_em": coletado_em, "valor_mwh": valor, "commit": commit}
-        for (dia, fonte), valor in sorted(totais.items())
-        if ultimo.get((dia, fonte)) != valor
+        {"data": dia, "fonte": fonte, "coletado_em": coletado_em, "valor_mwh": valor, "commit": commit, "valor_final_mwh": final}
+        for (dia, fonte), (valor, final) in sorted(totais.items())
+        if ultimo.get((dia, fonte)) != (valor, final)
     ]
 
 
 def registrar_cortes(raiz: Path, coletado_em: datetime) -> Path | None:
     """Atualiza cortes-por-dia.csv com os totais das séries gravadas."""
-    totais: dict[tuple[str, str], float] = {}
+    totais: Totais = {}
     for ano in (coletado_em.year - 1, coletado_em.year):
         if ano >= INICIO_CORTES.year:
             totais |= totais_por_dia(saida.ler(raiz, s.CORTES_HORARIO, ano))

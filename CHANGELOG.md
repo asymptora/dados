@@ -3,6 +3,15 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 27/12/2026: o histórico dos cortes por dia ganha a energia final
+
+- **Coluna nova, a última.** `valor_final_mwh`, em `revisoes/cortes-por-dia.csv`: o total
+  do dia pela energia não gerada final. As outras colunas e os 60 registros não mudam.
+- **Vazia antes de 23/12/2026.** É a primeira coleta em que o arquivo do ONS traz esse
+  campo. Para os dias 19 a 21/12, a primeira publicação do valor final é a de 23/12, e não
+  a do corte.
+- **De onde veio.** Dos originais que cada coleta guardou na versão `dados-2026-12`.
+
 ## 27/12/2026: energia não gerada final e geração das usinas apuradas
 
 - **Coluna nova.** `energia_nao_gerada_final_mwh`, em `cortes-horario` e em

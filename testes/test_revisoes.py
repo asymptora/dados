@@ -218,6 +218,18 @@ class Revisoes(unittest.TestCase):
         self.assertEqual(min(l["data"] for l in historico), "2026-12-19", "antes de 19/12 a primeira publicação não foi vista")
         self.assertEqual([l["valor_mwh"] for l in historico if l["data"] == "2026-12-20"], ["100.0", "130.0"])
         self.assertEqual(len([l for l in historico if l["data"] == "2026-12-21"]), 1, "sem mudança, nenhum registro novo")
+        self.assertEqual([l["valor_final_mwh"] for l in historico if l["data"] == "2026-12-20"], ["100.0", "130.0"])
+
+    def test_corte_final_muda_sozinho_ou_nao_existe(self):
+        def linha(hora, valor, final):
+            return {"instante": datetime(2026, 12, 20, hora), "fonte": "solar", "energia_nao_gerada_mwh": valor, "energia_nao_gerada_final_mwh": final}
+
+        chave = ("2026-12-20", "solar")
+        antes = [{"data": chave[0], "fonte": chave[1], "coletado_em": "x", "valor_mwh": "30.0", "commit": "", "valor_final_mwh": ""}]
+        self.assertEqual(revisoes.totais_por_dia([linha(1, 10.0, 8.0), linha(2, 20.0, 15.5)]), {chave: (30.0, 23.5)})
+        self.assertEqual(revisoes.totais_por_dia([linha(1, 10.0, 8.0), linha(2, 20.0, None)]), {chave: (30.0, None)}, "sem uma parte, não há total")
+        self.assertEqual(revisoes.acrescentar(antes, {chave: (30.0, None)}, "y"), [])
+        self.assertEqual([l["valor_final_mwh"] for l in revisoes.acrescentar(antes, {chave: (30.0, 23.5)}, "y")], [23.5])
 
     def test_revisao_de_dias_recentes_nao_e_relevante(self):
         self.coletar()
