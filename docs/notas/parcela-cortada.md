@@ -3,10 +3,10 @@
 Nota de 27/12/2026. Dados de 24/11 a 23/12/2026 (30 dias), dos arquivos do ONS
 de novembro e dezembro guardados na release `dados-2026-12`.
 
-Situação: conta aprovada por Janaína Cazuza em 27/12/2026. Higor Cazuza conferiu
-os números no mesmo dia, com código próprio; falta a aprovação dele para trocar o
-campo do volume de cortes. As séries deste repositório ainda usam o campo anterior, e
-nenhum número desta nota está no site.
+Situação: conta e troca do campo do volume de cortes aprovadas por Janaína Cazuza e
+por Higor Cazuza em 27/12/2026. Higor Cazuza conferiu os números com código próprio.
+As séries trazem os dois campos, o anterior e o final. A troca vale para o site novo,
+e nenhum número desta nota está no ar.
 
 ## A pergunta
 
@@ -192,25 +192,60 @@ maior dele na janela, em cada usina.
 - O volume e a parcela trocam de campo juntos. Um com GNRa e outro com GNRaf não
   se dividem.
 
-## O que falta nas séries
+## O histórico: a regra mudou em 01/08/2025
 
-1. Em `cortes-horario` e em `cortes-usina-diario`, a energia não gerada final.
-2. Por hora, subsistema e fonte, a geração verificada das usinas apuradas, em
+Os campos de referência final e de GNRaf existem nos 96 arquivos mensais, desde
+10/2021 na eólica e 04/2024 na solar, para REL, CNF e ENE. O ONS os preencheu
+também para trás, mas com a regra de cada época:
+
+| Período | A usina gerou abaixo do limite, além da tolerância | Linhas explicadas, por mês |
+|---|---|---|
+| Até 31/07/2025 | A referência final é zero, e a meia hora não conta como corte | 99,1% a 100% |
+| Desde 01/08/2025 | A referência final perde só `geração limitada - geração verificada` | 99,6% a 100%, fora 09/2026 |
+
+- A quebra é exata: 01/08/2025 já segue a regra nova, nas duas fontes. Não há
+  quebra em 18/06/2026.
+- É o que diz a rotina. Na revisão 07, a usina nessa situação não fazia jus à
+  apuração; a revisão 08, de 01/08/2025, passou a descontar a diferença.
+- **Efeito.** De 10/2021 a 07/2025, o GNRaf publicado da eólica soma 13.452 GWh. Com
+  a regra de hoje seriam 15.861 GWh: o publicado fica 15% abaixo. Na solar, de
+  04/2024 a 07/2025, 3.630 contra 4.243 GWh, 14% abaixo.
+- **09/2026.** Parte das linhas foi publicada sem o teto da disponibilidade: a regra
+  explica 98,6% das linhas da eólica e 80,5% da solar, e 99,9% das duas quando se
+  aceita a referência sem esse teto. Na solar, são 1.283 GWh publicados contra 997
+  pela regra. Falta saber se o ONS vai corrigir.
+
+Uma série que atravesse 01/08/2025 precisa de aviso, ou da regra atual aplicada a
+todo o período. A segunda opção é um número da Asymptora, e não o do ONS, e pede a
+aprovação dos dois autores.
+
+## O que mudou nas séries
+
+1. `cortes-horario` e `cortes-usina-diario` ganham `energia_nao_gerada_final_mwh`, a
+   soma do GNRaf, ao lado da coluna antiga.
+2. `geracao-apurada-horaria`, nova, tem a geração verificada das usinas apuradas em
    todas as horas, com corte ou sem.
 
-O campo GNRaf entrou nos dicionários do ONS em 18/12/2026 (eólica 1.6, solar
-1.4), e o GNRa, em 08/09/2026. Onde o GNRaf não existir, ele pode ser refeito da
-geração de referência final ou da regra do item 5.2.2.10.
+Onde o GNRaf não veio e o GNRa é zero, a energia final é zero, porque a referência
+final nunca passa da inicial. Em 61 meias horas da solar no NE, entre 08 e 16/08/2024,
+o GNRaf não veio e o GNRa soma 4,5 GWh: ali a coluna fica vazia, com a marca
+`parcial`.
+
+## Submercado diferente em dois arquivos do ONS
+
+De 06/2025 a 04/2026, o Conjunto Serra das Almas II (`CJU_BASDA1`) está no SE no
+arquivo de restrições e no NE no de geração por usina, com a mesma geração. Por isso,
+nesse período, a eólica do SE em `geracao-apurada-horaria` passa a de
+`geracao-horaria`. É mais um motivo para o denominador ter as mesmas usinas do
+numerador. Os dois arquivos concordam nos meses conferidos depois.
 
 ## O que não foi conferido
 
-- O histórico. A conta foi testada só em novembro e dezembro de 2026. Falta ver se
-  a geração de referência final existe desde 10/2021 (eólica) e 04/2024 (solar), e
-  para quais razões. Um relatório de terceiros de janeiro de 2026 descreve o campo
-  como restrito a REL; nos arquivos desta nota, ele vem para REL, CNF e ENE.
-- Mudanças de regra. A revisão 09 da rotina vale desde 18/06/2026. Segundo fontes
-  de terceiros, a tolerância mudou em 01/08/2025, na revisão 08, que não foi lida.
-  Uma série longa pode ter quebra nessas datas.
+- As revisões 07 e 08 da rotina por inteiro. Da 07, só um trecho de uma cópia
+  comentada, em página de terceiros; da 08, trechos em páginas de terceiros. A regra
+  de cada período foi conferida nos dados, linha a linha.
+- Por que parte de 09/2026 saiu sem o teto da disponibilidade.
+- O erro da estimativa e a sensibilidade fora da janela de 30 dias.
 - Para quais razões a referência final é apurada: a rotina não diz.
 - O SHA-256 dos quatro arquivos difere do que a fonte tinha: até o dados #39, a
   coleta regravava o arquivo ao guardar. Os valores foram conferidos refazendo as
@@ -259,8 +294,9 @@ Lidas em 26 e 27/12/2026.
   and quantitative measure to evaluate wind and solar curtailment. *Renewable and
   Sustainable Energy Reviews*, 160, 112212.
   [doi:10.1016/j.rser.2022.112212](https://doi.org/10.1016/j.rser.2022.112212).
-- De terceiros, só para o que falta conferir:
+- De terceiros, sobre a mudança de regra em 01/08/2025: [cópia comentada da revisão
+  07](https://pt.scribd.com/document/948188338/Ro-Ao-br-13-rev-07-Comentado-Jps) e
   [relatório de janeiro de 2026](https://canalsolar.com.br/wp-content/uploads/2026/02/1770861861387LP_Curtailment_Eol_Ufv_jan26_rv00.pdf),
-  sobre a revisão 08 e o campo restrito a REL, e
+  sobre a revisão 08, e
   [notícia de 18/08/2025](https://cenarioenergia.com.br/2025/08/18/serena-energia-preve-aumento-de-15-em-ressarcimentos-apos-mudanca-de-criterio-do-ons/),
   sobre a tolerância.

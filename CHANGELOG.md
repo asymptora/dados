@@ -3,6 +3,19 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 27/12/2026: energia não gerada final e geração das usinas apuradas
+
+- **Coluna nova.** `energia_nao_gerada_final_mwh`, em `cortes-horario` e em
+  `cortes-usina-diario`, ao lado de `energia_nao_gerada_mwh`, que não muda. Usa o campo
+  final do ONS, que não conta o que a usina não tinha como entregar.
+- **A regra da fonte mudou em 01/08/2025.** Até 31/07/2025, a coluna nova fica cerca de
+  15% abaixo do que a regra atual daria. O porquê e o tamanho estão em
+  [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
+- **Série nova.** `geracao-apurada-horaria`: a geração verificada das usinas em que o ONS
+  apura restrição, em todas as horas.
+- **Quem lê pela posição da coluna** precisa ajustar: em `cortes-usina-diario`,
+  `minutos_restricao` passa da 11ª para a 12ª coluna; `qualidade` continua a última.
+
 ## 26/12/2026: arquivos mensais, coluna de qualidade e Parquet fora do git
 
 - **Endereço novo.** As séries do ONS e da CCEE passam de `AAAA.csv` para
