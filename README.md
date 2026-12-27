@@ -232,9 +232,9 @@ Para gerar os arquivos das páginas, no formato de [`esquemas/`](esquemas/):
 .venv/bin/python -m indicadores montar --destino paginas
 ```
 
-Hoje são três, `preco.json`, `hidrologia.json` e `recentes.json`. Eles não ficam no git.
-`--dia AAAA-MM-DD` refaz a página de outro dia, com as séries atuais; `recentes.json` é
-sempre o de hoje.
+Hoje são quatro, `preco.json`, `operacao.json`, `hidrologia.json` e `recentes.json`. Eles
+não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com as séries atuais;
+`recentes.json` é sempre o de hoje.
 
 Os dias fechados são a exceção: ficam em [`dias/`](dias/), com versões, e `montar` só os copia
 para `dia/`. `python -m indicadores fechar` fecha os dias prontos e grava as versões devidas. A
