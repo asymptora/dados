@@ -30,8 +30,8 @@ INICIO = date(2026, 12, 19)
 PRAZO = 7
 #: Dias depois do fechamento em que sai cada versão.
 VERSOES = {2: 7, 3: 30}
-#: Um trimestre de dias iguais da semana.
-DIAS_IGUAIS = 13
+#: Os dias iguais da semana com que a carga é comparada, os mesmos de Operação e rede.
+DIAS_IGUAIS = operacao.DIAS_IGUAIS
 JANELA = 30
 #: Dias do quadro de revisões: enquanto o ONS ainda consolida os cortes (coletor/revisoes.py).
 DIAS_DE_REVISAO = 7
@@ -138,7 +138,7 @@ def _indicadores(s: Series, dia: date) -> dict:
     no_piso = None if pld.isna().any() or piso is None else int((pld == piso).sum())
     o = s.operacao
     carga = _media(_na_hora(o.carga, dia))
-    iguais = operacao.so_completos(o, o.carga, pd.date_range(end=pd.Timestamp(dia) - pd.Timedelta(days=7), periods=DIAS_IGUAIS, freq="7D"))
+    iguais = operacao.so_completos(o, o.carga, operacao.dias_iguais(dia))
     amostra = [None if v is None else v / 1000 for v in (_media(iguais.loc[i]) for i in iguais.index)]
     completos = sum(v is not None for v in amostra)
     cortes = cortes_por_dia(s, dia).sum(axis=1, skipna=False) / 1000
