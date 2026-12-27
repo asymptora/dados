@@ -185,6 +185,9 @@ class Agregacao(unittest.TestCase):
         self.assertEqual(energia(95.0, 100.0, 500.0, 200.0), 52.5)
         self.assertEqual(energia(19.0, 20.0, 500.0, 40.0), 10.5)
         self.assertEqual(energia(18.0, 20.0, 500.0, 40.0), 10.0)
+        # Igual à tolerância, que em binário passaria dela: 0,6 menos 0,57 dá 0,03000000000000003.
+        self.assertGreater(0.6 - 0.57, 0.05 * 0.6)
+        self.assertEqual(energia(0.57, 0.6, 500.0, 10.57), 5.0)
         # Num limite de 400, valem os 5 MW, e não os 20 de 5%.
         self.assertEqual(energia(390.0, 400.0, 900.0, 500.0), 50.0)
         # Resultado negativo vale zero; valor que falta não vira zero.

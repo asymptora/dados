@@ -90,6 +90,8 @@ def _energia_final(linha: dict) -> float | None:
 REGRA_ATUAL = datetime(2025, 8, 1)
 #: Tolerância da geração abaixo do limite: 5% do limite ou 5 MW, o que for menor (item 4.13, revisão 09).
 TOLERANCIA_RELATIVA, TOLERANCIA_MW = 0.05, 5.0
+#: Em binário, uma diferença igual à tolerância pode passar dela na última casa.
+FOLGA = 1e-9
 
 
 def _energia_pela_regra_atual(linha: dict) -> float | None:
@@ -107,7 +109,7 @@ def _energia_pela_regra_atual(linha: dict) -> float | None:
         return None
     final = min(referencia, disponibilidade)
     abaixo = limite - geracao
-    if abaixo > 0 and abaixo > min(TOLERANCIA_RELATIVA * limite, TOLERANCIA_MW):
+    if abaixo > 0 and abaixo > min(TOLERANCIA_RELATIVA * limite, TOLERANCIA_MW) + FOLGA:
         final -= abaixo
     return max(final - geracao, 0.0) * 0.5
 
