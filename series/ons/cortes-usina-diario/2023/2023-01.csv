@@ -7,335 +7,336 @@
 # Método: energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que parte da geração de referência final: não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
 # Método: A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
 # Método: energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
+# Método: energia_nao_gerada_regra_atual_mwh = a energia final com a regra atual do ONS em todo o período, para comparar datas dos dois lados de 01/08/2025. Até 31/07/2025 é CALCULADA pela Asymptora, e não publicada pelo ONS: referência final = menor valor entre a geração de referência e a disponibilidade, menos (geração limitada - geração verificada) quando a usina gerou abaixo do limite além de 5% ou 5 MW, o que for menor (RO-AO.BR.13, revisão 09, item 5.2.2.10). Desde 01/08/2025 é igual a energia_nao_gerada_final_mwh.
 # Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso). origem: LOC (local) ou SIS (sistêmica).
 # Método: Só usinas das modalidades Tipo I, Tipo II-B e Tipo II-C, que são as que o ONS apura.
 # Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
 # Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
 # Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
 # Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
-data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,minutos_restricao,qualidade
-2023-01-01,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,ENE,SIS,0.000,0.000,361,completo
-2023-01-01,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,ENE,SIS,199.382,16.252,361,completo
-2023-01-01,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,37.803,2.855,363,completo
-2023-01-01,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,1.300,0.000,359,completo
-2023-01-01,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,116.595,19.121,363,completo
-2023-01-01,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,0.419,0.000,361,completo
-2023-01-01,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,ENE,SIS,60.318,53.781,363,completo
-2023-01-01,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,ENE,SIS,177.352,3.842,360,completo
-2023-01-01,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,ENE,SIS,0.000,0.000,362,completo
-2023-01-01,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,209.712,98.861,361,completo
-2023-01-01,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,0.000,360,completo
-2023-01-01,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,0.000,0.000,361,completo
-2023-01-01,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,ENE,SIS,105.937,0.000,361,completo
-2023-01-01,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,2.588,0.000,359,completo
-2023-01-01,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,ENE,SIS,0.000,0.000,361,completo
-2023-01-01,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,ENE,SIS,32.087,2.964,363,completo
-2023-01-01,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,2.443,2.443,413,completo
-2023-01-01,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,0.000,0.000,337,completo
-2023-01-01,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,175.196,0.000,908,completo
-2023-01-01,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,0.000,0.000,336,completo
-2023-01-01,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,336,completo
-2023-01-01,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,0.000,0.000,337,completo
-2023-01-01,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,336,completo
-2023-01-01,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,340,completo
-2023-01-01,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,325.351,0.000,340,completo
-2023-01-01,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,338,completo
-2023-01-01,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,337,completo
-2023-01-01,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,0.000,0.000,337,completo
-2023-01-01,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,340,completo
-2023-01-01,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,ENE,SIS,290.069,290.069,416,completo
-2023-01-01,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,141.964,23.268,187,completo
-2023-01-01,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,394.896,297.787,188,completo
-2023-01-01,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,117.906,30.604,187,completo
-2023-01-01,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,136.805,136.805,186,completo
-2023-01-01,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,82.627,75.921,187,completo
-2023-01-01,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.000,0.000,186,completo
-2023-01-07,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,ENE,SIS,0.000,0.000,141,completo
-2023-01-07,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,ENE,SIS,118.101,0.000,140,completo
-2023-01-07,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,0.000,135,completo
-2023-01-07,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,3.591,1.529,145,completo
-2023-01-07,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,ENE,SIS,0.000,0.000,136,completo
-2023-01-07,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,ENE,SIS,20.774,4.043,136,completo
-2023-01-07,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,6.761,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,8.594,0.085,144,completo
-2023-01-07,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,0.659,0.659,135,completo
-2023-01-07,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,25.003,0.000,135,completo
-2023-01-07,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,1.554,1.554,144,completo
-2023-01-07,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,40.252,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,8.136,0.000,132,completo
-2023-01-07,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,0.000,0.000,146,completo
-2023-01-07,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,16.657,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,0.568,0.000,152,completo
-2023-01-07,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,7.811,5.294,146,completo
-2023-01-07,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,0.000,0.000,146,completo
-2023-01-07,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,ENE,SIS,0.224,0.000,136,completo
-2023-01-07,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,ENE,SIS,1.974,0.000,149,completo
-2023-01-07,eolica,NE,BA,Conj. Folha Larga Sul,CJU_BAFLS,-,ENE,SIS,9.734,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,ENE,SIS,106.691,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,ENE,SIS,0.000,0.000,132,completo
-2023-01-07,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,34.157,24.099,137,completo
-2023-01-07,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,0.000,0.000,146,completo
-2023-01-07,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,4.806,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,ENE,SIS,0.000,0.000,150,completo
-2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,ENE,SIS,0.000,0.000,150,completo
-2023-01-07,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,56.595,49.565,145,completo
-2023-01-07,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,0.000,0.000,152,completo
-2023-01-07,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,ENE,SIS,62.555,11.697,136,completo
-2023-01-07,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,24.082,0.000,145,completo
-2023-01-07,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,22.465,12.197,136,completo
-2023-01-07,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,ENE,SIS,11.716,0.000,136,completo
-2023-01-07,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,1.869,0.000,151,completo
-2023-01-07,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,ENE,SIS,0.000,0.000,141,completo
-2023-01-07,eolica,NE,BA,Conj. Ventos da Bahia 2,CJU_BAVB2,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,0.000,0.000,144,completo
-2023-01-07,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,90.686,1.942,145,completo
-2023-01-07,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,114.880,0.000,152,completo
-2023-01-07,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,22.662,5.035,142,completo
-2023-01-07,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,57.287,0.000,138,completo
-2023-01-07,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,34.651,30.574,150,completo
-2023-01-07,eolica,NE,CE,Conj. Serra do Mato,CJU_CESEM,-,ENE,SIS,34.253,34.253,145,completo
-2023-01-07,eolica,NE,CE,Conj. Serrote A,CJU_CESERA,-,ENE,SIS,74.341,0.000,145,completo
-2023-01-07,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,0.000,0.000,138,completo
-2023-01-07,eolica,NE,RN,Conj. Santo Inácio,CJU_CESTI,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,30.306,0.000,141,completo
-2023-01-07,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,34.739,2.186,141,completo
-2023-01-07,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,PB,Conj. Chafariz Sul II,CJU_PBCHSD,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,0.000,0.000,49,completo
-2023-01-07,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,38.958,0.000,150,completo
-2023-01-07,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,22.257,0.000,138,completo
-2023-01-07,eolica,NE,PE,Conj. Tacaratu II,CJU_PEFVD,-,ENE,SIS,82.793,40.766,147,completo
-2023-01-07,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,PE,Conj. Tacaratu,CJU_PETAT,-,ENE,SIS,0.000,0.000,146,completo
-2023-01-07,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,18.155,18.155,151,completo
-2023-01-07,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,26.862,9.591,110,completo
-2023-01-07,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,11.302,1.739,150,completo
-2023-01-07,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,6.619,0.000,151,completo
-2023-01-07,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,150,completo
-2023-01-07,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,309.995,97.070,145,completo
-2023-01-07,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,142,completo
-2023-01-07,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,2.277,2.277,151,completo
-2023-01-07,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,8.385,1.451,152,completo
-2023-01-07,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,7.207,2.066,145,completo
-2023-01-07,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,ENE,SIS,42.717,40.516,151,completo
-2023-01-07,eolica,NE,RN,Conj. Aventura,CJU_RNAVD,-,ENE,SIS,0.000,0.000,143,completo
-2023-01-07,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,0.000,0.000,144,completo
-2023-01-07,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,33.428,1.336,149,completo
-2023-01-07,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,22.580,0.000,144,completo
-2023-01-07,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,0.000,0.000,144,completo
-2023-01-07,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,87.759,0.000,145,completo
-2023-01-07,eolica,NE,RN,Conj. Carcará II,CJU_RNCAD,-,ENE,SIS,18.794,11.445,151,completo
-2023-01-07,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,0.000,0.000,147,completo
-2023-01-07,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,42.987,32.732,151,completo
-2023-01-07,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,16.431,8.288,145,completo
-2023-01-07,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,ENE,SIS,0.000,0.000,137,completo
-2023-01-07,eolica,NE,RN,Conj. Filgueira,CJU_RNFIG,-,ENE,SIS,0.000,0.000,115,completo
-2023-01-07,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,0.000,0.000,138,completo
-2023-01-07,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,0.000,0.000,149,completo
-2023-01-07,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,33.961,1.032,139,completo
-2023-01-07,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,15.607,12.617,147,completo
-2023-01-07,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,0.000,0.000,145,completo
-2023-01-07,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,ENE,SIS,41.657,0.000,149,completo
-2023-01-07,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,53.895,13.753,137,completo
-2023-01-07,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,21.387,14.082,151,completo
-2023-01-07,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,86.849,57.312,141,completo
-2023-01-07,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,ENE,SIS,33.935,18.854,149,completo
-2023-01-07,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,78.035,66.851,151,completo
-2023-01-07,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,122.260,103.400,138,completo
-2023-01-07,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,0.000,0.000,151,completo
-2023-01-07,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.000,0.000,138,completo
-2023-01-07,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,8.585,2.265,139,completo
-2023-01-07,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,0.000,0.000,143,completo
-2023-01-07,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,ENE,SIS,0.000,0.000,137,completo
-2023-01-07,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,ENE,SIS,0.000,0.000,138,completo
-2023-01-07,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,0.000,0.000,148,completo
-2023-01-07,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,4.446,4.446,149,completo
-2023-01-07,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,ENE,SIS,50.978,21.906,139,completo
-2023-01-07,eolica,NE,RN,São Fernando 4,RNESF4,EOL.CV.RN.037077-0.01,ENE,SIS,5.792,0.483,139,completo
-2023-01-07,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,0.000,144,completo
-2023-01-07,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,0.000,144,completo
-2023-01-07,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,0.000,0.000,152,completo
-2023-01-07,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,7.811,3.153,152,completo
-2023-01-14,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,REL,SIS,41.814,11.915,132,completo
-2023-01-14,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,REL,SIS,103.333,82.456,132,completo
-2023-01-14,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,REL,SIS,0.000,0.000,133,completo
-2023-01-14,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,7.910,6.526,94,completo
-2023-01-14,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,53.441,1.555,132,completo
-2023-01-14,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,REL,SIS,87.160,21.048,159,completo
-2023-01-14,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,REL,SIS,0.000,0.000,127,completo
-2023-01-14,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,14.326,6.598,91,completo
-2023-01-14,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,7.183,0.000,92,completo
-2023-01-14,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,0.631,0.631,130,completo
-2023-01-14,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,SIS,13.563,13.563,150,completo
-2023-01-14,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,15.987,13.994,148,completo
-2023-01-14,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,0.000,0.000,131,completo
-2023-01-14,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,59.843,14.323,100,completo
-2023-01-14,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,0.514,0.514,131,completo
-2023-01-14,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,10.057,0.000,94,completo
-2023-01-14,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,0.000,0.000,101,completo
-2023-01-14,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,29.513,7.808,126,completo
-2023-01-14,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,REL,SIS,6.287,0.000,131,completo
-2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,REL,SIS,0.000,0.000,150,completo
-2023-01-14,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,41.201,26.457,132,completo
-2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,REL,SIS,152.033,143.076,150,completo
-2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,REL,SIS,62.731,37.106,150,completo
-2023-01-14,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,188.561,170.810,656,completo
-2023-01-14,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,REL,SIS,19.877,0.448,133,completo
-2023-01-14,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,REL,SIS,31.663,31.663,150,completo
-2023-01-14,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,REL,SIS,76.069,76.069,156,completo
-2023-01-14,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,6.344,0.000,133,completo
-2023-01-14,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,REL,SIS,1.983,0.000,133,completo
-2023-01-14,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,REL,SIS,0.000,0.000,132,completo
-2023-01-14,eolica,NE,BA,Conj. Ventos da Bahia 2,CJU_BAVB2,-,REL,SIS,0.000,0.000,151,completo
-2023-01-14,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,REL,SIS,27.837,24.231,151,completo
-2023-01-14,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,REL,SIS,0.000,0.000,131,completo
-2023-01-14,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,REL,SIS,0.000,0.000,59,completo
-2023-01-14,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,REL,SIS,0.000,0.000,57,completo
-2023-01-15,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,REL,SIS,0.000,0.000,255,completo
-2023-01-15,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,33.315,0.108,254,completo
-2023-01-15,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,7.469,2.794,259,completo
-2023-01-15,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,37.152,0.000,259,completo
-2023-01-15,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,1.739,0.230,254,completo
-2023-01-15,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,0.000,0.000,256,completo
-2023-01-15,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,11.010,7.130,259,completo
-2023-01-15,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,16.856,0.000,255,completo
-2023-01-15,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,0.000,0.000,259,completo
-2023-01-15,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,103.566,0.000,259,completo
-2023-01-15,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,10.320,0.000,259,completo
-2023-01-15,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,3.902,2.325,258,completo
-2023-01-15,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,REL,SIS,31.111,8.223,255,completo
-2023-01-15,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,69.141,0.000,255,completo
-2023-01-15,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,REL,SIS,12.762,0.000,255,completo
-2023-01-15,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,0.000,0.000,271,completo
-2023-01-15,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,0.000,0.000,271,completo
-2023-01-15,eolica,NE,PB,Conj. Chafariz Sul II,CJU_PBCHSD,-,ENE,SIS,140.963,46.567,271,completo
-2023-01-15,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,0.000,0.000,260,completo
-2023-01-15,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,137.265,34.807,265,completo
-2023-01-15,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,68.347,10.429,259,completo
-2023-01-15,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,0.000,0.000,268,completo
-2023-01-15,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,7.007,0.000,681,completo
-2023-01-15,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,REL,LOC,52.118,24.091,69,completo
-2023-01-15,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,0.000,0.000,229,completo
-2023-01-15,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,REL,LOC,0.000,0.000,45,completo
-2023-01-15,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,228,completo
-2023-01-15,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,REL,LOC,0.000,0.000,49,completo
-2023-01-15,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,0.000,0.000,711,completo
-2023-01-15,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,REL,LOC,0.000,0.000,39,completo
-2023-01-15,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,ENE,SIS,0.000,0.000,231,completo
-2023-01-15,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,231,completo
-2023-01-15,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,222,completo
-2023-01-15,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,425.293,0.000,222,completo
-2023-01-15,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,226,completo
-2023-01-15,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,REL,LOC,0.000,0.000,47,completo
-2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,681,completo
-2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,REL,LOC,0.000,0.000,69,completo
-2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,0.000,0.000,681,completo
-2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,REL,LOC,0.000,0.000,69,completo
-2023-01-15,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,222,completo
-2023-01-15,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,56.693,53.954,274,completo
-2023-01-15,eolica,NE,RN,Conj. Aventura,CJU_RNAVD,-,ENE,SIS,29.600,7.915,265,completo
-2023-01-15,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,0.000,0.000,264,completo
-2023-01-15,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,257.678,247.065,282,completo
-2023-01-15,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,273.493,205.272,258,completo
-2023-01-15,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,87.182,0.000,272,completo
-2023-01-15,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,13.804,0.000,272,completo
-2023-01-15,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,142.804,0.000,272,completo
-2023-01-15,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,148.000,33.913,258,completo
-2023-01-15,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,106.398,94.399,267,completo
-2023-01-15,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,212.417,174.595,275,completo
-2023-01-15,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,40.627,35.922,273,completo
-2023-01-15,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,288.615,23.928,282,completo
-2023-01-15,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,ENE,SIS,0.000,0.000,265,completo
-2023-01-15,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,2.872,2.872,282,completo
-2023-01-15,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,0.000,0.000,265,completo
-2023-01-15,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,93.017,51.394,269,completo
-2023-01-15,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,83.846,82.160,266,completo
-2023-01-15,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,0.000,0.000,274,completo
-2023-01-15,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,ENE,SIS,0.000,0.000,282,completo
-2023-01-15,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,299.564,285.976,264,completo
-2023-01-15,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,483.212,379.053,931,completo
-2023-01-15,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,110.637,57.081,267,completo
-2023-01-15,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,200.094,200.094,272,completo
-2023-01-15,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,ENE,SIS,159.819,136.552,283,completo
-2023-01-15,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,40.278,3.883,275,completo
-2023-01-15,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,13.300,0.000,259,completo
-2023-01-15,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,47.590,20.089,275,completo
-2023-01-15,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.513,0.000,260,completo
-2023-01-15,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,89.041,87.099,270,completo
-2023-01-15,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,0.000,0.000,265,completo
-2023-01-15,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,ENE,SIS,0.022,0.022,259,completo
-2023-01-15,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,ENE,SIS,0.000,0.000,259,completo
-2023-01-15,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,0.000,0.000,258,completo
-2023-01-15,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,64.843,64.843,268,completo
-2023-01-15,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,ENE,SIS,496.397,488.435,270,completo
-2023-01-15,eolica,NE,RN,São Fernando 4,RNESF4,EOL.CV.RN.037077-0.01,ENE,SIS,52.516,49.877,269,completo
-2023-01-15,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,0.000,273,completo
-2023-01-15,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,0.000,273,completo
-2023-01-15,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,0.000,0.000,274,completo
-2023-01-15,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,86.152,62.684,274,completo
-2023-01-15,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,43.871,0.000,273,completo
-2023-01-17,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,REL,LOC,416.639,4.698,437,completo
-2023-01-18,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,REL,LOC,792.525,0.000,1031,completo
-2023-01-23,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,LOC,0.264,0.000,86,completo
-2023-01-29,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,REL,LOC,0.000,0.000,375,completo
-2023-01-29,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,REL,LOC,48.633,43.404,368,completo
-2023-01-29,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,REL,LOC,0.000,0.000,371,completo
-2023-01-29,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,LOC,15.947,14.358,349,completo
-2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,REL,LOC,0.000,0.000,349,completo
-2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,REL,LOC,171.808,122.528,348,completo
-2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,REL,LOC,67.798,48.486,348,completo
-2023-01-29,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,REL,LOC,47.841,45.948,348,completo
-2023-01-29,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,REL,LOC,69.377,40.174,345,completo
-2023-01-29,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,REL,LOC,0.000,0.000,361,completo
-2023-01-29,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,REL,LOC,74.891,0.000,372,completo
-2023-01-29,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,REL,LOC,155.381,142.292,368,completo
-2023-01-29,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,REL,LOC,62.396,22.555,264,completo
-2023-01-29,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,REL,LOC,277.961,17.290,370,completo
-2023-01-29,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,REL,LOC,0.000,0.000,368,completo
-2023-01-29,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,REL,LOC,0.000,0.000,364,completo
-2023-01-29,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,REL,LOC,208.221,0.000,375,completo
-2023-01-29,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,REL,LOC,23.565,14.540,358,completo
-2023-01-29,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,REL,LOC,202.099,188.053,372,completo
-2023-01-29,eolica,NE,RN,Conj. Santo Inácio,CJU_CESTI,-,REL,LOC,56.638,31.520,362,completo
-2023-01-29,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,REL,LOC,0.000,0.000,521,completo
-2023-01-29,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,REL,LOC,196.183,69.173,526,completo
-2023-01-29,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,REL,LOC,0.000,0.000,777,completo
-2023-01-29,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,REL,LOC,0.000,0.000,522,completo
-2023-01-29,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,REL,LOC,0.000,0.000,361,completo
-2023-01-29,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,REL,LOC,0.000,0.000,361,completo
-2023-01-29,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,REL,LOC,805.397,315.406,365,completo
-2023-01-29,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,REL,LOC,32.230,0.000,524,completo
+data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,energia_nao_gerada_regra_atual_mwh,minutos_restricao,qualidade
+2023-01-01,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,ENE,SIS,0.000,0.000,0.000,361,completo
+2023-01-01,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,ENE,SIS,199.382,16.252,69.579,361,completo
+2023-01-01,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,37.803,2.855,18.602,363,completo
+2023-01-01,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,1.300,0.000,0.000,359,completo
+2023-01-01,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,116.595,19.121,19.121,363,completo
+2023-01-01,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,0.419,0.000,0.000,361,completo
+2023-01-01,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,ENE,SIS,60.318,53.781,56.648,363,completo
+2023-01-01,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,ENE,SIS,177.352,3.842,68.631,360,completo
+2023-01-01,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,ENE,SIS,0.000,0.000,0.000,362,completo
+2023-01-01,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,209.712,98.861,115.879,361,completo
+2023-01-01,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,0.000,0.000,360,completo
+2023-01-01,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,0.000,0.000,0.000,361,completo
+2023-01-01,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,ENE,SIS,105.937,0.000,2.245,361,completo
+2023-01-01,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,2.588,0.000,0.000,359,completo
+2023-01-01,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,ENE,SIS,0.000,0.000,0.000,361,completo
+2023-01-01,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,ENE,SIS,32.087,2.964,2.964,363,completo
+2023-01-01,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,2.443,2.443,2.443,413,completo
+2023-01-01,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,0.000,0.000,0.000,337,completo
+2023-01-01,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,175.196,0.000,0.000,908,completo
+2023-01-01,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,0.000,0.000,0.000,336,completo
+2023-01-01,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,0.000,336,completo
+2023-01-01,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,0.000,0.000,0.000,337,completo
+2023-01-01,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,0.000,336,completo
+2023-01-01,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,0.000,340,completo
+2023-01-01,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,325.351,0.000,119.894,340,completo
+2023-01-01,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,0.000,338,completo
+2023-01-01,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,0.000,337,completo
+2023-01-01,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,0.000,0.000,0.000,337,completo
+2023-01-01,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,0.000,340,completo
+2023-01-01,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,ENE,SIS,290.069,290.069,290.069,416,completo
+2023-01-01,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,141.964,23.268,115.322,187,completo
+2023-01-01,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,394.896,297.787,379.467,188,completo
+2023-01-01,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,117.906,30.604,94.644,187,completo
+2023-01-01,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,136.805,136.805,136.805,186,completo
+2023-01-01,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,82.627,75.921,76.037,187,completo
+2023-01-01,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.000,0.000,0.000,186,completo
+2023-01-07,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,ENE,SIS,0.000,0.000,0.000,141,completo
+2023-01-07,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,ENE,SIS,118.101,0.000,56.964,140,completo
+2023-01-07,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,ENE,SIS,0.000,0.000,0.000,135,completo
+2023-01-07,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,ENE,SIS,3.591,1.529,2.837,145,completo
+2023-01-07,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,CE,Praia Formosa,CEUFM,EOL.CV.CE.028631-1.01,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,ENE,SIS,0.000,0.000,0.000,136,completo
+2023-01-07,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,ENE,SIS,20.774,4.043,16.303,136,completo
+2023-01-07,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,ENE,SIS,6.761,0.000,1.084,151,completo
+2023-01-07,eolica,NE,BA,Conj. Arizona,CJU_BAARI,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,BA,Conj. Eol. Brotas de Macaúbas,CJU_BABMC,-,ENE,SIS,8.594,0.085,0.085,144,completo
+2023-01-07,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,ENE,SIS,0.659,0.659,0.659,135,completo
+2023-01-07,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,ENE,SIS,25.003,0.000,10.671,135,completo
+2023-01-07,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,ENE,SIS,1.554,1.554,1.554,144,completo
+2023-01-07,eolica,NE,BA,Conj. Campo Formoso,CJU_BACFO,-,ENE,SIS,40.252,0.000,1.419,151,completo
+2023-01-07,eolica,NE,BA,Conj. Casa Nova,CJU_BACND,-,ENE,SIS,8.136,0.000,2.011,132,completo
+2023-01-07,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,ENE,SIS,0.000,0.000,0.000,146,completo
+2023-01-07,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,ENE,SIS,16.657,0.000,4.794,151,completo
+2023-01-07,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,ENE,SIS,0.568,0.000,0.000,152,completo
+2023-01-07,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,ENE,SIS,7.811,5.294,6.877,146,completo
+2023-01-07,eolica,NE,BA,Conj. Delfina,CJU_BADFN,-,ENE,SIS,0.000,0.000,0.000,146,completo
+2023-01-07,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,ENE,SIS,0.224,0.000,0.000,136,completo
+2023-01-07,eolica,NE,BA,Conj. Folha Larga,CJU_BAFLA,-,ENE,SIS,1.974,0.000,0.000,149,completo
+2023-01-07,eolica,NE,BA,Conj. Folha Larga Sul,CJU_BAFLS,-,ENE,SIS,9.734,0.000,0.000,151,completo
+2023-01-07,eolica,NE,BA,Conj. Gentio do Ouro I,CJU_BAGOI,-,ENE,SIS,106.691,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,ENE,SIS,0.000,0.000,0.000,132,completo
+2023-01-07,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,ENE,SIS,34.157,24.099,26.926,137,completo
+2023-01-07,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,ENE,SIS,0.000,0.000,0.000,146,completo
+2023-01-07,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,ENE,SIS,4.806,0.000,1.992,151,completo
+2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,ENE,SIS,0.000,0.000,0.000,150,completo
+2023-01-07,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,ENE,SIS,0.000,0.000,0.000,150,completo
+2023-01-07,eolica,NE,BA,Conj. Pedra Branca,CJU_BAPBR,-,ENE,SIS,56.595,49.565,50.211,145,completo
+2023-01-07,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,ENE,SIS,0.000,0.000,0.000,152,completo
+2023-01-07,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,ENE,SIS,62.555,11.697,35.919,136,completo
+2023-01-07,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,ENE,SIS,24.082,0.000,0.000,145,completo
+2023-01-07,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,ENE,SIS,22.465,12.197,17.522,136,completo
+2023-01-07,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,ENE,SIS,11.716,0.000,6.503,136,completo
+2023-01-07,eolica,NE,BA,Conj. Tucano,CJU_BATUC,-,ENE,SIS,1.869,0.000,0.000,151,completo
+2023-01-07,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,ENE,SIS,0.000,0.000,0.000,141,completo
+2023-01-07,eolica,NE,BA,Conj. Ventos da Bahia 2,CJU_BAVB2,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,ENE,SIS,0.000,0.000,0.000,144,completo
+2023-01-07,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,ENE,SIS,90.686,1.942,1.954,145,completo
+2023-01-07,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,CE,Conj. Faísa,CJU_CEFSA,-,ENE,SIS,114.880,0.000,3.838,152,completo
+2023-01-07,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,ENE,SIS,22.662,5.035,5.035,142,completo
+2023-01-07,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,ENE,SIS,57.287,0.000,49.141,138,completo
+2023-01-07,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,ENE,SIS,34.651,30.574,32.421,150,completo
+2023-01-07,eolica,NE,CE,Conj. Serra do Mato,CJU_CESEM,-,ENE,SIS,34.253,34.253,34.253,145,completo
+2023-01-07,eolica,NE,CE,Conj. Serrote A,CJU_CESERA,-,ENE,SIS,74.341,0.000,61.390,145,completo
+2023-01-07,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,ENE,SIS,0.000,0.000,0.000,138,completo
+2023-01-07,eolica,NE,RN,Conj. Santo Inácio,CJU_CESTI,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,CE,Conj. Taíba,CJU_CETBA,-,ENE,SIS,30.306,0.000,0.075,141,completo
+2023-01-07,eolica,NE,CE,Conj. Trairí,CJU_CETRA,-,ENE,SIS,34.739,2.186,2.186,141,completo
+2023-01-07,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,PB,Conj. Chafariz Sul II,CJU_PBCHSD,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,0.000,0.000,0.000,49,completo
+2023-01-07,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,38.958,0.000,4.336,150,completo
+2023-01-07,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,22.257,0.000,0.000,138,completo
+2023-01-07,eolica,NE,PE,Conj. Tacaratu II,CJU_PEFVD,-,ENE,SIS,82.793,40.766,80.224,147,completo
+2023-01-07,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,PE,Conj. Tacaratu,CJU_PETAT,-,ENE,SIS,0.000,0.000,0.000,146,completo
+2023-01-07,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,18.155,18.155,18.155,151,completo
+2023-01-07,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,ENE,SIS,26.862,9.591,10.527,110,completo
+2023-01-07,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,11.302,1.739,7.409,150,completo
+2023-01-07,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,6.619,0.000,5.403,151,completo
+2023-01-07,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,0.000,150,completo
+2023-01-07,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,309.995,97.070,188.317,145,completo
+2023-01-07,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,0.000,142,completo
+2023-01-07,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,2.277,2.277,2.277,151,completo
+2023-01-07,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,RN,Conj. Areia Branca,CJU_RNABR,-,ENE,SIS,8.385,1.451,5.069,152,completo
+2023-01-07,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,7.207,2.066,2.066,145,completo
+2023-01-07,eolica,NE,RN,Conj. Amazonas,CJU_RNAMZ,-,ENE,SIS,42.717,40.516,40.516,151,completo
+2023-01-07,eolica,NE,RN,Conj. Aventura,CJU_RNAVD,-,ENE,SIS,0.000,0.000,0.000,143,completo
+2023-01-07,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,0.000,0.000,0.000,144,completo
+2023-01-07,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,33.428,1.336,3.975,149,completo
+2023-01-07,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,22.580,0.000,0.000,144,completo
+2023-01-07,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,0.000,0.000,0.000,144,completo
+2023-01-07,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,87.759,0.000,0.000,145,completo
+2023-01-07,eolica,NE,RN,Conj. Carcará II,CJU_RNCAD,-,ENE,SIS,18.794,11.445,11.706,151,completo
+2023-01-07,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,0.000,0.000,0.000,147,completo
+2023-01-07,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,42.987,32.732,41.748,151,completo
+2023-01-07,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,16.431,8.288,8.637,145,completo
+2023-01-07,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,ENE,SIS,0.000,0.000,0.000,137,completo
+2023-01-07,eolica,NE,RN,Conj. Filgueira,CJU_RNFIG,-,ENE,SIS,0.000,0.000,0.000,115,completo
+2023-01-07,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,0.000,0.000,0.000,138,completo
+2023-01-07,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,0.000,0.000,0.000,149,completo
+2023-01-07,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,33.961,1.032,11.697,139,completo
+2023-01-07,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,15.607,12.617,12.617,147,completo
+2023-01-07,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,0.000,0.000,0.000,145,completo
+2023-01-07,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,ENE,SIS,41.657,0.000,29.080,149,completo
+2023-01-07,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,53.895,13.753,32.532,137,completo
+2023-01-07,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,21.387,14.082,16.924,151,completo
+2023-01-07,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,86.849,57.312,81.127,141,completo
+2023-01-07,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,ENE,SIS,33.935,18.854,19.962,149,completo
+2023-01-07,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,78.035,66.851,68.634,151,completo
+2023-01-07,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,122.260,103.400,113.826,138,completo
+2023-01-07,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,0.000,0.000,0.000,151,completo
+2023-01-07,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.000,0.000,0.000,138,completo
+2023-01-07,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,8.585,2.265,4.054,139,completo
+2023-01-07,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,0.000,0.000,0.000,143,completo
+2023-01-07,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,ENE,SIS,0.000,0.000,0.000,137,completo
+2023-01-07,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,ENE,SIS,0.000,0.000,0.000,138,completo
+2023-01-07,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,0.000,0.000,0.000,148,completo
+2023-01-07,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,4.446,4.446,4.446,149,completo
+2023-01-07,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,ENE,SIS,50.978,21.906,38.270,139,completo
+2023-01-07,eolica,NE,RN,São Fernando 4,RNESF4,EOL.CV.RN.037077-0.01,ENE,SIS,5.792,0.483,1.162,139,completo
+2023-01-07,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,0.000,0.000,144,completo
+2023-01-07,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,0.000,0.000,144,completo
+2023-01-07,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,0.000,0.000,0.000,152,completo
+2023-01-07,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,7.811,3.153,5.782,152,completo
+2023-01-14,eolica,NE,BA,Conj. Campo Largo 2,BACLA2X,-,REL,SIS,41.814,11.915,33.931,132,completo
+2023-01-14,eolica,NE,BA,Conj. Campo Largo,BACLAX,-,REL,SIS,103.333,82.456,90.324,132,completo
+2023-01-14,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,REL,SIS,0.000,0.000,0.000,133,completo
+2023-01-14,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,7.910,6.526,7.308,94,completo
+2023-01-14,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,53.441,1.555,46.357,132,completo
+2023-01-14,eolica,NE,BA,Conj. Babilônia,CJU_BABAB,-,REL,SIS,87.160,21.048,60.156,159,completo
+2023-01-14,eolica,NE,BA,Conj. Babilônia Sul,CJU_BABBS,-,REL,SIS,0.000,0.000,0.000,127,completo
+2023-01-14,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,14.326,6.598,10.822,91,completo
+2023-01-14,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,7.183,0.000,2.632,92,completo
+2023-01-14,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,0.631,0.631,0.631,130,completo
+2023-01-14,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,SIS,13.563,13.563,13.563,150,completo
+2023-01-14,eolica,NE,BA,Conj. Cristalândia,CJU_BACRL,-,REL,SIS,15.987,13.994,13.994,148,completo
+2023-01-14,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,0.000,0.000,0.000,131,completo
+2023-01-14,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,59.843,14.323,34.996,100,completo
+2023-01-14,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,0.514,0.514,0.514,131,completo
+2023-01-14,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,10.057,0.000,0.000,94,completo
+2023-01-14,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,0.000,0.000,0.000,101,completo
+2023-01-14,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,29.513,7.808,7.808,126,completo
+2023-01-14,eolica,NE,BA,Conj. Laranjeiras,CJU_BALRA,-,REL,SIS,6.287,0.000,0.000,131,completo
+2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,REL,SIS,0.000,0.000,0.000,150,completo
+2023-01-14,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,41.201,26.457,39.325,132,completo
+2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,REL,SIS,152.033,143.076,144.685,150,completo
+2023-01-14,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,REL,SIS,62.731,37.106,57.051,150,completo
+2023-01-14,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,188.561,170.810,179.597,656,completo
+2023-01-14,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,REL,SIS,19.877,0.448,0.448,133,completo
+2023-01-14,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,REL,SIS,31.663,31.663,31.663,150,completo
+2023-01-14,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,REL,SIS,76.069,76.069,76.069,156,completo
+2023-01-14,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,6.344,0.000,0.774,133,completo
+2023-01-14,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,REL,SIS,1.983,0.000,0.000,133,completo
+2023-01-14,eolica,NE,BA,Conj. Umburanas,CJU_BAUBN,-,REL,SIS,0.000,0.000,0.000,132,completo
+2023-01-14,eolica,NE,BA,Conj. Ventos da Bahia 2,CJU_BAVB2,-,REL,SIS,0.000,0.000,0.000,151,completo
+2023-01-14,eolica,NE,BA,Conj. Ventos da Bahia III,CJU_BAVB3,-,REL,SIS,27.837,24.231,25.895,151,completo
+2023-01-14,eolica,NE,BA,Conj. Eol. Ventos Santa Eugênia,CJU_BAVSE,-,REL,SIS,0.000,0.000,0.000,131,completo
+2023-01-14,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,REL,SIS,0.000,0.000,0.000,59,completo
+2023-01-14,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,REL,SIS,0.000,0.000,0.000,57,completo
+2023-01-15,eolica,NE,BA,Conj. Abil II,CJU_BAABD,-,REL,SIS,0.000,0.000,0.000,255,completo
+2023-01-15,eolica,NE,BA,Conj. Abil I,CJU_BAABL,-,REL,SIS,33.315,0.108,24.755,254,completo
+2023-01-15,eolica,NE,BA,Conj. Araçás,CJU_BAARA,-,REL,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,BA,Conj. BW Guirapá I,CJU_BABW1,-,REL,SIS,7.469,2.794,2.794,259,completo
+2023-01-15,eolica,NE,BA,Conj. BW Guirapá II,CJU_BABW2,-,REL,SIS,37.152,0.000,6.867,259,completo
+2023-01-15,eolica,NE,BA,Conj. Caetité 123,CJU_BACAE,-,REL,SIS,1.739,0.230,0.230,254,completo
+2023-01-15,eolica,NE,BA,Conj. Caetité A,CJU_BACTA,-,REL,SIS,0.000,0.000,0.000,256,completo
+2023-01-15,eolica,NE,BA,Conj. Caetité,CJU_BACTE,-,REL,SIS,11.010,7.130,7.130,259,completo
+2023-01-15,eolica,NE,BA,Conj. Curva dos Ventos,CJU_BACVN,-,REL,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,SIS,16.856,0.000,0.000,255,completo
+2023-01-15,eolica,NE,BA,Conj. GPEXPAN,CJU_BAGPX,-,REL,SIS,0.000,0.000,0.000,259,completo
+2023-01-15,eolica,NE,BA,Conj. Igaporã II,CJU_BAIGD,-,REL,SIS,103.566,0.000,8.323,259,completo
+2023-01-15,eolica,NE,BA,Conj. Morrão,CJU_BAMOR,-,REL,SIS,10.320,0.000,1.302,259,completo
+2023-01-15,eolica,NE,BA,Conj. Pelourinho,CJU_BAPEL,-,REL,SIS,3.902,2.325,2.325,258,completo
+2023-01-15,eolica,NE,BA,Conj. Quina,CJU_BAQUN,-,REL,SIS,31.111,8.223,14.892,255,completo
+2023-01-15,eolica,NE,BA,Conj. Tamboril II,CJU_BATBD,-,REL,SIS,69.141,0.000,24.050,255,completo
+2023-01-15,eolica,NE,BA,Conj. Tamboril I,CJU_BATBR,-,REL,SIS,12.762,0.000,2.941,255,completo
+2023-01-15,eolica,NE,PB,Conj. Chafariz Norte,CJU_PBCHN,-,ENE,SIS,0.000,0.000,0.000,271,completo
+2023-01-15,eolica,NE,PB,Conj. Chafariz Sul I,CJU_PBCHS,-,ENE,SIS,0.000,0.000,0.000,271,completo
+2023-01-15,eolica,NE,PB,Conj. Chafariz Sul II,CJU_PBCHSD,-,ENE,SIS,140.963,46.567,121.505,271,completo
+2023-01-15,eolica,NE,PB,Conj. Serra do Seridó,CJU_PBCSDS,-,ENE,SIS,0.000,0.000,0.000,260,completo
+2023-01-15,eolica,NE,PE,Conj. Caetés II,CJU_PECE2,-,ENE,SIS,137.265,34.807,34.807,265,completo
+2023-01-15,eolica,NE,PE,Conj. São Clemente,CJU_PECLE,-,ENE,SIS,68.347,10.429,10.429,259,completo
+2023-01-15,eolica,NE,PE,Conj. Paranatama,CJU_PEPAR,-,ENE,SIS,0.000,0.000,0.000,268,completo
+2023-01-15,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,ENE,SIS,7.007,0.000,0.000,681,completo
+2023-01-15,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,REL,LOC,52.118,24.091,32.456,69,completo
+2023-01-15,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,ENE,SIS,0.000,0.000,0.000,229,completo
+2023-01-15,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,REL,LOC,0.000,0.000,0.000,45,completo
+2023-01-15,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,ENE,SIS,0.000,0.000,0.000,228,completo
+2023-01-15,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,REL,LOC,0.000,0.000,0.000,49,completo
+2023-01-15,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,ENE,SIS,0.000,0.000,0.000,711,completo
+2023-01-15,eolica,NE,PI,Conj. Chapadinha,CJU_PICPH,-,REL,LOC,0.000,0.000,0.000,39,completo
+2023-01-15,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,ENE,SIS,0.000,0.000,0.000,231,completo
+2023-01-15,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,ENE,SIS,0.000,0.000,0.000,231,completo
+2023-01-15,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,ENE,SIS,0.000,0.000,0.000,222,completo
+2023-01-15,eolica,NE,PI,Conj. Oitis,CJU_PIOIT,-,ENE,SIS,425.293,0.000,270.123,222,completo
+2023-01-15,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,ENE,SIS,0.000,0.000,0.000,226,completo
+2023-01-15,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,REL,LOC,0.000,0.000,0.000,47,completo
+2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,ENE,SIS,0.000,0.000,0.000,681,completo
+2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí II,CJU_PIVDP2,-,REL,LOC,0.000,0.000,0.000,69,completo
+2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,ENE,SIS,0.000,0.000,0.000,681,completo
+2023-01-15,eolica,NE,PI,Conj. Ventos do Piauí III,CJU_PIVDP3,-,REL,LOC,0.000,0.000,0.000,69,completo
+2023-01-15,eolica,NE,PI,Conj. São Roque,CJU_PIVSR,-,ENE,SIS,0.000,0.000,0.000,222,completo
+2023-01-15,eolica,NE,RN,Conj. Afonso Bezerra,CJU_RNAFB,-,ENE,SIS,56.693,53.954,53.954,274,completo
+2023-01-15,eolica,NE,RN,Conj. Aventura,CJU_RNAVD,-,ENE,SIS,29.600,7.915,14.015,265,completo
+2023-01-15,eolica,NE,RN,Conj. Baixa do Feijão,CJU_RNBFJ,-,ENE,SIS,0.000,0.000,0.000,264,completo
+2023-01-15,eolica,NE,RN,Conj. Brisa Potiguar I,CJU_RNBP1,-,ENE,SIS,257.678,247.065,254.805,282,completo
+2023-01-15,eolica,NE,RN,Conj. Bloco Sul,CJU_RNBSL,-,ENE,SIS,273.493,205.272,265.958,258,completo
+2023-01-15,eolica,NE,RN,Conj. Calango 1,CJU_RNCA1,-,ENE,SIS,87.182,0.000,0.000,272,completo
+2023-01-15,eolica,NE,RN,Conj. Calango 2,CJU_RNCA2,-,ENE,SIS,13.804,0.000,0.000,272,completo
+2023-01-15,eolica,NE,RN,Conj. Calango 3,CJU_RNCA3,-,ENE,SIS,142.804,0.000,0.000,272,completo
+2023-01-15,eolica,NE,RN,Conj. Campo dos Ventos,CJU_RNCDV,-,ENE,SIS,148.000,33.913,136.266,258,completo
+2023-01-15,eolica,NE,RN,Conj. Cumaru,CJU_RNCMR,-,ENE,SIS,106.398,94.399,104.647,267,completo
+2023-01-15,eolica,NE,RN,Conj. Carnaúbas,CJU_RNCNB,-,ENE,SIS,212.417,174.595,207.398,275,completo
+2023-01-15,eolica,NE,RN,Conj. Cabeço Preto II,CJU_RNCPD,-,ENE,SIS,40.627,35.922,37.539,273,completo
+2023-01-15,eolica,NE,RN,Conj. Cutia,CJU_RNCUT,-,ENE,SIS,288.615,23.928,255.752,282,completo
+2023-01-15,eolica,NE,RN,Conj. Monte Verde,CJU_RNEMVD,-,ENE,SIS,0.000,0.000,0.000,265,completo
+2023-01-15,eolica,NE,RN,Conj. Gameleira,CJU_RNGAM,-,ENE,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,RN,Conj. Jandaíra I,CJU_RNJDA,-,ENE,SIS,2.872,2.872,2.872,282,completo
+2023-01-15,eolica,NE,RN,Conj. Jerusalém,CJU_RNJER,-,ENE,SIS,0.000,0.000,0.000,265,completo
+2023-01-15,eolica,NE,RN,Conj. Macacos,CJU_RNMAC,-,ENE,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,RN,Conj. Monte do Ronca,CJU_RNMNR,-,ENE,SIS,93.017,51.394,85.469,269,completo
+2023-01-15,eolica,NE,RN,Conj. Modelo,CJU_RNMOD,-,ENE,SIS,83.846,82.160,82.969,266,completo
+2023-01-15,eolica,NE,RN,Conj. Mangue Seco,CJU_RNMSC,-,ENE,SIS,0.000,0.000,0.000,274,completo
+2023-01-15,eolica,NE,RN,Conj. Morro dos Ventos,CJU_RNMVD,-,ENE,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,RN,Conj. Morro dos Ventos II,CJU_RNMVT,-,ENE,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,RN,Conj. Olho d'Água,CJU_RNODA,-,ENE,SIS,0.000,0.000,0.000,282,completo
+2023-01-15,eolica,NE,RN,Conj. Rio do Vento,CJU_RNRDV,-,ENE,SIS,299.564,285.976,285.976,264,completo
+2023-01-15,eolica,NE,RN,Conj. Renascença,CJU_RNREN,-,ENE,SIS,483.212,379.053,435.135,931,completo
+2023-01-15,eolica,NE,RN,Conj. Renascença V,CJU_RNREV,-,ENE,SIS,110.637,57.081,77.099,267,completo
+2023-01-15,eolica,NE,RN,Conj. Riachão,CJU_RNRIA,-,ENE,SIS,200.094,200.094,200.094,272,completo
+2023-01-15,eolica,NE,RN,Conj. Asa Branca,CJU_RNSAB,-,ENE,SIS,159.819,136.552,152.314,283,completo
+2023-01-15,eolica,NE,RN,Conj. Serra do Mel A,CJU_RNSDMA,-,ENE,SIS,40.278,3.883,15.878,275,completo
+2023-01-15,eolica,NE,RN,Conj. Serra do Mel B,CJU_RNSDMB,-,ENE,SIS,13.300,0.000,4.267,259,completo
+2023-01-15,eolica,NE,RN,Conj. Serra do Mel II A,CJU_RNSM2A,-,ENE,SIS,47.590,20.089,26.200,275,completo
+2023-01-15,eolica,NE,RN,Conj. Serra do Mel II B,CJU_RNSM2B,-,ENE,SIS,0.513,0.000,0.000,260,completo
+2023-01-15,eolica,NE,RN,Conj. São Miguel,CJU_RNSMG,-,ENE,SIS,89.041,87.099,87.445,270,completo
+2023-01-15,eolica,NE,RN,Conj. Santa Rosa Mundo Novo,CJU_RNSMN,-,ENE,SIS,0.000,0.000,0.000,265,completo
+2023-01-15,eolica,NE,RN,Conj. Serra de Santana 1 e 2,CJU_RNSS2,-,ENE,SIS,0.022,0.022,0.022,259,completo
+2023-01-15,eolica,NE,RN,Conj. Serra de Santana 3,CJU_RNSS3,-,ENE,SIS,0.000,0.000,0.000,259,completo
+2023-01-15,eolica,NE,RN,Conj. Santa Clara,CJU_RNSTC,-,ENE,SIS,0.000,0.000,0.000,258,completo
+2023-01-15,eolica,NE,RN,Conj. Terra Santa,CJU_RNTSN,-,ENE,SIS,64.843,64.843,64.843,268,completo
+2023-01-15,eolica,NE,RN,Conj. União dos Ventos,CJU_RNUVT,-,ENE,SIS,496.397,488.435,491.914,270,completo
+2023-01-15,eolica,NE,RN,São Fernando 4,RNESF4,EOL.CV.RN.037077-0.01,ENE,SIS,52.516,49.877,50.079,269,completo
+2023-01-15,eolica,NE,RN,Alegria II,RNUAD,EOL.CV.RN.028443-2.01,ENE,SIS,0.000,0.000,0.000,273,completo
+2023-01-15,eolica,NE,RN,Alegria I,RNUAU,EOL.CV.RN.028444-0.01,ENE,SIS,0.000,0.000,0.000,273,completo
+2023-01-15,eolica,NE,RN,Rei dos Ventos 3,RNUERT,EOL.CV.RN.030417-4.01,ENE,SIS,0.000,0.000,0.000,274,completo
+2023-01-15,eolica,NE,RN,Rei dos Ventos 1,RNUERU,EOL.CV.RN.030416-6.01,ENE,SIS,86.152,62.684,77.495,274,completo
+2023-01-15,eolica,NE,RN,Miassaba 3,RNUES3,EOL.CV.RN.030339-9.01,ENE,SIS,43.871,0.000,24.213,273,completo
+2023-01-17,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,REL,LOC,416.639,4.698,4.698,437,completo
+2023-01-18,eolica,S,RS,Conj. Cerro Chato,CJU_RSCCH,-,REL,LOC,792.525,0.000,2.623,1031,completo
+2023-01-23,eolica,NE,BA,Conj. Folha de Serra,CJU_BAFDS,-,REL,LOC,0.264,0.000,0.000,86,completo
+2023-01-29,eolica,NE,CE,Cataventos do Acaraú I,CEECVA,EOL.CV.CE.033756-0.01,REL,LOC,0.000,0.000,0.000,375,completo
+2023-01-29,eolica,NE,CE,Malhadinha 1,CEEMAU,EOL.CV.CE.030841-2.01,REL,LOC,48.633,43.404,44.543,368,completo
+2023-01-29,eolica,NE,CE,Icaraizinho,CEUCZ,EOL.CV.CE.028699-0.01,REL,LOC,0.000,0.000,0.000,371,completo
+2023-01-29,eolica,NE,BA,Conj. Cristal,CJU_BACRI,-,REL,LOC,15.947,14.358,14.358,349,completo
+2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul,CJU_BAMCS,-,REL,LOC,0.000,0.000,0.000,349,completo
+2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul II-A,CJU_BAMS2A,-,REL,LOC,171.808,122.528,122.528,348,completo
+2023-01-29,eolica,NE,BA,Conj. Morro do Chapéu Sul II-B,CJU_BAMS2B,-,REL,LOC,67.798,48.486,48.486,348,completo
+2023-01-29,eolica,NE,BA,Conj. Serra Azul,CJU_BASAZ,-,REL,LOC,47.841,45.948,45.948,348,completo
+2023-01-29,eolica,NE,BA,Conj. Serra da Babilônia,CJU_BASDB,-,REL,LOC,69.377,40.174,53.597,345,completo
+2023-01-29,eolica,NE,CE,Conj. Aracati II,CJU_CEARD,-,REL,LOC,0.000,0.000,0.000,361,completo
+2023-01-29,eolica,NE,CE,Conj. Acaraú II,CJU_CEAUD,-,REL,LOC,74.891,0.000,0.598,372,completo
+2023-01-29,eolica,NE,CE,Conj. Cacimbas,CJU_CECBS,-,REL,LOC,155.381,142.292,151.167,368,completo
+2023-01-29,eolica,NE,CE,Conj. Pedra Cheirosa,CJU_CECHE,-,REL,LOC,62.396,22.555,36.547,264,completo
+2023-01-29,eolica,NE,CE,Conj. Icaraí,CJU_CEICR,-,REL,LOC,277.961,17.290,17.290,370,completo
+2023-01-29,eolica,NE,CE,Conj. Itarema V,CJU_CEITC,-,REL,LOC,0.000,0.000,0.000,368,completo
+2023-01-29,eolica,NE,CE,Conj. Jandaia,CJU_CEJAN,-,REL,LOC,0.000,0.000,0.000,364,completo
+2023-01-29,eolica,NE,CE,Conj. Papagaios,CJU_CEPPG,-,REL,LOC,208.221,0.000,55.600,375,completo
+2023-01-29,eolica,NE,CE,Conj. Pitombeira,CJU_CEPTM,-,REL,LOC,23.565,14.540,23.137,358,completo
+2023-01-29,eolica,NE,CE,Conj. Santa Rosália,CJU_CESRO,-,REL,LOC,202.099,188.053,194.238,372,completo
+2023-01-29,eolica,NE,RN,Conj. Santo Inácio,CJU_CESTI,-,REL,LOC,56.638,31.520,44.619,362,completo
+2023-01-29,eolica,NE,PI,Conj. Araripe III,CJU_PIAR3,-,REL,LOC,0.000,0.000,0.000,521,completo
+2023-01-29,eolica,NE,PI,Conj. Chapada I,CJU_PICH1,-,REL,LOC,196.183,69.173,69.173,526,completo
+2023-01-29,eolica,NE,PI,Conj. Chapada II,CJU_PICP2,-,REL,LOC,0.000,0.000,0.000,777,completo
+2023-01-29,eolica,NE,PI,Conj. Chapada III,CJU_PICP3,-,REL,LOC,0.000,0.000,0.000,522,completo
+2023-01-29,eolica,NE,PI,Conj. Lagoa do Barro II,CJU_PILB2,-,REL,LOC,0.000,0.000,0.000,361,completo
+2023-01-29,eolica,NE,PI,Conj. Lagoa do Barro I,CJU_PILDB,-,REL,LOC,0.000,0.000,0.000,361,completo
+2023-01-29,eolica,NE,PI,Conj. Lagoa dos Ventos,CJU_PILDV,-,REL,LOC,805.397,315.406,315.406,365,completo
+2023-01-29,eolica,NE,PI,Conj. São Basílio,CJU_PISBA,-,REL,LOC,32.230,0.000,0.000,524,completo

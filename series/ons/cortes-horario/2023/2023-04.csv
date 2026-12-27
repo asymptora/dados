@@ -6,53 +6,54 @@
 # Método: energia_nao_gerada_final_mwh = a mesma soma com a geração não realizada apurada final (GNRaf), que não conta o que a usina não tinha máquina para gerar nem o que ela deixou de gerar abaixo do limite pedido pelo ONS.
 # Método: A GNRaf mudou de regra na fonte. Até 31/07/2025, a meia hora em que a usina gerou abaixo do limite pedido, além da tolerância, conta zero; desde 01/08/2025, só a diferença até o limite é descontada. Os dois trechos não são comparáveis sem ajuste (docs/notas/parcela-cortada.md).
 # Método: energia_nao_gerada_final_mwh fica vazia quando o ONS não publicou a GNRaf de alguma meia hora com corte.
+# Método: energia_nao_gerada_regra_atual_mwh = a energia final com a regra atual do ONS em todo o período, para comparar datas dos dois lados de 01/08/2025. Até 31/07/2025 é CALCULADA pela Asymptora, e não publicada pelo ONS: referência final = menor valor entre a geração de referência e a disponibilidade, menos (geração limitada - geração verificada) quando a usina gerou abaixo do limite além de 5% ou 5 MW, o que for menor (RO-AO.BR.13, revisão 09, item 5.2.2.10). Desde 01/08/2025 é igual a energia_nao_gerada_final_mwh.
 # Método: razao: REL (indisponibilidade externa, elétrica), CNF (confiabilidade), ENE (razão energética), PAR (parecer de acesso).
 # Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
 # Valores sujeitos a revisão pela fonte: o ONS informa que os dados passam por consistência recorrente e podem ser atualizados após a publicação.
 # Manifesto: manifesto/ons/restricao_coff_eolica_usi.json; manifesto/ons/restricao_coff_fotovoltaica.json (arquivos da fonte, com URL, SHA-256 e data e hora da coleta)
 # Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
-instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,qualidade
-2023-04-02T20:00-03:00,NE,eolica,REL,21.613,21.613,completo
-2023-04-02T21:00-03:00,NE,eolica,REL,13.591,13.591,completo
-2023-04-10T20:00-03:00,NE,eolica,REL,1.134,0.000,completo
-2023-04-15T22:00-03:00,NE,eolica,REL,0.000,0.000,completo
-2023-04-22T06:00-03:00,NE,eolica,REL,146.885,53.233,completo
-2023-04-22T07:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T07:00-03:00,NE,eolica,REL,1027.543,649.905,completo
-2023-04-22T08:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T08:00-03:00,NE,eolica,REL,1243.016,835.300,completo
-2023-04-22T09:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T09:00-03:00,NE,eolica,REL,1939.073,1443.919,completo
-2023-04-22T10:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T10:00-03:00,NE,eolica,REL,2296.606,1690.204,completo
-2023-04-22T11:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T11:00-03:00,NE,eolica,REL,2175.723,1619.107,completo
-2023-04-22T12:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T12:00-03:00,NE,eolica,REL,1932.180,1433.924,completo
-2023-04-22T13:00-03:00,NE,eolica,CNF,0.000,0.000,completo
-2023-04-22T13:00-03:00,NE,eolica,REL,1564.883,805.094,completo
-2023-04-22T14:00-03:00,NE,eolica,REL,407.748,11.886,completo
-2023-04-22T15:00-03:00,NE,eolica,REL,7.465,0.000,completo
-2023-04-23T07:00-03:00,N,eolica,ENE,1.592,0.000,completo
-2023-04-23T07:00-03:00,NE,eolica,ENE,303.712,225.115,completo
-2023-04-23T07:00-03:00,S,eolica,ENE,59.662,7.023,completo
-2023-04-23T08:00-03:00,N,eolica,ENE,52.948,0.000,completo
-2023-04-23T08:00-03:00,NE,eolica,ENE,908.059,698.114,completo
-2023-04-23T08:00-03:00,S,eolica,ENE,51.029,41.249,completo
-2023-04-23T09:00-03:00,N,eolica,ENE,252.014,0.000,completo
-2023-04-23T09:00-03:00,NE,eolica,ENE,1833.712,1256.703,completo
-2023-04-23T09:00-03:00,S,eolica,ENE,49.444,20.905,completo
-2023-04-23T10:00-03:00,N,eolica,ENE,241.092,0.000,completo
-2023-04-23T10:00-03:00,NE,eolica,ENE,1884.489,1052.585,completo
-2023-04-23T10:00-03:00,S,eolica,ENE,51.575,31.959,completo
-2023-04-23T11:00-03:00,N,eolica,ENE,213.346,0.000,completo
-2023-04-23T11:00-03:00,NE,eolica,ENE,1547.365,661.444,completo
-2023-04-23T11:00-03:00,S,eolica,ENE,56.495,30.412,completo
-2023-04-23T12:00-03:00,N,eolica,ENE,197.262,0.000,completo
-2023-04-23T12:00-03:00,NE,eolica,ENE,888.064,242.611,completo
-2023-04-23T12:00-03:00,S,eolica,ENE,47.248,26.215,completo
-2023-04-23T13:00-03:00,N,eolica,ENE,66.589,0.000,completo
-2023-04-23T13:00-03:00,NE,eolica,ENE,772.765,204.877,completo
-2023-04-23T14:00-03:00,NE,eolica,ENE,839.035,252.762,completo
-2023-04-23T15:00-03:00,NE,eolica,ENE,857.738,318.307,completo
-2023-04-23T16:00-03:00,NE,eolica,ENE,635.625,211.532,completo
+instante,subsistema,fonte,razao,energia_nao_gerada_mwh,energia_nao_gerada_final_mwh,energia_nao_gerada_regra_atual_mwh,qualidade
+2023-04-02T20:00-03:00,NE,eolica,REL,21.613,21.613,21.613,completo
+2023-04-02T21:00-03:00,NE,eolica,REL,13.591,13.591,13.591,completo
+2023-04-10T20:00-03:00,NE,eolica,REL,1.134,0.000,0.105,completo
+2023-04-15T22:00-03:00,NE,eolica,REL,0.000,0.000,0.000,completo
+2023-04-22T06:00-03:00,NE,eolica,REL,146.885,53.233,76.289,completo
+2023-04-22T07:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T07:00-03:00,NE,eolica,REL,1027.543,649.905,791.470,completo
+2023-04-22T08:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T08:00-03:00,NE,eolica,REL,1243.016,835.300,999.562,completo
+2023-04-22T09:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T09:00-03:00,NE,eolica,REL,1939.073,1443.919,1539.781,completo
+2023-04-22T10:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T10:00-03:00,NE,eolica,REL,2296.606,1690.204,1788.079,completo
+2023-04-22T11:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T11:00-03:00,NE,eolica,REL,2175.723,1619.107,1703.702,completo
+2023-04-22T12:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T12:00-03:00,NE,eolica,REL,1932.180,1433.924,1503.486,completo
+2023-04-22T13:00-03:00,NE,eolica,CNF,0.000,0.000,0.000,completo
+2023-04-22T13:00-03:00,NE,eolica,REL,1564.883,805.094,1282.752,completo
+2023-04-22T14:00-03:00,NE,eolica,REL,407.748,11.886,235.293,completo
+2023-04-22T15:00-03:00,NE,eolica,REL,7.465,0.000,6.968,completo
+2023-04-23T07:00-03:00,N,eolica,ENE,1.592,0.000,0.000,completo
+2023-04-23T07:00-03:00,NE,eolica,ENE,303.712,225.115,249.866,completo
+2023-04-23T07:00-03:00,S,eolica,ENE,59.662,7.023,32.828,completo
+2023-04-23T08:00-03:00,N,eolica,ENE,52.948,0.000,49.474,completo
+2023-04-23T08:00-03:00,NE,eolica,ENE,908.059,698.114,779.077,completo
+2023-04-23T08:00-03:00,S,eolica,ENE,51.029,41.249,42.631,completo
+2023-04-23T09:00-03:00,N,eolica,ENE,252.014,0.000,192.996,completo
+2023-04-23T09:00-03:00,NE,eolica,ENE,1833.712,1256.703,1524.498,completo
+2023-04-23T09:00-03:00,S,eolica,ENE,49.444,20.905,33.906,completo
+2023-04-23T10:00-03:00,N,eolica,ENE,241.092,0.000,191.600,completo
+2023-04-23T10:00-03:00,NE,eolica,ENE,1884.489,1052.585,1424.446,completo
+2023-04-23T10:00-03:00,S,eolica,ENE,51.575,31.959,37.489,completo
+2023-04-23T11:00-03:00,N,eolica,ENE,213.346,0.000,193.451,completo
+2023-04-23T11:00-03:00,NE,eolica,ENE,1547.365,661.444,1092.950,completo
+2023-04-23T11:00-03:00,S,eolica,ENE,56.495,30.412,40.288,completo
+2023-04-23T12:00-03:00,N,eolica,ENE,197.262,0.000,187.653,completo
+2023-04-23T12:00-03:00,NE,eolica,ENE,888.064,242.611,534.103,completo
+2023-04-23T12:00-03:00,S,eolica,ENE,47.248,26.215,32.111,completo
+2023-04-23T13:00-03:00,N,eolica,ENE,66.589,0.000,56.987,completo
+2023-04-23T13:00-03:00,NE,eolica,ENE,772.765,204.877,371.041,completo
+2023-04-23T14:00-03:00,NE,eolica,ENE,839.035,252.762,422.177,completo
+2023-04-23T15:00-03:00,NE,eolica,ENE,857.738,318.307,508.167,completo
+2023-04-23T16:00-03:00,NE,eolica,ENE,635.625,211.532,367.216,completo
