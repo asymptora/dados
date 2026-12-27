@@ -14,7 +14,7 @@ do CSV, metadados chave-valor no Parquet).
 
 | Pasta | Conteúdo | Licença |
 |---|---|---|
-| `coletor/`, `testes/`, `.github/` | Código dos coletores e da automação | MIT (`LICENSE`) |
+| `coletor/`, `indicadores/`, `testes/`, `.github/` | Código dos coletores, dos cálculos e da automação | MIT (`LICENSE`) |
 | `series/ons/` (exceto `carga-liquida-horaria/`) | Séries do ONS agregadas por subsistema e hora (ou dia) e cortes por usina e dia | A da fonte: Creative Commons Atribuição (CC BY), ONS |
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
@@ -22,12 +22,24 @@ do CSV, metadados chave-valor no Parquet).
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `qualidade/` | Dias em que a fonte publicou dado ausente, parcial ou suspeito | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
-| Anexos das releases `dados-AAAA-MM` | Arquivos brutos da fonte | A da fonte |
+| Anexos das releases `dados-AAAA-MM` | Arquivos originais da fonte | A da fonte, em [`docs/LICENCAS-DOS-ORIGINAIS.md`](docs/LICENCAS-DOS-ORIGINAIS.md) |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
 Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
 de cada arquivo. Só agregados por estado: nenhuma distribuidora, pessoa ou
 empreendimento é identificado.
+
+## Dados pessoais e pedido de retirada
+
+As séries só trazem agregados. Os originais são cópias do que a fonte publicou e
+podem conter dado pessoal, como o CPF no nome empresarial de um microempreendedor
+individual. Eles são guardados para que cada número possa ser refeito e conferido.
+
+Quem encontrar um dado pessoal seu nesses arquivos pode pedir a retirada pelo
+e-mail higor@asymptora.com, dizendo o nome do arquivo e o que quer retirar, sem
+enviar documento. Se o pedido proceder, o anexo sai da versão pública, e o
+registro guarda o SHA-256 e a data da retirada. As séries não mudam. A correção na
+origem precisa ser pedida à própria fonte.
 
 ## O que tem aqui
 
@@ -77,13 +89,21 @@ histórico de cada valor é o histórico do git deste repositório.
 - **Só agregados no git.** Os arquivos por usina do ONS têm dezenas de MB por
   mês; aqui ficam só as séries agregadas. Cada arquivo da fonte é registrado
   no [manifesto](manifesto/ons/) (URL, SHA-256, data e hora da coleta), e o
-  bruto, em Parquet (zstd), vai como anexo da release mensal `dados-AAAA-MM`,
-  só quando o hash muda. Os originais da CCEE e da ANEEL vão para a mesma
-  release, e o nome do anexo e o SHA-256 ficam em
-  [`estado/ccee.json`](estado/ccee.json) e
-  [`estado/distribuicao.json`](estado/distribuicao.json). Do arquivo de geração
-  distribuída da ANEEL, que identifica titulares e endereços, ficam só as
-  colunas usadas no cálculo e o SHA-256 do arquivo inteiro.
+  original vai como anexo da release mensal `dados-AAAA-MM`, só quando o hash
+  muda. Até 26/12/2026, o do ONS era regravado em Parquet (zstd) antes de ir:
+  os valores são os mesmos, mas o SHA-256 do manifesto não confere com o anexo.
+  Os originais da CCEE e da ANEEL vão para a mesma release, e o nome do anexo e
+  o SHA-256 ficam em [`estado/ccee.json`](estado/ccee.json) e
+  [`estado/distribuicao.json`](estado/distribuicao.json). O original é
+  guardado inteiro, mesmo quando o cálculo usa poucas colunas; os da geração
+  distribuída coletados até 20/12/2026 não foram guardados.
+- **Dado pessoal no original da ANEEL.** O arquivo de geração distribuída é
+  guardado como a ANEEL o publica. Para pessoas físicas, ela oculta o nome e
+  parte do CPF e do CEP. Para empresas, publica o nome empresarial e o CNPJ, e o
+  nome de parte dos microempreendedores individuais traz o CPF do titular, pelo
+  padrão usado até 2022: eram 1.460 de 4,9 milhões de linhas em 26/12/2026. O
+  cálculo não lê nome nem documento de titular, e as séries não trazem nenhum
+  dos dois.
 - **Cortesia com os portais.** Os portais do ONS, da CCEE e da ANEEL proíbem
   `/api/` no robots.txt e pedem 10 segundos entre requisições. Os coletores
   leem os links dos arquivos na página pública de cada conjunto, nunca na API,
@@ -176,7 +196,7 @@ histórico de cada valor é o histórico do git deste repositório.
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/pip install --require-hashes -r requirements.txt
+.venv/bin/pip install --require-hashes -r requirements.txt -r requirements-testes.txt
 .venv/bin/python -m unittest discover -s testes -t .
 .venv/bin/python -m coletor coletar           # o que é novo ou mudou na fonte
 .venv/bin/python -m coletor coletar --carga-inicial
@@ -195,6 +215,9 @@ normal já percebe sozinha quando a fonte republica períodos antigos.
 
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
+
+Os cálculos de `indicadores/`, e os testes deles, pedem também
+`.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.
 
 ## Contribuir
 
