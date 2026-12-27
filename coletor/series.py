@@ -1,4 +1,4 @@
-"""Séries agregadas que vão para o git, uma pasta por série e um arquivo por ano.
+"""Séries agregadas que vão para o git, uma pasta por série e um arquivo por mês.
 
 Cada série declara as colunas, a ordem das linhas, a licença, a atribuição e o
 método, gravados dentro de cada arquivo (ver saida.py).
@@ -18,6 +18,9 @@ NUMERO = "numero"
 INTEIRO = "inteiro"
 
 LICENCA_PROPRIA = "Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora"
+#: A última coluna de toda série; quem a preenche é qualidade.py.
+QUALIDADE = "qualidade"
+NOTA_QUALIDADE = "completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado."
 FUSO = "Brasília (UTC-03:00); cada instante marca o início do intervalo."
 
 
@@ -58,7 +61,7 @@ class Serie:
 
 def _ons(slug, titulo, colunas, chaves, tempo, conjuntos, metodo, descricoes=()) -> Serie:
     return Serie(
-        slug, titulo, tuple(colunas), tuple(chaves), tempo, tuple(conjuntos), f.LICENCA_ONS, f.ATRIBUICAO_ONS, tuple(metodo), tuple(descricoes)
+        slug, titulo, (*colunas, Coluna(QUALIDADE, TEXTO)), tuple(chaves), tempo, tuple(conjuntos), f.LICENCA_ONS, f.ATRIBUICAO_ONS, tuple(metodo), tuple(descricoes)
     )
 
 
@@ -114,6 +117,7 @@ CARGA_LIQUIDA_HORARIA = Serie(
         Coluna("mmgd_mwmed", NUMERO, 3),
         Coluna("carga_liquida_mwmed", NUMERO, 3),
         Coluna("rampa_mw_h", NUMERO, 3),
+        Coluna(QUALIDADE, TEXTO),
     ),
     ("instante", "subsistema"),
     "instante",
@@ -275,6 +279,7 @@ SERIES: tuple[Serie, ...] = (
 
 DESCRICOES = {
     "instante": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+    "qualidade": "completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv`",
     "data": "Dia de referência",
     "subsistema": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
     "cmo_rs_mwh": "Custo marginal de operação, em R$/MWh",

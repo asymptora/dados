@@ -23,13 +23,15 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import agregacao as ag
-from . import baixar, conferencia, estado, falhas, manifesto, revisoes, saida
+from . import baixar, conferencia, estado, falhas, manifesto, qualidade, revisoes, saida
 from . import fontes as f
 from . import series as s
 from .esquema import ErroDeEsquema, validar
 
 #: Uma versão nova com menos linhas que esta fração da anterior é recusada.
 MENOR_FRACAO = 0.9
+#: Um dia novo muda a comparação dos vizinhos, também no ano ao lado.
+VIZINHOS = timedelta(days=conferencia.RAIO)
 
 Agregador = Callable[[list[dict]], list[dict]]
 
@@ -57,7 +59,7 @@ class Resultado:
     data: str
     tentativa: int | None
     release: str
-    #: Anos dos arquivos novos ou trocados: a tabela de qualidade deles é refeita.
+    #: Anos dos arquivos novos ou trocados, com os vizinhos: a qualidade deles é refeita.
     anos: list[int] = field(default_factory=list)
     #: Conjuntos verificados nesta coleta: todos, ou só os pedidos.
     conjuntos: list[str] = field(default_factory=list)
@@ -198,7 +200,8 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
     Se algo falha no meio, as séries voltam ao que eram.
     """
     hoje = agora.astimezone(estado.BRASILIA).date()
-    originais: dict[Path, bytes | None] = {}
+    originais: dict[Path, bytes] = {}
+    pastas: set[Path] = set()
     gravados: list[str] = []
     mudancas: list[dict] = []
     motivos: list[str] = []
@@ -215,10 +218,10 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
                     mudancas += [comum | m for m in achadas]
                     motivos += [f"{a.nome}: {r}" for r in relevantes]
                 for ano in saida.anos(a.inicio, a.fim):
-                    for extensao in ("csv", "parquet"):
-                        caminho = saida.caminho(raiz, serie, ano, extensao)
-                        if caminho not in originais:
-                            originais[caminho] = caminho.read_bytes() if caminho.exists() else None
+                    pasta = raiz / serie.pasta / f"{ano}"
+                    if pasta not in pastas:
+                        pastas.add(pasta)
+                        originais |= {p: p.read_bytes() for p in saida.arquivos(raiz / serie.pasta, ano)}
                 gravados += [str(p.relative_to(raiz)) for p in saida.substituir_periodo(raiz, serie, a.inicio, a.fim, linhas, escopo)]
             entradas[a.nome] = {
                 "url": a.url,
@@ -234,11 +237,10 @@ def _aplicar(raiz: Path, conjunto: f.Conjunto, novos: list[Novo], manif: dict, a
             }
             _anotar(entradas[a.nome], a)
     except Exception:
+        for caminho in {p for pasta in pastas for p in pasta.glob("*.csv")} - originais.keys():
+            caminho.unlink()
         for caminho, conteudo in originais.items():
-            if conteudo is not None:
-                caminho.write_bytes(conteudo)
-            elif caminho.exists():
-                caminho.unlink()
+            caminho.write_bytes(conteudo)
         raise
     manif["arquivos"] |= entradas
     return gravados, mudancas, motivos
@@ -314,7 +316,7 @@ def coletar(
             antes = dict(entrada)
             _anotar(entrada, arquivo)
             anotou = anotou or entrada != antes
-        resultado.anos = sorted({*resultado.anos, *(a for n in novos for a in saida.anos(n.arquivo.inicio, n.arquivo.fim))})
+        resultado.anos = sorted({*resultado.anos, *(a for n in novos for a in saida.anos(n.arquivo.inicio - VIZINHOS, n.arquivo.fim + VIZINHOS))})
         if novos or anotou:
             # Um manifesto que só ganhou ETag é gravado, e não conta como novidade.
             manifesto.salvar(raiz, conjunto, manif)
@@ -330,6 +332,11 @@ def coletar(
 
     if anos_carga_liquida:
         resultado.gravados += [str(p.relative_to(raiz)) for p in _carga_liquida(raiz, anos_carga_liquida)]
+    try:
+        resultado.gravados += [str(p.relative_to(raiz)) for p in qualidade.marcar_series(raiz, resultado.anos)]
+    except Exception as erro:
+        # Os dados entram sem a marca, e a issue diz por quê.
+        resultado.falhas.append({"conjunto": "qualidade", **falhas.descrever(erro)})
 
     resultado.novidade = bool(resultado.gravados or resultado.anexos)
     if resultado.novidade:

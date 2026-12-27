@@ -1,8 +1,9 @@
 # Intercâmbio horário entre subsistemas
 
-Arquivos: `AAAA.csv` e `AAAA.parquet`, um par por ano. O CSV traz no topo,
-em linhas que começam com `#`, a licença, a atribuição e o método; o Parquet
-traz o mesmo nos metadados.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês. O CSV traz no topo, em linhas que
+começam com `#`, a licença, a atribuição e o método. O ano inteiro em Parquet,
+`intercambio-horario-AAAA.parquet`, com as mesmas linhas e o mesmo texto nos metadados,
+é anexo da versão [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet).
 
 ## Fonte
 
@@ -26,6 +27,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `destino` | Subsistema de destino da linha; a convenção de cada período está em origem |
 | `verificado_mwmed` | Intercâmbio verificado, em MWmed. De 2023 a 2025, com sinal: positivo no sentido origem → destino, negativo no sentido contrário; a partir de 2026, sempre positivo, no sentido origem → destino |
 | `programado_mwmed` | Intercâmbio programado, em MWmed, só a partir de 2026: positivo no sentido origem → destino da linha, negativo quando o programado era no sentido contrário ao verificado |
+| `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 

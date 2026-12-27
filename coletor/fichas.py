@@ -12,8 +12,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import saida
 from .fontes import NOTA_REVISAO, POR_ID
 from .series import FUSO, SERIES, Serie
+
+
+PARQUET = "https://github.com/asymptora/dados/releases/tag/series-parquet"
 
 
 def ficha(serie: Serie) -> str:
@@ -26,9 +30,10 @@ def ficha(serie: Serie) -> str:
     manifestos = ", ".join(f"[`manifesto/ons/{c}.json`](../../../manifesto/ons/{c}.json)" for c in serie.conjuntos)
     return f"""# {serie.titulo}
 
-Arquivos: `AAAA.csv` e `AAAA.parquet`, um par por ano. O CSV traz no topo,
-em linhas que começam com `#`, a licença, a atribuição e o método; o Parquet
-traz o mesmo nos metadados.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês. O CSV traz no topo, em linhas que
+começam com `#`, a licença, a atribuição e o método. O ano inteiro em Parquet,
+`{serie.slug}-AAAA.parquet`, com as mesmas linhas e o mesmo texto nos metadados,
+é anexo da versão [`series-parquet`]({PARQUET}).
 
 ## Fonte
 
@@ -106,17 +111,18 @@ SERIES_CSV = (
     ),
     SerieCsv(
         "series/ccee/pld-horario",
-        "Arquivos: `AAAA.csv`, um por ano, sem Parquet.",
+        "Arquivos: `AAAA/AAAA-MM.csv`, um por mês, sem Parquet.",
         (
             ("instante", "Início da hora, em horário de Brasília (UTC-03:00)"),
             ("submercado", "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)"),
             ("pld_rs_mwh", "PLD horário, em R$/MWh"),
+            ("qualidade", "completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv`"),
         ),
     ),
 )
 
 #: Rótulos das linhas de comentário do cabeçalho que a ficha usa.
-_ROTULOS = ("Fonte", "Licença", "Atribuição", "Método", "Unidades", "Horário", "Estado")
+_ROTULOS = ("Fonte", "Licença", "Atribuição", "Método", "Qualidade", "Unidades", "Horário", "Estado")
 
 
 def _cabecalho(csv: Path) -> tuple[str, dict[str, list[str]], list[str], list[str]]:
@@ -139,10 +145,13 @@ def _cabecalho(csv: Path) -> tuple[str, dict[str, list[str]], list[str], list[st
 
 
 def _mais_recente(raiz: Path, serie: SerieCsv) -> Path:
-    arquivos = sorted((raiz / serie.pasta).glob("[0-9][0-9][0-9][0-9].csv"))
-    if not arquivos:
-        raise ValueError(f"{serie.pasta}: nenhum AAAA.csv")
-    return arquivos[-1]
+    pasta = raiz / serie.pasta
+    # Mensais onde existem; as séries da ANEEL continuam com um arquivo por ano.
+    if anos := saida.anos_gravados(pasta):
+        return saida.arquivos(pasta, anos[-1])[-1]
+    if not (anuais := sorted(pasta.glob("[0-9][0-9][0-9][0-9].csv"))):
+        raise ValueError(f"{serie.pasta}: nenhum CSV")
+    return anuais[-1]
 
 
 def ficha_csv(raiz: Path, serie: SerieCsv) -> str:

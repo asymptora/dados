@@ -1,8 +1,9 @@
 # Geração horária por subsistema e fonte
 
-Arquivos: `AAAA.csv` e `AAAA.parquet`, um par por ano. O CSV traz no topo,
-em linhas que começam com `#`, a licença, a atribuição e o método; o Parquet
-traz o mesmo nos metadados.
+Arquivos: `AAAA/AAAA-MM.csv`, um por mês. O CSV traz no topo, em linhas que
+começam com `#`, a licença, a atribuição e o método. O ano inteiro em Parquet,
+`geracao-horaria-AAAA.parquet`, com as mesmas linhas e o mesmo texto nos metadados,
+é anexo da versão [`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet).
 
 ## Fonte
 
@@ -25,6 +26,7 @@ Atribuição: Fonte: ONS, Dados Abertos (dados.ons.org.br)
 | `subsistema` | SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte) |
 | `fonte` | Fonte de geração: hidraulica, termica, nuclear, eolica, solar (centralizada) ou mmgd (estimativa do ONS) |
 | `geracao_mwmed` | Geração, em MWmed |
+| `qualidade` | completo, parcial ou suspeito; o motivo está em `qualidade/AAAA.csv` |
 
 Horário: Brasília (UTC-03:00); cada instante marca o início do intervalo.
 

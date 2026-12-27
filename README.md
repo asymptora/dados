@@ -58,10 +58,22 @@ origem precisa ser pedida à própria fonte.
 | [`series/aneel/gd-uf-fonte/`](series/aneel/gd-uf-fonte/) | Geração distribuída por estado e fonte, por mês de referência | ANEEL, relação de empreendimentos de GD |
 | [`series/ccee/pld-horario/`](series/ccee/pld-horario/) | PLD horário por submercado (CCEE, desde 2021) | CCEE, `pld_horario` |
 
-Cada série tem um arquivo por ano e uma ficha de dados (`README.md` da pasta)
-com a fonte, a licença, as colunas e o método. As séries do ONS
-(`series/ons/`) vêm em CSV e em Parquet; as da ANEEL (`series/aneel/`) e a da
-CCEE (`series/ccee/`), só em CSV. Os horários são de Brasília (UTC-03:00).
+Cada série do ONS e da CCEE tem um CSV por mês, `AAAA/AAAA-MM.csv`; as da ANEEL
+têm um por ano, `AAAA.csv`. A ficha de dados (`README.md` da pasta) traz a
+fonte, a licença, as colunas e o método. Os horários são de Brasília (UTC-03:00).
+
+A coluna `qualidade` diz se o dia está `completo`, `parcial` ou `suspeito`. O
+motivo, e os dias sem dado, estão em [`qualidade/`](qualidade/).
+
+O ano inteiro de cada série do ONS também sai em Parquet, com os mesmos valores,
+como anexo da versão
+[`series-parquet`](https://github.com/asymptora/dados/releases/tag/series-parquet),
+com o nome `<serie>-AAAA.parquet`. Os anexos são trocados a cada coleta com dado
+novo.
+
+**Mudança de endereço em 26/12/2026.** Os arquivos anuais das séries do ONS e da
+CCEE (`AAAA.csv` e `AAAA.parquet`) deixaram de ser atualizados e saem do
+repositório a partir de 27/12/2026. Ver [`CHANGELOG.md`](CHANGELOG.md).
 
 Valores sujeitos a revisão pela fonte: o ONS revisa dados já publicados. O
 histórico de cada valor é o histórico do git deste repositório.
@@ -122,6 +134,7 @@ histórico de cada valor é o histórico do git deste repositório.
   negativa, reservatório acima de 115% ou CMO acima de R$ 10.000/MWh).
   `detectado_em` é quando a coleta viu o caso, e `resolvido_em`, quando a fonte
   o corrigiu; a linha fica.
+  Nas séries do ONS e da CCEE, a coluna `qualidade` traz a marca de cada linha.
   Na carga líquida, a hora em que falta a eólica, a solar ou a MMGD fica vazia.
 - **Gravação.** Só os workflows de coleta gravam no `main`, com o GitHub App
   `asymptora-dados`, com a mensagem "coleta AAAA-MM-DD 13h" (ou 21h30) e
@@ -190,6 +203,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m coletor coletar --carga-inicial --somente ear-diario-por-subsistema ena-diario-por-subsistema
 .venv/bin/python -m coletor situacao          # a situação de cada conjunto, do que a última coleta deixou em .bruto/
 .venv/bin/python -m coletor fichas            # regera as fichas de dados
+.venv/bin/python -m coletor parquet           # o Parquet anual, em .bruto/series-parquet/
 .venv/bin/python -m coletor qualidade --tudo  # refaz qualidade/ para todos os anos
 .venv/bin/python -m coletor conferencia       # dias em que uma fonte do ONS veio incompleta (só lê)
 ```
@@ -201,6 +215,11 @@ normal já percebe sozinha quando a fonte republica períodos antigos.
 
 A regra da conferência e o que ela encontrou no histórico estão em
 [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
+
+O método da parcela cortada e do volume de cortes, com as alternativas comparadas,
+está em [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
+As contas de `indicadores/operacao.py` estão em
+[`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md).
 
 Os cálculos de `indicadores/`, e os testes deles, pedem também
 `.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.

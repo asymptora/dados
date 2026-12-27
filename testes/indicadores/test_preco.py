@@ -134,6 +134,17 @@ class CapturaDaFonte(unittest.TestCase):
     def test_preco_medio_zero_nao_tem_razao(self):
         self.assertIsNone(preco.captura(dias("2026-12-01", [1]), dias("2026-12-01", [0]), 1).razao)
 
+    def test_preco_medio_negativo_nao_tem_razao(self):
+        # Preço capturado e média de -10 dariam razão 1, como se a fonte capturasse a média.
+        c = preco.captura(dias("2026-12-01", [1]), dias("2026-12-01", [-10]), 1)
+        self.assertEqual((c.preco, c.razao), (-10, None))
+
+    def test_janela_de_trinta_dias_vale_com_quinze(self):
+        geracao = dias("2026-12-01", [1] * 30)
+        com = lambda quantos: preco.captura_na_janela(geracao, dias("2026-12-01", [None] * (30 - quantos) + [10] * quantos), date(2026, 12, 30))
+        self.assertEqual(com(15).dias, 15)
+        self.assertIsNone(com(14))
+
     def test_janela_pede_metade_dos_dias(self):
         geracao, precos = dias("2026-12-01", [1, 1, 1]), dias("2026-12-01", [None, 10, 10])
         self.assertEqual(preco.captura_na_janela(geracao, precos, date(2026, 12, 3), 3).dias, 2)
@@ -144,12 +155,26 @@ class CapturaDaFonte(unittest.TestCase):
         self.assertEqual(m.loc["2026-11"].to_dict(), {"preco": 20, "razao": 1})
         self.assertTrue(m.loc["2026-12"].isna().all())
 
+    def test_mes_com_dez_dias_exatos_tem_valor(self):
+        m = preco.captura_por_mes(dias("2026-12-01", [1] * 10), dias("2026-12-01", [20] * 10), date(2026, 12, 10), 1)
+        self.assertEqual(m.loc["2026-12"].to_dict(), {"preco": 20, "razao": 1})
+
 
 class Variacao(unittest.TestCase):
     def test_ponta_menos_vale(self):
         v = preco.ponta_menos_vale(dias("2026-12-01", [[-5.0] + [10.0] * 22 + [40.0], None]))
         self.assertEqual(v.iloc[0], 45)
         self.assertTrue(math.isnan(v.iloc[1]))
+
+    def test_ponta_menos_vale_vazia_se_falta_uma_hora(self):
+        # A hora que falta pode ser a mais cara ou a mais barata do dia.
+        self.assertTrue(math.isnan(preco.ponta_menos_vale(dias("2026-12-01", [[-5.0] + [10.0] * 22 + [math.nan]])).iloc[0]))
+
+    def test_volatilidade_nao_usa_a_variacao_de_antes_da_janela(self):
+        # O salto de 1.000 é a variação do segundo dia: entra na janela do 31º dia e sai na do 32º.
+        v = preco.volatilidade(dias("2026-01-01", [0] + [1000] * 31))
+        self.assertGreater(v.iloc[30], 100)
+        self.assertEqual(v.iloc[31], 0)
 
     def test_volatilidade_e_o_desvio_das_variacoes(self):
         # Variações de +2 e -2, trinta delas: média zero, desvio amostral de 2 x raiz(30/29).
