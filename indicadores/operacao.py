@@ -35,6 +35,12 @@ ANO = 365
 DIAS_IGUAIS = 13
 #: A rampa da página, como no contrato em esquemas/.
 HORAS_DA_RAMPA = 3
+#: Segunda-feira é 0. O sábado não entra em nenhum dos dois.
+TIPOS_DE_DIA = {"segunda a sexta": (0, 1, 2, 3, 4), "domingo": (6,)}
+SEMANAS = 13
+ANOS_COMPARADOS = 3
+#: O intervalo da média, combinado em esquemas/: o mesmo dado dá sempre o mesmo resultado.
+NIVEL, SORTEIOS, SEMENTE = 95, 5000, 1
 #: Quantos dias para trás se procura um dia completo.
 PROCURA = 7
 #: Eficiência de ida e volta de uma bateria: NREL, Annual Technology Baseline 2024,
@@ -217,6 +223,34 @@ def maiores_rampas(series: Series, dias: pd.DatetimeIndex, horas: int = HORAS_DA
     corridos = pd.date_range(dias.min() - pd.Timedelta(days=1), dias.max(), freq="D")
     por_hora = rampas(series.liquida.reindex(corridos), horas).reindex(dias)
     return so_completos(series, por_hora, dias).max(axis=1, skipna=False)
+
+
+def fins_por_ano(dia: date, anos: int = ANOS_COMPARADOS) -> list[tuple[int, pd.Timestamp]]:
+    """O ano e o último dia da janela de cada um, do mais antigo ao mais novo.
+
+    O passo é de 364 dias, 52 semanas, para cada janela ter os mesmos dias da semana. O
+    ano é contado do dia da página: em 31/12, a janela anterior termina em 01/01.
+    """
+    return [(dia.year - a, pd.Timestamp(dia) - pd.Timedelta(days=364 * a)) for a in reversed(range(anos))]
+
+
+def perfil(series: Series, fim: date, dias_da_semana: tuple[int, ...], semanas: int = SEMANAS) -> pd.Series:
+    """A carga líquida média de cada hora, nos dias pedidos da semana, só com dias completos."""
+    d = janela(fim, 7 * semanas)
+    return so_completos(series, series.liquida, d[d.day_of_week.isin(dias_da_semana)]).mean()
+
+
+def rampa_por_ano(series: Series, dia: date) -> pd.DataFrame:
+    """A média da maior rampa de cada dia e o intervalo dela, por tipo de dia e ano, MWmed."""
+    linhas = []
+    for tipo, dias_da_semana in TIPOS_DE_DIA.items():
+        for ano, fim in fins_por_ano(dia):
+            d = janela(fim, 7 * SEMANAS)
+            maiores = maiores_rampas(series, d).where(d.day_of_week.isin(dias_da_semana))
+            inferior, superior = estatistica.intervalo_da_media(maiores, SEMANAS, SEMENTE, NIVEL, SORTEIOS) or (None, None)
+            linhas.append((tipo, ano, estatistica.media(maiores), inferior, superior, int(maiores.notna().sum())))
+    tabela = pd.DataFrame(linhas, columns=["tipo_de_dia", "ano", "media", "limite_inferior", "limite_superior", "dias"])
+    return tabela.astype({"media": float, "limite_inferior": float, "limite_superior": float})
 
 
 # ---------------------------------------------------------------- geração

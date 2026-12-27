@@ -159,6 +159,37 @@ class DiasIguais(unittest.TestCase):
         self.assertEqual(r.isna().tolist(), [False] * 12 + [True])
 
 
+class TresAnos(unittest.TestCase):
+    """Janelas de 91 dias, deslocadas em 364 para manter os dias da semana."""
+
+    dia = date(2026, 12, 23)
+
+    def test_as_janelas_guardam_o_dia_da_semana_e_o_ano_do_dia_da_pagina(self):
+        self.assertEqual([(a, str(f.date())) for a, f in operacao.fins_por_ano(self.dia)], [(2024, "2024-12-25"), (2025, "2025-12-24"), (2026, "2026-12-23")])
+        # 31/12/2026 menos 364 dias cai em 01/01/2026: o rótulo não pode repetir 2026.
+        self.assertEqual([a for a, _ in operacao.fins_por_ano(date(2026, 12, 31))], [2024, 2025, 2026])
+
+    def test_perfil_separa_os_tipos_de_dia_e_ignora_o_incompleto(self):
+        d = pd.date_range(end="2026-12-23", periods=91, freq="D")
+        liquida = pd.DataFrame([[{5: 7, 6: 2}.get(x.weekday(), 10)] * 24 for x in d], index=d, columns=range(24), dtype=float)
+        liquida.loc["2026-12-22"] = 1000
+        s = series(liquida=liquida, incompletos=frozenset([pd.Timestamp("2026-12-22")]))
+        self.assertEqual(operacao.perfil(s, d[-1], operacao.TIPOS_DE_DIA["segunda a sexta"]).tolist(), [10] * 24)
+        self.assertEqual(operacao.perfil(s, d[-1], operacao.TIPOS_DE_DIA["domingo"]).tolist(), [2] * 24)
+
+    def test_rampa_por_ano_conta_os_dias_e_deixa_vazio_o_ano_sem_dado(self):
+        d = pd.date_range(end="2026-12-23", periods=92, freq="D")
+        liquida = pd.DataFrame([[0] * 15 + [60 if x.weekday() == 6 else 30] * 9 for x in d], index=d, columns=range(24), dtype=float)
+        # Falta a véspera de um domingo.
+        liquida.loc["2026-12-19"] = math.nan
+        t = operacao.rampa_por_ano(series(liquida=liquida), self.dia)
+        self.assertEqual(list(zip(t.tipo_de_dia, t.ano)), [(k, a) for k in ("segunda a sexta", "domingo") for a in (2024, 2025, 2026)])
+        self.assertEqual(t.dias.tolist(), [0, 0, 65, 0, 0, 12])
+        self.assertEqual(t.iloc[2][["media", "limite_inferior", "limite_superior"]].tolist(), [30, 30, 30])
+        self.assertEqual(t.iloc[5].media, 60)
+        self.assertTrue(t.iloc[0][["media", "limite_inferior", "limite_superior"]].isna().all())
+
+
 class Geracao(unittest.TestCase):
     def test_uma_coluna_por_fonte_e_nada_em_dia_incompleto(self):
         g = {f: dias("2026-12-01", [i, i]) for i, f in enumerate(operacao.FONTES)}
