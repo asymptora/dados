@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/asymptora/dados/main/esquemas/distribuicao.schema.json",
+  "title": "Painel Distribuição",
+  "$ref": "comum.schema.json#/$defs/pagina",
+  "required": [],
+  "properties": {
+    "pagina": {
+      "const": "distribuicao"
+    },
+    "indicadores": {
+      "type": "object",
+      "required": [
+        "dec",
+        "fec",
+        "consumidores_acima_do_limite",
+        "estado_mais_perto_do_limite"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dec": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "fec": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "consumidores_acima_do_limite": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        },
+        "estado_mais_perto_do_limite": {
+          "$ref": "comum.schema.json#/$defs/indicador"
+        }
+      }
+    },
+    "graficos": {
+      "type": "object",
+      "required": [
+        "dec-por-estado",
+        "dec-e-limite-por-ano",
+        "consumidores-acima-por-ano"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dec-por-estado": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dec_do_limite"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "dec-e-limite-por-ano": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "consumidores-acima-por-ano": {
+          "$ref": "comum.schema.json#/$defs/grafico",
+          "properties": {
+            "series": {
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "acima_do_limite"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tabelas": {
+      "type": "object",
+      "required": [
+        "continuidade-por-estado",
+        "geracao-distribuida"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "continuidade-por-estado": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 7,
+              "maxItems": 7,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "uf"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "consumidores"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "acima_do_limite_dec"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "geracao-distribuida": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 8,
+              "maxItems": 8,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "uf"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "empreendimentos"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "solar"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "termica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "hidraulica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "eolica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "outras"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "total"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}
