@@ -1,0 +1,46 @@
+"""Monta os arquivos das páginas a partir das séries do repositório.
+
+Um painel que falha não derruba os outros: os que deram certo são gravados, e o
+comando termina com erro e diz qual falhou.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from collections.abc import Callable
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from indicadores import hidrologia, leitura, pagina, preco
+
+BRASILIA = timezone(timedelta(hours=-3))
+PAGINAS: dict[str, Callable[[pagina.Contexto], dict]] = {
+    "preco": preco.montar,
+    "hidrologia": hidrologia.montar,
+}
+
+
+def commit_atual(raiz: Path) -> str:
+    return subprocess.run(["git", "-C", str(raiz), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def montar(destino: Path, raiz: Path = leitura.RAIZ, dia: date | None = None, commit: str | None = None, agora: datetime | None = None, paginas: dict | None = None) -> list[str]:
+    """Grava um arquivo por página em `destino` e devolve as que falharam."""
+    momento = (agora or datetime.now(BRASILIA)).astimezone(BRASILIA)
+    ctx = pagina.contexto(raiz, commit or commit_atual(raiz), momento.isoformat(timespec="seconds"), dia)
+    destino.mkdir(parents=True, exist_ok=True)
+    falhas = []
+    for nome, funcao in (PAGINAS if paginas is None else paginas).items():
+        try:
+            conteudo = pagina.texto(funcao(ctx))
+        except Exception as erro:  # uma falha não pode derrubar as outras páginas
+            falhas.append(nome)
+            print(f"{nome}: falhou. {type(erro).__name__}: {erro}", file=sys.stderr)
+            continue
+        # Troca o arquivo inteiro de uma vez: nunca fica um pela metade.
+        parcial = destino / f"{nome}.json.parcial"
+        parcial.write_text(conteudo, encoding="utf-8")
+        parcial.replace(destino / f"{nome}.json")
+        print(f"{nome}: {destino / f'{nome}.json'}")
+    return falhas

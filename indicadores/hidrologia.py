@@ -16,12 +16,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import estatistica, leitura
+from indicadores import estatistica, leitura, pagina
+from indicadores.pagina import grafico, indicador, linha, serie
 
 SUBMERCADOS = ("SE", "S", "NE", "N")
 SIN = "SIN"
 AREAS = (SIN, *SUBMERCADOS)
-NOMES = {"SIN": "SIN", "SE": "SE/CO", "S": "S", "NE": "NE", "N": "N"}
+NOMES = {SIN: (SIN, "sin"), **pagina.SUBMERCADOS}
 #: Dias da média da afluência, e quantos precisam ter valor.
 JANELA, MINIMO = 30, 15
 
@@ -120,7 +121,7 @@ def aviso_de_capacidade(area: str, mudancas: list[MudancaDeCapacidade]) -> str |
         return f"{v:{sinal},.{casas}f}".translate(str.maketrans(",.", ".,"))
 
     partes = [f"em {m.dia:%d/%m/%Y}, de {numero(m.antes, 0)} para {numero(m.depois, 0)} MWmês ({numero(100 * (m.depois / m.antes - 1), 1, '+')}%)" for m in mudancas]
-    return f"A capacidade de armazenamento ({NOMES[area]}) mudou entre os anos comparados: {'; '.join(partes)}."
+    return f"A capacidade de armazenamento ({NOMES[area][0]}) mudou entre os anos comparados: {'; '.join(partes)}."
 
 
 # ---------------------------------------------------------------- afluência
@@ -138,3 +139,64 @@ def afluencia_movel(serie: pd.Series) -> pd.Series:
 def no_ano(serie: pd.Series, dia: date) -> pd.Series:
     """Os dias de 1º de janeiro até o dia."""
     return serie.reindex(pd.date_range(date(dia.year, 1, 1), dia, freq="D"))
+
+
+# ---------------------------------------------------------------- a página
+
+CONJUNTOS = ("cmo-semi-horario", "ear-diario-por-subsistema", "ena-diario-por-subsistema")
+
+
+def _indicadores(s: Series, dia: date) -> dict:
+    sin = s.armazenamento[SIN]
+    amostra = estatistica.na_mesma_data(sin, dia)
+    de, ate = dia.year - estatistica.ANOS_DA_FAIXA, dia.year - 1
+    comparacao = f"mesma data, {de} a {ate}"
+    aviso = aviso_de_capacidade(SIN, mudancas_de_capacidade(s.capacidade[SIN], dia))
+    valor = valor_no_dia(sin, dia)
+    faixa = pagina.referencia(comparacao, valor, amostra, aviso)
+    datas = {"inicio": str(estatistica.mesma_data(dia, de)), "fim": str(estatistica.mesma_data(dia, ate))}
+    blocos = {
+        "armazenamento_sin": indicador(valor, "%", pagina.periodo(dia), "calculado", "ONS", "energia-armazenada", recorte=SIN, referencia=faixa),
+        "mediana_da_data": indicador(faixa["mediana"], "%", datas, "calculado", "ONS", "energia-armazenada", recorte=f"{SIN}, {comparacao}"),
+    }
+    for sub, nome in (("SE", "afluencia_se_co"), ("NE", "afluencia_ne")):
+        blocos[nome] = indicador(valor_no_dia(afluencia_movel(s.afluencia[sub]), dia), "% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", recorte=NOMES[sub][0])
+    return blocos
+
+
+def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
+    ano = pagina.periodo(dia, 365)
+    dias = pd.date_range(end=pd.Timestamp(dia), periods=365, freq="D")
+    eixo = [str(d.date()) for d in dias]
+    mlt = [linha("mlt", "média de longo termo", 100)]
+    movel = {sub: afluencia_movel(s.afluencia[sub]) for sub in SUBMERCADOS}
+    g = {}
+    for area, (nome, final) in NOMES.items():
+        faixa = contra_a_faixa(s.armazenamento[area], dia)
+        g[f"armazenamento-{final}"] = grafico("% da energia máxima", ano, "calculado" if area == SIN else "publicado", "ONS", "energia-armazenada", eixo, [
+            serie("atual", "energia armazenada", faixa["atual"]),
+            serie("minimo", "mínima da data em dez anos", faixa["minimo"]),
+            serie("mediana", "mediana da data em dez anos", faixa["mediana"]),
+            serie("maximo", "máxima da data em dez anos", faixa["maximo"]),
+        ], recorte=nome)
+    g["afluencia-30-dias"] = grafico("% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", [NOMES[sub][0] for sub in SUBMERCADOS], [
+        serie("afluencia", "energia natural afluente bruta, média de 30 dias", [valor_no_dia(movel[sub], dia) for sub in SUBMERCADOS]),
+    ], linhas=mlt)
+    desde_janeiro = {sub: no_ano(movel[sub], dia) for sub in ("SE", "NE")}
+    g["afluencia-no-ano"] = grafico("% da MLT, média móvel de 30 dias", {"inicio": f"{dia.year}-01-01", "fim": str(dia)}, "calculado", "ONS", "energia-natural-afluente", [str(d.date()) for d in desde_janeiro["SE"].index], [
+        serie("se_co", "SE/CO", desde_janeiro["SE"]), serie("ne", "NE", desde_janeiro["NE"]),
+    ], linhas=mlt)
+    for sub, (nome, final) in pagina.SUBMERCADOS.items():
+        g[f"cmo-12-meses-{final}"] = grafico("R$/MWh", ano, "calculado", "ONS", "cmo-diario", eixo, [serie("cmo", "CMO médio do dia", cmo[sub].reindex(dias))], recorte=nome)
+        g[f"afluencia-diaria-{final}"] = grafico("% da MLT", ano, "publicado", "ONS", "energia-natural-afluente", eixo, [serie("afluencia", "energia natural afluente bruta", s.afluencia[sub].reindex(dias))], recorte=nome, linhas=mlt)
+    return g
+
+
+def montar(ctx: pagina.Contexto) -> dict:
+    """O arquivo do painel Hidrologia."""
+    dia = ctx.dia_da_pagina(CONJUNTOS)
+    # 365 dias, cada um contra os dez anos anteriores ao seu.
+    s = carregar(ctx.raiz, desde=dia.year - estatistica.ANOS_DA_FAIXA - 1)
+    horas = leitura.ler("ons/cmo-horario", desde=dia.year - 1, raiz=ctx.raiz)
+    cmo = {sub: leitura.grade(horas[horas.subsistema == sub], "cmo_rs_mwh").mean(axis=1, skipna=False) for sub in SUBMERCADOS}
+    return pagina.arquivo("hidrologia", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, cmo, dia))
