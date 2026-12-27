@@ -20,6 +20,7 @@ def dias(inicio: str, linhas: list) -> pd.DataFrame:
 
 CORTES = ["dia", "hora", "subsistema", "fonte", "razao", operacao.CORTE]
 USINAS = ["data", "uf", "fonte", operacao.CORTE]
+APURADA = ["dia", "hora", "subsistema", "fonte", "geracao_verificada_mwh"]
 FLUXOS = ["dia", "origem", "destino", "verificado_mwmed", "programado_mwmed"]
 FALTAS = ["data", "conjunto", "grandeza", "situacao", "resolvido_em"]
 
@@ -45,6 +46,7 @@ def series(**partes) -> operacao.Series:
         "incompletos": frozenset(),
         "cortes": cortes,
         "usinas": tabela(USINAS, []),
+        "apurada": tabela(APURADA, []),
         "apurados": apurados(cortes, []),
         "intercambio": tabela(FLUXOS, []),
         "cmo": {},
@@ -258,6 +260,41 @@ class Cortes(unittest.TestCase):
         self.assertEqual(etiqueta("2026-10-01", "2026-10-30"), "preliminar")
         self.assertEqual(etiqueta("2025-12-24", "2026-12-23"), "calculado")
 
+    def geracao(self, **mwh):
+        """24 horas iguais nos dias 11 a 13/12, por submercado e fonte: NE_eolica=1.0."""
+        return tabela(APURADA, [(f"2026-12-{d}", h, *par.split("_"), v) for par, v in mwh.items() for d in (11, 12, 13) for h in range(24)])
+
+    def test_a_parcela_soma_antes_de_dividir(self):
+        s = series(cortes=self.linhas, apurada=self.geracao(NE_eolica=1.0, S_eolica=0.25, SE_solar=0.5))
+        p = operacao.parcela_cortada(s, date(2026, 12, 13), 3)
+        # NE: 30 / (30 + 72); S: 6 / (6 + 18); SE: 12 / (12 + 36); SIN: 48 / (48 + 126).
+        self.assertAlmostEqual(p["NE"], 100 * 30 / 102)
+        self.assertAlmostEqual(p["S"], 25)
+        self.assertAlmostEqual(p["SE"], 25)
+        self.assertAlmostEqual(p["SIN"], 100 * 48 / 174)
+        self.assertTrue(math.isnan(p["N"]), "sem corte e sem geração, não há parcela")
+
+    def test_submercado_com_geracao_e_sem_corte_tem_parcela_zero(self):
+        s = series(cortes=self.linhas, apurada=self.geracao(N_eolica=1.0, SE_solar=1.0))
+        self.assertEqual(operacao.parcela_cortada(s, date(2026, 12, 13), 3)["N"], 0)
+
+    def test_a_parcela_fica_vazia_quando_falta_corte_ou_geracao(self):
+        inteira = self.geracao(NE_eolica=1.0, SE_solar=0.5)
+        dia = date(2026, 12, 13)
+        sem_hora = inteira[~((inteira.dia == "2026-12-12") & (inteira.hora == 5) & (inteira.fonte == "eolica"))]
+        sem_valor = inteira.assign(geracao_verificada_mwh=inteira.geracao_verificada_mwh.where(inteira.index != 0))
+        sem_dia = inteira[~((inteira.dia == "2026-12-12") & (inteira.fonte == "solar"))]
+        sem_fonte = inteira[inteira.fonte == "eolica"]
+        for nome, apurada in {"hora": sem_hora, "valor": sem_valor, "dia": sem_dia, "fonte": sem_fonte}.items():
+            with self.subTest(nome):
+                self.assertTrue(operacao.parcela_cortada(series(cortes=self.linhas, apurada=apurada), dia, 3).isna().all())
+        atrasada = series(cortes=self.linhas, apurada=inteira, apurados=apurados(self.linhas, [], solar="2026-12-12"))
+        self.assertTrue(operacao.parcela_cortada(atrasada, dia, 3).isna().all())
+
+    def test_submercado_novo_na_geracao_e_erro(self):
+        with self.assertRaisesRegex(ValueError, "submercado desconhecido na geração apurada: XX"):
+            operacao.parcela_cortada(series(cortes=self.linhas, apurada=self.geracao(XX_eolica=1.0, SE_solar=1.0)), date(2026, 12, 13), 3)
+
     def test_o_ultimo_dia_de_cada_fonte_vem_do_estado_da_coleta(self):
         with tempfile.TemporaryDirectory() as pasta:
             (Path(pasta) / "estado").mkdir()
@@ -374,7 +411,9 @@ class Montagem(unittest.TestCase):
         liquida = pd.DataFrame([[20000.0] * 15 + [40000.0 + 100 * i] * 9 for i in range(830)], index=d, columns=range(24))
         liquida.iloc[:, 3] = [10000.0 + i for i in range(830)]
         cortes = tabela(CORTES, [("2026-12-01", 10, "NE", "eolica", "ENE", 3000.0), ("2026-12-02", 11, "SE", "solar", "CNF", 1000.0)])
-        s = series(liquida=liquida, cortes=cortes, geracao={f: liquida for f in operacao.FONTES}, cmo={x: liquida for x in operacao.SUBMERCADOS},
+        trinta = [d.date() for d in pd.date_range(end="2026-12-23", periods=30)]
+        apurada = tabela(APURADA, [(d, h, x, f, 10.0) for x, f in (("NE", "eolica"), ("SE", "solar")) for d in trinta for h in range(24)])
+        s = series(liquida=liquida, cortes=cortes, apurada=apurada, geracao={f: liquida for f in operacao.FONTES}, cmo={x: liquida for x in operacao.SUBMERCADOS},
                    apurados={f: pd.date_range("2026-01-01", "2026-12-23") for f in operacao.FONTES_CORTADAS})
         i, g = operacao._indicadores(s, self.dia), operacao._graficos(s, self.dia)
         self.assertEqual((i["menor_carga_liquida"]["valor"], i["menor_carga_liquida"]["recorte"]), (10.829, "às 3h"))
@@ -385,18 +424,22 @@ class Montagem(unittest.TestCase):
         self.assertEqual(g["corte-por-razao"]["series"][0]["valores"], [3, 0, 1, 0])
         self.assertEqual(g["parcela-por-razao"]["series"][0]["valores"], [75, 0, 25, 0])
         self.assertEqual(g["corte-por-submercado"]["series"][0]["valores"], [1, 0, 3, 0])
+        # Cada par gerou 7.200 MWh: 4.000 / 18.400 no SIN, 1.000 / 8.200 no SE/CO e 3.000 / 10.200 no NE.
+        self.assertAlmostEqual(i["parcela_cortada"]["valor"], 21.73913, 5)
+        self.assertEqual([v and round(v, 5) for v in g["parcela-cortada-por-submercado"]["series"][0]["valores"]], [12.19512, None, 29.41176, None])
+        self.assertEqual([x["etiqueta"] for x in (i["corte_30_dias"], i["parcela_cortada"], g["corte-por-razao"], g["corte-12-meses"])], ["preliminar", "calculado", "preliminar", "calculado"])
         self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
         self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
 
     def test_dia_incompleto_tem_motivo_e_nenhum_zero(self):
         s = series(incompletos=frozenset([pd.Timestamp(self.dia)]), geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS})
         blocos = operacao._indicadores(s, self.dia)
-        for nome in ("menor_carga_liquida", "maior_rampa", "corte_30_dias"):
+        for nome in ("menor_carga_liquida", "maior_rampa", "corte_30_dias", "parcela_cortada"):
             with self.subTest(nome):
                 self.assertIsNone(blocos[nome]["valor"])
                 self.assertTrue(blocos[nome]["motivo"])
         g = operacao._graficos(s, self.dia)
-        for nome in ("carga-e-carga-liquida", "geracao-solar", "corte-por-razao", "parcela-por-razao"):
+        for nome in ("carga-e-carga-liquida", "geracao-solar", "corte-por-razao", "parcela-por-razao", "parcela-cortada-por-submercado"):
             with self.subTest(nome):
                 self.assertTrue(all(v is None for x in g[nome]["series"] for v in x["valores"]))
         t = operacao._tabelas(s, self.dia)
