@@ -12,18 +12,27 @@ consumidores, e não a média simples.
 Os 12 meses mais recentes e os anos civis completos não se misturam. A parcela de
 consumidores acima do limite só existe para o ano completo.
 
-Nenhuma distribuidora é identificada.
+Nenhuma distribuidora é identificada. As regras e os limites de cada conta estão em
+docs/notas/distribuicao.md.
 """
 
 from __future__ import annotations
 
+import calendar
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
-from indicadores import leitura
+from indicadores import leitura, pagina
+from indicadores.pagina import grafico, indicador, linha, serie
 
+CONTINUIDADE = "indicadores-coletivos-de-continuidade-dec-e-fec"
+GERACAO = "relacao-de-empreendimentos-de-geracao-distribuida"
+CONJUNTOS = (CONTINUIDADE, GERACAO)
+
+BRASIL = "Brasil"
 REGIOES = ("Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul")
 ESTADOS = 27
 MESES = 12
@@ -70,6 +79,12 @@ def anos_da_serie(continuidade: pd.DataFrame) -> list[str]:
     if not completos:
         raise ValueError("a série de continuidade não tem ano completo")
     return [str(ano) for ano in range(min(completos), max(completos) + 1)]
+
+
+def _dias(inicio: str, fim: str) -> dict:
+    """Do primeiro dia do mês `inicio` ao último do mês `fim`, os dois AAAA-MM."""
+    ano, mes = map(int, fim.split("-"))
+    return {"inicio": f"{inicio}-01", "fim": str(date(ano, mes, calendar.monthrange(ano, mes)[1]))}
 
 
 # ---------------------------------------------------------------- DEC e FEC
@@ -137,3 +152,99 @@ def geracao_por_estado(geracao: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     potencia.insert(0, "empreendimentos", linhas.groupby("uf").empreendimentos.sum())
     potencia["total"] = potencia[list(FONTES)].sum(axis=1)
     return mes, potencia.sort_index()
+
+
+# ---------------------------------------------------------------- a página
+
+DEC_E_FEC = "dec-e-fec"
+SEM_OS_12_MESES = "falta algum estado ou algum dos 12 meses"
+
+
+def _com_limite(bloco: dict, limite: float | None) -> dict:
+    return bloco if limite is None else bloco | {"limite": pagina.numero(limite)}
+
+
+def _indicadores(continuidade: pd.DataFrame) -> dict:
+    periodo = janela(continuidade)
+    doze_meses = _dias(*periodo.split("/"))
+    brasil = do_brasil(continuidade, periodo)
+    ano = anos_da_serie(continuidade)[-1]
+    estados = dec_do_limite(por_estado(continuidade, periodo)).dropna()
+    # O maior percentual. Acima de 100, o estado já passou do limite.
+    perto = ("estados", None) if estados.empty else next(estados.items())
+
+    def bloco(recorte: str, valor, unidade: str, datas: dict) -> dict:
+        return indicador(valor, unidade, datas, "calculado", "ANEEL", DEC_E_FEC, recorte=recorte, motivo=SEM_OS_12_MESES)
+
+    return {
+        "dec": _com_limite(bloco(BRASIL, brasil["dec"], "horas", doze_meses), brasil["limite_dec"]),
+        "fec": _com_limite(bloco(BRASIL, brasil["fec"], "interrupções", doze_meses), brasil["limite_fec"]),
+        "consumidores_acima_do_limite": bloco(f"{BRASIL}, em conjuntos acima do limite de DEC", do_brasil(continuidade, ano)["acima_dec"], "% dos consumidores", _dias(f"{ano}-01", f"{ano}-12")),
+        "estado_mais_perto_do_limite": _com_limite(bloco(*perto, "% do limite de DEC", doze_meses), 100),
+    }
+
+
+def _graficos(continuidade: pd.DataFrame) -> dict:
+    periodo = janela(continuidade)
+    estados = dec_do_limite(por_estado(continuidade, periodo))
+    anos = anos_da_serie(continuidade)
+    por_ano = [do_brasil(continuidade, ano) for ano in anos]
+    datas = _dias(f"{anos[0]}-01", f"{anos[-1]}-12")
+    return {
+        "dec-por-estado": grafico("% do limite de DEC", _dias(*periodo.split("/")), "calculado", "ANEEL", DEC_E_FEC, estados.index, [
+            serie("dec_do_limite", "DEC sobre o limite do estado", estados, SEM_OS_12_MESES),
+        ], linhas=[linha("limite", "limite", 100)]),
+        "dec-e-limite-por-ano": grafico("horas por consumidor", datas, "calculado", "ANEEL", DEC_E_FEC, anos, [
+            serie("dec", "DEC", [a["dec"] for a in por_ano], SEM_OS_12_MESES),
+            serie("limite", "limite", [a["limite_dec"] for a in por_ano], SEM_OS_12_MESES),
+        ], recorte=BRASIL),
+        "consumidores-acima-por-ano": grafico("% dos consumidores", datas, "calculado", "ANEEL", DEC_E_FEC, anos, [
+            serie("acima_do_limite", "em conjuntos acima do limite de DEC", [a["acima_dec"] for a in por_ano], SEM_OS_12_MESES),
+        ], recorte=BRASIL),
+    }
+
+
+def _tabela(periodo: dict, etiqueta: str, metodo: str, colunas: list[tuple], linhas: list[list]) -> dict:
+    return {
+        "periodo": periodo,
+        "etiqueta": etiqueta,
+        "fonte": "ANEEL",
+        "metodo": metodo,
+        "colunas": [dict(zip(("id", "rotulo", "unidade"), c)) for c in colunas],
+        "linhas": linhas,
+    }
+
+
+def _inteiro(v: float) -> int | None:
+    return None if pd.isna(v) else round(v)
+
+
+def _tabelas(s: Series) -> dict:
+    periodo, ano = janela(s.continuidade), anos_da_serie(s.continuidade)[-1]
+    estados = por_estado(s.continuidade, periodo)
+    acima = por_estado(s.continuidade, ano).acima_dec.reindex(estados.index)
+    mes, geracao = geracao_por_estado(s.geracao)
+    return {
+        "continuidade-por-estado": _tabela(_dias(*periodo.split("/")), "calculado", DEC_E_FEC, [
+            ("uf", "estado", None), ("consumidores", "consumidores", "consumidores"),
+            ("dec", "DEC", "horas"), ("limite_dec", "limite de DEC", "horas"),
+            ("fec", "FEC", "interrupções"), ("limite_fec", "limite de FEC", "interrupções"),
+            ("acima_do_limite_dec", f"em conjuntos acima do limite de DEC, em {ano}", "% dos consumidores"),
+        ], [[uf, _inteiro(e.consumidores), *(pagina.numero(e[c]) for c in _MEDIAS.values()), pagina.numero(acima[uf])] for uf, e in estados.iterrows()]),
+        "geracao-distribuida": _tabela(_dias(mes, mes), "publicado", "geracao-distribuida", [
+            ("uf", "estado", None), ("empreendimentos", "empreendimentos", "empreendimentos"),
+            *((fonte, nome, "MW") for fonte, nome in FONTES.items()), ("total", "total", "MW"),
+        ], [[uf, _inteiro(g.empreendimentos), *(pagina.numero(g[c]) for c in (*FONTES, "total"))] for uf, g in geracao.iterrows()]),
+    }
+
+
+def montar(ctx: pagina.Contexto) -> dict:
+    """O arquivo do painel Distribuição.
+
+    É sempre o mais recente: a série guarda uma janela de 12 meses e um mês de geração
+    distribuída, então o dia pedido na montagem não vale aqui.
+    """
+    s = carregar(ctx.raiz)
+    # O último dia que os dois conjuntos cobrem.
+    fins = (_dias(m, m)["fim"] for m in (janela(s.continuidade).split("/")[1], s.geracao.periodo.max()))
+    return pagina.arquivo("distribuicao", ctx, date.fromisoformat(min(fins)), CONJUNTOS, _indicadores(s.continuidade), _graficos(s.continuidade), _tabelas(s))

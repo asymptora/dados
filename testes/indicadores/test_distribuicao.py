@@ -2,11 +2,12 @@
 
 import math
 import unittest
+from datetime import date
 
 import pandas as pd
 
 from coletor.distribuicao import FONTE, REGIAO
-from indicadores import distribuicao
+from indicadores import distribuicao, leitura, pagina
 
 VAZIO = float("nan")
 JANELA = "2025-08/2026-07"
@@ -49,11 +50,14 @@ class Periodos(unittest.TestCase):
     def test_ano_incompleto_no_meio_nao_some_do_eixo(self):
         t = tabela(pais("2023"), pais("2024")[1:], pais("2025"), pais(JANELA))
         self.assertEqual(distribuicao.anos_da_serie(t), ["2023", "2024", "2025"])
-        self.assertEqual([distribuicao.do_brasil(t, ano)["dec"] for ano in ("2023", "2024", "2025")], [10, None, 10])
+        self.assertEqual(distribuicao._graficos(t)["dec-e-limite-por-ano"]["series"][0]["valores"], [10, None, 10])
 
     def test_sem_ano_completo_e_erro(self):
         with self.assertRaisesRegex(ValueError, "ano completo"):
             distribuicao.anos_da_serie(tabela(pais("2026", SP={"meses": 7})))
+
+    def test_dias_do_primeiro_ao_ultimo_do_mes(self):
+        self.assertEqual(distribuicao._dias("2027-03", "2028-02"), {"inicio": "2027-03-01", "fim": "2028-02-29"})
 
 
 class Continuidade(unittest.TestCase):
@@ -118,6 +122,42 @@ class GeracaoDistribuida(unittest.TestCase):
     def test_conhece_todas_as_fontes_e_regioes_da_coleta(self):
         self.assertEqual(set(distribuicao.FONTES), {*FONTE.values(), "outras"})
         self.assertEqual((set(distribuicao.REGIOES), distribuicao.ESTADOS), (set(REGIAO.values()), len(REGIAO)))
+
+
+class Montagem(unittest.TestCase):
+    """O arquivo da página, com dados pequenos. O formato inteiro é conferido em test_montar.py."""
+
+    def blocos(self, **trocas):
+        t = tabela(pais("2024", SP={"acima": 50}), pais("2025", SP={"acima": 27, "dec": 37}), pais("2026", SP={"meses": 7}), pais(JANELA, **trocas))
+        return distribuicao._indicadores(t), distribuicao._graficos(t), distribuicao._tabelas(distribuicao.Series(t, geracao(("2026-12", "SP", "solar", 10, 5000.0))))
+
+    def test_doze_meses_e_ano_completo_nao_se_misturam(self):
+        i, g, t = self.blocos(SP={"dec": 11.4})
+        self.assertEqual((i["dec"]["valor"], i["dec"]["limite"], i["dec"]["periodo"]), (10.051852, 12, {"inicio": "2025-08-01", "fim": "2026-07-31"}))
+        self.assertEqual((i["consumidores_acima_do_limite"]["valor"], i["consumidores_acima_do_limite"]["periodo"]), (1, {"inicio": "2025-01-01", "fim": "2025-12-31"}))
+        self.assertEqual((i["estado_mais_perto_do_limite"]["valor"], i["estado_mais_perto_do_limite"]["recorte"]), (95, "SP"))
+        self.assertEqual((g["dec-e-limite-por-ano"]["eixo"], g["dec-e-limite-por-ano"]["series"][0]["valores"]), (["2024", "2025"], [10, 11]))
+        self.assertEqual(g["consumidores-acima-por-ano"]["series"][0]["valores"], [1.851852, 1])
+        linhas = t["continuidade-por-estado"]
+        self.assertEqual(linhas["linhas"][-2], ["SP", 100, 11.4, 12, 5, 8, 27])
+        self.assertIn("em 2025", linhas["colunas"][-1]["rotulo"])
+
+    def test_estado_incompleto_tem_motivo_e_nenhum_zero(self):
+        i, g, t = self.blocos(SC={"meses": 11})
+        for nome in ("dec", "fec"):
+            self.assertEqual((i[nome]["valor"], i[nome]["motivo"], "limite" in i[nome]), (None, distribuicao.SEM_OS_12_MESES, False))
+        self.assertEqual((g["dec-por-estado"]["eixo"][-1], g["dec-por-estado"]["series"][0]["valores"][-1]), ("SC", None))
+        self.assertEqual([x for x in t["continuidade-por-estado"]["linhas"] if x[0] == "SC"], [["SC", None, None, None, None, None, 0]])
+
+    def test_o_dia_e_o_ultimo_que_os_dois_conjuntos_cobrem(self):
+        real = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-28T12:00:00-03:00")
+        s = distribuicao.carregar()
+        o = distribuicao.montar(real)
+        meses = (distribuicao.janela(s.continuidade)[-7:], s.geracao.periodo.max())
+        self.assertEqual(o["dia"][:7], min(meses))
+        self.assertGreater((date.fromisoformat(o["dia"]) - date.fromisoformat(o["dia"][:7] + "-01")).days, 26)
+        # A fonte é ODbL, e a licença vai dentro do arquivo.
+        self.assertIn("ODbL", o["licencas"][0]["licenca"])
 
 
 if __name__ == "__main__":
