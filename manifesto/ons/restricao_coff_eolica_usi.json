@@ -1060,21 +1060,21 @@
     },
     "RESTRICAO_COFF_EOLICA_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_eolica_tm/RESTRICAO_COFF_EOLICA_2026_12.parquet",
-      "sha256": "337a1f16bce58405708325c36362f36b3a85985aae9359c42fb4d544b40f13ff",
-      "bytes": 4215938,
-      "linhas": 190944,
-      "dias": 26,
-      "coletado_em": "2026-12-27T21:38:16-03:00",
-      "cobre_ate": "2026-12-26",
+      "sha256": "2ced28ac161c94925342f9d2acbc97d6743a853d723d6c2b526bb08eff9d5031",
+      "bytes": 4360567,
+      "linhas": 198288,
+      "dias": 27,
+      "coletado_em": "2026-12-28T13:07:39-03:00",
+      "cobre_ate": "2026-12-27",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_EOLICA_2026_12.337a1f16bce5.parquet",
+      "anexo": "RESTRICAO_COFF_EOLICA_2026_12.2ced28ac161c.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario",
         "geracao-apurada-horaria"
       ],
-      "etag": "c6e3604439641e655140eed93c6a656d",
-      "modificado_na_fonte": "2026-12-27T19:07:23-03:00"
+      "etag": "74733d56bedda17d3e64dc85155cfa2d",
+      "modificado_na_fonte": "2026-12-28T12:07:38-03:00"
     }
   }
 }
