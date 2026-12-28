@@ -55,6 +55,9 @@ COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoG
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
 COMPLETO = 0.95
+#: A fonte publica duas casas. A soma dos meses é arredondada antes da comparação com o
+#: limite: em ponto flutuante, um valor igual ao limite podia passar dele.
+CASAS = 6
 
 REGIAO = {
     **dict.fromkeys(["AC", "AM", "AP", "PA", "RO", "RR", "TO"], "Norte"),
@@ -205,8 +208,8 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s["ld"] += ld * n
             s["lf"] += lf * n
             if completo and c["k"] == 12:
-                s["ad"] += n if c["DEC"] > ld else 0
-                s["af"] += n if c["FEC"] > lf else 0
+                s["ad"] += n if round(c["DEC"], CASAS) > ld else 0
+                s["af"] += n if round(c["FEC"], CASAS) > lf else 0
         for uf in sorted({u for am in janela for u in mensal[am]}):
             partes = [mensal[am][uf] for am in janela if mensal[am][uf][0] > 0]
             if not partes:
