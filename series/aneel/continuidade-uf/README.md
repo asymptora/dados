@@ -30,6 +30,7 @@ Atribuição: Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregaç�
 | `fec_limite_interrupcoes` | Limite anual de FEC da ANEEL ponderado por consumidores; vazio no mês |
 | `consumidores_acima_dec` | Consumidores em conjuntos acima do limite anual de DEC; só no ano civil completo |
 | `consumidores_acima_fec` | Consumidores em conjuntos acima do limite anual de FEC; só no ano civil completo |
+| `qualidade` | completo ou suspeito, pelo número de consumidores do estado; um período é suspeito quando tem um mês suspeito |
 
 - Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.
 
