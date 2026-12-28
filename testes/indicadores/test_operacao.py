@@ -124,6 +124,72 @@ class Rampa(unittest.TestCase):
         self.assertEqual(operacao.menor_carga_liquida(s, date(2026, 12, 1)), operacao.NaHora(3, 10))
 
 
+class DiasIguais(unittest.TestCase):
+    """Quinze quartas-feiras, com o dia anterior de cada uma, terminando em 23/12/2026."""
+
+    def setUp(self):
+        linhas = [0] * 99
+        for i in range(15):
+            linhas[98 - 7 * i] = [0] * 15 + [100 + i] * 9
+        self.dia = date(2026, 12, 23)
+        self.liquida = dias("2026-09-16", linhas)
+
+    def test_sao_os_treze_anteriores_sem_o_proprio_dia(self):
+        d = operacao.dias_iguais(self.dia)
+        self.assertEqual((len(d), str(d[0].date()), str(d[-1].date())), (13, "2026-09-23", "2026-12-16"))
+        self.assertEqual({x.weekday() for x in d}, {2})
+
+    def test_faixa_por_hora_ignora_o_dia_incompleto_e_conta_a_amostra(self):
+        self.liquida.loc["2026-12-16", 3] = math.nan
+        f = operacao.faixa_por_hora(series(liquida=self.liquida), self.dia)
+        self.assertEqual((f.amostra, f.minimo[20], f.maximo[20], f.maximo[3]), (12, 102, 113, 0))
+
+    def test_sem_nenhum_dia_igual_a_faixa_fica_vazia(self):
+        f = operacao.faixa_por_hora(series(liquida=self.liquida.loc["2026-12-22":]), self.dia)
+        self.assertEqual(f.amostra, 0)
+        self.assertTrue(f.minimo.isna().all() and f.maximo.isna().all())
+
+    def test_maior_rampa_de_cada_dia_igual(self):
+        r = operacao.maiores_rampas(series(liquida=self.liquida), operacao.dias_iguais(self.dia))
+        self.assertEqual(r.tolist(), [float(100 + i) for i in range(13, 0, -1)])
+
+    def test_dia_sem_a_vespera_fica_fora_porque_a_rampa_dele_nao_e_inteira(self):
+        self.liquida.loc["2026-12-15", 22] = math.nan
+        r = operacao.maiores_rampas(series(liquida=self.liquida), operacao.dias_iguais(self.dia))
+        self.assertEqual(r.isna().tolist(), [False] * 12 + [True])
+
+
+class TresAnos(unittest.TestCase):
+    """Janelas de 91 dias, deslocadas em 364 para manter os dias da semana."""
+
+    dia = date(2026, 12, 23)
+
+    def test_as_janelas_guardam_o_dia_da_semana_e_o_ano_do_dia_da_pagina(self):
+        self.assertEqual([(a, str(f.date())) for a, f in operacao.fins_por_ano(self.dia)], [(2024, "2024-12-25"), (2025, "2025-12-24"), (2026, "2026-12-23")])
+        # 31/12/2026 menos 364 dias cai em 01/01/2026: o rótulo não pode repetir 2026.
+        self.assertEqual([a for a, _ in operacao.fins_por_ano(date(2026, 12, 31))], [2024, 2025, 2026])
+
+    def test_perfil_separa_os_tipos_de_dia_e_ignora_o_incompleto(self):
+        d = pd.date_range(end="2026-12-23", periods=91, freq="D")
+        liquida = pd.DataFrame([[{5: 7, 6: 2}.get(x.weekday(), 10)] * 24 for x in d], index=d, columns=range(24), dtype=float)
+        liquida.loc["2026-12-22"] = 1000
+        s = series(liquida=liquida, incompletos=frozenset([pd.Timestamp("2026-12-22")]))
+        self.assertEqual(operacao.perfil(s, d[-1], operacao.TIPOS_DE_DIA["segunda a sexta"]).tolist(), [10] * 24)
+        self.assertEqual(operacao.perfil(s, d[-1], operacao.TIPOS_DE_DIA["domingo"]).tolist(), [2] * 24)
+
+    def test_rampa_por_ano_conta_os_dias_e_deixa_vazio_o_ano_sem_dado(self):
+        d = pd.date_range(end="2026-12-23", periods=92, freq="D")
+        liquida = pd.DataFrame([[0] * 15 + [60 if x.weekday() == 6 else 30] * 9 for x in d], index=d, columns=range(24), dtype=float)
+        # Falta a véspera de um domingo.
+        liquida.loc["2026-12-19"] = math.nan
+        t = operacao.rampa_por_ano(series(liquida=liquida), self.dia)
+        self.assertEqual(list(zip(t.tipo_de_dia, t.ano)), [(k, a) for k in ("segunda a sexta", "domingo") for a in (2024, 2025, 2026)])
+        self.assertEqual(t.dias.tolist(), [0, 0, 65, 0, 0, 12])
+        self.assertEqual(t.iloc[2][["media", "limite_inferior", "limite_superior"]].tolist(), [30, 30, 30])
+        self.assertEqual(t.iloc[5].media, 60)
+        self.assertTrue(t.iloc[0][["media", "limite_inferior", "limite_superior"]].isna().all())
+
+
 class Geracao(unittest.TestCase):
     def test_uma_coluna_por_fonte_e_nada_em_dia_incompleto(self):
         g = {f: dias("2026-12-01", [i, i]) for i, f in enumerate(operacao.FONTES)}
@@ -267,6 +333,73 @@ class Armazenamento(unittest.TestCase):
         cmo = {x: dias("2026-12-01", [10]) for x in operacao.SUBMERCADOS} | {"S": dias("2026-12-01", [[math.nan] + [10] * 23])}
         self.assertIsNone(operacao.janela_para_armazenamento(series(cmo=cmo), date(2026, 12, 1)))
         self.assertTrue(operacao.diferenca_no_dia(cmo["S"]).isna().all())
+
+
+class Montagem(unittest.TestCase):
+    """O arquivo da página, com dados pequenos. O formato inteiro é conferido em test_montar.py."""
+
+    dia = date(2026, 12, 23)
+
+    def test_a_hora_vai_para_a_tela_com_o_artigo_certo(self):
+        self.assertEqual([operacao.na_hora(h) for h in (0, 1, 10)], ["às 0h", "à 1h", "às 10h"])
+        self.assertEqual(operacao.das_horas(18, 3), "das 15h às 18h")
+        self.assertEqual(operacao.das_horas(1, 3), "das 22h do dia anterior à 1h")
+        self.assertEqual(operacao.das_horas(4, 3), "da 1h às 4h")
+        self.assertEqual(operacao.das_horas(3, 3), "das 0h às 3h")
+
+    def test_unidades_parcelas_e_ordem_das_series(self):
+        d = pd.date_range(end="2026-12-23", periods=830, freq="D")
+        # Em MWmed: 20.000 até as 15h; depois, 20 mil a mais e 100 por dia da série.
+        liquida = pd.DataFrame([[20000.0] * 15 + [40000.0 + 100 * i] * 9 for i in range(830)], index=d, columns=range(24))
+        liquida.iloc[:, 3] = [10000.0 + i for i in range(830)]
+        cortes = tabela(CORTES, [("2026-12-01", 10, "NE", "eolica", "ENE", 3000.0), ("2026-12-02", 11, "SE", "solar", "CNF", 1000.0)])
+        s = series(liquida=liquida, cortes=cortes, geracao={f: liquida for f in operacao.FONTES}, cmo={x: liquida for x in operacao.SUBMERCADOS},
+                   apurados={f: pd.date_range("2026-01-01", "2026-12-23") for f in operacao.FONTES_CORTADAS})
+        i, g = operacao._indicadores(s, self.dia), operacao._graficos(s, self.dia)
+        self.assertEqual((i["menor_carga_liquida"]["valor"], i["menor_carga_liquida"]["recorte"]), (10.829, "às 3h"))
+        self.assertEqual([i["menor_carga_liquida"]["referencia"][k] for k in ("minimo", "maximo", "amostra", "descricao")], [10.738, 10.822, 13, "13 quartas-feiras anteriores"])
+        self.assertEqual((i["maior_rampa"]["valor"], i["maior_rampa"]["recorte"]), (102.9, "das 12h às 15h"))
+        self.assertEqual([i["maior_rampa"]["referencia"][k] for k in ("minimo", "maximo")], [93.8, 102.2])
+        self.assertEqual(i["corte_30_dias"]["valor"], 4)
+        self.assertEqual(g["corte-por-razao"]["series"][0]["valores"], [3, 0, 1, 0])
+        self.assertEqual(g["parcela-por-razao"]["series"][0]["valores"], [75, 0, 25, 0])
+        self.assertEqual(g["corte-por-submercado"]["series"][0]["valores"], [1, 0, 3, 0])
+        self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
+        self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
+
+    def test_dia_incompleto_tem_motivo_e_nenhum_zero(self):
+        s = series(incompletos=frozenset([pd.Timestamp(self.dia)]), geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS})
+        blocos = operacao._indicadores(s, self.dia)
+        for nome in ("menor_carga_liquida", "maior_rampa", "corte_30_dias"):
+            with self.subTest(nome):
+                self.assertIsNone(blocos[nome]["valor"])
+                self.assertTrue(blocos[nome]["motivo"])
+        g = operacao._graficos(s, self.dia)
+        for nome in ("carga-e-carga-liquida", "geracao-solar", "corte-por-razao", "parcela-por-razao"):
+            with self.subTest(nome):
+                self.assertTrue(all(v is None for x in g[nome]["series"] for v in x["valores"]))
+        t = operacao._tabelas(s, self.dia)
+        for nome in ("intercambio", "janela-para-armazenamento", "corte-por-estado"):
+            with self.subTest(nome):
+                self.assertEqual(t[nome]["linhas"], [])
+                self.assertTrue(t[nome]["motivo"])
+
+    def test_total_do_estado_fica_vazio_sem_uma_das_fontes(self):
+        usinas = pd.DataFrame([(pd.Timestamp("2026-12-23"), "RN", "eolica", 3000.0)], columns=USINAS)
+        cortes = tabela(CORTES, [("2026-12-01", 10, "NE", f, "ENE", 1.0) for f in operacao.FONTES_CORTADAS])
+        # Só a eólica cobre os 30 dias.
+        s = series(liquida=dias("2026-12-01", [1]), usinas=usinas, cortes=cortes, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS},
+                   apurados={"eolica": pd.date_range("2026-01-01", "2026-12-23"), "solar": pd.DatetimeIndex([])})
+        self.assertEqual(operacao._tabelas(s, self.dia)["corte-por-estado"]["linhas"], [["RN", 3.0, None, None]])
+
+    def test_carga_liquida_menos_o_corte_desconta_cada_hora(self):
+        cortes = tabela(CORTES, [("2026-12-23", 10, "NE", "eolica", "ENE", 3000.0), ("2026-12-23", 10, "SE", "solar", "REL", 2000.0)])
+        ate = {"eolica": "2026-12-23", "solar": "2026-12-23"}
+        s = series(liquida=dias("2026-12-22", [50000, 50000]), cortes=cortes, apurados=apurados(cortes, [], **ate))
+        self.assertEqual(operacao.menos_o_corte(s, self.dia).tolist(), [50000] * 10 + [45000] + [50000] * 13)
+        # Sem o arquivo da solar, não se sabe quanto descontar.
+        s = series(liquida=dias("2026-12-22", [50000, 50000]), cortes=cortes, apurados=apurados(cortes, [], eolica="2026-12-23", solar="2026-12-20"))
+        self.assertTrue(operacao.menos_o_corte(s, self.dia).isna().all())
 
 
 if __name__ == "__main__":
