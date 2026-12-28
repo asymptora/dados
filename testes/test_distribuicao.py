@@ -70,6 +70,18 @@ class Distribuicao(unittest.TestCase):
         ano = next(l for l in saida if l[0] == "2025")
         self.assertEqual((ano[9], ano[10]), (0, 100))
 
+    def test_queda_de_consumidores_marca_o_mes_e_os_periodos(self):
+        # Em 03/2026, os 121 conjuntos da Celesc vieram com um consumidor cada.
+        linhas = []
+        for m in range(1, 13):
+            linhas += mes(1, 10, 2025, m, 1.0, 0.5, 1 if m == 3 else 100)
+            linhas += mes(2, 20, 2025, m, 1.0, 0.5, 51 if m == 3 else 100)  # queda, mas acima da metade
+        saida = d.continuidade(tabela(linhas), self.lim, {10: "SC", 20: "BA"}, {})
+        marcas = {(l[0], l[1]): l[-1] for l in saida}
+        self.assertEqual({k for k, v in marcas.items() if v != "completo"}, {("2025-03", "SC"), ("2025", "SC"), ("2025-01/2025-12", "SC")})
+        self.assertEqual(marcas["2025-03", "SC"], "suspeito")
+        self.assertEqual(next(l for l in saida if l[:2] == ["2025-03", "SC"])[4], 1, "o valor da fonte não muda")
+
     def test_gd_por_estado_e_fonte(self):
         gd = {"AnmPeriodoReferencia": ["12/2026"] * 3, "SigUF": ["SP", "SP", "BA"], "SigTipoGeracao": ["UFV", "UFV", "EOL"], "MdaPotenciaInstaladaKW": [5.0, 3.0, 10.0], "QtdUCRecebeCredito": [1, 2, 1]}
         self.assertEqual(d.geracao_distribuida(gd), [["2026-12", "BA", "Nordeste", "eolica", 1, 10.0, 1], ["2026-12", "SP", "Sudeste", "solar", 2, 8.0, 3]])
