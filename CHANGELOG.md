@@ -10,7 +10,8 @@ As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 - **Vazia antes de 23/12/2026.** É a primeira coleta em que o arquivo do ONS traz esse
   campo. Para os dias 19 a 21/12, a primeira publicação do valor final é a de 23/12, e não
   a do corte.
-- **De onde veio.** Dos originais que cada coleta guardou na versão `dados-2026-12`.
+- **De onde veio.** Dos originais que cada coleta guardou na versão `dados-2026-12`; na de
+  27/12, das séries dela.
 - **`relevante`, a última coluna de `revisoes/AAAA.csv`.** Diz se a revisão passou do limite
   que abre um aviso: 1% do total de um mês ou 0,5 ponto percentual da energia armazenada.
   Vazia nos registros anteriores a 27/12/2026.

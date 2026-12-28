@@ -694,35 +694,35 @@
     },
     "GERACAO_USINA-2_2026_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.parquet",
-      "sha256": "ca41188c8aad761520451a9458a156ac79de0e7628940bf09c5b980332bf08e0",
-      "bytes": 4462325,
+      "sha256": "29ef47bcc31ef4d19f999e8bf10e73c5734371f8ebe733bcd9634f4bbf65b932",
+      "bytes": 4475630,
       "linhas": 497856,
       "dias": 30,
-      "coletado_em": "2026-12-26T21:38:19-03:00",
+      "coletado_em": "2026-12-27T21:38:16-03:00",
       "cobre_ate": "2026-11-30",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_11.ca41188c8aad.parquet",
+      "anexo": "GERACAO_USINA-2_2026_11.29ef47bcc31e.parquet",
       "series": [
         "geracao-horaria"
       ],
-      "etag": "a09f64f16bd40fe479831991eb233e57",
-      "modificado_na_fonte": "2026-12-26T19:06:38-03:00"
+      "etag": "10860e491564470bc966741570816684",
+      "modificado_na_fonte": "2026-12-27T19:06:11-03:00"
     },
     "GERACAO_USINA-2_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
-      "sha256": "51f40fe10a489679cb7db99cbb1dc7a8413a4e602d29baa3a5aa533c9473d010",
-      "bytes": 3718600,
-      "linhas": 407064,
-      "dias": 25,
-      "coletado_em": "2026-12-26T21:38:19-03:00",
-      "cobre_ate": "2026-12-25",
+      "sha256": "94e7ed97bb8dde2d1e511a6ab3259bc0f6f8bd7178300b63447ef84bb044817d",
+      "bytes": 3826752,
+      "linhas": 421368,
+      "dias": 26,
+      "coletado_em": "2026-12-27T21:38:16-03:00",
+      "cobre_ate": "2026-12-26",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_12.51f40fe10a48.parquet",
+      "anexo": "GERACAO_USINA-2_2026_12.94e7ed97bb8d.parquet",
       "series": [
         "geracao-horaria"
       ],
-      "etag": "ec0bf2e07cf995b38982a7312df12e80",
-      "modificado_na_fonte": "2026-12-26T19:04:49-03:00"
+      "etag": "cfc7603ee98ac66d98abf450cc6d77b9",
+      "modificado_na_fonte": "2026-12-27T19:04:15-03:00"
     }
   }
 }
