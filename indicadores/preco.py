@@ -4,7 +4,8 @@ CMO e PLD não são sinônimos. O CMO não tem piso nem teto, e valor negativo e
 na fonte. O PLD é limitado pela ANEEL, ano a ano (referencias/limites-pld.csv).
 
 As contas partem de uma grade: uma linha por dia, 24 colunas de hora. Um dia sem as
-24 horas fica todo vazio, sem estimativa, e não entra em conta nenhuma.
+24 horas fica todo vazio, sem estimativa, e não entra em conta nenhuma. Uma hora que a
+coleta marcou como suspeita é trocada nas contas (suspeitos.py), e não no publicado.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from indicadores import estatistica, hidrologia, leitura, pagina
+from indicadores import estatistica, hidrologia, leitura, pagina, suspeitos
 from indicadores.leitura import HORAS, dias_completos, grade
 from indicadores.pagina import SUBMERCADOS as NOMES
 from indicadores.pagina import grafico, indicador, linha, serie
@@ -46,20 +47,29 @@ class Series:
     #: Geração por (fonte, submercado). Aqui a hora que falta fica vazia, e o dia não é descartado.
     geracao: dict[tuple[str, str], pd.DataFrame]
     limites: pd.DataFrame
+    #: O CMO como o ONS publicou, com a hora suspeita. Só para o gráfico do valor publicado.
+    cmo_publicado: dict[str, pd.DataFrame]
+
+
+def _geracao(tabela: pd.DataFrame) -> pd.DataFrame:
+    publicada = grade(tabela, "geracao_mwmed")
+    return suspeitos.geracao(publicada, suspeitos.marcados(tabela, "dia", "hora", publicada))
 
 
 def carregar(raiz: Path = leitura.RAIZ, fontes: tuple[str, ...] = ("solar", "eolica")) -> Series:
     cmo = leitura.ler("ons/cmo-horario", desde=CMO_DESDE, raiz=raiz)
     pld = leitura.ler("ccee/pld-horario", desde=PLD_DESDE, raiz=raiz)
     geracao = leitura.ler("ons/geracao-horaria", desde=GERACAO_DESDE, raiz=raiz)
+    do_cmo = {s: [dias_completos(g) for g in suspeitos.cmo(cmo[cmo.subsistema == s])] for s in SUBMERCADOS}
     return Series(
-        cmo={s: dias_completos(grade(cmo[cmo.subsistema == s], "cmo_rs_mwh")) for s in SUBMERCADOS},
+        cmo={s: das_contas for s, (_, das_contas) in do_cmo.items()},
         pld={s: dias_completos(grade(pld[pld.submercado == s], "pld_rs_mwh")) for s in SUBMERCADOS},
         geracao={
-            (f, s): grade(t, "geracao_mwmed")
+            (f, s): _geracao(t)
             for (f, s), t in geracao[geracao.fonte.isin(fontes)].groupby(["fonte", "subsistema"])
         },
         limites=limites_do_pld(raiz),
+        cmo_publicado={s: publicado for s, (publicado, _) in do_cmo.items()},
     )
 
 
@@ -298,12 +308,16 @@ def linhas_do_piso(limites: pd.DataFrame, dia: date, dias: int = JANELA) -> list
     return [linha("piso" if a == dia.year else f"piso_{a}", f"piso do PLD em {a}", limites["piso"][a]) for a in conhecidos]
 
 
-def _contra_outros_anos(valores: dict[int, float | None], dia: date) -> dict | None:
+#: Para o valor em reais que se compara com o de outros anos.
+SEM_CORRECAO = "Valores correntes, sem correção pela inflação"
+
+
+def _contra_outros_anos(valores: dict[int, float | None], dia: date, aviso: str | None = None) -> dict | None:
     """A mesma janela dos anos anteriores como referência do ano do dia."""
     antes = [a for a in valores if a < dia.year]
     if not antes:
         return None
-    return pagina.referencia(f"mesma janela, {min(antes)} a {max(antes)}", valores.get(dia.year), [valores[a] for a in antes])
+    return pagina.referencia(f"mesma janela, {min(antes)} a {max(antes)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
 
 
 def _cada_ano(conta, precos: pd.DataFrame, dia: date) -> dict[int, float | None]:
@@ -317,13 +331,13 @@ def _indicadores(s: Series, dia: date) -> dict:
     pld, recorte = s.pld[DESTAQUE], NOMES[DESTAQUE][0]
     trinta = pagina.periodo(dia, JANELA)
 
-    def bloco(conta, unidade: str, etiqueta: str, fonte: str, metodo: str) -> dict:
+    def bloco(conta, unidade: str, etiqueta: str, fonte: str, metodo: str, aviso: str | None = None) -> dict:
         valores = _cada_ano(conta, pld, dia)
-        return indicador(valores.get(dia.year), unidade, trinta, etiqueta, fonte, metodo, recorte=recorte, referencia=_contra_outros_anos(valores, dia))
+        return indicador(valores.get(dia.year), unidade, trinta, etiqueta, fonte, metodo, recorte=recorte, referencia=_contra_outros_anos(valores, dia, aviso))
 
     blocos = {
-        "pld_medio": bloco(lambda f: medio(janela(pld, f)), "R$/MWh", "calculado", "CCEE", "cmo-e-pld"),
-        "horas_no_piso": bloco(lambda f: horas_no_piso(janela(pld, f), s.limites), "% das horas", "publicado", "CCEE", "cmo-e-pld"),
+        "pld_medio": bloco(lambda f: medio(janela(pld, f)), "R$/MWh", "calculado", "CCEE", "cmo-e-pld", SEM_CORRECAO),
+        "horas_no_piso": bloco(lambda f: horas_no_piso(janela(pld, f), s.limites), "% das horas", "calculado", "CCEE", "cmo-e-pld"),
     }
     for fonte in ("solar", "eolica"):
         geracao = s.geracao[fonte, DESTAQUE]
@@ -331,7 +345,7 @@ def _indicadores(s: Series, dia: date) -> dict:
         capturas = {a: c for a, c in _cada_ano(lambda f: captura_na_janela(geracao, pld, f), pld, dia).items() if a >= GERACAO_DESDE}
         for nome, campo, unidade in (("preco_capturado", "preco", "R$/MWh"), ("razao_de_captura", "razao", "preço capturado sobre o PLD médio")):
             valores = {a: c and getattr(c, campo) for a, c in capturas.items()}
-            blocos[f"{nome}_{fonte}"] = indicador(valores.get(dia.year), unidade, trinta, "calculado", "CCEE e ONS", "preco-capturado", recorte=recorte, referencia=_contra_outros_anos(valores, dia))
+            blocos[f"{nome}_{fonte}"] = indicador(valores.get(dia.year), unidade, trinta, "calculado", "CCEE e ONS", "preco-capturado", recorte=recorte, referencia=_contra_outros_anos(valores, dia, SEM_CORRECAO if unidade == "R$/MWh" else None))
     return blocos
 
 
@@ -352,7 +366,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     faixa = faixa_da_volatilidade(desvio, pd.DatetimeIndex(eixo_do_ano))
 
     g = {
-        "cmo-por-hora": grafico("R$/MWh", trinta, "publicado", "CCEE e ONS", "cmo-e-pld", _EIXO_DE_HORAS, [
+        "cmo-por-hora": grafico("R$/MWh", trinta, "calculado", "CCEE e ONS", "cmo-e-pld", _EIXO_DE_HORAS, [
             serie("mediana", "CMO, mediana da hora", hora["mediana"]),
             serie("faixa_minima", "10% das horas abaixo", hora["inferior"]),
             serie("faixa_maxima", "10% das horas acima", hora["superior"]),
@@ -361,7 +375,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
         "razao-de-captura-por-mes": grafico("preço capturado sobre o PLD médio", doze, "calculado", "CCEE e ONS", "preco-capturado", eixo_de_meses, [
             serie("solar", "solar", razoes["solar"]), serie("eolica", "eólica", razoes["eolica"]),
         ], recorte=destaque, linhas=[linha("media", "média", 1)]),
-        "horas-no-piso-por-mes": grafico("% das horas", doze, "publicado", "CCEE", "cmo-e-pld", eixo_de_meses, [
+        "horas-no-piso-por-mes": grafico("% das horas", doze, "calculado", "CCEE", "cmo-e-pld", eixo_de_meses, [
             serie("horas_no_piso", "horas com PLD no piso", por_mes(horas_no_piso, s.pld["SE"], s.limites, dia)),
         ], recorte="SE/CO"),
         "cmo-na-mesma-janela": grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-contra-ano-anterior", [str(a) for a in cada_ano.index], [serie("cmo", "CMO médio", cada_ano)], recorte="SE/CO"),
@@ -374,9 +388,9 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     }
     for sub, (nome, final) in NOMES.items():
         cmo = s.cmo[sub]
-        recente = janela(cmo, dia)
+        recente, publicado = janela(cmo, dia), janela(s.cmo_publicado[sub], dia)
         g[f"cmo-submercado-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-e-pld", _EIXO_DE_HORAS, [serie("cmo", "CMO médio da hora", por_hora(recente)["media"])], recorte=nome, linhas=piso)
-        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "publicado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", recente[h]) for h in HORAS], recorte=nome, linhas=piso)
+        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "publicado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", publicado[h]) for h in HORAS], recorte=nome, linhas=piso)
         g[f"ponta-e-vale-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "ponta-vale", eixo_de_30, [serie("diferenca", "hora mais cara menos a mais barata", ponta_menos_vale(recente))], recorte=nome)
         g[f"permanencia-{final}"] = grafico("R$/MWh", ano, "calculado", "ONS", "curva-de-permanencia", [f"{p}%" for p in range(101)], [serie("cmo", "CMO superado em cada parcela das horas", permanencia(janela(cmo, dia, 365)))], recorte=nome)
         if sub != "SE":

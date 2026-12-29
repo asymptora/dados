@@ -21,6 +21,24 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
 - **Conjunto sem um dos indicadores.** Entra na conta do outro. A Elektro não enviou o FEC de
   06/2025: São Paulo e Mato Grosso do Sul ficam com `qualidade` igual a `parcial` no mês e no ano.
 
+## 29/12/2026: médias e parcelas com a etiqueta "calculado"
+
+- **Etiqueta.** Média, mediana e parcela das horas são conta da Asymptora e saem como `calculado` em
+  `preco.json`, `recentes.json` e no arquivo de cada dia. Antes, parte delas saía como `publicado`,
+  que é o valor da fonte sem cálculo. Nenhum número muda.
+- **Dias fechados.** Os arquivos já gravados guardam a etiqueta antiga no PLD médio, nas horas no piso
+  e na carga média até a versão seguinte de cada dia.
+
+## 29/12/2026: valor suspeito fora das médias e das faixas
+
+- **Marca nova.** `suspeito` também para o reservatório, a afluência e a hora eólica ou solar que
+  não combinam com os dias vizinhos. Na base atual, só o reservatório do NE em 6, 7 e 8/07/2018.
+  O valor da fonte não muda.
+- **Método.** As médias e as faixas de preço e hidrologia usam os valores vizinhos no lugar do
+  suspeito. Em 27/12/2026, só um valor muda: a razão de captura solar do NE em setembro, de
+  0,563207 para 0,563213. A regra e os limites estão em
+  [`docs/notas/valores-suspeitos.md`](docs/notas/valores-suspeitos.md).
+
 ## 28/12/2026: qualidade e consumidores acima do limite em `continuidade-uf`
 
 - **Coluna nova, a última.** `qualidade`, em `series/aneel/continuidade-uf`: `suspeito` quando os

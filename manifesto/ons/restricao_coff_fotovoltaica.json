@@ -550,21 +550,21 @@
     },
     "RESTRICAO_COFF_FOTOVOLTAICA_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/restricao_coff_fotovoltaica_tm/RESTRICAO_COFF_FOTOVOLTAICA_2026_12.parquet",
-      "sha256": "74a046a614f9b4e695fc451617fa31f3d4579b0285e5d73eb695169d720ad9f2",
-      "bytes": 1664027,
-      "linhas": 110208,
-      "dias": 27,
-      "coletado_em": "2026-12-28T21:38:39-03:00",
-      "cobre_ate": "2026-12-27",
+      "sha256": "57c8ffea77a1a9cb873a66eb734f12ddba8446923387ea8a3079b523628daa38",
+      "bytes": 1729875,
+      "linhas": 114336,
+      "dias": 28,
+      "coletado_em": "2026-12-29T13:07:34-03:00",
+      "cobre_ate": "2026-12-28",
       "release": "dados-2026-12",
-      "anexo": "RESTRICAO_COFF_FOTOVOLTAICA_2026_12.74a046a614f9.parquet",
+      "anexo": "RESTRICAO_COFF_FOTOVOLTAICA_2026_12.57c8ffea77a1.parquet",
       "series": [
         "cortes-horario",
         "cortes-usina-diario",
         "geracao-apurada-horaria"
       ],
-      "etag": "657aae9bf489f101f3e929c96eec0714",
-      "modificado_na_fonte": "2026-12-28T19:07:52-03:00"
+      "etag": "b3b2a7da339845bfdf83e451e2354679",
+      "modificado_na_fonte": "2026-12-29T12:07:38-03:00"
     }
   }
 }
