@@ -335,7 +335,7 @@ def _indicadores(s: Series, dia: date) -> dict:
         capturas = {a: c for a, c in _cada_ano(lambda f: captura_na_janela(geracao, pld, f), pld, dia).items() if a >= GERACAO_DESDE}
         for nome, campo, unidade in (("preco_capturado", "preco", "R$/MWh"), ("razao_de_captura", "razao", "preço capturado sobre o PLD médio")):
             valores = {a: c and getattr(c, campo) for a, c in capturas.items()}
-            blocos[f"{nome}_{fonte}"] = indicador(valores.get(dia.year), unidade, trinta, "calculado", "CCEE e ONS", "preco-capturado", recorte=recorte, referencia=_contra_outros_anos(valores, dia))
+            blocos[f"{nome}_{fonte}"] = indicador(valores.get(dia.year), unidade, trinta, "calculado", "CCEE e ONS", "preco-capturado", recorte=recorte, referencia=_contra_outros_anos(valores, dia, SEM_CORRECAO if unidade == "R$/MWh" else None))
     return blocos
 
 
