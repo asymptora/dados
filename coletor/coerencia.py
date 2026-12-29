@@ -24,7 +24,7 @@ MLT_VEZES, MLT_DIAS = 3.0, 2
 #: Energia afluente contra a mediana dos dias de cada lado. A maior cheia boa é de 1,8 vez.
 ENA_VEZES, ENA_DIAS = 5.0, 3
 #: Hora de geração eólica ou solar contra o maior pico dos dias de cada lado. Em conjuntos com
-#: pico acima do mínimo, o maior desvio bom é de 1,7 vez.
+#: pico acima do mínimo, o maior desvio bom é de 1,45 vez (eólica no N, 30/04/2026).
 PICO_VEZES, PICO_DIAS, PICO_MINIMO = 3.0, 7, 50.0
 FONTES_DO_PICO = ("eolica", "solar")
 

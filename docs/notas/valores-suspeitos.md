@@ -19,7 +19,7 @@ liam a marca. Faltava também marcar o valor que cabe no limite e não combina c
 | Reservatório | Fica acima, ou abaixo, da mediana de até 7 dias de cada lado | 3,8 pontos (S, 01/09/2023) | 5 pontos |
 | Afluência, energia contra percentual | A média de longo termo (MLT) tirada dos dois foge à dos dias vizinhos | 2,1 vezes (N, virada do mês) | 3 vezes |
 | Afluência, energia | Foge à mediana de 3 dias de cada lado | 1,8 vez (S) | 5 vezes |
-| Eólica e solar, por hora | Passa do maior pico dos 7 dias de cada lado, com pico de 50 MWmed ou mais | 1,7 vez | 3 vezes |
+| Eólica e solar, por hora | Passa do maior pico dos 7 dias de cada lado, com pico de 50 MWmed ou mais | 1,45 vez (eólica no N, 30/04/2026) | 3 vezes |
 | CMO | Limite que já existia | R$ 5.793/MWh | R$ 10.000/MWh |
 
 Os desvios são os da base inteira: reservatório e afluência desde 2000, CMO desde 2020 e geração
