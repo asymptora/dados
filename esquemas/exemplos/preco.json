@@ -80,7 +80,7 @@
         "inicio": "2026-11-24",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "CCEE",
       "metodo": "cmo-e-pld",
       "recorte": "NE",
@@ -143,7 +143,7 @@
         "inicio": "2026-11-24",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "CCEE e ONS",
       "metodo": "cmo-e-pld",
       "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
@@ -219,7 +219,7 @@
         "inicio": "2026-01-01",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "CCEE",
       "metodo": "cmo-e-pld",
       "eixo": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"],

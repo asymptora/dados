@@ -337,7 +337,7 @@ def _indicadores(s: Series, dia: date) -> dict:
 
     blocos = {
         "pld_medio": bloco(lambda f: medio(janela(pld, f)), "R$/MWh", "calculado", "CCEE", "cmo-e-pld", SEM_CORRECAO),
-        "horas_no_piso": bloco(lambda f: horas_no_piso(janela(pld, f), s.limites), "% das horas", "publicado", "CCEE", "cmo-e-pld"),
+        "horas_no_piso": bloco(lambda f: horas_no_piso(janela(pld, f), s.limites), "% das horas", "calculado", "CCEE", "cmo-e-pld"),
     }
     for fonte in ("solar", "eolica"):
         geracao = s.geracao[fonte, DESTAQUE]
@@ -366,7 +366,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     faixa = faixa_da_volatilidade(desvio, pd.DatetimeIndex(eixo_do_ano))
 
     g = {
-        "cmo-por-hora": grafico("R$/MWh", trinta, "publicado", "CCEE e ONS", "cmo-e-pld", _EIXO_DE_HORAS, [
+        "cmo-por-hora": grafico("R$/MWh", trinta, "calculado", "CCEE e ONS", "cmo-e-pld", _EIXO_DE_HORAS, [
             serie("mediana", "CMO, mediana da hora", hora["mediana"]),
             serie("faixa_minima", "10% das horas abaixo", hora["inferior"]),
             serie("faixa_maxima", "10% das horas acima", hora["superior"]),
@@ -375,7 +375,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
         "razao-de-captura-por-mes": grafico("preço capturado sobre o PLD médio", doze, "calculado", "CCEE e ONS", "preco-capturado", eixo_de_meses, [
             serie("solar", "solar", razoes["solar"]), serie("eolica", "eólica", razoes["eolica"]),
         ], recorte=destaque, linhas=[linha("media", "média", 1)]),
-        "horas-no-piso-por-mes": grafico("% das horas", doze, "publicado", "CCEE", "cmo-e-pld", eixo_de_meses, [
+        "horas-no-piso-por-mes": grafico("% das horas", doze, "calculado", "CCEE", "cmo-e-pld", eixo_de_meses, [
             serie("horas_no_piso", "horas com PLD no piso", por_mes(horas_no_piso, s.pld["SE"], s.limites, dia)),
         ], recorte="SE/CO"),
         "cmo-na-mesma-janela": grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-contra-ano-anterior", [str(a) for a in cada_ano.index], [serie("cmo", "CMO médio", cada_ano)], recorte="SE/CO"),
