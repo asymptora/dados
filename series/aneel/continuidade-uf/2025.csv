@@ -4,7 +4,8 @@
 # Atribuição: Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados
 # Valores sujeitos a revisão pela fonte.
 # Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.
-# Método: quando o número de consumidores de um conjunto fica mais de 5 vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados (até 3 de cada), o peso do mês é a mediana dos vizinhos, e a média de consumidores do período usa o peso.
+# Método: quando o número de consumidores de um conjunto fica mais de 5 vezes acima, ou mais de 5 vezes abaixo, da mediana dos meses de cada lado (até 3 de cada), o peso do mês é a mediana dos vizinhos (no mês em que o conjunto nasce ou acaba, só quando fica acima), e a média de consumidores do período usa o peso.
+# Método: nesses meses, o DEC e o FEC do conjunto são os publicados ou os refeitos com o peso (publicado x consumidores publicados / peso), os que estiverem mais perto, em razão, das medianas dos vizinhos.
 # Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.
 # Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).
 # Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.
@@ -14,7 +15,7 @@
 # Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.
 periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas,fec_limite_interrupcoes,consumidores_acima_dec,consumidores_acima_fec,qualidade
 2025-01,AC,Norte,1,290050,1.9375,0.6556,,,,,completo
-2025-01,AL,Nordeste,1,1379303,1.1473,0.4467,,,,,completo
+2025-01,AL,Nordeste,1,1379303,1.1477,0.4472,,,,,completo
 2025-01,AM,Norte,1,908234,2.9147,2.3259,,,,,completo
 2025-01,AP,Norte,1,253366,2.3263,0.9588,,,,,completo
 2025-01,BA,Nordeste,1,6210791,0.8839,0.3142,,,,,completo
@@ -41,7 +42,7 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2025-01,SP,Sudeste,1,21224533,0.6187,0.3386,,,,,completo
 2025-01,TO,Norte,1,670831,1.5835,0.4916,,,,,completo
 2025-02,AC,Norte,1,291666,2.1725,0.6771,,,,,completo
-2025-02,AL,Nordeste,1,1378379,1.1067,0.5067,,,,,completo
+2025-02,AL,Nordeste,1,1378379,1.107,0.5096,,,,,completo
 2025-02,AM,Norte,1,905907,2.273,1.6912,,,,,completo
 2025-02,AP,Norte,1,254107,2.3983,1.0252,,,,,completo
 2025-02,BA,Nordeste,1,6206600,0.7867,0.2973,,,,,completo
@@ -296,7 +297,7 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2025-11,MG,Sudeste,1,10180401,0.6229,0.3454,,,,,completo
 2025-11,MS,Centro-Oeste,1,1226303,0.7865,0.3951,,,,,completo
 2025-11,MT,Centro-Oeste,1,1689526,1.7828,0.7524,,,,,completo
-2025-11,PA,Norte,1,3051106,1.0906,0.528,,,,,completo
+2025-11,PA,Norte,1,3051106,1.0788,0.5251,,,,,completo
 2025-11,PB,Nordeste,1,1895920,0.7271,0.3011,,,,,completo
 2025-11,PE,Nordeste,1,3766173,0.8773,0.3554,,,,,completo
 2025-11,PI,Nordeste,1,1555111,1.6207,0.539,,,,,completo
@@ -338,7 +339,7 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2025-12,SP,Sudeste,1,21534566,0.6395,0.3299,,,,,completo
 2025-12,TO,Norte,1,690053,2.0474,0.6954,,,,,completo
 2025,AC,Norte,12,294896,23.5703,8.4677,41.0903,29.7122,32718,0,completo
-2025,AL,Nordeste,12,1389692,13.8595,5.4251,14.7801,11.8506,366416,0,completo
+2025,AL,Nordeste,12,1387897,13.8608,5.4278,14.7759,11.8453,366416,0,completo
 2025,AM,Norte,12,906385,40.4355,25.0859,45.2875,43.2503,197973,98538,completo
 2025,AP,Norte,12,257282,27.968,12.2859,44.9649,30.4169,4109,4109,completo
 2025,BA,Nordeste,12,6223728,9.3851,3.7553,12.2214,6.2401,1014903,389507,completo
@@ -350,7 +351,7 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2025,MG,Sudeste,12,10118270,8.9115,5.0715,9.5199,5.8983,2910661,2606210,completo
 2025,MS,Centro-Oeste,12,1218547,8.9171,4.2478,9.83,6.3893,212493,49792,parcial
 2025,MT,Centro-Oeste,12,1671356,14.4545,6.4299,17.1946,11.6323,272556,47926,completo
-2025,PA,Norte,12,3041197,15.8515,6.9278,21.468,15.7626,421647,41682,completo
+2025,PA,Norte,12,3041197,15.8396,6.9249,21.468,15.7626,416882,41682,completo
 2025,PB,Nordeste,12,1874146,9.3987,3.612,12.6261,6.9051,217313,0,completo
 2025,PE,Nordeste,12,3775883,10.3574,4.2401,11.7151,6.72,863955,95165,completo
 2025,PI,Nordeste,12,1543462,17.3827,6.2663,19.1862,12.205,497875,6713,completo
