@@ -35,6 +35,7 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 from typing import Callable, Iterable
 
 from . import originais
@@ -55,6 +56,15 @@ COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoG
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
 COMPLETO = 0.95
+#: A fonte publica duas casas. A soma dos meses é arredondada antes da comparação com o
+#: limite: em ponto flutuante, um valor igual ao limite podia passar dele.
+CASAS = 6
+#: Um mês é suspeito quando os consumidores do estado ficam abaixo desta parcela da
+#: mediana dos meses vizinhos (até três antes e três depois). De 2020 a 07/2026, em
+#: 2.133 meses de estado, só Santa Catarina em 03/2026 fica abaixo: 8,5%. O seguinte,
+#: São Paulo em 06/2025, tem 85,9%.
+QUEDA = 0.5
+VIZINHOS = 3
 
 REGIAO = {
     **dict.fromkeys(["AC", "AM", "AP", "PA", "RO", "RR", "TO"], "Norte"),
@@ -82,9 +92,10 @@ CAB_CONTINUIDADE = [
     "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo passou do limite anual; vazio nos demais períodos.",
     "# Método: o estado de cada conjunto é o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ). Cinco distribuidoras atendem mais de um estado e ficam inteiras no principal.",
     "# Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.",
+    "# Qualidade: suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
     "# Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.",
 ]
-COL_CONTINUIDADE = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec"]
+COL_CONTINUIDADE = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec", "qualidade"]
 CAB_GD = [
     "# Asymptora, asymptora/dados: geração distribuída por estado e fonte",
     f"# Fonte: ANEEL, Relação de empreendimentos de geração distribuída ({PORTAL}{GD})",
@@ -128,6 +139,17 @@ def limites(conteudo: bytes) -> dict[tuple[int, int, str], float]:
     return saida
 
 
+def meses_suspeitos(consumidores: dict[tuple[int, int], float]) -> set[tuple[int, int]]:
+    """Os meses de um estado em que o número de consumidores despenca contra os vizinhos."""
+    ordem = sorted(consumidores)
+    achados = set()
+    for i, am in enumerate(ordem):
+        vizinhos = [consumidores[x] for x in ordem[max(0, i - VIZINHOS) : i] + ordem[i + 1 : i + 1 + VIZINHOS]]
+        if vizinhos and consumidores[am] < QUEDA * median(vizinhos):
+            achados.add(am)
+    return achados
+
+
 def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], ufs: dict[int, str], siglas: dict[int, str]) -> list[list]:
     """Linhas da série de continuidade por estado (mensal, anual e 12 meses)."""
     # (conjunto, ano, mês) -> {DEC, FEC, NumCon}; conjunto -> estado.
@@ -168,10 +190,15 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s[0] += v["NumCon"]
             s[1] += v["DEC"] * v["NumCon"]
             s[2] += v["FEC"] * v["NumCon"]
+    por_uf: dict[str, dict[tuple[int, int], float]] = defaultdict(dict)
+    for am in meses:
+        for uf, (n, _, _) in mensal[am].items():
+            por_uf[uf][am] = n
+    suspeitos = {(uf, am) for uf, c in por_uf.items() for am in meses_suspeitos(c)}
     for (ano, mes) in meses:
         for uf, (n, d, f) in sorted(mensal[(ano, mes)].items()):
             if n > 0:
-                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / n, 4), round(f / n, 4), "", "", "", ""])
+                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / n, 4), round(f / n, 4), "", "", "", "", _marca((uf, (ano, mes)) in suspeitos)])
 
     # Períodos: cada ano civil e os 12 meses mais recentes. DEC e FEC do período
     # são a soma dos valores mensais do estado; consumidores, a média mensal.
@@ -205,8 +232,8 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s["ld"] += ld * n
             s["lf"] += lf * n
             if completo and c["k"] == 12:
-                s["ad"] += n if c["DEC"] > ld else 0
-                s["af"] += n if c["FEC"] > lf else 0
+                s["ad"] += n if round(c["DEC"], CASAS) > ld else 0
+                s["af"] += n if round(c["FEC"], CASAS) > lf else 0
         for uf in sorted({u for am in janela for u in mensal[am]}):
             partes = [mensal[am][uf] for am in janela if mensal[am][uf][0] > 0]
             if not partes:
@@ -219,8 +246,13 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
                 rotulo, uf, REGIAO[uf], len(partes), round(n), round(dec, 4), round(fec, 4),
                 round(s["ld"] / s["nl"], 4) if s["nl"] else "", round(s["lf"] / s["nl"], 4) if s["nl"] else "",
                 round(s["ad"]) if completo else "", round(s["af"]) if completo else "",
+                _marca(any((uf, am) in suspeitos for am in janela)),
             ])
     return linhas
+
+
+def _marca(suspeito: bool) -> str:
+    return "suspeito" if suspeito else "completo"
 
 
 def geracao_distribuida(gd: dict[str, list]) -> list[list]:

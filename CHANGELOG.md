@@ -3,6 +3,15 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 28/12/2026: qualidade e consumidores acima do limite em `continuidade-uf`
+
+- **Coluna nova, a última.** `qualidade`, em `series/aneel/continuidade-uf`: `suspeito` quando os
+  consumidores do estado no mês ficam abaixo de metade da mediana dos meses vizinhos, e nos
+  períodos que têm um mês assim. Hoje, só Santa Catarina em 03/2026: a ANEEL publicou um
+  consumidor em cada um dos 121 conjuntos da Celesc. O valor da fonte não muda.
+- **Correção.** Seis conjuntos com DEC ou FEC igual ao limite contavam como acima dele, por
+  arredondamento. No Brasil, a parcela acima do limite de DEC em 2025 passa de 22,65% para 22,61%.
+
 ## 27/12/2026: energia não gerada final e geração das usinas apuradas
 
 - **Coluna nova.** `energia_nao_gerada_final_mwh`, em `cortes-horario` e em
