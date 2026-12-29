@@ -102,19 +102,19 @@
     },
     "CURVA_CARGA_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2026.parquet",
-      "sha256": "86ec3609b57c474528d71a8f634d47d1b1f12241c33467cea2acdc101806d6e1",
-      "bytes": 388130,
+      "sha256": "6889aef2e42a9aa640de06f0764fde45c9ee522f0d5f63e06a86ce91d1d88eee",
+      "bytes": 388162,
       "linhas": 34560,
       "dias": 360,
-      "coletado_em": "2026-12-28T13:07:39-03:00",
+      "coletado_em": "2026-12-28T21:38:39-03:00",
       "cobre_ate": "2026-12-26",
       "release": "dados-2026-12",
-      "anexo": "CURVA_CARGA_2026.86ec3609b57c.parquet",
+      "anexo": "CURVA_CARGA_2026.6889aef2e42a.parquet",
       "series": [
         "carga-horaria"
       ],
-      "etag": "008c43037b4b4f13881ba9a7abab63bf",
-      "modificado_na_fonte": "2026-12-28T12:01:25-03:00"
+      "etag": "32c9b87f9b16f2d13cd538520a3dd49d",
+      "modificado_na_fonte": "2026-12-28T19:01:14-03:00"
     }
   }
 }
