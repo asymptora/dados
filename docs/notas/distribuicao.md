@@ -27,8 +27,8 @@ Anexo VIII da Resolução Normativa ANEEL 956/2021, com a redação da 1.137/202
 
 | Medida | Conta | Unidade | Função |
 |---|---|---|---|
-| DEC e FEC de estado, região e Brasil | `Σ(valor do mês × consumidores do mês) ÷ média mensal de consumidores`, com todos os estados do grupo | horas; interrupções | `por_estado`, `por_regiao`, `do_brasil` |
-| Limites de região e Brasil | média dos limites dos estados, ponderada pelos consumidores de cada um | horas; interrupções | `por_regiao`, `do_brasil` |
+| DEC, FEC e limites do estado | a linha do ano ou dos 12 meses da série, que já segue os itens 202 e 204 | horas; interrupções | `por_estado` |
+| DEC, FEC e limites de região e Brasil | média das linhas dos estados, ponderada pela média mensal de consumidores de cada um, com todos os estados do grupo | horas; interrupções | `por_regiao`, `do_brasil` |
 | Consumidores acima do limite | consumidores em conjuntos acima do limite de DEC (ou FEC) ÷ todos os consumidores | % | `por_estado`, `por_regiao`, `do_brasil` |
 | DEC em % do limite | 100 × DEC do estado ÷ limite do próprio estado | % | `dec_do_limite` |
 | Estado mais perto do limite | o maior desses percentuais; acima de 100, o estado já passou do limite | % | `dec_do_limite` |
@@ -52,50 +52,53 @@ Anexo VIII da Resolução Normativa ANEEL 956/2021, com a redação da 1.137/202
 - **12 meses contra um limite anual.** A comparação mostra a distância até o limite. Quem diz
   se o conjunto passou dele é o ano civil.
 - **Média dentro do limite não quer dizer todos dentro.** Em 2025, o Brasil ficou abaixo
-  do limite, e 22,7% dos consumidores estavam em conjuntos acima.
+  do limite, e 23,0% dos consumidores estavam em conjuntos acima.
 - **Longe do limite não quer dizer menos horas sem energia.** Cada estado tem o seu limite. O do
   Amazonas é de 41,48 horas; o do Piauí, de 17,98.
 - **Permissionárias incluídas.** O Brasil aqui junta concessionárias e permissionárias, e dá
-  10,28 horas em 2024 e 9,34 em 2025. A ANEEL divulgou 10,24 e 9,30. Só com as concessionárias,
-  a mesma conta dá 10,24 e 9,31.
+  10,28 horas em 2024 e 9,33 em 2025. A ANEEL divulgou 10,24 e 9,30. Só com as concessionárias,
+  a mesma conta dava 10,24 e 9,31 antes da mudança de método da série, e não foi refeita depois.
 
-### A agregação do Prodist no lugar da soma dos meses
+### Por que a linha do período, e não as dos meses
 
-A série traz o DEC do ano e dos 12 meses como a soma dos meses do estado. O painel atual usa
-essa soma. Aqui vale o item 204, por escolha de Janaína Cazuza em 29/12/2026, à espera da
-conferência de Higor Cazuza. As duas contas são iguais quando o número de consumidores não muda no período. No Brasil, quase não muda:
+A série traz a linha de cada mês e a do ano ou dos 12 meses. A do período já segue o item 204 e
+protege a conta contra consumidores errados na fonte
+([`continuidade.md`](continuidade.md)). A do mês mantém o número publicado. Quem junta os meses
+pelos consumidores deles traz o erro de volta:
 
-| DEC do Brasil, horas | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 08/2025 a 07/2026 |
-|---|---|---|---|---|---|---|---|
-| Item 204, em uso | 11,590 | 11,849 | 11,223 | 10,460 | 10,282 | 9,344 | 9,082 |
-| Soma dos meses | 11,590 | 11,849 | 11,227 | 10,461 | 10,284 | 9,343 | 9,077 |
+| 08/2025 a 07/2026, horas | Linha do período, em uso | Meses juntados pelo item 204 | Soma dos meses |
+|---|---|---|---|
+| DEC do Brasil | 9,079 | 9,083 | 9,087 |
+| DEC de Santa Catarina | 8,290 | 8,342 | 8,287 |
 
-Por estado muda mais. A maior diferença é a de Roraima em 2021: 26,26 horas pela soma e
-27,75 pelo item 204, porque os consumidores passaram de 120 mil para 178 mil no ano. Nenhum
-estado muda de lado do limite, em nenhum período.
+Fora Santa Catarina nesses 12 meses, as duas primeiras contas diferem em até 0,0011 hora em
+qualquer estado, de 2020 a 07/2026. Para região e Brasil, a média das linhas dos estados pela média de
+consumidores de cada um é a mesma conta do item 204.
 
-O item 204 também resiste melhor a um mês com o número de consumidores errado, porque esse
-mês pesa pouco. É o caso abaixo: o erro no DEC de Santa Catarina cai de 0,20 para 0,03 hora.
+A soma dos meses, usada no painel atual, muda mais por estado. A maior diferença é a de Roraima
+em 2021: 26,26 horas pela soma e 27,75 pelo item 204, porque os consumidores passaram de 120 mil
+para 178 mil no ano.
 
 ## Falhas da fonte encontradas
 
-O valor da fonte não é alterado. As duas falhas dependem da coleta para serem marcadas.
+O valor da fonte não é alterado. A série marca as duas na coluna `qualidade`.
 
 - **Santa Catarina, 03/2026.** Os 121 conjuntos da Celesc têm um consumidor cada nesse mês; em
-  fevereiro somavam 3,48 milhões. O DEC de 12 meses do estado sai em 8,32 horas. Com os consumidores
-  de fevereiro, seria 8,29. Como o limite usa os mesmos consumidores, ele também muda.
-- **Elektro, 06/2025.** Os 130 conjuntos têm DEC e consumidores, mas não FEC. A coleta exige os três
-  e descarta o mês inteiro. Sem os 12 meses, os conjuntos também saem da conta dos consumidores
-  acima do limite em 2025. Com eles, e com a correção de arredondamento de
-  `fix/consumidores-da-aneel`, a parcela é de 22,98%, e não de 22,65%.
+  fevereiro somavam 3,48 milhões. A série troca o peso do mês pela mediana dos vizinhos, e o DEC
+  de 12 meses sai em 8,29 horas.
+- **Elektro, 06/2025.** Os 130 conjuntos têm DEC e consumidores, mas não FEC. Entram na conta do DEC, e o
+  estado fica como `parcial`.
+
+O arquivo da página ainda não traz essa marca: a tabela dos estados tem as colunas fixadas no
+contrato.
 
 ## Conferência
 
 - **Porte:** antes da troca da agregação, os 499 valores do `dados.json` do painel atual, com as
   mesmas séries (`74fe212`), com diferença de até 0,00000000001. O limite do aceite é 0,001.
-- **Agregação do Prodist:** 462 valores de estados, regiões e Brasil, de 2020 a 07/2026, refeitos
-  dos CSV em Python puro, sem diferença. Do original da ANEEL, por conjunto, o Brasil fica a
-  até 0,0001 dos que saem da série.
+- **Agregação do Prodist:** as 2.349 linhas da série refeitas do original da ANEEL, por conjunto, em
+  código próprio, sem diferença. Os valores de estado, região e Brasil da linha do período, contra os
+  meses juntados pelo item 204, ficam a até 0,0012 hora fora o caso de Santa Catarina.
 - **Limites contra as resoluções:** iguais nos 555 conjuntos da Cemig
   ([REA 14.533/2023](https://www2.aneel.gov.br/cedoc/rea202314533ti.pdf)), da Enel São Paulo
   ([REA 14.758/2023](https://www2.aneel.gov.br/cedoc/rea202314758ti.pdf)) e da Equatorial Goiás
@@ -107,14 +110,13 @@ O valor da fonte não é alterado. As duas falhas dependem da coleta para serem 
   de 2021 a 2025. São 232 valores: 214 iguais com duas casas e 219 a até 0,01. Dos 13 restantes, o da
   Elektro em 2025 vem da falha acima. A causa dos outros não foi achada; o maior é o da
   Equatorial Goiás em 2022, com 1,54 contra 1,10.
-- **Estado de cada conjunto:** contra a base
-  [IndQual Município](https://dadosabertos.aneel.gov.br/dataset/indqual-municipio), da ANEEL. Em
-  07/2026, 20 de 3.174 conjuntos, com 0,46% dos consumidores, ficam em outro estado. O maior
+- **Estado de cada conjunto:** a série usa a maioria dos municípios do conjunto na base
+  [IndQual Município](https://dadosabertos.aneel.gov.br/dataset/indqual-municipio), da ANEEL. O maior
   efeito é em Mato Grosso do Sul: 8,60 horas, e não 8,78, em 12 meses.
 - **DEC comparável ao limite:** o DEC da ANEEL é a soma das duas parcelas do item 186 nas 179.981
   linhas de 2022 em diante; em 2020 e 2021, 2.863 das 75.001 não fecham.
-- **Testes:** 27, em `testes/indicadores/test_distribuicao.py`. As 30 regras trocadas de propósito
-  foram acusadas.
+- **Testes:** 24, em `testes/indicadores/test_distribuicao.py`. Na troca para a linha do período, as 12
+  regras trocadas de propósito foram acusadas.
 
-Não foram conferidas as resoluções das demais distribuidoras. Falta a conferência de Higor Cazuza
-dos valores pelo item 204.
+Higor Cazuza refez os valores pelo item 204 e propôs o uso da linha do período. Não foram conferidas
+as resoluções das demais distribuidoras.
