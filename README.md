@@ -22,6 +22,7 @@ do CSV, metadados chave-valor no Parquet).
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL | CC BY 4.0, Asymptora |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `qualidade/` | Dias em que a fonte publicou dado ausente, parcial ou suspeito | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
+| `dias/` | Um arquivo por dia fechado, com versões | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
 | Anexos das releases `dados-AAAA-MM` | Arquivos originais da fonte | A da fonte, em [`docs/LICENCAS-DOS-ORIGINAIS.md`](docs/LICENCAS-DOS-ORIGINAIS.md) |
 
 As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
@@ -235,6 +236,10 @@ Para gerar os arquivos das páginas, no formato de [`esquemas/`](esquemas/):
 Hoje são cinco, `preco.json`, `operacao.json`, `hidrologia.json`, `distribuicao.json` e
 `recentes.json`. Eles não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com
 as séries atuais; `distribuicao.json` e `recentes.json` são sempre os de hoje.
+
+Os dias fechados são a exceção: ficam em [`dias/`](dias/), com versões, e `montar` só os copia
+para `dia/`. `python -m indicadores fechar` fecha os dias prontos e grava as versões devidas. A
+regra está em [`docs/notas/dias-fechados.md`](docs/notas/dias-fechados.md).
 
 ## Contribuir
 

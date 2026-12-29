@@ -30,6 +30,19 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
 - **Correção.** Seis conjuntos com DEC ou FEC igual ao limite contavam como acima dele, por
   arredondamento. No Brasil, a parcela acima do limite de DEC em 2025 passa de 22,65% para 22,61%.
 
+## 27/12/2026: o histórico dos cortes por dia ganha a energia final
+
+- **Coluna nova, a última.** `valor_final_mwh`, em `revisoes/cortes-por-dia.csv`: o total
+  do dia pela energia não gerada final. As outras colunas e os 60 registros não mudam.
+- **Vazia antes de 23/12/2026.** É a primeira coleta em que o arquivo do ONS traz esse
+  campo. Para os dias 19 a 21/12, a primeira publicação do valor final é a de 23/12, e não
+  a do corte.
+- **De onde veio.** Dos originais que cada coleta guardou na versão `dados-2026-12`; nas
+  de 27/12 em diante, das séries dela.
+- **`relevante`, a última coluna de `revisoes/AAAA.csv`.** Diz se a revisão passou do limite
+  que abre um aviso: 1% do total de um mês ou 0,5 ponto percentual da energia armazenada.
+  Vazia nos registros anteriores a 27/12/2026.
+
 ## 27/12/2026: energia não gerada final e geração das usinas apuradas
 
 - **Coluna nova.** `energia_nao_gerada_final_mwh`, em `cortes-horario` e em

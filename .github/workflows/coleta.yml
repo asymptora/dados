@@ -235,6 +235,37 @@ jobs:
           git push origin HEAD:main
           echo "enviado=true" >> "$GITHUB_OUTPUT"
 
+      # Os dias que ficaram completos e as versões devidas (dias/), num segundo
+      # commit: o arquivo de cada dia diz de que commit saíram os valores. Uma
+      # falha aqui não desfaz a coleta nem atrasa o site; a próxima tenta de novo.
+      - name: Fechar os dias
+        id: dias
+        if: always() && steps.commit.outputs.enviado == 'true'
+        continue-on-error: true
+        env:
+          ROTULO: ${{ steps.coleta.outputs.rotulo }}
+        run: |
+          pip install --quiet --require-hashes -r requirements-indicadores.txt
+          python -m indicadores fechar
+          git add -A dias
+          git diff --cached --quiet && exit 0
+          git commit -m "$ROTULO: dias fechados"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Aviso dos dias
+        if: always() && steps.dias.outcome != 'skipped'
+        env:
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "${{ steps.dias.outcome }}" = success ]; then
+            .github/scripts/avisos.sh fechar dias-fechados "Os dias voltaram a ser fechados: $EXECUCAO"
+            exit 0
+          fi
+          corpo=$(mktemp)
+          echo "Os dados entraram, mas os dias fechados não foram atualizados. A próxima coleta tenta de novo. Execução: $EXECUCAO" > "$corpo"
+          .github/scripts/avisos.sh abrir dias-fechados "Dias fechados desatualizados" "$corpo"
+
       # O site se reconstrói a cada execução, com ou sem dado novo, para a barra
       # de status e /dados/coleta.json mostrarem a verificação real. O token vem do App
       # asymptora-publicacao, instalado só no asymptora/site, com Actions: write:
