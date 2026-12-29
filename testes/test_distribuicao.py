@@ -124,10 +124,49 @@ class Distribuicao(unittest.TestCase):
                 self.assertEqual(saida[f"2025-{quando:02d}"][1:], certo[f"2025-{quando:02d}"][1:])
 
     def test_mudanca_de_porte_nao_e_erro(self):
-        # Um conjunto que passa a atender dez vezes mais fica com os números publicados.
-        porte = {(1, 2025, m): 100.0 if m < 7 else 1000.0 for m in range(1, 13)}
-        self.assertEqual(d.pesos_corrigidos(porte), {})
-        self.assertEqual(d.pesos_corrigidos({(1, 2025, 1): 5.0}), {})
+        def trocados(valores, conj=1):
+            base = {(9, 2025, m): 100.0 for m in range(1, 13)}  # um conjunto que existe desde o início
+            return set(d.meses_trocados(base | {(conj, 2025, m): float(n) for m, n in valores.items()}))
+        # Passa a atender dez vezes mais, ou menos, e continua assim.
+        self.assertEqual(trocados({m: 100 if m < 7 else 1000 for m in range(1, 13)}), set())
+        self.assertEqual(trocados({m: 1000 if m < 7 else 100 for m in range(1, 13)}), set())
+        # Conjunto novo que cresce, como o 17402, de Alagoas: acima de antes e abaixo de depois.
+        self.assertEqual(trocados({3: 39, 4: 5258, 5: 37903, 6: 37903, 7: 37935}), set())
+        self.assertEqual(trocados({5: 5}), set())
+        # Nascer pequeno é normal; nascer com um número dez vezes maior que os seguintes, não.
+        self.assertEqual(trocados({3: 5000, 4: 500, 5: 510, 6: 505}), {(1, 2025, 3)})
+        self.assertEqual(trocados({3: 500, 4: 510, 5: 505, 6: 5}), set())
+        self.assertEqual(trocados({3: 500, 4: 510, 5: 505, 6: 5000}), {(1, 2025, 6)})
+        # No primeiro e no último mês da base, o número baixo é erro.
+        self.assertEqual(trocados({m: 5 if m == 12 else 500 for m in range(1, 13)}), {(1, 2025, 12)})
+        self.assertEqual(trocados({1: 39, 2: 5258, 3: 5256, 4: 5250}), {(1, 2025, 1)})
+
+    def test_indicador_calculado_com_os_consumidores_errados(self):
+        # O conjunto 14503, do Pará, em 11/2025: consumidores e DEC errados juntos.
+        consumidores = {8: 4736, 9: 4742, 10: 4749, 11: 752, 12: 5077}
+        dec = {8: 1.01, 9: 0.53, 10: 0.31, 11: 8.69, 12: 0.89}
+        fec = {8: 0.74, 9: 0.20, 10: 0.42, 11: 2.14, 12: 0.39}
+        def linhas(valor):
+            tab = [x for m in range(1, 8) for x in mes(1, 10, 2025, m, 0.5, 0.5, 4700)]
+            for m in consumidores:
+                tab += mes(1, 10, 2025, m, valor or dec[m], fec[m] if valor is None else 0.4, consumidores[m])
+            return {l[0]: l for l in d.continuidade(tabela(tab), {}, {10: "PA"}, {})}
+        novembro = linhas(None)["2025-11"]
+        self.assertEqual(novembro[4], 752, "o número publicado continua na linha do mês")
+        self.assertEqual(novembro[5:7], [round(8.69 * 752 / 4745.5, 4), round(2.14 * 752 / 4745.5, 4)])
+        # Com o DEC no padrão, só o peso estava errado: o publicado fica.
+        self.assertEqual(linhas(0.7)["2025-11"][5], 0.7)
+
+    def test_indicador_com_o_mesmo_erro(self):
+        erro = d.indicador_com_o_mesmo_erro
+        # A razão, e não a diferença: 0,00002 está a 0,6 de 0,6, e 1,54, a 0,94.
+        self.assertFalse(erro({"DEC": 1.54, "FEC": 1.04}, 1 / 77000, {"DEC": [0.6, 0.5, 0.7], "FEC": [0.4]}))
+        self.assertTrue(erro({"DEC": 8.69, "FEC": 2.14}, 0.153, {"DEC": [0.8, 0.9], "FEC": [0.3]}))
+        # Um mês com DEC alto de verdade: o FEC no padrão desempata.
+        self.assertFalse(erro({"DEC": 4.0, "FEC": 0.4}, 0.1, {"DEC": [1.0], "FEC": [0.4]}))
+        # Sem com o que comparar, fica o publicado.
+        for publicado, vizinhos in (({"DEC": 0.0}, {"DEC": [1.0]}), ({"DEC": 2.0}, {"DEC": []}), ({"DEC": 2.0}, {"DEC": [0.0]}), ({}, {})):
+            self.assertFalse(erro(publicado, 0.1, vizinhos))
 
     def test_estado_do_conjunto_pelos_municipios(self):
         base = (

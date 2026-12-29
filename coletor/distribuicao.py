@@ -36,6 +36,7 @@ import time
 import urllib.request
 from collections import defaultdict
 from datetime import datetime
+from math import log
 from pathlib import Path
 from statistics import median
 from typing import Callable, Iterable
@@ -66,8 +67,8 @@ COMPLETO = 0.95
 #: antes da comparação, em ponto flutuante, um valor igual ao limite podia passar dele.
 CASAS = 2
 #: Os consumidores de um conjunto no mês são tomados como erro da fonte quando ficam mais
-#: de FATOR vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados: até
-#: VIZINHOS antes e até VIZINHOS depois. O peso do mês passa a ser a mediana dos vizinhos.
+#: de FATOR vezes acima, ou mais de FATOR vezes abaixo, da mediana dos meses de cada lado:
+#: até VIZINHOS antes e até VIZINHOS depois. O peso do mês passa a ser a mediana dos vizinhos.
 #: O fator separa um algarismo a mais ou a menos (dez vezes) da mudança de porte de um
 #: conjunto, que na base chega a 3,5 vezes. Está medido em docs/notas/continuidade.md.
 FATOR = 5
@@ -84,6 +85,8 @@ REGIAO = {
 UF_SEM_GD = {"EBO": "PB", "ENF": "RJ"}
 #: As mesmas palavras de qualidade.py, que não pode ser importado daqui.
 PARCIAL, SUSPEITO = "parcial", "suspeito"
+#: (conjunto, ano, mês).
+Mes = tuple[int, int, int]
 #: Os dois primeiros algarismos do código de município do IBGE.
 UF_DO_IBGE = {
     "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
@@ -102,7 +105,8 @@ CAB_CONTINUIDADE = [
     f"# Fonte: ANEEL, Indicadores coletivos de continuidade ({PORTAL}{CONTINUIDADE})",
     *LICENCA,
     "# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.",
-    f"# Método: quando o número de consumidores de um conjunto fica mais de {FATOR} vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados (até {VIZINHOS} de cada), o peso do mês é a mediana dos vizinhos, e a média de consumidores do período usa o peso.",
+    f"# Método: quando o número de consumidores de um conjunto fica mais de {FATOR} vezes acima, ou mais de {FATOR} vezes abaixo, da mediana dos meses de cada lado (até {VIZINHOS} de cada), o peso do mês é a mediana dos vizinhos (no mês em que o conjunto nasce ou acaba, só quando fica acima), e a média de consumidores do período usa o peso.",
+    "# Método: nesses meses, o DEC e o FEC do conjunto são os publicados ou os refeitos com o peso (publicado x consumidores publicados / peso), os que estiverem mais perto, em razão, das medianas dos vizinhos.",
     "# Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.",
     "# Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).",
     "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.",
@@ -175,19 +179,44 @@ def limites(conteudo: bytes) -> dict[tuple[int, int, str], float]:
     return saida
 
 
-def pesos_corrigidos(consumidores: dict[tuple[int, int, int], float]) -> dict[tuple[int, int, int], float]:
-    """(conjunto, ano, mês) -> peso, só onde o número de consumidores publicado destoa dos vizinhos."""
-    meses: dict[int, list[tuple[int, int, int]]] = defaultdict(list)
+def meses_trocados(consumidores: dict[Mes, float]) -> dict[Mes, tuple[float, list[Mes]]]:
+    """(conjunto, ano, mês) -> peso e meses vizinhos, só onde os consumidores publicados são erro.
+
+    O erro destoa no mesmo sentido dos dois lados. Um conjunto que cresce fica acima dos
+    meses de antes e abaixo dos de depois, e não é trocado. No mês em que o conjunto nasce ou
+    acaba, dentro da base, um número baixo pode ser real, e só o alto é erro.
+    """
+    meses: dict[int, list[Mes]] = defaultdict(list)
     for chave in sorted(consumidores):
         meses[chave[0]].append(chave)
+    extremos = {f(c[1:] for c in consumidores) for f in (min, max)} if consumidores else set()
     saida = {}
     for chaves in meses.values():
-        valores = [consumidores[c] for c in chaves]
         for i, chave in enumerate(chaves):
-            lados = [x for x in (valores[max(0, i - VIZINHOS) : i], valores[i + 1 : i + 1 + VIZINHOS]) if x]
-            if lados and all(not median(x) / FATOR <= valores[i] <= median(x) * FATOR for x in lados):
-                saida[chave] = median([v for x in lados for v in x])
+            antes, depois = chaves[max(0, i - VIZINHOS) : i], chaves[i + 1 : i + 1 + VIZINHOS]
+            medianas = [median(consumidores[c] for c in lado) for lado in (antes, depois) if lado]
+            if not medianas:
+                continue
+            nasce_ou_acaba = len(medianas) == 1 and chave[1:] not in extremos
+            n = consumidores[chave]
+            if all(n > m * FATOR for m in medianas) or (not nasce_ou_acaba and all(n < m / FATOR for m in medianas)):
+                saida[chave] = (median(consumidores[c] for c in antes + depois), antes + depois)
     return saida
+
+
+def indicador_com_o_mesmo_erro(publicado: dict[str, float], razao: float, vizinhos: dict[str, list[float]]) -> bool:
+    """Se o DEC e o FEC do mês foram calculados com os consumidores errados.
+
+    Quando foram, multiplicar os dois por `razao` (consumidores publicados / peso) os traz para
+    perto dos meses vizinhos. A distância é a razão, porque o erro multiplica: a diferença
+    deixaria perto um valor quase zero. Os dois decidem juntos.
+    """
+    ganho = 0.0
+    for indicador, valor in publicado.items():
+        referencia = median(vizinhos[indicador]) if vizinhos.get(indicador) else 0
+        if valor > 0 and referencia > 0:
+            ganho += abs(log(valor / referencia)) - abs(log(valor * razao / referencia))
+    return ganho > 0
 
 
 def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], ufs: dict[int, str], siglas: dict[int, str], municipios: dict[int, dict[str, int]] | None = None) -> list[list]:
@@ -204,8 +233,16 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
         if not uf:
             continue
         valores[(conj, ano, mes)][ind_] = v
-    corrigidos = pesos_corrigidos({k: v["NumCon"] for k, v in valores.items() if "NumCon" in v})
-    peso = {k: corrigidos.get(k, v["NumCon"]) for k, v in valores.items() if "NumCon" in v}
+    peso = {k: v["NumCon"] for k, v in valores.items() if "NumCon" in v}
+    apurado = {k: {i: v[i] for i in ("DEC", "FEC") if i in v} for k, v in valores.items()}
+    trocados = meses_trocados(peso)
+    refeitos = {}
+    for k, (p, chaves) in trocados.items():
+        vizinhos = {i: [apurado[c][i] for c in chaves if i in apurado[c]] for i in apurado[k]}
+        if indicador_com_o_mesmo_erro(apurado[k], peso[k] / p, vizinhos):
+            refeitos[k] = {i: v * peso[k] / p for i, v in apurado[k].items()}
+    apurado |= refeitos
+    peso |= {k: p for k, (p, _) in trocados.items()}
     meses = sorted({(a, m) for (_, a, m) in valores})
     # As distribuidoras enviam os meses recentes aos poucos: os meses finais
     # incompletos (menos estados ou menos de 95% dos consumidores dos 12 meses
@@ -240,7 +277,7 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s[0] += p
             for i, indicador in ((1, "DEC"), (2, "FEC")):
                 if indicador in v:
-                    s[i] += v[indicador] * p
+                    s[i] += apurado[(conj, a, m)][indicador] * p
                     s[i + 2] += p
     marcas = {}
     for am in meses:
@@ -274,7 +311,7 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
                 c = por_conj[conj]
                 for indicador in ("DEC", "FEC"):
                     if indicador in v:
-                        c[indicador] += v[indicador] * peso[(conj, a, m)]
+                        c[indicador] += apurado[(conj, a, m)][indicador] * peso[(conj, a, m)]
                         c["k" + indicador] += 1
                 c["n"] += peso[(conj, a, m)]
                 c["k"] += 1
