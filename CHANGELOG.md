@@ -3,6 +3,12 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 29/12/2026: `distribuicao.json` na versão 1.1
+
+- **Só acrescenta.** Tabelas `continuidade-por-regiao`, `continuidade-por-ano` e
+  `geracao-distribuida-por-regiao`, com o Brasil. Em `continuidade-por-estado`, no fim: a parcela acima
+  do limite de FEC, a região e a qualidade do dado. Em `geracao-distribuida`, a região.
+
 ## 29/12/2026: método de `continuidade-uf`
 
 As colunas não mudam. Mudam valores de 693 das 2.349 linhas:

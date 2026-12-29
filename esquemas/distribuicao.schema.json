@@ -108,7 +108,10 @@
       "type": "object",
       "required": [
         "continuidade-por-estado",
-        "geracao-distribuida"
+        "continuidade-por-regiao",
+        "continuidade-por-ano",
+        "geracao-distribuida",
+        "geracao-distribuida-por-regiao"
       ],
       "additionalProperties": false,
       "properties": {
@@ -116,8 +119,8 @@
           "$ref": "comum.schema.json#/$defs/tabela",
           "properties": {
             "colunas": {
-              "minItems": 7,
-              "maxItems": 7,
+              "minItems": 10,
+              "maxItems": 10,
               "prefixItems": [
                 {
                   "properties": {
@@ -167,6 +170,140 @@
                       "const": "acima_do_limite_dec"
                     }
                   }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "acima_do_limite_fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "regiao"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "qualidade"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "continuidade-por-regiao": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 6,
+              "maxItems": 6,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "regiao"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "consumidores"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_fec"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "continuidade-por-ano": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
+              "minItems": 7,
+              "maxItems": 7,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "ano"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "limite_fec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "acima_do_limite_dec"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "acima_do_limite_fec"
+                    }
+                  }
                 }
               ]
             }
@@ -176,13 +313,87 @@
           "$ref": "comum.schema.json#/$defs/tabela",
           "properties": {
             "colunas": {
+              "minItems": 9,
+              "maxItems": 9,
+              "prefixItems": [
+                {
+                  "properties": {
+                    "id": {
+                      "const": "uf"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "empreendimentos"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "solar"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "termica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "hidraulica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "eolica"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "outras"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "total"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "const": "regiao"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "geracao-distribuida-por-regiao": {
+          "$ref": "comum.schema.json#/$defs/tabela",
+          "properties": {
+            "colunas": {
               "minItems": 8,
               "maxItems": 8,
               "prefixItems": [
                 {
                   "properties": {
                     "id": {
-                      "const": "uf"
+                      "const": "regiao"
                     }
                   }
                 },
