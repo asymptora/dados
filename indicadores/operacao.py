@@ -3,8 +3,10 @@
 Carga líquida é a carga menos eólica, solar centralizada e MMGD. A MMGD é estimada
 pelo ONS, e a carga líquida e a rampa herdam essa incerteza.
 
-Corte é a energia não gerada por restrição de operação, nas usinas que o ONS apura. A
-razão é a classificação do ONS: a energética é sobra de energia, e não limite de rede.
+Corte é a energia não gerada por restrição de operação, nas usinas que o ONS apura, com
+a regra atual do ONS em todo o período: o que a usina não tinha como entregar não é
+corte. A conta está em docs/notas/parcela-cortada.md. A razão é a classificação do ONS:
+a energética é sobra de energia, e não limite de rede.
 
 Valores em MWmed e MWh, como na fonte. Dia que a fonte publicou incompleto fica fora
 das contas de carga e geração. Dia sem corte vale zero; mês sem arquivo fica vazio.
@@ -29,6 +31,13 @@ FONTES = ("hidraulica", "termica", "nuclear", "eolica", "solar", "mmgd")
 FONTES_CORTADAS = ("eolica", "solar")
 #: REL, indisponibilidade externa; CNF, confiabilidade elétrica; ENE, razão energética; PAR, parecer de acesso.
 RAZOES = ("REL", "CNF", "ENE", "PAR")
+
+#: MWh, a energia não gerada final. A regra é a mesma em todas as datas, então os dois
+#: lados de 01/08/2025, quando o ONS mudou a apuração, se comparam.
+CORTE = "energia_nao_gerada_regra_atual_mwh"
+#: Onde a coluna é conta da Asymptora, e não valor do ONS: antes da mudança da regra, e em
+#: 09/2026, que saiu em parte sem o teto da disponibilidade.
+CORTE_CALCULADO = ((date.min, date(2025, 7, 31)), (date(2026, 9, 1), date(2026, 9, 30)))
 
 JANELA = 30
 ANO = 365
@@ -57,7 +66,7 @@ NOMES_DAS_RAZOES = {"ENE": "razão energética", "REL": "indisponibilidade exter
 DIAS_DA_SEMANA = ("segundas-feiras", "terças-feiras", "quartas-feiras", "quintas-feiras", "sextas-feiras", "sábados", "domingos")
 INCOMPLETO = "a fonte publicou o dia incompleto"
 SEM_CORTE = "não há dado de corte do ONS para todo o período"
-SEM_PARCELA = "falta a série com a geração das usinas em que o ONS apura corte"
+SEM_PARCELA = "falta corte ou geração das usinas apuradas em algum dia do período"
 
 _CONJUNTOS_DO_DIA = ("curva-carga", "geracao-usina-2")
 _CONJUNTO_DO_CORTE = {"eolica": "restricao_coff_eolica_usi", "solar": "restricao_coff_fotovoltaica"}
@@ -76,6 +85,8 @@ class Series:
     cortes: pd.DataFrame
     #: Uma linha por dia, usina e razão, MWh.
     usinas: pd.DataFrame
+    #: A geração verificada das usinas em que o ONS apura corte, por hora, submercado e fonte, MWh.
+    apurada: pd.DataFrame
     #: Dias em que o corte de cada fonte é conhecido, com ou sem corte.
     apurados: dict[str, pd.DatetimeIndex]
     intercambio: pd.DataFrame
@@ -124,6 +135,7 @@ def carregar(raiz: Path = leitura.RAIZ, desde: int | None = None) -> Series:
         incompletos=frozenset(falta.data[falta.conjunto.isin(_CONJUNTOS_DO_DIA)]),
         cortes=cortes,
         usinas=leitura.ler("ons/cortes-usina-diario", desde=desde, raiz=raiz),
+        apurada=leitura.ler("ons/geracao-apurada-horaria", desde=desde, raiz=raiz),
         apurados=dias_apurados(cortes, falta, coletado_ate(raiz)),
         intercambio=leitura.ler("ons/intercambio-horario", desde=desde, raiz=raiz),
         cmo={s: grade(cmo[cmo.subsistema == s], "cmo_rs_mwh") for s in SUBMERCADOS},
@@ -290,7 +302,7 @@ def _somar(series: Series, tabela: pd.DataFrame, tempo: str, dias: pd.DatetimeIn
     # Um código novo sairia da soma sem aviso.
     if linhas is not None and (novos := set(recorte[por]) - set(linhas)):
         raise ValueError(f"{por} desconhecido nos cortes: {', '.join(map(str, sorted(novos)))}")
-    soma = recorte.pivot_table(index=por, columns="fonte", values="energia_nao_gerada_mwh", aggfunc="sum")
+    soma = recorte.pivot_table(index=por, columns="fonte", values=CORTE, aggfunc="sum")
     soma = soma.reindex(index=linhas, columns=FONTES_CORTADAS).astype(float).fillna(0.0)
     for fonte, sim in _apurada(series, dias).items():
         if not sim:
@@ -298,10 +310,16 @@ def _somar(series: Series, tabela: pd.DataFrame, tempo: str, dias: pd.DatetimeIn
     return soma
 
 
+def etiqueta_do_corte(periodo: dict, do_ons: str) -> str:
+    """A do valor do ONS, ou "calculado" quando alguma data do período é conta da Asymptora."""
+    inicio, fim = (date.fromisoformat(periodo[p]) for p in ("inicio", "fim"))
+    return "calculado" if any(inicio <= ate and de <= fim for de, ate in CORTE_CALCULADO) else do_ons
+
+
 def corte_por_dia(series: Series, dia: date, dias: int = ANO) -> pd.DataFrame:
     """MWh por dia e fonte: zero no dia sem corte, vazio no dia não apurado."""
     d = janela(dia, dias)
-    soma = series.cortes.pivot_table(index="dia", columns="fonte", values="energia_nao_gerada_mwh", aggfunc="sum")
+    soma = series.cortes.pivot_table(index="dia", columns="fonte", values=CORTE, aggfunc="sum")
     soma = soma.reindex(index=d, columns=FONTES_CORTADAS).astype(float).fillna(0.0)
     return soma.where(pd.DataFrame({f: d.isin(series.apurados[f]) for f in FONTES_CORTADAS}, index=d))
 
@@ -322,6 +340,29 @@ def corte_por_hora(series: Series, dia: date, dias: int = JANELA) -> pd.DataFram
 
 def corte_por_submercado(series: Series, dia: date, dias: int = JANELA) -> pd.DataFrame:
     return _somar(series, series.cortes, "dia", janela(dia, dias), "subsistema", list(SUBMERCADOS))
+
+
+def parcela_cortada(series: Series, dia: date, dias: int = JANELA) -> pd.Series:
+    """Corte dividido por corte mais geração verificada, em %, por submercado e no SIN.
+
+    As duas partes têm as mesmas usinas, e a geração entra em todas as horas, com corte
+    ou sem. A soma vem antes da divisão. Vazia quando falta uma hora de alguma fonte.
+    """
+    d = janela(dia, dias)
+    corte = corte_por_submercado(series, dia, dias).sum(axis=1, skipna=False)
+    recorte = series.apurada[series.apurada.dia.isin(d)].dropna(subset=["geracao_verificada_mwh"])
+    # Cada par de submercado e fonte tem as 24 horas dos dias em que aparece, e cada fonte, todos os dias.
+    horas = recorte.groupby(["subsistema", "fonte", "dia"]).hora.nunique()
+    dias_da_fonte = recorte.groupby("fonte").dia.nunique().reindex(FONTES_CORTADAS, fill_value=0)
+    if (horas < len(HORAS)).any() or (dias_da_fonte < dias).any():
+        return pd.Series(float("nan"), index=[*SUBMERCADOS, SIN])
+    geracao = recorte.groupby("subsistema").geracao_verificada_mwh.sum()
+    if novos := set(geracao.index) - set(SUBMERCADOS):
+        raise ValueError(f"submercado desconhecido na geração apurada: {', '.join(sorted(novos))}")
+    geracao = geracao.reindex(SUBMERCADOS, fill_value=0.0)
+    corte[SIN], geracao[SIN] = corte.sum(skipna=False), geracao.sum()
+    possivel = corte + geracao
+    return 100 * corte / possivel.where(possivel > 0)
 
 
 def corte_por_estado(series: Series, dia: date, dias: int = JANELA) -> pd.DataFrame:
@@ -486,8 +527,8 @@ def _indicadores(s: Series, dia: date) -> dict:
     return {
         "menor_carga_liquida": indicador(menor_gw, "GW", hoje, "calculado", "ONS", "carga-liquida", recorte=menor and na_hora(menor.hora), referencia=pagina.referencia(descricao, menor_gw, menores), motivo=INCOMPLETO),
         "maior_rampa": indicador(rampa_gw, f"GW em {HORAS_DA_RAMPA} horas", hoje, "calculado", "ONS", "carga-liquida", recorte=rampa and das_horas(rampa.hora, HORAS_DA_RAMPA), referencia=pagina.referencia(descricao, rampa_gw, maiores_rampas(s, iguais) / 1000), motivo=INCOMPLETO),
-        "corte_30_dias": indicador(corte, "GWh", trinta, "preliminar", "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_CORTE),
-        "parcela_cortada": indicador(None, "% da geração possível", trinta, "calculado", "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_PARCELA),
+        "corte_30_dias": indicador(corte, "GWh", trinta, etiqueta_do_corte(trinta, "preliminar"), "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_CORTE),
+        "parcela_cortada": indicador(parcela_cortada(s, dia)[SIN], "% da geração possível", trinta, "calculado", "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_PARCELA),
     }
 
 
@@ -506,8 +547,8 @@ def _graficos(s: Series, dia: date) -> dict:
         ]),
     }
 
-    def corte(nome: str, unidade: str, eixo: list[str], series: list[dict], etiqueta: str = "preliminar") -> None:
-        g[nome] = grafico(unidade, trinta, etiqueta, "ONS", "cortes-de-geracao", eixo, series)
+    def corte(nome: str, unidade: str, eixo: list[str], series: list[dict]) -> None:
+        g[nome] = grafico(unidade, trinta, etiqueta_do_corte(trinta, "preliminar"), "ONS", "cortes-de-geracao", eixo, series)
 
     por_hora = corte_por_hora(s, dia) / 1000
     corte("corte-por-hora-do-dia", "GWh por hora, média do período", horas, [serie(f, NOMES_DAS_FONTES[f], por_hora[f], SEM_CORTE) for f in FONTES_CORTADAS])
@@ -517,7 +558,7 @@ def _graficos(s: Series, dia: date) -> dict:
     corte("parcela-por-razao", "% do corte", list(NOMES_DAS_RAZOES.values()), [serie("parcela", "parcela do corte", 100 * razoes / (total if total else float("nan")), "não houve corte no período" if total == 0 else SEM_CORTE)])
     submercados = [pagina.SUBMERCADOS[x][0] for x in SUBMERCADOS]
     corte("corte-por-submercado", "GWh", submercados, [serie("corte", "eólica e solar", corte_por_submercado(s, dia).sum(axis=1, skipna=False) / 1000, SEM_CORTE)])
-    corte("parcela-cortada-por-submercado", "% da geração possível", submercados, [serie("parcela_cortada", "eólica e solar", [None] * len(SUBMERCADOS), SEM_PARCELA)], "calculado")
+    g["parcela-cortada-por-submercado"] = grafico("% da geração possível", trinta, "calculado", "ONS", "cortes-de-geracao", submercados, [serie("parcela_cortada", "eólica e solar", parcela_cortada(s, dia)[list(SUBMERCADOS)], SEM_PARCELA)])
 
     geracao = geracao_do_dia(s, dia)
     for f in FONTES:
@@ -536,7 +577,7 @@ def _graficos(s: Series, dia: date) -> dict:
     eixo = [str(d.date()) for d in dias]
     medias, cortes = media_por_dia(s, dia) / 1000, corte_por_dia(s, dia) / 1000
     g["carga-12-meses"] = grafico("GW", ano, "calculado", "ONS", "carga-liquida", eixo, [serie("carga", "carga média do dia", medias.carga), serie("carga_liquida", "carga líquida média do dia", medias.carga_liquida)])
-    g["corte-12-meses"] = grafico("GWh por dia", ano, "publicado", "ONS", "cortes-de-geracao", eixo, [serie(f, NOMES_DAS_FONTES[f], cortes[f], SEM_CORTE) for f in FONTES_CORTADAS])
+    g["corte-12-meses"] = grafico("GWh por dia", ano, etiqueta_do_corte(ano, "publicado"), "ONS", "cortes-de-geracao", eixo, [serie(f, NOMES_DAS_FONTES[f], cortes[f], SEM_CORTE) for f in FONTES_CORTADAS])
     g["janela-12-meses"] = grafico("R$/MWh", ano, "calculado", "ONS", "janela-para-armazenamento", eixo, [serie("diferenca", "hora mais cara menos a mais barata", diferenca_no_dia(s.cmo["SE"]).reindex(dias))], recorte="SE/CO")
     return g
 
@@ -548,6 +589,7 @@ def _tabelas(s: Series, dia: date) -> dict:
     sete = carga_liquida_dos_ultimos_dias(s, dia)
     estados = corte_por_estado(s, dia)
     meses = corte_por_estado_e_mes(s, dia)
+    doze_meses = {"inicio": f"{meses.index[0][0]}-01", "fim": str(dia)}
     fluxos = intercambio(s.intercambio, dia) or []
     baterias = janela_para_armazenamento(s, dia)
     return {
@@ -560,9 +602,9 @@ def _tabelas(s: Series, dia: date) -> dict:
         }),
         "carga-liquida-7-dias": _tabela(pagina.periodo(dia, 7), "calculado", "carga-liquida", [("data", "dia", None), ("hora", "hora", None), ("carga_liquida", "carga líquida", "MWmed")],
             [[str(d.date()), f"{h}h", v] for d, linha in sete.iterrows() for h, v in linha.items()]),
-        "corte-por-estado": _tabela(trinta, "preliminar", "cortes-de-geracao", [("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh"), ("total", "total", "GWh")],
+        "corte-por-estado": _tabela(trinta, etiqueta_do_corte(trinta, "preliminar"), "cortes-de-geracao", [("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh"), ("total", "total", "GWh")],
             [[uf, l.eolica / 1000, l.solar / 1000, (l.eolica + l.solar) / 1000] for uf, l in estados.iterrows()], SEM_CORTE),
-        "corte-por-estado-e-mes": _tabela({"inicio": f"{meses.index[0][0]}-01", "fim": str(dia)}, "publicado", "cortes-de-geracao", [("mes", "mês", None), ("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh")],
+        "corte-por-estado-e-mes": _tabela(doze_meses, etiqueta_do_corte(doze_meses, "publicado"), "cortes-de-geracao", [("mes", "mês", None), ("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh")],
             [[mes, uf if isinstance(uf, str) else None, l.eolica / 1000, l.solar / 1000] for (mes, uf), l in meses.iterrows()], SEM_CORTE),
         "intercambio": _tabela(hoje, "publicado", None, [("de", "de", None), ("para", "para", None), ("verificado", "verificado, média do dia", "GW"), ("programado", "programado, média do dia", "GW")],
             [[nome[f.de], nome[f.para], f.verificado / 1000, None if f.programado is None else f.programado / 1000] for f in fluxos]),
