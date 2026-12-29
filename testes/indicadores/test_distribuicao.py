@@ -20,21 +20,14 @@ def estado(periodo: str, uf: str, consumidores=100, dec=10.0, limite=12.0, fec=5
 COLUNAS = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec"]
 
 
-def com_meses(linha: tuple) -> list[tuple]:
-    """A linha do período e as dos seus meses, com o DEC e o FEC divididos por igual."""
-    periodo, uf, _, meses, consumidores, dec, fec = linha[:7]
-    return [linha, *(estado(mes, uf, consumidores, dec / meses, VAZIO, fec / meses, VAZIO, meses=1) for mes in distribuicao.meses_do_periodo(periodo)[:meses])]
-
-
 def pais(periodo: str, **trocas) -> list[tuple]:
     """Os 27 estados iguais, menos os trocados: `pais("2025", SP={"dec": 4})`."""
     comum = {"acima": 0, "acima_fec": 0} if len(periodo) == 4 else {}
-    return [x for uf in sorted(REGIAO) for x in com_meses(estado(periodo, uf, **comum | trocas.get(uf, {})))]
+    return [estado(periodo, uf, **comum | trocas.get(uf, {})) for uf in sorted(REGIAO)]
 
 
 def tabela(*linhas) -> pd.DataFrame:
-    # O ano e a janela têm meses em comum: a linha igual entra uma vez só.
-    return pd.DataFrame([x for grupo in linhas for x in (grupo if isinstance(grupo, list) else [grupo])], columns=COLUNAS).drop_duplicates()
+    return pd.DataFrame([x for grupo in linhas for x in (grupo if isinstance(grupo, list) else [grupo])], columns=COLUNAS)
 
 
 def geracao(*linhas) -> pd.DataFrame:
@@ -43,7 +36,7 @@ def geracao(*linhas) -> pd.DataFrame:
 
 
 def exatos(valores) -> list:
-    """Sem o ruído da soma de doze parcelas em ponto flutuante."""
+    """Sem o ruído da soma em ponto flutuante."""
     return [v if v is None else round(v, 9) for v in valores]
 
 
@@ -77,36 +70,31 @@ class Periodos(unittest.TestCase):
 
 
 class Agregacao(unittest.TestCase):
-    """Itens 202 a 204 do Módulo 8 do Prodist: cada mês pesa pelos seus consumidores."""
+    """O estado vem da linha do período; região e Brasil dão a conta do item 204 do Prodist."""
 
-    def meses(self, uf, dec, consumidores):
-        # A linha do período traz de propósito outro DEC: ele não pode ser usado.
-        linhas = [estado(m, uf, n, d, VAZIO, d, VAZIO, meses=1) for m, d, n in zip(distribuicao.meses_do_periodo(JANELA), dec, consumidores)]
-        return [estado(JANELA, uf, round(sum(consumidores) / 12), dec=999, fec=999), *linhas]
+    MESES = [f"2025-{m:02d}" for m in range(8, 13)] + [f"2026-{m:02d}" for m in range(1, 8)]
 
-    def test_os_meses_de_cada_periodo(self):
-        self.assertEqual(distribuicao.meses_do_periodo("2025"), [f"2025-{m:02d}" for m in range(1, 13)])
-        self.assertEqual((distribuicao.meses_do_periodo(JANELA)[0], distribuicao.meses_do_periodo(JANELA)[4:6], distribuicao.meses_do_periodo(JANELA)[-1]), ("2025-08", ["2025-12", "2026-01"], "2026-07"))
+    def estado(self, uf, dec, consumidores):
+        """As linhas dos meses e a do período, pela conta do item 204."""
+        media = sum(consumidores) / 12
+        total = sum(d * n for d, n in zip(dec, consumidores)) / media
+        return [estado(JANELA, uf, media, dec=total, fec=total), *(estado(m, uf, n, d, VAZIO, d, VAZIO, meses=1) for m, d, n in zip(self.MESES, dec, consumidores))]
 
-    def test_mes_com_mais_consumidores_pesa_mais(self):
-        # 11 meses de 1 hora com 100 consumidores e um de 3 horas com 400: 2.300 / 125. A soma daria 14.
-        e = distribuicao.por_estado(tabela(self.meses("SP", [1] * 11 + [3], [100] * 11 + [400])), JANELA)
-        self.assertAlmostEqual(e.dec["SP"], 18.4)
-        self.assertAlmostEqual(e.fec["SP"], 18.4)
-
-    def test_consumidores_iguais_dao_a_soma_dos_meses(self):
-        e = distribuicao.por_estado(tabela(self.meses("SP", range(12), [100] * 12)), JANELA)
-        self.assertAlmostEqual(e.dec["SP"], 66)
-
-    def test_o_brasil_junta_os_estados_mes_a_mes(self):
+    def test_o_brasil_da_a_mesma_conta_mes_a_mes(self):
         # Em agosto, São Paulo tem 3 horas e 2.600 consumidores; no resto, zero. Os outros 26 têm zero e 100.
-        t = tabela(*[self.meses(uf, [0] * 12, [100] * 12) for uf in REGIAO if uf != "SP"], self.meses("SP", [3] + [0] * 11, [2600] + [100] * 11))
+        t = tabela(*[self.estado(uf, [0] * 12, [100] * 12) for uf in REGIAO if uf != "SP"], self.estado("SP", [3] + [0] * 11, [2600] + [100] * 11))
         # 7.800 horas de consumidor sobre a média mensal: (5.200 + 11 x 2.700) / 12.
         self.assertAlmostEqual(distribuicao.do_brasil(t, JANELA)["dec"], 7800 / ((5200 + 11 * 2700) / 12))
 
-    def test_faltando_a_linha_de_um_mes_fica_vazio(self):
-        t = tabela(self.meses("SP", [1] * 12, [100] * 12)[:-1])
-        self.assertTrue(math.isnan(distribuicao.por_estado(t, JANELA).dec["SP"]))
+    def test_consumidores_errados_na_linha_do_mes_nao_mudam_a_conta(self):
+        # O caso de Santa Catarina: a fonte publicou um consumidor por conjunto em um mês. A série
+        # protege a linha do período e mantém o número publicado na do mês.
+        t = tabela([x for x in pais(JANELA) if x[1] != "SC"], self.estado("SC", [1] * 12, [100] * 12))
+        errada = t.copy()
+        errada.loc[(errada.uf == "SC") & (errada.periodo == "2026-03"), "consumidores"] = 1
+        self.assertEqual(distribuicao.do_brasil(t, JANELA), distribuicao.do_brasil(errada, JANELA))
+        pd.testing.assert_frame_equal(distribuicao.por_regiao(t, JANELA), distribuicao.por_regiao(errada, JANELA))
+        self.assertAlmostEqual(distribuicao.por_estado(errada, JANELA).dec["SC"], 12)
 
 
 class Continuidade(unittest.TestCase):
@@ -152,7 +140,7 @@ class Continuidade(unittest.TestCase):
 
     def test_percentual_do_limite_do_proprio_estado_do_maior_ao_menor(self):
         # O Acre tem mais horas sem energia que São Paulo e está mais longe do limite dele.
-        t = tabela(*(com_meses(estado(JANELA, uf, dec=dec, limite=limite)) for uf, dec, limite in (("AC", 24, 40), ("SP", 6, 8), ("BA", 9, 12), ("PI", 11, 10))))
+        t = tabela(*(estado(JANELA, uf, dec=dec, limite=limite) for uf, dec, limite in (("AC", 24, 40), ("SP", 6, 8), ("BA", 9, 12), ("PI", 11, 10))))
         p = distribuicao.dec_do_limite(distribuicao.por_estado(t, JANELA))
         self.assertEqual(list(p.round(9).items()), [("PI", 110), ("BA", 75), ("SP", 75), ("AC", 60)])
 
