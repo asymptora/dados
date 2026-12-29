@@ -82,6 +82,18 @@ class Distribuicao(unittest.TestCase):
         # O conjunto passa do limite de 15 h pela conta do Prodist, e não pela soma.
         self.assertEqual(next(l for l in saida if l[0] == "2025")[9:11], [125, 0])
 
+    def test_falta_so_o_fec(self):
+        # A Elektro enviou DEC e consumidores de 06/2025, sem o FEC: o DEC entra, e o mês
+        # fica marcado, porque o FEC do estado sai só dos outros conjuntos.
+        linhas = [x for m in range(1, 13) for x in mes(1, 10, 2025, m, 1.0, 0.5, 100) + mes(2, 10, 2025, m, 3.0, 1.0, 300) if not (x[0] == 2 and x[2] == "FEC" and m == 6)]
+        saida = d.continuidade(tabela(linhas), {(c, 2025, i): 20.0 for c in (1, 2) for i in ("DEC", "FEC")}, {10: "SP"}, {})
+        junho = next(l for l in saida if l[0] == "2025-06")
+        self.assertEqual((junho[4], junho[5], junho[6], junho[-1]), (400, 2.5, 0.5, "parcial"))
+        ano = next(l for l in saida if l[0] == "2025")
+        # FEC: onze meses de 0,875 e um de 0,5, com os mesmos 400 consumidores.
+        self.assertEqual((ano[4], ano[5], ano[6], ano[-1]), (400, 30.0, 10.125, "parcial"))
+        self.assertEqual(ano[9:11], [300, 0], "sem o ano inteiro de FEC, o conjunto não entra na conta do FEC")
+
     def test_queda_de_consumidores_marca_o_mes_e_os_periodos(self):
         # Em 03/2026, os 121 conjuntos da Celesc vieram com um consumidor cada.
         linhas = []

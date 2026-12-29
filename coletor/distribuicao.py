@@ -54,7 +54,8 @@ ARQUIVOS = {
 #: da distribuidora.
 COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoGeracao", "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito"]
 PRIMEIRO_ANO = 2020
-#: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
+#: Parcela dos consumidores dos 12 meses anteriores para um mês final contar como
+#: completo, e dos consumidores do estado que precisam ter os dois indicadores.
 COMPLETO = 0.95
 #: O Prodist pede o valor do período com duas casas, as mesmas do limite. Sem arredondar
 #: antes da comparação, em ponto flutuante, um valor igual ao limite podia passar dele.
@@ -75,6 +76,8 @@ REGIAO = {
 }
 #: Distribuidoras sem nenhum empreendimento de GD no arquivo, por sigla do agente.
 UF_SEM_GD = {"EBO": "PB", "ENF": "RJ"}
+#: As mesmas palavras de qualidade.py, que não pode ser importado daqui.
+PARCIAL, SUSPEITO = "parcial", "suspeito"
 FONTE = {"UFV": "solar", "EOL": "eolica", "UTE": "termica", "CGH": "hidraulica"}
 
 LICENCA = [
@@ -92,7 +95,7 @@ CAB_CONTINUIDADE = [
     "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.",
     "# Método: o estado de cada conjunto é o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ). Cinco distribuidoras atendem mais de um estado e ficam inteiras no principal.",
     "# Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.",
-    "# Qualidade: suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
+    "# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
     "# Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.",
 ]
 COL_CONTINUIDADE = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec", "qualidade"]
@@ -182,23 +185,31 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
     valores = {k: v for k, v in valores.items() if (k[1], k[2]) in set(meses)}
     linhas: list[list] = []
 
-    # Mensal: por estado, ponderado pelos consumidores de cada conjunto no mês.
-    mensal: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0, 0.0]))
+    # Mensal: por estado, ponderado pelos consumidores de cada conjunto no mês. Um
+    # conjunto que enviou só um dos dois indicadores entra na conta desse.
+    # [consumidores, DEC x consumidores, FEC x consumidores, os com DEC, os com FEC]
+    mensal: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0] * 5))
     for (conj, a, m), v in valores.items():
-        if "NumCon" in v and "DEC" in v and "FEC" in v:
+        if "NumCon" in v and ("DEC" in v or "FEC" in v):
             s = mensal[(a, m)][uf_de[conj]]
             s[0] += v["NumCon"]
-            s[1] += v["DEC"] * v["NumCon"]
-            s[2] += v["FEC"] * v["NumCon"]
+            for i, indicador in ((1, "DEC"), (2, "FEC")):
+                if indicador in v:
+                    s[i] += v[indicador] * v["NumCon"]
+                    s[i + 2] += v["NumCon"]
     por_uf: dict[str, dict[tuple[int, int], float]] = defaultdict(dict)
     for am in meses:
-        for uf, (n, _, _) in mensal[am].items():
-            por_uf[uf][am] = n
-    suspeitos = {(uf, am) for uf, c in por_uf.items() for am in meses_suspeitos(c)}
+        for uf, s in mensal[am].items():
+            por_uf[uf][am] = s[0]
+    marcas = {(uf, am): SUSPEITO for uf, c in por_uf.items() for am in meses_suspeitos(c)}
+    for am in meses:
+        for uf, (n, _, _, nd, nf) in mensal[am].items():
+            if min(nd, nf) < COMPLETO * n:
+                marcas.setdefault((uf, am), PARCIAL)
     for (ano, mes) in meses:
-        for uf, (n, d, f) in sorted(mensal[(ano, mes)].items()):
-            if n > 0:
-                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / n, 4), round(f / n, 4), "", "", "", "", _marca((uf, (ano, mes)) in suspeitos)])
+        for uf, (n, d, f, nd, nf) in sorted(mensal[(ano, mes)].items()):
+            if nd > 0 and nf > 0:
+                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / nd, 4), round(f / nf, 4), "", "", "", "", marcas.get((uf, (ano, mes)), "completo")])
 
     # Períodos: cada ano civil e os 12 meses mais recentes. DEC e FEC do período
     # pesam cada mês pelos consumidores dele (Prodist, Módulo 8, REN 956/2021: item 202
@@ -214,12 +225,14 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             continue
         ano_limite = janela[-1][0]
         completo = civil and len(janela) == 12
-        por_conj: dict[int, dict[str, float]] = defaultdict(lambda: {"DEC": 0.0, "FEC": 0.0, "n": 0.0, "k": 0})
+        por_conj: dict[int, dict[str, float]] = defaultdict(lambda: {"DEC": 0.0, "FEC": 0.0, "n": 0.0, "k": 0, "kDEC": 0, "kFEC": 0})
         for (conj, a, m), v in valores.items():
-            if a == ano_limite and (a, m) in janela and "NumCon" in v and "DEC" in v and "FEC" in v:
+            if a == ano_limite and (a, m) in janela and "NumCon" in v and ("DEC" in v or "FEC" in v):
                 c = por_conj[conj]
-                c["DEC"] += v["DEC"] * v["NumCon"]
-                c["FEC"] += v["FEC"] * v["NumCon"]
+                for indicador in ("DEC", "FEC"):
+                    if indicador in v:
+                        c[indicador] += v[indicador] * v["NumCon"]
+                        c["k" + indicador] += 1
                 c["n"] += v["NumCon"]
                 c["k"] += 1
         lims = defaultdict(lambda: defaultdict(float))
@@ -232,28 +245,27 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s["nl"] += n
             s["ld"] += ld * n
             s["lf"] += lf * n
-            if completo and c["k"] == 12:
+            if completo and c["kDEC"] == 12:
                 s["ad"] += n if round(c["DEC"] / n, CASAS) > ld else 0
+            if completo and c["kFEC"] == 12:
                 s["af"] += n if round(c["FEC"] / n, CASAS) > lf else 0
         for uf in sorted({u for am in janela for u in mensal[am]}):
-            partes = [mensal[am][uf] for am in janela if mensal[am][uf][0] > 0]
+            partes = [mensal[am][uf] for am in janela if min(mensal[am][uf][3:]) > 0]
             if not partes:
                 continue
             n = sum(p[0] for p in partes) / len(partes)
-            dec = sum(p[1] for p in partes) / n
-            fec = sum(p[2] for p in partes) / n
+            # O valor do mês é o dos conjuntos que o enviaram, com o peso do estado inteiro.
+            dec = sum(p[1] / p[3] * p[0] for p in partes) / n
+            fec = sum(p[2] / p[4] * p[0] for p in partes) / n
+            do_periodo = {marcas.get((uf, am)) for am in janela}
             s = lims[uf]
             linhas.append([
                 rotulo, uf, REGIAO[uf], len(partes), round(n), round(dec, 4), round(fec, 4),
                 round(s["ld"] / s["nl"], 4) if s["nl"] else "", round(s["lf"] / s["nl"], 4) if s["nl"] else "",
                 round(s["ad"]) if completo else "", round(s["af"]) if completo else "",
-                _marca(any((uf, am) in suspeitos for am in janela)),
+                next((x for x in (SUSPEITO, PARCIAL) if x in do_periodo), "completo"),
             ])
     return linhas
-
-
-def _marca(suspeito: bool) -> str:
-    return "suspeito" if suspeito else "completo"
 
 
 def geracao_distribuida(gd: dict[str, list]) -> list[list]:
