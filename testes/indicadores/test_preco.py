@@ -230,6 +230,13 @@ class Repositorio(unittest.TestCase):
         self.assertTrue((por_ano["min"] >= por_ano["piso"]).all())
         self.assertTrue((por_ano["max"] <= por_ano["teto_horario"]).all())
 
+    def test_pld_medio_diz_que_compara_valores_correntes(self):
+        blocos = preco._indicadores(preco.carregar(), date(2026, 12, 27))
+        self.assertEqual(blocos["pld_medio"]["referencia"]["aviso"], "Valores correntes, sem correção pela inflação")
+        # Percentual e razão não têm moeda.
+        for nome in ("horas_no_piso", "razao_de_captura_solar", "razao_de_captura_eolica"):
+            self.assertNotIn("aviso", blocos[nome]["referencia"], nome)
+
     def test_carregar_le_as_tres_series(self):
         with tempfile.TemporaryDirectory() as pasta:
             raiz = Path(pasta)

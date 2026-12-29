@@ -298,12 +298,16 @@ def linhas_do_piso(limites: pd.DataFrame, dia: date, dias: int = JANELA) -> list
     return [linha("piso" if a == dia.year else f"piso_{a}", f"piso do PLD em {a}", limites["piso"][a]) for a in conhecidos]
 
 
-def _contra_outros_anos(valores: dict[int, float | None], dia: date) -> dict | None:
+#: Para o valor em reais que se compara com o de outros anos.
+SEM_CORRECAO = "Valores correntes, sem correção pela inflação"
+
+
+def _contra_outros_anos(valores: dict[int, float | None], dia: date, aviso: str | None = None) -> dict | None:
     """A mesma janela dos anos anteriores como referência do ano do dia."""
     antes = [a for a in valores if a < dia.year]
     if not antes:
         return None
-    return pagina.referencia(f"mesma janela, {min(antes)} a {max(antes)}", valores.get(dia.year), [valores[a] for a in antes])
+    return pagina.referencia(f"mesma janela, {min(antes)} a {max(antes)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
 
 
 def _cada_ano(conta, precos: pd.DataFrame, dia: date) -> dict[int, float | None]:
@@ -317,12 +321,12 @@ def _indicadores(s: Series, dia: date) -> dict:
     pld, recorte = s.pld[DESTAQUE], NOMES[DESTAQUE][0]
     trinta = pagina.periodo(dia, JANELA)
 
-    def bloco(conta, unidade: str, etiqueta: str, fonte: str, metodo: str) -> dict:
+    def bloco(conta, unidade: str, etiqueta: str, fonte: str, metodo: str, aviso: str | None = None) -> dict:
         valores = _cada_ano(conta, pld, dia)
-        return indicador(valores.get(dia.year), unidade, trinta, etiqueta, fonte, metodo, recorte=recorte, referencia=_contra_outros_anos(valores, dia))
+        return indicador(valores.get(dia.year), unidade, trinta, etiqueta, fonte, metodo, recorte=recorte, referencia=_contra_outros_anos(valores, dia, aviso))
 
     blocos = {
-        "pld_medio": bloco(lambda f: medio(janela(pld, f)), "R$/MWh", "calculado", "CCEE", "cmo-e-pld"),
+        "pld_medio": bloco(lambda f: medio(janela(pld, f)), "R$/MWh", "calculado", "CCEE", "cmo-e-pld", SEM_CORRECAO),
         "horas_no_piso": bloco(lambda f: horas_no_piso(janela(pld, f), s.limites), "% das horas", "publicado", "CCEE", "cmo-e-pld"),
     }
     for fonte in ("solar", "eolica"):
