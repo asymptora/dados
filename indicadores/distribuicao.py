@@ -6,8 +6,9 @@ limite anual para cada conjunto (Prodist, Módulo 8, itens 176 e 209 a 212). Int
 de menos de 3 minutos, em situação de emergência, em dia crítico ou de origem externa à
 distribuição não entra (itens 177 e 187).
 
-A série já vem por estado. Aqui, regiões e Brasil são a média dos estados ponderada pelos
-consumidores, e não a média simples.
+A série já vem por estado e mês. Os 12 meses são juntados pela regra do Prodist (itens 203 e
+204): cada estado, em cada mês, pesa pelos consumidores que tinha. Não é a média simples
+dos estados, nem a soma dos meses.
 
 Os 12 meses mais recentes e os anos civis completos não se misturam. A parcela de
 consumidores acima do limite só existe para o ano completo.
@@ -39,10 +40,11 @@ MESES = 12
 #: Fonte da geração distribuída e nome para a tela, na ordem da tabela.
 FONTES = {"solar": "solar", "termica": "térmica", "hidraulica": "hidráulica", "eolica": "eólica", "outras": "outras"}
 
-#: Coluna da série e nome da medida.
-_MEDIAS = {"dec_horas": "dec", "dec_limite_horas": "limite_dec", "fec_interrupcoes": "fec", "fec_limite_interrupcoes": "limite_fec"}
+#: Coluna da série e nome da medida. O apurado sai dos meses; o resto, da linha do período.
+_APURADOS = {"dec_horas": "dec", "fec_interrupcoes": "fec"}
+_LIMITES = {"dec_limite_horas": "limite_dec", "fec_limite_interrupcoes": "limite_fec"}
 _ACIMA = {"consumidores_acima_dec": "acima_dec", "consumidores_acima_fec": "acima_fec"}
-MEDIDAS = ("consumidores", *_MEDIAS.values(), *_ACIMA.values())
+MEDIDAS = ("consumidores", "dec", "limite_dec", "fec", "limite_fec", *_ACIMA.values())
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,12 @@ def janela(continuidade: pd.DataFrame) -> str:
     return max(janelas, key=lambda p: p.split("/")[1])
 
 
+def meses_do_periodo(periodo: str) -> list[str]:
+    """Os meses AAAA-MM de um ano ("2025") ou de uma janela ("2025-08/2026-07")."""
+    inicio, fim = periodo.split("/") if "/" in periodo else (f"{periodo}-01", f"{periodo}-12")
+    return [str(mes) for mes in pd.period_range(inicio, fim, freq="M")]
+
+
 def _completo(estados: pd.DataFrame, quantos: int) -> bool:
     return len(estados) == quantos and bool((estados.meses == MESES).all())
 
@@ -90,15 +98,24 @@ def _dias(inicio: str, fim: str) -> dict:
 # ---------------------------------------------------------------- DEC e FEC
 
 
-def _resumo(estados: pd.DataFrame, quantos: int) -> dict[str, float | None]:
-    """As medidas de um grupo de estados. Faltando um estado, um mês ou um valor, fica vazia."""
+def _resumo(estados: pd.DataFrame, mensal: pd.DataFrame, quantos: int) -> dict[str, float | None]:
+    """As medidas de um grupo de estados. Faltando um estado, um mês ou um valor, fica vazia.
+
+    `estados` tem a linha do período de cada estado; `mensal`, as dos meses dele.
+    """
     if estados.uf.duplicated().any():
         raise ValueError("estado repetido no mesmo período")
-    inteiro = _completo(estados, quantos)
+    inteiro = _completo(estados, quantos) and len(mensal) == quantos * MESES
     pesos = estados.consumidores
     total = pesos.sum(skipna=False)
 
-    def media(coluna: str) -> float | None:
+    def apurado(coluna: str) -> float | None:
+        # Prodist, equações 41 a 46: o total do mês vezes os consumidores dele, somado nos
+        # meses, sobre a média mensal de consumidores.
+        soma = (mensal[coluna] * mensal.consumidores).sum(skipna=False)
+        return None if not inteiro or pd.isna(soma) else float(soma / (mensal.consumidores.sum() / MESES))
+
+    def limite(coluna: str) -> float | None:
         soma = (estados[coluna] * pesos).sum(skipna=False)
         return None if not inteiro or pd.isna(soma) else float(soma / total)
 
@@ -108,27 +125,37 @@ def _resumo(estados: pd.DataFrame, quantos: int) -> dict[str, float | None]:
 
     return (
         {"consumidores": float(total) if inteiro and pd.notna(total) else None}
-        | {nome: media(coluna) for coluna, nome in _MEDIAS.items()}
+        | {nome: apurado(coluna) for coluna, nome in _APURADOS.items()}
+        | {nome: limite(coluna) for coluna, nome in _LIMITES.items()}
         | {nome: parcela(coluna) for coluna, nome in _ACIMA.items()}
     )
 
 
+def _linhas(continuidade: pd.DataFrame, periodo: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """As linhas do período e as dos meses dele, em ordem de estado."""
+    ordenada = continuidade.sort_values("uf", kind="stable")
+    return ordenada[ordenada.periodo == periodo], ordenada[ordenada.periodo.isin(meses_do_periodo(periodo))]
+
+
 def do_brasil(continuidade: pd.DataFrame, periodo: str) -> dict[str, float | None]:
     """DEC, FEC, limites e parcelas acima do limite no Brasil. Só com os 27 estados."""
-    return _resumo(continuidade[continuidade.periodo == periodo], ESTADOS)
+    return _resumo(*_linhas(continuidade, periodo), ESTADOS)
 
 
 def por_regiao(continuidade: pd.DataFrame, periodo: str) -> pd.DataFrame:
     """As mesmas medidas, uma linha por região. Só com todos os estados da região."""
-    do_periodo = continuidade[continuidade.periodo == periodo]
+    do_periodo, mensal = _linhas(continuidade, periodo)
     estados = continuidade.groupby("regiao").uf.nunique()
-    return pd.DataFrame([_resumo(do_periodo[do_periodo.regiao == r], estados[r]) for r in REGIOES], index=REGIOES, columns=MEDIDAS, dtype=float)
+    linhas = [_resumo(do_periodo[do_periodo.regiao == r], mensal[mensal.regiao == r], estados[r]) for r in REGIOES]
+    return pd.DataFrame(linhas, index=REGIOES, columns=MEDIDAS, dtype=float)
 
 
 def por_estado(continuidade: pd.DataFrame, periodo: str) -> pd.DataFrame:
     """As mesmas medidas, uma linha por estado, em ordem alfabética."""
-    do_periodo = continuidade[continuidade.periodo == periodo].sort_values("uf")
-    return pd.DataFrame([_resumo(linhas, 1) for _, linhas in do_periodo.groupby("uf")], index=sorted(do_periodo.uf.unique()), columns=MEDIDAS, dtype=float)
+    do_periodo, mensal = _linhas(continuidade, periodo)
+    ufs = sorted(do_periodo.uf.unique())
+    linhas = [_resumo(do_periodo[do_periodo.uf == uf], mensal[mensal.uf == uf], 1) for uf in ufs]
+    return pd.DataFrame(linhas, index=ufs, columns=MEDIDAS, dtype=float)
 
 
 def dec_do_limite(estados: pd.DataFrame) -> pd.Series:
@@ -230,7 +257,7 @@ def _tabelas(s: Series) -> dict:
             ("dec", "DEC", "horas"), ("limite_dec", "limite de DEC", "horas"),
             ("fec", "FEC", "interrupções"), ("limite_fec", "limite de FEC", "interrupções"),
             ("acima_do_limite_dec", f"em conjuntos acima do limite de DEC, em {ano}", "% dos consumidores"),
-        ], [[uf, _inteiro(e.consumidores), *(pagina.numero(e[c]) for c in _MEDIAS.values()), pagina.numero(acima[uf])] for uf, e in estados.iterrows()]),
+        ], [[uf, _inteiro(e.consumidores), *(pagina.numero(e[c]) for c in ("dec", "limite_dec", "fec", "limite_fec")), pagina.numero(acima[uf])] for uf, e in estados.iterrows()]),
         "geracao-distribuida": _tabela(_dias(mes, mes), "publicado", "geracao-distribuida", [
             ("uf", "estado", None), ("empreendimentos", "empreendimentos", "empreendimentos"),
             *((fonte, nome, "MW") for fonte, nome in FONTES.items()), ("total", "total", "MW"),
