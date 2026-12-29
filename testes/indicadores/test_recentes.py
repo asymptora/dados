@@ -104,6 +104,7 @@ class Lacunas(unittest.TestCase):
             (GERACAO, "geracao solar NE", "suspeito", "valor negativo", -0.156, 0): "com a geração solar no NE em -0,156, abaixo do limite de 0 da nossa conferência",
             (CMO, "cmo N", "suspeito", "acima do máximo", 27472.44, 10000): "com o CMO no N em 27.472, acima do limite de 10.000 da nossa conferência",
             (recentes.SOLAR, "cortes finais solar NE", "parcial", "a fonte deixou o valor vazio", 8, 16): "com o corte final solar no NE vazio em 8 de 16 linhas",
+            (GERACAO, "geracao solar NE", "suspeito", "acima do pico dos dias vizinhos", 65000.2, 7010.4): "com a geração solar no NE em 65.000 MWmed numa hora, contra pico de 7.010 nos dias vizinhos",
             (GERACAO, "geracao nuclear", "suspeito", "motivo novo", 1, 2): "com a geração nuclear: motivo novo",
         }.items():
             with self.subTest(linha):
@@ -115,6 +116,9 @@ class Lacunas(unittest.TestCase):
 
     def test_o_que_fizemos(self):
         self.assertEqual(recentes.fizemos("2026-12-10", "suspeito", None, "2026-12-25"), "Mantivemos o valor da fonte, com a marca de suspeito.")
+        trocado = "Mantivemos o valor da fonte, com a marca de suspeito. Nas médias e nas faixas, usamos os valores vizinhos."
+        self.assertEqual(recentes.fizemos("2026-12-10", "suspeito", None, "2026-12-25", ["cmo N", "cmo SE"]), trocado)
+        self.assertNotEqual(recentes.fizemos("2026-12-10", "suspeito", None, "2026-12-25", ["cortes solar NE"]), trocado)
         self.assertEqual(recentes.fizemos("2026-12-10", "parcial", None, "2026-12-25"), "Mantivemos o valor da fonte, com a marca de parcial, sem estimativa.")
         self.assertEqual(recentes.fizemos("2026-12-25", "ausente", None, "2026-12-25"), "Lacuna nos gráficos, sem estimativa.")
 
