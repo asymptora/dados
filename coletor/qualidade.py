@@ -6,7 +6,8 @@ Uma linha por dia, grandeza e motivo. A situação é uma de três:
 - ausente: a fonte não publicou a grandeza no dia (ou o arquivo do mês);
 - parcial: publicou com horas faltando, ou com valor tão baixo que parte das
   usinas ficou de fora (regra de conferencia.py);
-- suspeito: publicou um valor que não se espera (as regras de VALORES).
+- suspeito: publicou um valor que não se espera (as regras de VALORES e as de
+  coerencia.py, que comparam o dia com os vizinhos).
 
 O valor da fonte nunca é alterado: a marca acompanha o dado. Quando a fonte
 corrige o dia, a linha recebe `resolvido_em` e fica na tabela.
@@ -26,7 +27,7 @@ from pathlib import Path
 from typing import Iterable
 
 from . import agregacao as ag
-from . import conferencia, estado, manifesto, saida
+from . import coerencia, conferencia, estado, manifesto, saida
 from . import fontes as f
 from . import series as s
 from .baixar import periodo
@@ -175,12 +176,26 @@ def cortes_sem_valor(raiz: Path, ano: int) -> list[Marca]:
     return marcas
 
 
+def dos_incoerentes(achados: list[coerencia.Incoerente]) -> list[Marca]:
+    """Uma marca por dia, grandeza e motivo, com o valor mais distante da referência."""
+    piores: dict[tuple[date, str, str], coerencia.Incoerente] = {}
+    for x in achados:
+        antes = piores.get((x.dia, x.grandeza, x.motivo))
+        if antes is None or abs(x.valor - x.referencia) > abs(antes.valor - antes.referencia):
+            piores[x.dia, x.grandeza, x.motivo] = x
+    return [Marca(x.dia.isoformat(), CONJUNTO_DA_GRANDEZA[x.grandeza.split()[0]], x.grandeza, SUSPEITO, x.motivo, x.valor, x.referencia) for x in piores.values()]
+
+
 def marcas(raiz: Path, ano: int) -> list[Marca]:
     """Tudo o que se marca num ano, das séries gravadas em raiz."""
     linhas = conferencia.ler_linhas(raiz, (ano - 1, ano, ano + 1))
     achadas = [_da_conferencia(x) for x in conferencia.suspeitas(linhas, date(ano, 1, 1), date(ano, 12, 31))]
     for regra in VALORES:
         achadas += fora_dos_limites(regra, saida.ler(raiz, regra.serie, ano))
+    # Um valor fora do limite fixo já está marcado: não ganha a segunda marca.
+    ja = {(m.data, m.grandeza) for m in achadas if m.situacao == SUSPEITO}
+    do_ano = [x for x in coerencia.incoerentes(linhas.ear, linhas.ena, linhas.geracao) if x.dia.year == ano]
+    achadas += [m for m in dos_incoerentes(do_ano) if (m.data, m.grandeza) not in ja]
     return sorted(achadas + meses_sem_corte(raiz, ano) + cortes_sem_valor(raiz, ano), key=lambda m: m.chave)
 
 
@@ -194,9 +209,13 @@ _NOME = {s.GERACAO_HORARIA: "geracao", s.CARGA_HORARIA: "carga", s.CMO_HORARIO: 
 _PIOR = {COMPLETO: 0, PARCIAL: 1, SUSPEITO: 2}
 
 
-def _da_linha(serie: s.Serie, linha: dict, parciais: set[tuple[date, str]]) -> str:
+def _da_linha(serie: s.Serie, linha: dict, parciais: set[tuple[date, str]], incoerentes: set[tuple[date | datetime, str]] = frozenset()) -> str:
     if any(_fora(regra, linha) for regra in VALORES if regra.serie is serie):
         return SUSPEITO
+    if serie in (s.EAR_DIARIO, s.ENA_DIARIO, s.GERACAO_HORARIA):
+        fonte = f"{linha['fonte']} " if serie is s.GERACAO_HORARIA else ""
+        if (linha[serie.coluna_tempo], f"{_NOME[serie]} {fonte}{linha['subsistema']}") in incoerentes:
+            return SUSPEITO
     if serie in DOS_CORTES:
         return PARCIAL if linha[DOS_CORTES[serie]] is None else COMPLETO
     tempo = linha[serie.coluna_tempo]
@@ -224,6 +243,7 @@ def marcar_series(raiz: Path, anos: Iterable[int]) -> list[Path]:
         linhas = conferencia.ler_linhas(raiz, (ano - 1, ano, ano + 1))
         achadas = conferencia.suspeitas(linhas, date(ano, 1, 1), date(ano, 12, 31))
         parciais = {(x.dia, x.grandeza) for x in achadas if x.motivo != "ausente"}
+        incoerentes = {(x.tempo, x.grandeza) for x in coerencia.incoerentes(linhas.ear, linhas.ena, linhas.geracao)}
         parcelas: dict[tuple[datetime, str], str] = {}
         for serie in s.SERIES:  # a carga e a geração vêm antes da carga líquida
             do_ano = saida.ler(raiz, serie, ano)
@@ -231,7 +251,7 @@ def marcar_series(raiz: Path, anos: Iterable[int]) -> list[Path]:
                 if serie is s.CARGA_LIQUIDA_HORARIA:
                     l["qualidade"] = _da_carga_liquida(l, parcelas)
                     continue
-                l["qualidade"] = marca = _da_linha(serie, l, parciais)
+                l["qualidade"] = marca = _da_linha(serie, l, parciais, incoerentes)
                 if marca != COMPLETO and (serie is s.CARGA_HORARIA or (serie is s.GERACAO_HORARIA and l["fonte"] in ag.PARCELAS)):
                     chave = l["instante"], l["subsistema"]
                     parcelas[chave] = max(marca, parcelas.get(chave, COMPLETO), key=_PIOR.__getitem__)

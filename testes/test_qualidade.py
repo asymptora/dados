@@ -115,12 +115,32 @@ class Tabela(unittest.TestCase):
 
     def test_reservatorio_do_norte_acima_de_105_nao_e_suspeito(self):
         def ear(valor):
-            return [{"data": d, "subsistema": sub, "ear_max_mwmes": 100.0, "ear_mwmes": 1.0, "ear_percentual": valor if (d, sub) == (ALVO, "N") else 50.0} for d in DIAS for sub in SUBSISTEMAS]
+            return [{"data": d, "subsistema": sub, "ear_max_mwmes": 100.0, "ear_mwmes": 1.0, "ear_percentual": valor if (d, sub) == (ALVO, "N") else 109.0} for d in DIAS for sub in SUBSISTEMAS]
 
         saida.gravar(self.raiz, s.EAR_DIARIO, 2026, ear(112.4969))
         self.assertEqual(self.atualizar(), [])
         saida.gravar(self.raiz, s.EAR_DIARIO, 2026, ear(130.0))
         self.assertEqual([l["motivo"] for l in self.atualizar()], ["acima do máximo"])
+
+    def test_dia_incoerente_e_marcado_na_tabela_e_na_serie(self):
+        # 06 a 08/07/2018, NE: 30,3% entre dias de 39%.
+        errados = {ALVO, ALVO + timedelta(days=1)}
+        linhas = [{"data": d, "subsistema": sub, "ear_max_mwmes": 100.0, "ear_mwmes": 1.0, "ear_percentual": 30.3 if d in errados and sub == "NE" else 39.0} for d in DIAS for sub in SUBSISTEMAS]
+        saida.gravar(self.raiz, s.EAR_DIARIO, 2026, linhas)
+        visto = [(l["data"], l["grandeza"], l["situacao"], l["motivo"], l["valor"], l["referencia"]) for l in self.atualizar()]
+        self.assertEqual(visto, [(str(d), "ear NE", "suspeito", "fora do nível dos dias vizinhos", "30.3", "39") for d in sorted(errados)])
+        qualidade.marcar_series(self.raiz, [2026])
+        gravadas = saida.ler(self.raiz, s.EAR_DIARIO, 2026)
+        self.assertEqual({(l["data"], l["subsistema"], l["ear_percentual"]) for l in gravadas if l["qualidade"] == "suspeito"}, {(d, "NE", 30.3) for d in errados})
+
+    def test_so_a_hora_acima_do_pico_e_marcada(self):
+        linhas = geracao()
+        for l in linhas:
+            if (l["instante"], l["subsistema"], l["fonte"]) == (datetime(2026, 12, 8, 12), "NE", "solar"):
+                l["geracao_mwmed"] = 6000.0
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
+        self.assertEqual([(l["grandeza"], l["motivo"], l["valor"], l["referencia"]) for l in self.atualizar()], [("geracao solar NE", "acima do pico dos dias vizinhos", "6000", "600")])
+        self.assertEqual({k for k, v in self.marcas(s.GERACAO_HORARIA).items() if v == "suspeito"}, {(datetime(2026, 12, 8, 12), "NE", "solar")})
 
     def test_dia_corrigido_e_resolvido_e_a_linha_fica(self):
         saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, geracao(mmgd=50.0))
