@@ -45,7 +45,7 @@ CABECALHO_CORTES = [
     "# Método: valor_mwh soma energia_nao_gerada_mwh; valor_final_mwh, energia_nao_gerada_final_mwh, vazio quando a fonte deixou uma meia hora sem o valor final.",
     "# Método: um registro quando um dos dois totais do dia e da fonte muda. O primeiro de cada dia é a primeira publicação vista por esta coleta.",
     "# Método: commit: o commit deste repositório que trouxe o valor, nos registros refeitos a partir do histórico; vazio nos gravados pela própria coleta.",
-    "# Método: o ONS publica a energia final desde 23/12/2026; antes, valor_final_mwh fica vazio. Até 27/12/2026 ele foi calculado depois: dos originais que cada coleta guardou na release dados-2026-12 e, em 27/12, das séries dela.",
+    "# Método: o ONS publica a energia final desde 23/12/2026; antes, valor_final_mwh fica vazio. Nos registros de antes desta coluna, ele foi calculado depois: até 26/12/2026, dos originais que cada coleta guardou na release dados-2026-12; de 27/12 em diante, das séries dela.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 #: Primeiro dia de operação acompanhado desde a primeira publicação.

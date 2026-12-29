@@ -28,11 +28,13 @@ data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_e
 2026-12-06,cmo-semi-horario,cmo NE,ausente,sem dados,,9.47,2026-12-26T16:44:06-03:00,
 2026-12-06,cmo-semi-horario,cmo S,ausente,sem dados,,7.972,2026-12-26T16:44:06-03:00,
 2026-12-06,cmo-semi-horario,cmo SE,ausente,sem dados,,8.278,2026-12-26T16:44:06-03:00,
-2026-12-24,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-26T16:44:06-03:00,
-2026-12-24,geracao-usina-2,geracao termica,parcial,valor baixo,1957.456,8733.414,2026-12-26T16:44:06-03:00,
-2026-12-25,geracao-usina-2,geracao hidraulica,ausente,sem dados,,49104.261,2026-12-26T16:44:06-03:00,
-2026-12-25,geracao-usina-2,geracao mmgd,ausente,sem dados,,13144.386,2026-12-26T16:44:06-03:00,
-2026-12-25,geracao-usina-2,geracao solar N,ausente,sem dados,,1.136,2026-12-26T16:44:06-03:00,
-2026-12-25,geracao-usina-2,geracao solar S,ausente,sem dados,,0.792,2026-12-26T16:44:06-03:00,
-2026-12-26,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-27T13:08:58-03:00,
-2026-12-26,geracao-usina-2,geracao termica,parcial,valor baixo,1915.21,8505.799,2026-12-27T13:08:58-03:00,
+2026-12-24,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-26T16:44:06-03:00,2026-12-28T21:40:02-03:00
+2026-12-24,geracao-usina-2,geracao termica,parcial,valor baixo,1957.456,8619.606,2026-12-26T16:44:06-03:00,2026-12-28T21:40:02-03:00
+2026-12-25,geracao-usina-2,geracao hidraulica,ausente,sem dados,,49104.261,2026-12-26T16:44:06-03:00,2026-12-28T13:09:39-03:00
+2026-12-25,geracao-usina-2,geracao mmgd,ausente,sem dados,,13144.386,2026-12-26T16:44:06-03:00,2026-12-28T13:09:39-03:00
+2026-12-25,geracao-usina-2,geracao solar N,ausente,sem dados,,1.136,2026-12-26T16:44:06-03:00,2026-12-28T13:09:39-03:00
+2026-12-25,geracao-usina-2,geracao solar S,ausente,sem dados,,0.792,2026-12-26T16:44:06-03:00,2026-12-28T13:09:39-03:00
+2026-12-26,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-27T13:08:58-03:00,2026-12-28T21:40:02-03:00
+2026-12-26,geracao-usina-2,geracao termica,parcial,valor baixo,1915.21,8487.698,2026-12-27T13:08:58-03:00,2026-12-28T21:40:02-03:00
+2026-12-27,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.008,2026-12-28T13:09:39-03:00,2026-12-28T21:40:02-03:00
+2026-12-27,geracao-usina-2,geracao termica,parcial,valor baixo,1893.807,8469.597,2026-12-28T13:09:39-03:00,2026-12-28T21:40:02-03:00
