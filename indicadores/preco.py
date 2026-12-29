@@ -4,7 +4,8 @@ CMO e PLD não são sinônimos. O CMO não tem piso nem teto, e valor negativo e
 na fonte. O PLD é limitado pela ANEEL, ano a ano (referencias/limites-pld.csv).
 
 As contas partem de uma grade: uma linha por dia, 24 colunas de hora. Um dia sem as
-24 horas fica todo vazio, sem estimativa, e não entra em conta nenhuma.
+24 horas fica todo vazio, sem estimativa, e não entra em conta nenhuma. Uma hora que a
+coleta marcou como suspeita é trocada nas contas (suspeitos.py), e não no publicado.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from indicadores import estatistica, hidrologia, leitura, pagina
+from indicadores import estatistica, hidrologia, leitura, pagina, suspeitos
 from indicadores.leitura import HORAS, dias_completos, grade
 from indicadores.pagina import SUBMERCADOS as NOMES
 from indicadores.pagina import grafico, indicador, linha, serie
@@ -46,20 +47,29 @@ class Series:
     #: Geração por (fonte, submercado). Aqui a hora que falta fica vazia, e o dia não é descartado.
     geracao: dict[tuple[str, str], pd.DataFrame]
     limites: pd.DataFrame
+    #: O CMO como o ONS publicou, com a hora suspeita. Só para o gráfico do valor publicado.
+    cmo_publicado: dict[str, pd.DataFrame]
+
+
+def _geracao(tabela: pd.DataFrame) -> pd.DataFrame:
+    publicada = grade(tabela, "geracao_mwmed")
+    return suspeitos.geracao(publicada, suspeitos.marcados(tabela, "dia", "hora", publicada))
 
 
 def carregar(raiz: Path = leitura.RAIZ, fontes: tuple[str, ...] = ("solar", "eolica")) -> Series:
     cmo = leitura.ler("ons/cmo-horario", desde=CMO_DESDE, raiz=raiz)
     pld = leitura.ler("ccee/pld-horario", desde=PLD_DESDE, raiz=raiz)
     geracao = leitura.ler("ons/geracao-horaria", desde=GERACAO_DESDE, raiz=raiz)
+    do_cmo = {s: [dias_completos(g) for g in suspeitos.cmo(cmo[cmo.subsistema == s])] for s in SUBMERCADOS}
     return Series(
-        cmo={s: dias_completos(grade(cmo[cmo.subsistema == s], "cmo_rs_mwh")) for s in SUBMERCADOS},
+        cmo={s: das_contas for s, (_, das_contas) in do_cmo.items()},
         pld={s: dias_completos(grade(pld[pld.submercado == s], "pld_rs_mwh")) for s in SUBMERCADOS},
         geracao={
-            (f, s): grade(t, "geracao_mwmed")
+            (f, s): _geracao(t)
             for (f, s), t in geracao[geracao.fonte.isin(fontes)].groupby(["fonte", "subsistema"])
         },
         limites=limites_do_pld(raiz),
+        cmo_publicado={s: publicado for s, (publicado, _) in do_cmo.items()},
     )
 
 
@@ -374,9 +384,9 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     }
     for sub, (nome, final) in NOMES.items():
         cmo = s.cmo[sub]
-        recente = janela(cmo, dia)
+        recente, publicado = janela(cmo, dia), janela(s.cmo_publicado[sub], dia)
         g[f"cmo-submercado-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-e-pld", _EIXO_DE_HORAS, [serie("cmo", "CMO médio da hora", por_hora(recente)["media"])], recorte=nome, linhas=piso)
-        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "publicado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", recente[h]) for h in HORAS], recorte=nome, linhas=piso)
+        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "publicado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", publicado[h]) for h in HORAS], recorte=nome, linhas=piso)
         g[f"ponta-e-vale-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "ponta-vale", eixo_de_30, [serie("diferenca", "hora mais cara menos a mais barata", ponta_menos_vale(recente))], recorte=nome)
         g[f"permanencia-{final}"] = grafico("R$/MWh", ano, "calculado", "ONS", "curva-de-permanencia", [f"{p}%" for p in range(101)], [serie("cmo", "CMO superado em cada parcela das horas", permanencia(janela(cmo, dia, 365)))], recorte=nome)
         if sub != "SE":

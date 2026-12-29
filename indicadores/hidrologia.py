@@ -5,7 +5,8 @@ O armazenamento vem em % da energia armazenável máxima de cada submercado. O d
 não a média dos percentuais.
 
 A comparação é com a mesma data dos dez anos anteriores. A faixa diz onde o dia fica
-entre esses dez valores; não é intervalo de previsão.
+entre esses dez valores; não é intervalo de previsão. Um dia que a coleta marcou como
+suspeito aparece como o ONS publicou, e entra trocado na faixa (suspeitos.py).
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import estatistica, leitura, pagina
+from indicadores import estatistica, leitura, pagina, suspeitos
 from indicadores.pagina import grafico, indicador, linha, serie
 
 SUBMERCADOS = ("SE", "S", "NE", "N")
@@ -31,7 +32,8 @@ JANELA, MINIMO = 30, 15
 class Series:
     """Uma coluna por área, um dia por linha. O dia que falta na fonte fica vazio."""
 
-    armazenamento: pd.DataFrame  # % da capacidade
+    armazenamento: pd.DataFrame  # % da capacidade, como o ONS publica
+    comparavel: pd.DataFrame  # o mesmo, sem os dias suspeitos: é o que forma a faixa
     capacidade: pd.DataFrame  # MWmês
     # Afluência bruta, só dos submercados: % da média de longo termo (MLT), energia e MLT.
     afluencia: pd.DataFrame  # % da MLT, como o ONS publica
@@ -52,11 +54,23 @@ def armazenamento(ear: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return percentual[list(AREAS)], capacidade[list(AREAS)]
 
 
+def comparavel(ear: pd.DataFrame, percentual: pd.DataFrame, capacidade: pd.DataFrame) -> pd.DataFrame:
+    """O armazenamento com o dia suspeito trocado; o SIN é refeito só nesses dias."""
+    subs = list(SUBMERCADOS)
+    marcas = suspeitos.marcados(ear, "data", "subsistema", percentual[subs])
+    trocado = suspeitos.nivel(percentual[subs], marcas)
+    sin = (trocado * capacidade[subs]).sum(axis=1, skipna=False) / capacidade[SIN]
+    return percentual.assign(**trocado, **{SIN: percentual[SIN].where(~marcas.any(axis=1), sin)})
+
+
 def carregar(raiz: Path = leitura.RAIZ, desde: int | None = None) -> Series:
-    percentual, capacidade = armazenamento(leitura.ler("ons/ear-diario", desde=desde, raiz=raiz))
+    ear = leitura.ler("ons/ear-diario", desde=desde, raiz=raiz)
+    percentual, capacidade = armazenamento(ear)
     ena = leitura.ler("ons/ena-diario", desde=desde, raiz=raiz)
     da_mlt, energia = _por_dia(ena, "ena_bruta_percentual_mlt"), _por_dia(ena, "ena_bruta_mwmed")
-    return Series(percentual, capacidade, da_mlt, energia, media_de_longo_termo(energia, da_mlt))
+    marcas = suspeitos.marcados(ena, "data", "subsistema", energia)
+    coerente, mlt = suspeitos.afluencia(energia, da_mlt, media_de_longo_termo(energia, da_mlt), marcas)
+    return Series(percentual, comparavel(ear, percentual, capacidade), capacidade, da_mlt, coerente, mlt)
 
 
 # ---------------------------------------------------------------- armazenamento
@@ -77,18 +91,19 @@ class NaData:
     posicao: dict | None
 
 
-def na_data(serie: pd.Series, dia: date) -> NaData:
-    amostra = estatistica.na_mesma_data(serie, dia)
+def na_data(serie: pd.Series, dia: date, anteriores: pd.Series | None = None) -> NaData:
+    """`anteriores` é a série dos anos comparados; sem ela, a própria."""
+    amostra = estatistica.na_mesma_data(serie if anteriores is None else anteriores, dia)
     valor = valor_no_dia(serie, dia)
     return NaData(valor, (dia.year - estatistica.ANOS_DA_FAIXA, dia.year - 1), estatistica.faixa(amostra), estatistica.posicao(valor, amostra))
 
 
-def contra_a_faixa(serie: pd.Series, dia: date, dias: int = 365) -> pd.DataFrame:
+def contra_a_faixa(serie: pd.Series, dia: date, dias: int = 365, anteriores: pd.Series | None = None) -> pd.DataFrame:
     """O valor de cada dia e a faixa da data dele. Cada dia usa os dez anos anteriores ao seu."""
     eixo = pd.date_range(end=pd.Timestamp(dia), periods=dias, freq="D")
     linhas = []
     for d in eixo:
-        n = na_data(serie, d.date())
+        n = na_data(serie, d.date(), anteriores)
         f = n.faixa
         linhas.append({"atual": n.valor, "minimo": f and f.minimo, "mediana": f and f.mediana, "maximo": f and f.maximo})
     return pd.DataFrame(linhas, index=eixo, columns=["atual", "minimo", "mediana", "maximo"], dtype=float)
@@ -164,7 +179,7 @@ CONJUNTOS = ("cmo-semi-horario", "ear-diario-por-subsistema", "ena-diario-por-su
 
 def _indicadores(s: Series, dia: date) -> dict:
     sin = s.armazenamento[SIN]
-    amostra = estatistica.na_mesma_data(sin, dia)
+    amostra = estatistica.na_mesma_data(s.comparavel[SIN], dia)
     de, ate = dia.year - estatistica.ANOS_DA_FAIXA, dia.year - 1
     comparacao = f"mesma data, {de} a {ate}"
     aviso = aviso_de_capacidade(SIN, mudancas_de_capacidade(s.capacidade[SIN], dia))
@@ -188,7 +203,7 @@ def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
     movel = {sub: afluencia_movel(s.energia_afluente[sub], s.mlt[sub]) for sub in SUBMERCADOS}
     g = {}
     for area, (nome, final) in NOMES.items():
-        faixa = contra_a_faixa(s.armazenamento[area], dia)
+        faixa = contra_a_faixa(s.armazenamento[area], dia, anteriores=s.comparavel[area])
         g[f"armazenamento-{final}"] = grafico("% da energia máxima", ano, "calculado" if area == SIN else "publicado", "ONS", "energia-armazenada", eixo, [
             serie("atual", "energia armazenada", faixa["atual"]),
             serie("minimo", "mínima da data em dez anos", faixa["minimo"]),
@@ -214,5 +229,5 @@ def montar(ctx: pagina.Contexto) -> dict:
     # 365 dias, cada um contra os dez anos anteriores ao seu.
     s = carregar(ctx.raiz, desde=dia.year - estatistica.ANOS_DA_FAIXA - 1)
     horas = leitura.ler("ons/cmo-horario", desde=dia.year - 1, raiz=ctx.raiz)
-    cmo = {sub: leitura.grade(horas[horas.subsistema == sub], "cmo_rs_mwh").mean(axis=1, skipna=False) for sub in SUBMERCADOS}
+    cmo = {sub: suspeitos.cmo(horas[horas.subsistema == sub])[1].mean(axis=1, skipna=False) for sub in SUBMERCADOS}
     return pagina.arquivo("hidrologia", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, cmo, dia))
