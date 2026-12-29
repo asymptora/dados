@@ -36,7 +36,8 @@ Atribuição: Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregaç�
 
 ## Método
 
-- periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês.
+- periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.
+- quando o número de consumidores de um conjunto fica mais de 5 vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados (até 3 de cada), o peso do mês é a mediana dos vizinhos, e a média de consumidores do período usa o peso.
 - periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.
 - limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).
 - consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.

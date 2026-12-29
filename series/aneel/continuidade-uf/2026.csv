@@ -3,13 +3,14 @@
 # Licença: Open Database License (ODbL) 1.0, conforme o portal de dados abertos da ANEEL; esta base derivada é publicada sob a mesma licença
 # Atribuição: Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados
 # Valores sujeitos a revisão pela fonte.
-# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês.
+# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.
+# Método: quando o número de consumidores de um conjunto fica mais de 5 vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados (até 3 de cada), o peso do mês é a mediana dos vizinhos, e a média de consumidores do período usa o peso.
 # Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.
 # Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).
 # Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.
 # Método: o estado de cada conjunto é o dos municípios dele (https://dadosabertos.aneel.gov.br/dataset/indqual-municipio). Com municípios em mais de um estado, vale o que tem mais deles; no empate, ou sem município na base, o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ).
 # Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.
-# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.
+# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores publicados no mês diferem dos pesos em mais de 5% dos consumidores do estado, ou o período tem um mês assim. O valor da fonte não é alterado.
 # Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.
 periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas,fec_limite_interrupcoes,consumidores_acima_dec,consumidores_acima_fec,qualidade
 2026-01,AC,Norte,1,298002,2.3023,0.6375,,,,,completo
@@ -83,13 +84,13 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2026-03,PB,Nordeste,1,1913844,0.752,0.2702,,,,,completo
 2026-03,PE,Nordeste,1,3899756,0.8511,0.3063,,,,,completo
 2026-03,PI,Nordeste,1,1565510,1.708,0.5013,,,,,completo
-2026-03,PR,Sul,1,5447290,0.6392,0.4374,,,,,completo
+2026-03,PR,Sul,1,5447290,0.6388,0.4371,,,,,completo
 2026-03,RJ,Sudeste,1,6818663,0.6516,0.2927,,,,,completo
 2026-03,RN,Nordeste,1,1587140,0.6288,0.2454,,,,,completo
 2026-03,RO,Norte,1,717648,1.3553,0.6153,,,,,completo
 2026-03,RR,Norte,1,214132,1.708,1.225,,,,,completo
 2026-03,RS,Sul,1,5554631,0.8821,0.4608,,,,,completo
-2026-03,SC,Sul,1,326165,0.4333,0.3363,,,,,suspeito
+2026-03,SC,Sul,1,326165,0.6375,0.428,,,,,suspeito
 2026-03,SE,Nordeste,1,1080677,0.7511,0.4088,,,,,completo
 2026-03,SP,Sudeste,1,21567571,0.4898,0.3018,,,,,completo
 2026-03,TO,Norte,1,689378,1.0283,0.3536,,,,,completo
@@ -218,13 +219,13 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2026,PB,Nordeste,7,1919722,5.9307,1.9893,12.0274,6.8482,,,completo
 2026,PE,Nordeste,7,3905593,5.9516,2.3061,11.3858,6.7107,,,completo
 2026,PI,Nordeste,7,1567756,10.3264,3.4554,17.98,11.0363,,,completo
-2026,PR,Sul,7,5463963,4.1207,2.5434,7.9056,5.3849,,,completo
+2026,PR,Sul,7,5464581,4.1204,2.5432,7.9056,5.3848,,,completo
 2026,RJ,Sudeste,7,6806201,4.4411,2.2704,7.6058,5.0123,,,completo
 2026,RN,Nordeste,7,1580337,4.1212,1.6639,9.4526,5.5027,,,completo
 2026,RO,Norte,7,720116,8.9402,3.7538,23.7625,14.5659,,,completo
 2026,RR,Norte,7,214708,11.9097,7.0764,43.9967,48.913,,,completo
 2026,RS,Sul,7,5555122,5.0723,2.5205,10.5105,6.9193,,,completo
-2026,SC,Sul,7,3308864,4.6651,3.0093,9.0703,6.8362,,,suspeito
+2026,SC,Sul,7,3805082,4.6562,3.0155,9.0132,6.798,,,suspeito
 2026,SE,Nordeste,7,1095394,5.3633,2.7075,10.7952,6.3352,,,completo
 2026,SP,Sudeste,7,21587790,3.3371,2.0275,6.6003,4.7133,,,completo
 2026,TO,Norte,7,692822,7.1889,2.7556,16.6813,9.9364,,,completo
@@ -241,17 +242,17 @@ periodo,uf,regiao,meses,consumidores,dec_horas,fec_interrupcoes,dec_limite_horas
 2025-08/2026-07,MG,Sudeste,12,10217777,8.4879,4.7707,9.2879,5.4504,,,completo
 2025-08/2026-07,MS,Centro-Oeste,12,1228106,8.5975,4.1162,9.4561,6.0464,,,completo
 2025-08/2026-07,MT,Centro-Oeste,12,1693949,14.0371,6.1308,16.5228,10.7002,,,completo
-2025-08/2026-07,PA,Norte,12,3071114,15.2356,7.1366,20.2719,14.5747,,,completo
+2025-08/2026-07,PA,Norte,12,3071460,15.2457,7.1387,20.2719,14.5747,,,completo
 2025-08/2026-07,PB,Nordeste,12,1907708,9.58,3.3567,12.0274,6.8482,,,completo
 2025-08/2026-07,PE,Nordeste,12,3856213,10.2335,4.1883,11.3858,6.7107,,,completo
 2025-08/2026-07,PI,Nordeste,12,1562688,17.7543,6.1929,17.98,11.0363,,,completo
-2025-08/2026-07,PR,Sul,12,5443134,6.6606,4.2304,7.9056,5.3849,,,completo
+2025-08/2026-07,PR,Sul,12,5443495,6.6603,4.2301,7.9056,5.3848,,,completo
 2025-08/2026-07,RJ,Sudeste,12,6788095,7.4083,3.8552,7.6058,5.0123,,,completo
 2025-08/2026-07,RN,Nordeste,12,1578145,6.1784,2.6504,9.4526,5.5027,,,completo
 2025-08/2026-07,RO,Norte,12,717695,18.7826,7.2793,23.7625,14.5659,,,completo
 2025-08/2026-07,RR,Norte,12,213535,19.7167,13.0092,43.9967,48.913,,,completo
 2025-08/2026-07,RS,Sul,12,5546451,9.319,4.5492,10.5105,6.9193,,,completo
-2025-08/2026-07,SC,Sul,12,3524259,8.3233,5.3672,9.0703,6.8362,,,suspeito
+2025-08/2026-07,SC,Sul,12,3813720,8.2897,5.3575,9.0132,6.798,,,suspeito
 2025-08/2026-07,SE,Nordeste,12,1092249,9.2545,4.4943,10.7952,6.3352,,,completo
 2025-08/2026-07,SP,Sudeste,12,21542587,5.7774,3.4431,6.6003,4.7133,,,completo
 2025-08/2026-07,TO,Norte,12,690526,14.4101,5.5648,16.6813,9.9364,,,completo
