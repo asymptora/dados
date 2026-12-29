@@ -70,6 +70,18 @@ class Distribuicao(unittest.TestCase):
         ano = next(l for l in saida if l[0] == "2025")
         self.assertEqual((ano[9], ano[10]), (0, 100))
 
+    def test_periodo_pesa_cada_mes_pelos_consumidores(self):
+        # Prodist, Módulo 8, itens 202 e 204: soma de DEC x consumidores do mês, dividida
+        # pela média mensal de consumidores. Onze meses de 1 h com 100 e um de 3 h com 400:
+        # (11 x 100 + 3 x 400) / 125 = 18,4 horas. A soma simples daria 14.
+        linhas = [x for m in range(1, 13) for x in mes(1, 10, 2025, m, 3.0 if m == 12 else 1.0, 0.5, 400 if m == 12 else 100)]
+        saida = d.continuidade(tabela(linhas), {(1, 2025, "DEC"): 15.0, (1, 2025, "FEC"): 6.0}, {10: "SP"}, {})
+        for periodo in ("2025", "2025-01/2025-12"):
+            linha = next(l for l in saida if l[0] == periodo)
+            self.assertEqual((linha[4], linha[5], linha[6]), (125, 18.4, 6.0))
+        # O conjunto passa do limite de 15 h pela conta do Prodist, e não pela soma.
+        self.assertEqual(next(l for l in saida if l[0] == "2025")[9:11], [125, 0])
+
     def test_queda_de_consumidores_marca_o_mes_e_os_periodos(self):
         # Em 03/2026, os 121 conjuntos da Celesc vieram com um consumidor cada.
         linhas = []

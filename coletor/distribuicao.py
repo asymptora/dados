@@ -56,9 +56,9 @@ COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoG
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês contar como completo.
 COMPLETO = 0.95
-#: A fonte publica duas casas. A soma dos meses é arredondada antes da comparação com o
-#: limite: em ponto flutuante, um valor igual ao limite podia passar dele.
-CASAS = 6
+#: O Prodist pede o valor do período com duas casas, as mesmas do limite. Sem arredondar
+#: antes da comparação, em ponto flutuante, um valor igual ao limite podia passar dele.
+CASAS = 2
 #: Um mês é suspeito quando os consumidores do estado ficam abaixo desta parcela da
 #: mediana dos meses vizinhos (até três antes e três depois). De 2020 a 07/2026, em
 #: 2.133 meses de estado, só Santa Catarina em 03/2026 fica abaixo: 8,5%. O seguinte,
@@ -87,9 +87,9 @@ CAB_CONTINUIDADE = [
     f"# Fonte: ANEEL, Indicadores coletivos de continuidade ({PORTAL}{CONTINUIDADE})",
     *LICENCA,
     "# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês.",
-    "# Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): DEC e FEC são a soma dos valores mensais do estado (meses = quantos entraram); consumidores, a média mensal.",
+    "# Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.",
     "# Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).",
-    "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo passou do limite anual; vazio nos demais períodos.",
+    "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.",
     "# Método: o estado de cada conjunto é o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ). Cinco distribuidoras atendem mais de um estado e ficam inteiras no principal.",
     "# Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.",
     "# Qualidade: suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
@@ -201,7 +201,8 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
                 linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / n, 4), round(f / n, 4), "", "", "", "", _marca((uf, (ano, mes)) in suspeitos)])
 
     # Períodos: cada ano civil e os 12 meses mais recentes. DEC e FEC do período
-    # são a soma dos valores mensais do estado; consumidores, a média mensal.
+    # pesam cada mês pelos consumidores dele (Prodist, Módulo 8, REN 956/2021: item 202
+    # para o conjunto, 204 para o estado); consumidores, a média mensal.
     # A ANEEL redesenha os conjuntos a cada ano: limites e consumidores acima do
     # limite saem dos conjuntos do ano do último mês, e "acima" só em ano civil.
     periodos = [(str(a), [(a, m) for m in range(1, 13) if (a, m) in meses], True) for a in sorted({a for a, _ in meses})]
@@ -217,8 +218,8 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
         for (conj, a, m), v in valores.items():
             if a == ano_limite and (a, m) in janela and "NumCon" in v and "DEC" in v and "FEC" in v:
                 c = por_conj[conj]
-                c["DEC"] += v["DEC"]
-                c["FEC"] += v["FEC"]
+                c["DEC"] += v["DEC"] * v["NumCon"]
+                c["FEC"] += v["FEC"] * v["NumCon"]
                 c["n"] += v["NumCon"]
                 c["k"] += 1
         lims = defaultdict(lambda: defaultdict(float))
@@ -232,15 +233,15 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
             s["ld"] += ld * n
             s["lf"] += lf * n
             if completo and c["k"] == 12:
-                s["ad"] += n if round(c["DEC"], CASAS) > ld else 0
-                s["af"] += n if round(c["FEC"], CASAS) > lf else 0
+                s["ad"] += n if round(c["DEC"] / n, CASAS) > ld else 0
+                s["af"] += n if round(c["FEC"] / n, CASAS) > lf else 0
         for uf in sorted({u for am in janela for u in mensal[am]}):
             partes = [mensal[am][uf] for am in janela if mensal[am][uf][0] > 0]
             if not partes:
                 continue
             n = sum(p[0] for p in partes) / len(partes)
-            dec = sum(p[1] / p[0] for p in partes)
-            fec = sum(p[2] / p[0] for p in partes)
+            dec = sum(p[1] for p in partes) / n
+            fec = sum(p[2] for p in partes) / n
             s = lims[uf]
             linhas.append([
                 rotulo, uf, REGIAO[uf], len(partes), round(n), round(dec, 4), round(fec, 4),
