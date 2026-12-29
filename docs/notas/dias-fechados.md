@@ -1,6 +1,6 @@
 # Dias fechados
 
-Nota de 27/12/2026. Código em [`indicadores/dia.py`](../../indicadores/dia.py), formato em
+Nota de 27/12/2026, atualizada em 29/12. Código em [`indicadores/dia.py`](../../indicadores/dia.py), formato em
 [`esquemas/dia.schema.json`](../../esquemas/dia.schema.json).
 
 A página de um dia não muda sozinha. Cada dia tem um arquivo em `dias/AAAA-MM-DD.json`, com
@@ -41,11 +41,12 @@ fonte fora do ar, ou com falha na nossa coleta, o dia espera: não se sabe se el
 - **Quadro de revisões:** a primeira publicação do corte contra o valor na data da versão, nos
   sete dias até o dia. Só entra o dia cuja primeira publicação foi vista com o valor final.
 
-## Os dias de 19 a 23/12/2026
+## Os dias de 19 a 26/12/2026
 
-O arquivo não existia na época. A versão 1 deles foi montada em 27/12/2026 com os dados da
+A coleta ainda não fechava os dias. A versão 1 deles foi montada em 27 e 29/12/2026 com os dados da
 coleta em que cada dia ficou completo: as séries do commit em `commit_dos_dados` e os originais
-dos cortes que aquela coleta guardou na versão `dados-2026-12`. `gerado_em` diz quando o arquivo
+dos cortes que aquela coleta guardou na versão `dados-2026-12`. De 24/12 em diante, o corte final já
+está nas séries. `gerado_em` diz quando o arquivo
 foi montado, e `fechado_em`, a coleta.
 
 | Dia | Coleta que o completou | Commit |
@@ -53,6 +54,8 @@ foi montado, e `fechado_em`, a coleta.
 | 19, 20 e 21/12 | 23/12, 13h07 | `13b6f82` |
 | 22/12 | 23/12, 21h38 | `d15791f` |
 | 23/12 | 25/12, 13h07 | `c1be0b1` |
+| 25/12 | 28/12, 13h07 | `04bc85c` |
+| 24 e 26/12 | 28/12, 21h38 | `449abd0` |
 
 Os dias 19 a 21 já tinham carga e geração antes. Eles fecham em 23/12 porque é a primeira coleta
 em que o ONS publicou o corte final. Pelo mesmo motivo, não entram no quadro de revisões: não se
@@ -60,8 +63,9 @@ sabe qual foi o primeiro valor final deles.
 
 ## Como foi conferido
 
-- Os cinco dias foram refeitos por outro código, direto das séries de cada commit e dos
-  originais dos cortes: 915 comparações, com diferença de até 0,000009.
+- Os dias 19 a 23 foram refeitos por outro código, direto das séries de cada commit e dos
+  originais dos cortes: 915 comparações, com diferença de até 0,000009. Os dias 24 a 26, em Python
+  puro: 570 comparações, com diferença de até 0,000001.
 - Com a data simulada em 15/06/2027 e em 02/01/2028, os dias de 2026 continuam lá, com os mesmos
   números. Uma segunda execução seguida não grava nada.
 
