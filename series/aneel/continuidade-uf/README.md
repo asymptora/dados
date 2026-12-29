@@ -30,17 +30,19 @@ Atribuição: Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregaç�
 | `fec_limite_interrupcoes` | Limite anual de FEC da ANEEL ponderado por consumidores; vazio no mês |
 | `consumidores_acima_dec` | Consumidores em conjuntos acima do limite anual de DEC; só no ano civil completo |
 | `consumidores_acima_fec` | Consumidores em conjuntos acima do limite anual de FEC; só no ano civil completo |
-| `qualidade` | completo ou suspeito, pelo número de consumidores do estado; um período é suspeito quando tem um mês suspeito |
+| `qualidade` | completo, parcial ou suspeito; um período recebe a pior marca dos meses dele |
 
 - Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.
 
 ## Método
 
-- periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês.
-- periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): DEC e FEC são a soma dos valores mensais do estado (meses = quantos entraram); consumidores, a média mensal.
+- periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.
+- quando o número de consumidores de um conjunto fica mais de 5 vezes acima, ou mais de 5 vezes abaixo, da mediana dos meses de cada lado (até 3 de cada), o peso do mês é a mediana dos vizinhos (no mês em que o conjunto nasce ou acaba, só quando fica acima), e a média de consumidores do período usa o peso.
+- nesses meses, o DEC e o FEC do conjunto são os publicados ou os refeitos com o peso (publicado x consumidores publicados / peso), os que estiverem mais perto, em razão, das medianas dos vizinhos.
+- periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.
 - limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).
-- consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo passou do limite anual; vazio nos demais períodos.
-- o estado de cada conjunto é o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ). Cinco distribuidoras atendem mais de um estado e ficam inteiras no principal.
+- consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.
+- o estado de cada conjunto é o dos municípios dele (https://dadosabertos.aneel.gov.br/dataset/indqual-municipio). Com municípios em mais de um estado, vale o que tem mais deles; no empate, ou sem município na base, o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ).
 - meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.
 
 ## Revisões
