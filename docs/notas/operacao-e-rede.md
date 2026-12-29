@@ -22,6 +22,7 @@ onde a tabela diz outra coisa.
 | Geração | soma por fonte, em cada hora | MWmed | `geracao_do_dia` |
 | Corte por dia, razão, submercado, estado e mês | soma da energia não gerada, por fonte | MWh | `corte_por_*` |
 | Corte por hora do dia | soma de cada hora na janela, dividida pelo número de dias dela | MWh | `corte_por_hora` |
+| Parcela cortada | corte / (corte + geração verificada das mesmas usinas), em 30 dias | % | `parcela_cortada` |
 | Intercâmbio | média do dia em cada ligação, no sentido em que ela resulta positiva | MWmed | `intercambio` |
 | Diferença de CMO no dia | CMO da hora mais cara - CMO da mais barata, por submercado | R$/MWh | `diferenca_no_dia` |
 | Margem da bateria | média das `n` horas mais caras - média das `n` mais baratas / 0,85; `n` é 2 e 4 | R$/MWh | `margem_da_bateria` |
@@ -44,6 +45,12 @@ onde a tabela diz outra coisa.
 - **Corte zero e corte desconhecido.** Dia coletado e sem corte vale zero. Mês sem
   arquivo e dia depois da última coleta ficam vazios. O último dia de cada fonte
   vem de `estado/coleta.json`. O ONS apura a solar desde 04/2024.
+- **Campo do corte.** A soma usa `energia_nao_gerada_regra_atual_mwh`, com a mesma regra
+  em todas as datas. É o valor do ONS desde 08/2025, menos em 09/2026; até 31/07/2025 e em
+  09/2026, é conta da Asymptora. A janela que passa por essas datas leva a etiqueta
+  "Calculado".
+- **Parcela cortada.** Fica vazia, nos submercados e no SIN, se faltar uma hora de geração
+  ou um dia de corte de qualquer das duas fontes.
 - **Código novo.** Razão, submercado ou hora que o cálculo não conhece interrompe
   a conta, para não sair da soma sem aviso.
 - **Intercâmbio.** Até 2025, o par de submercados é fixo e o sinal dá o sentido;
@@ -55,9 +62,8 @@ onde a tabela diz outra coisa.
 ## Limites
 
 - A MMGD é estimada pelo ONS. A carga líquida e a rampa herdam essa incerteza.
-- O corte ainda usa o campo GNRa, que inclui geração que a usina não tinha como
-  entregar. A troca pelo campo final está em
-  [`parcela-cortada.md`](parcela-cortada.md).
+- A geração de referência, de onde sai o corte, é uma estimativa do ONS. O método e o
+  erro medido estão em [`parcela-cortada.md`](parcela-cortada.md).
 - O corte por estado cresce com o parque do estado. Não diz quem perdeu a maior
   parcela.
 - A margem da bateria não é receita. Ela não considera a ordem entre carga e
@@ -75,9 +81,13 @@ onde a tabela diz outra coisa.
   por outro caminho, a partir das séries: faixa da menor carga líquida, faixa por hora,
   carga líquida menos o corte, corte por hora e por submercado, perfis de três anos e
   corte por estado e mês. Falta a conferência de Higor Cazuza.
-- **Testes:** 42, em `testes/indicadores/test_operacao.py`.
+- **Campo final e parcela cortada:** 4.582 valores em 60 datas, de 2024 a 2026, refeitos
+  dos CSV com código sem `indicadores/`: parcela, corte por razão, hora, submercado e
+  estado. Diferença só de arredondamento. De 24/11 a 23/12/2026, os 2.526,7 GWh e os
+  15,21% da nota da parcela. Falta a conferência de Higor Cazuza.
+- **Testes:** 49, em `testes/indicadores/test_operacao.py`.
 
 A comparação com o painel atual prova que o porte está certo, e não que cada método
-seja o melhor. A rampa de 3 horas e os 13 dias iguais da semana são contas novas. O
-campo final do corte e a parcela cortada entram quando as séries deles estiverem na
-`main`.
+seja o melhor. Ela é de antes da troca do campo do corte: o painel atual usa o GNRa, e os
+volumes de corte daqui são menores. A rampa de 3 horas, os 13 dias iguais da semana e a
+parcela cortada são contas novas.
