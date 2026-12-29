@@ -9,7 +9,7 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
 
 - **Ano e 12 meses.** Cada mês pesa pelos consumidores dele, como no Prodist (Módulo 8, itens 202
   e 204). Antes, os meses eram somados. O DEC do Brasil de 08/2025 a 07/2026 passa de 9,077 para
-  9,078 horas, já com as mudanças abaixo. A maior diferença entre estados é a de Roraima em 2021, de
+  9,079 horas, já com as mudanças abaixo. A maior diferença entre estados é a de Roraima em 2021, de
   26,26 para 27,75.
 - **Estado do conjunto.** Vem dos municípios dele, e não mais da distribuidora. Muda sete estados;
   Mato Grosso do Sul passa de 8,78 para 8,60 horas em 12 meses.
