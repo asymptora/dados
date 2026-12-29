@@ -99,12 +99,35 @@ class Distribuicao(unittest.TestCase):
         linhas = []
         for m in range(1, 13):
             linhas += mes(1, 10, 2025, m, 1.0, 0.5, 1 if m == 3 else 100)
-            linhas += mes(2, 20, 2025, m, 1.0, 0.5, 51 if m == 3 else 100)  # queda, mas acima da metade
+            linhas += mes(2, 20, 2025, m, 1.0, 0.5, 51 if m == 3 else 100)  # muda de porte
         saida = d.continuidade(tabela(linhas), self.lim, {10: "SC", 20: "BA"}, {})
         marcas = {(l[0], l[1]): l[-1] for l in saida}
         self.assertEqual({k for k, v in marcas.items() if v != "completo"}, {("2025-03", "SC"), ("2025", "SC"), ("2025-01/2025-12", "SC")})
         self.assertEqual(marcas["2025-03", "SC"], "suspeito")
         self.assertEqual(next(l for l in saida if l[:2] == ["2025-03", "SC"])[4], 1, "o valor da fonte não muda")
+        self.assertEqual(next(l for l in saida if l[:2] == ["2025", "SC"])[4], 100, "o período usa o peso corrigido")
+
+    def test_consumidores_errados_nao_mudam_o_indicador(self):
+        def ano(errado, quando=6):
+            linhas = [x for m in range(1, 13) for x in mes(1, 10, 2025, m, float(m), 0.5, 100) + mes(2, 10, 2025, m, 1.0, 0.5, 300)]
+            tab = tabela(linhas)
+            i = next(i for i, l in enumerate(linhas) if l[:3] == (1, 10, "NumCon") and l[4] == quando)
+            tab["VlrIndiceEnviado"][i] = errado
+            return {l[0]: l[4:7] for l in d.continuidade(tab, self.lim, {10: "SP"}, {})}
+        certo = ano(100)
+        # Um consumidor, um algarismo a menos ou a mais, e o erro no primeiro e no último mês.
+        for errado, quando in ((1, 6), (10, 6), (1000, 6), (100000, 6), (1, 1), (100000, 1), (1, 12), (100000, 12)):
+            with self.subTest(errado=errado, quando=quando):
+                saida = ano(errado, quando)
+                self.assertEqual(saida["2025"], certo["2025"])
+                self.assertEqual(saida["2025-01/2025-12"], certo["2025-01/2025-12"])
+                self.assertEqual(saida[f"2025-{quando:02d}"][1:], certo[f"2025-{quando:02d}"][1:])
+
+    def test_mudanca_de_porte_nao_e_erro(self):
+        # Um conjunto que passa a atender dez vezes mais fica com os números publicados.
+        porte = {(1, 2025, m): 100.0 if m < 7 else 1000.0 for m in range(1, 13)}
+        self.assertEqual(d.pesos_corrigidos(porte), {})
+        self.assertEqual(d.pesos_corrigidos({(1, 2025, 1): 5.0}), {})
 
     def test_estado_do_conjunto_pelos_municipios(self):
         base = (

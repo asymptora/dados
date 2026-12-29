@@ -59,16 +59,18 @@ ARQUIVOS = {
 COLUNAS_GD = ["AnmPeriodoReferencia", "NumCNPJDistribuidora", "SigUF", "SigTipoGeracao", "MdaPotenciaInstaladaKW", "QtdUCRecebeCredito"]
 PRIMEIRO_ANO = 2020
 #: Parcela dos consumidores dos 12 meses anteriores para um mês final contar como
-#: completo, e dos consumidores do estado que precisam ter os dois indicadores.
+#: completo, e dos consumidores do estado que precisam ter os dois indicadores e um
+#: número de consumidores coerente.
 COMPLETO = 0.95
 #: O Prodist pede o valor do período com duas casas, as mesmas do limite. Sem arredondar
 #: antes da comparação, em ponto flutuante, um valor igual ao limite podia passar dele.
 CASAS = 2
-#: Um mês é suspeito quando os consumidores do estado ficam abaixo desta parcela da
-#: mediana dos meses vizinhos (até três antes e três depois). De 2020 a 07/2026, em
-#: 2.133 meses de estado, só Santa Catarina em 03/2026 fica abaixo: 8,5%. O seguinte,
-#: São Paulo em 06/2025, tem 85,9%.
-QUEDA = 0.5
+#: Os consumidores de um conjunto no mês são tomados como erro da fonte quando ficam mais
+#: de FATOR vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados: até
+#: VIZINHOS antes e até VIZINHOS depois. O peso do mês passa a ser a mediana dos vizinhos.
+#: O fator separa um algarismo a mais ou a menos (dez vezes) da mudança de porte de um
+#: conjunto, que na base chega a 3,5 vezes. Está medido em docs/notas/continuidade.md.
+FATOR = 5
 VIZINHOS = 3
 
 REGIAO = {
@@ -99,13 +101,14 @@ CAB_CONTINUIDADE = [
     "# Asymptora, asymptora/dados: DEC e FEC por estado, apurados e limites, ponderados por consumidores",
     f"# Fonte: ANEEL, Indicadores coletivos de continuidade ({PORTAL}{CONTINUIDADE})",
     *LICENCA,
-    "# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês.",
+    "# Método: periodo AAAA-MM: DEC e FEC mensais apurados de cada conjunto, ponderados pelo número de consumidores (NumCon) do conjunto no mês; consumidores, o número publicado.",
+    f"# Método: quando o número de consumidores de um conjunto fica mais de {FATOR} vezes acima ou abaixo da mediana dos meses vizinhos, dos dois lados (até {VIZINHOS} de cada), o peso do mês é a mediana dos vizinhos, e a média de consumidores do período usa o peso.",
     "# Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.",
     "# Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).",
     "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.",
     f"# Método: o estado de cada conjunto é o dos municípios dele ({PORTAL}{MUNICIPIOS}). Com municípios em mais de um estado, vale o que tem mais deles; no empate, ou sem município na base, o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ).",
     "# Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.",
-    "# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
+    "# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores publicados no mês diferem dos pesos em mais de 5% dos consumidores do estado, ou o período tem um mês assim. O valor da fonte não é alterado.",
     "# Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.",
 ]
 COL_CONTINUIDADE = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec", "qualidade"]
@@ -172,15 +175,19 @@ def limites(conteudo: bytes) -> dict[tuple[int, int, str], float]:
     return saida
 
 
-def meses_suspeitos(consumidores: dict[tuple[int, int], float]) -> set[tuple[int, int]]:
-    """Os meses de um estado em que o número de consumidores despenca contra os vizinhos."""
-    ordem = sorted(consumidores)
-    achados = set()
-    for i, am in enumerate(ordem):
-        vizinhos = [consumidores[x] for x in ordem[max(0, i - VIZINHOS) : i] + ordem[i + 1 : i + 1 + VIZINHOS]]
-        if vizinhos and consumidores[am] < QUEDA * median(vizinhos):
-            achados.add(am)
-    return achados
+def pesos_corrigidos(consumidores: dict[tuple[int, int, int], float]) -> dict[tuple[int, int, int], float]:
+    """(conjunto, ano, mês) -> peso, só onde o número de consumidores publicado destoa dos vizinhos."""
+    meses: dict[int, list[tuple[int, int, int]]] = defaultdict(list)
+    for chave in sorted(consumidores):
+        meses[chave[0]].append(chave)
+    saida = {}
+    for chaves in meses.values():
+        valores = [consumidores[c] for c in chaves]
+        for i, chave in enumerate(chaves):
+            lados = [x for x in (valores[max(0, i - VIZINHOS) : i], valores[i + 1 : i + 1 + VIZINHOS]) if x]
+            if lados and all(not median(x) / FATOR <= valores[i] <= median(x) * FATOR for x in lados):
+                saida[chave] = median([v for x in lados for v in x])
+    return saida
 
 
 def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], ufs: dict[int, str], siglas: dict[int, str], municipios: dict[int, dict[str, int]] | None = None) -> list[list]:
@@ -197,6 +204,8 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
         if not uf:
             continue
         valores[(conj, ano, mes)][ind_] = v
+    corrigidos = pesos_corrigidos({k: v["NumCon"] for k, v in valores.items() if "NumCon" in v})
+    peso = {k: corrigidos.get(k, v["NumCon"]) for k, v in valores.items() if "NumCon" in v}
     meses = sorted({(a, m) for (_, a, m) in valores})
     # As distribuidoras enviam os meses recentes aos poucos: os meses finais
     # incompletos (menos estados ou menos de 95% dos consumidores dos 12 meses
@@ -205,7 +214,7 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
     estados: dict[tuple[int, int], set] = defaultdict(set)
     for (conj, a, m), v in valores.items():
         if "NumCon" in v and "DEC" in v and "FEC" in v:
-            total[(a, m)] += v["NumCon"]
+            total[(a, m)] += peso[(conj, a, m)]
             estados[(a, m)].add(uf_de[conj])
     todos = {uf for uf in uf_de.values() if uf}
     while len(meses) > 12:
@@ -218,33 +227,36 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
 
     # Mensal: por estado, ponderado pelos consumidores de cada conjunto no mês. Um
     # conjunto que enviou só um dos dois indicadores entra na conta desse.
-    # [consumidores, DEC x consumidores, FEC x consumidores, os com DEC, os com FEC]
+    # [peso, DEC x peso, FEC x peso, o peso dos que têm DEC, o dos que têm FEC]
     mensal: dict[tuple[int, int], dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0] * 5))
+    publicado: dict[tuple[str, tuple[int, int]], float] = defaultdict(float)
+    desvio: dict[tuple[str, tuple[int, int]], float] = defaultdict(float)
     for (conj, a, m), v in valores.items():
         if "NumCon" in v and ("DEC" in v or "FEC" in v):
+            p = peso[(conj, a, m)]
             s = mensal[(a, m)][uf_de[conj]]
-            s[0] += v["NumCon"]
+            publicado[(uf_de[conj], (a, m))] += v["NumCon"]
+            desvio[(uf_de[conj], (a, m))] += abs(p - v["NumCon"])
+            s[0] += p
             for i, indicador in ((1, "DEC"), (2, "FEC")):
                 if indicador in v:
-                    s[i] += v[indicador] * v["NumCon"]
-                    s[i + 2] += v["NumCon"]
-    por_uf: dict[str, dict[tuple[int, int], float]] = defaultdict(dict)
-    for am in meses:
-        for uf, s in mensal[am].items():
-            por_uf[uf][am] = s[0]
-    marcas = {(uf, am): SUSPEITO for uf, c in por_uf.items() for am in meses_suspeitos(c)}
+                    s[i] += v[indicador] * p
+                    s[i + 2] += p
+    marcas = {}
     for am in meses:
         for uf, (n, _, _, nd, nf) in mensal[am].items():
-            if min(nd, nf) < COMPLETO * n:
-                marcas.setdefault((uf, am), PARCIAL)
+            if desvio[(uf, am)] > (1 - COMPLETO) * n:
+                marcas[(uf, am)] = SUSPEITO
+            elif min(nd, nf) < COMPLETO * n:
+                marcas[(uf, am)] = PARCIAL
     for (ano, mes) in meses:
         for uf, (n, d, f, nd, nf) in sorted(mensal[(ano, mes)].items()):
             if nd > 0 and nf > 0:
-                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(n), round(d / nd, 4), round(f / nf, 4), "", "", "", "", marcas.get((uf, (ano, mes)), "completo")])
+                linhas.append([f"{ano}-{mes:02d}", uf, REGIAO[uf], 1, round(publicado[(uf, (ano, mes))]), round(d / nd, 4), round(f / nf, 4), "", "", "", "", marcas.get((uf, (ano, mes)), "completo")])
 
     # Períodos: cada ano civil e os 12 meses mais recentes. DEC e FEC do período
     # pesam cada mês pelos consumidores dele (Prodist, Módulo 8, REN 956/2021: item 202
-    # para o conjunto, 204 para o estado); consumidores, a média mensal.
+    # para o conjunto, 204 para o estado); consumidores, a média mensal dos pesos.
     # A ANEEL redesenha os conjuntos a cada ano: limites e consumidores acima do
     # limite saem dos conjuntos do ano do último mês, e "acima" só em ano civil.
     periodos = [(str(a), [(a, m) for m in range(1, 13) if (a, m) in meses], True) for a in sorted({a for a, _ in meses})]
@@ -262,9 +274,9 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
                 c = por_conj[conj]
                 for indicador in ("DEC", "FEC"):
                     if indicador in v:
-                        c[indicador] += v[indicador] * v["NumCon"]
+                        c[indicador] += v[indicador] * peso[(conj, a, m)]
                         c["k" + indicador] += 1
-                c["n"] += v["NumCon"]
+                c["n"] += peso[(conj, a, m)]
                 c["k"] += 1
         lims = defaultdict(lambda: defaultdict(float))
         for conj, c in por_conj.items():
