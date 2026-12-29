@@ -1,12 +1,14 @@
 """Coletores da ANEEL para o painel de Distribuição (#33, par 2 do site).
 
-Dois conjuntos do portal de dados abertos da ANEEL, licenciados sob a Open
+Três conjuntos do portal de dados abertos da ANEEL, licenciados sob a Open
 Database License (ODbL):
 
 - Indicadores coletivos de continuidade (DEC e FEC): valor mensal apurado por
   conjunto de unidades consumidoras, número de consumidores (NumCon) e limite
   anual de cada conjunto. Publicamos só agregados por estado, ponderados pelo
   número de consumidores; nenhuma distribuidora é listada nem ranqueada.
+- IndQual Município: os municípios de cada conjunto de unidades consumidoras, que
+  dizem em que estado ele está.
 - Relação de empreendimentos de geração distribuída: potência instalada e
   número de empreendimentos por estado e fonte, no mês de referência do arquivo.
   Nada que identifique pessoa, endereço ou empreendimento é publicado.
@@ -46,9 +48,11 @@ from .estado import BRASILIA
 PORTAL = "https://dadosabertos.aneel.gov.br/dataset/"
 CONTINUIDADE = "indicadores-coletivos-de-continuidade-dec-e-fec"
 GD = "relacao-de-empreendimentos-de-geracao-distribuida"
+MUNICIPIOS = "indqual-municipio"
 ARQUIVOS = {
     CONTINUIDADE: ["indicadores-continuidade-coletivos-2020-2029.parquet", "indicadores-continuidade-coletivos-limite.csv"],
     GD: ["empreendimento-geracao-distribuida.parquet"],
+    MUNICIPIOS: ["indqual-municipio.csv"],
 }
 #: As colunas do arquivo de geração distribuída que entram no cálculo. O CNPJ é o
 #: da distribuidora.
@@ -78,6 +82,12 @@ REGIAO = {
 UF_SEM_GD = {"EBO": "PB", "ENF": "RJ"}
 #: As mesmas palavras de qualidade.py, que não pode ser importado daqui.
 PARCIAL, SUSPEITO = "parcial", "suspeito"
+#: Os dois primeiros algarismos do código de município do IBGE.
+UF_DO_IBGE = {
+    "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI",
+    "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES",
+    "33": "RJ", "35": "SP", "41": "PR", "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF",
+}
 FONTE = {"UFV": "solar", "EOL": "eolica", "UTE": "termica", "CGH": "hidraulica"}
 
 LICENCA = [
@@ -93,7 +103,7 @@ CAB_CONTINUIDADE = [
     "# Método: periodo AAAA e AAAA-MM/AAAA-MM (12 meses mais recentes): soma de cada mês vezes os consumidores dele, dividida pela média mensal de consumidores (Prodist, Módulo 8, item 204); consumidores, a média mensal; meses, quantos entraram.",
     "# Método: limites anuais da ANEEL ponderados pela média de consumidores dos conjuntos do ano do último mês do período (a ANEEL redesenha os conjuntos a cada ano).",
     "# Método: consumidores_acima_*: consumidores em conjuntos cujo valor do ano civil completo, pela mesma conta (item 202) e com duas casas, passou do limite anual; vazio nos demais períodos.",
-    "# Método: o estado de cada conjunto é o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ). Cinco distribuidoras atendem mais de um estado e ficam inteiras no principal.",
+    f"# Método: o estado de cada conjunto é o dos municípios dele ({PORTAL}{MUNICIPIOS}). Com municípios em mais de um estado, vale o que tem mais deles; no empate, ou sem município na base, o da distribuidora: o estado com mais empreendimentos de geração distribuída dela (EBO: PB; ENF: RJ).",
     "# Método: meses finais incompletos (algum estado sem dados ou menos de 95% dos consumidores dos 12 meses anteriores) ficam de fora até a ANEEL recebê-los.",
     "# Qualidade: parcial: conjuntos com mais de 5% dos consumidores do estado vieram sem DEC ou sem FEC, e o indicador que falta sai dos demais; suspeito: os consumidores do estado no mês ficaram abaixo de metade da mediana dos meses vizinhos (até três antes e três depois), ou o período tem um mês assim. O valor da fonte não é alterado, e ele pesa menos na média do estado.",
     "# Unidades: DEC em horas por consumidor; FEC em interrupções por consumidor.",
@@ -129,6 +139,26 @@ def uf_por_distribuidora(gd: dict[str, list]) -> dict[int, str]:
     return {cnpj: max(ufs, key=ufs.get) for cnpj, ufs in contagem.items()}
 
 
+def municipios_por_estado(conteudo: bytes) -> dict[int, dict[str, int]]:
+    """Conjunto -> quantos municípios dele há em cada estado, pelo código do IBGE."""
+    saida: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for r in csv.DictReader(io.StringIO(conteudo.decode("latin-1")), delimiter=";"):
+        uf = UF_DO_IBGE.get(r["CodMunicipio"][:2])
+        if uf is None:
+            raise ErroDeEsquema(f"{MUNICIPIOS}: código de município desconhecido, {r['CodMunicipio']}")
+        saida[int(r["IdeConjUnidConsumidoras"])][uf] += 1
+    return {conjunto: dict(ufs) for conjunto, ufs in saida.items()}
+
+
+def estado_do_conjunto(municipios: dict[str, int] | None, da_distribuidora: str | None) -> str | None:
+    """O estado com mais municípios do conjunto; no empate, ou sem município, o da distribuidora."""
+    if not municipios:
+        return da_distribuidora
+    maior = max(municipios.values())
+    primeiros = sorted(uf for uf, n in municipios.items() if n == maior)
+    return da_distribuidora if len(primeiros) > 1 and da_distribuidora in primeiros else primeiros[0]
+
+
 def _num(texto: str) -> float:
     return float(texto.replace(".", "").replace(",", ".")) if "," in texto else float(texto)
 
@@ -153,18 +183,19 @@ def meses_suspeitos(consumidores: dict[tuple[int, int], float]) -> set[tuple[int
     return achados
 
 
-def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], ufs: dict[int, str], siglas: dict[int, str]) -> list[list]:
+def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], ufs: dict[int, str], siglas: dict[int, str], municipios: dict[int, dict[str, int]] | None = None) -> list[list]:
     """Linhas da série de continuidade por estado (mensal, anual e 12 meses)."""
     # (conjunto, ano, mês) -> {DEC, FEC, NumCon}; conjunto -> estado.
     valores: dict[tuple[int, int, int], dict[str, float]] = defaultdict(dict)
-    uf_de: dict[int, str] = {}
+    uf_de: dict[int, str | None] = {}
     for conj, cnpj, ind_, ano, mes, v in zip(ind["IdeConjUndConsumidoras"], ind["NumCNPJ"], ind["SigIndicador"], ind["AnoIndice"], ind["NumPeriodoIndice"], ind["VlrIndiceEnviado"]):
         if ind_ not in ("DEC", "FEC", "NumCon") or ano < PRIMEIRO_ANO or v is None:
             continue
-        uf = ufs.get(cnpj) or UF_SEM_GD.get(siglas.get(cnpj, "").strip())
+        if conj not in uf_de:
+            uf_de[conj] = estado_do_conjunto((municipios or {}).get(conj), ufs.get(cnpj) or UF_SEM_GD.get(siglas.get(cnpj, "").strip()))
+        uf = uf_de[conj]
         if not uf:
             continue
-        uf_de[conj] = uf
         valores[(conj, ano, mes)][ind_] = v
     meses = sorted({(a, m) for (_, a, m) in valores})
     # As distribuidoras enviam os meses recentes aos poucos: os meses finais
@@ -176,7 +207,7 @@ def continuidade(ind: dict[str, list], lim: dict[tuple[int, int, str], float], u
         if "NumCon" in v and "DEC" in v and "FEC" in v:
             total[(a, m)] += v["NumCon"]
             estados[(a, m)].add(uf_de[conj])
-    todos = set(uf_de.values())
+    todos = {uf for uf in uf_de.values() if uf}
     while len(meses) > 12:
         anteriores = [total[am] for am in meses[-13:-1]]
         if estados[meses[-1]] == todos and total[meses[-1]] >= COMPLETO * max(anteriores):
@@ -341,7 +372,7 @@ def coletar(raiz: Path, agora: datetime, obter: Callable[[str], bytes] = obter, 
     gd = pq.read_table(io.BytesIO(brutos[ARQUIVOS[GD][0]]), columns=COLUNAS_GD).to_pydict()
     ind = pq.read_table(io.BytesIO(brutos[ARQUIVOS[CONTINUIDADE][0]]), columns=["IdeConjUndConsumidoras", "NumCNPJ", "SigAgente", "SigIndicador", "AnoIndice", "NumPeriodoIndice", "VlrIndiceEnviado"]).to_pydict()
     siglas = dict(zip(ind["NumCNPJ"], ind["SigAgente"]))
-    linhas = continuidade(ind, limites(brutos[ARQUIVOS[CONTINUIDADE][1]]), uf_por_distribuidora(gd), siglas)
+    linhas = continuidade(ind, limites(brutos[ARQUIVOS[CONTINUIDADE][1]]), uf_por_distribuidora(gd), siglas, municipios_por_estado(brutos[ARQUIVOS[MUNICIPIOS][0]]))
     por_ano: dict[str, list[list]] = defaultdict(list)
     for linha in linhas:
         por_ano[linha[0][-7:-3] if "/" in linha[0] else linha[0][:4]].append(linha)

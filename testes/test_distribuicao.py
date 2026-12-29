@@ -106,6 +106,26 @@ class Distribuicao(unittest.TestCase):
         self.assertEqual(marcas["2025-03", "SC"], "suspeito")
         self.assertEqual(next(l for l in saida if l[:2] == ["2025-03", "SC"])[4], 1, "o valor da fonte não muda")
 
+    def test_estado_do_conjunto_pelos_municipios(self):
+        base = (
+            '"DatGeracaoConjuntoDados";"IdeConjUnidConsumidoras";"CodMunicipio";"NomMunicipio";"SigUF"\r\n'
+            '"2026-12-05";"1";"5003207";"Corumbá";"MS"\r\n'  # um estado só, diferente do da distribuidora
+            '"2026-12-05";"2";"3106200";"A";"MG"\r\n"2026-12-05";"2";"3106201";"B";"MG"\r\n"2026-12-05";"2";"3550308";"C";"SP"\r\n'  # maioria em MG
+            '"2026-12-05";"3";"3550308";"C";"SP"\r\n"2026-12-05";"3";"4106902";"D";"PR"\r\n'  # empate
+            '"2026-12-05";"4";"1729999";;\r\n'  # sem nome nem sigla: vale o código do IBGE
+        ).encode("latin-1")
+        municipios = d.municipios_por_estado(base)
+        self.assertEqual(municipios, {1: {"MS": 1}, 2: {"MG": 2, "SP": 1}, 3: {"SP": 1, "PR": 1}, 4: {"TO": 1}})
+        self.assertEqual([d.estado_do_conjunto(municipios.get(c), "SP") for c in (1, 2, 3, 4, 5)], ["MS", "MG", "SP", "TO", "SP"])
+        self.assertIsNone(d.estado_do_conjunto(None, None))
+        linhas = [x for m in range(1, 13) for c in (1, 3) for x in mes(c, 10, 2025, m, float(c), 0.5, 100)]
+        saida = d.continuidade(tabela(linhas), {}, {10: "SP"}, {}, municipios)
+        self.assertEqual({l[1]: l[5] for l in saida if l[0] == "2025"}, {"MS": 12.0, "SP": 36.0})
+
+    def test_municipio_com_codigo_desconhecido_e_erro(self):
+        with self.assertRaises(d.ErroDeEsquema):
+            d.municipios_por_estado(b'"IdeConjUnidConsumidoras";"CodMunicipio"\r\n"1";"9900001"\r\n')
+
     def test_gd_por_estado_e_fonte(self):
         gd = {"AnmPeriodoReferencia": ["12/2026"] * 3, "SigUF": ["SP", "SP", "BA"], "SigTipoGeracao": ["UFV", "UFV", "EOL"], "MdaPotenciaInstaladaKW": [5.0, 3.0, 10.0], "QtdUCRecebeCredito": [1, 2, 1]}
         self.assertEqual(d.geracao_distribuida(gd), [["2026-12", "BA", "Nordeste", "eolica", 1, 10.0, 1], ["2026-12", "SP", "Sudeste", "solar", 2, 8.0, 3]])
@@ -143,6 +163,7 @@ class Originais(unittest.TestCase):
             continuidade: _parquet({**tabela(linhas), "SigAgente": ["X"] * len(linhas)}),
             limite: "IdeConjUndConsumidoras;AnoLimiteQualidade;SigIndicador;VlrLimite\n1;2025;DEC;10,0\n1;2025;FEC;8,0\n".encode("latin-1"),
             self.gd: self.empreendimentos(5.0),
+            d.ARQUIVOS[d.MUNICIPIOS][0]: b'"IdeConjUnidConsumidoras";"CodMunicipio"\r\n"1";"3550308"\r\n',
         }
 
     def empreendimentos(self, kw):
@@ -167,8 +188,8 @@ class Originais(unittest.TestCase):
     def estado(self):
         return json.loads((self.raiz / "estado/distribuicao.json").read_text(encoding="utf-8"))["arquivos"]
 
-    def test_guarda_os_tres_originais_uma_vez(self):
-        self.assertEqual(len(self.coletar()["originais"]), 3)
+    def test_guarda_os_originais_uma_vez(self):
+        self.assertEqual(len(self.coletar()["originais"]), 4)
         entradas = self.estado()
         for nome, entrada in entradas.items():
             self.assertEqual((entrada["release"], entrada["bytes"]), ("dados-2026-12", len(self.arquivos[nome])))
