@@ -220,7 +220,8 @@ A regra da conferência e o que ela encontrou no histórico estão em
 O método da parcela cortada e do volume de cortes, com as alternativas comparadas,
 está em [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
 As contas de `indicadores/operacao.py` estão em
-[`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md).
+[`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md), e as de
+`indicadores/distribuicao.py`, em [`docs/notas/distribuicao.md`](docs/notas/distribuicao.md).
 
 Os cálculos de `indicadores/`, e os testes deles, pedem também
 `.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.
@@ -231,9 +232,9 @@ Para gerar os arquivos das páginas, no formato de [`esquemas/`](esquemas/):
 .venv/bin/python -m indicadores montar --destino paginas
 ```
 
-Hoje são quatro, `preco.json`, `operacao.json`, `hidrologia.json` e `recentes.json`. Eles
-não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com as séries atuais;
-`recentes.json` é sempre o de hoje.
+Hoje são cinco, `preco.json`, `operacao.json`, `hidrologia.json`, `distribuicao.json` e
+`recentes.json`. Eles não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com
+as séries atuais; `distribuicao.json` e `recentes.json` são sempre os de hoje.
 
 ## Contribuir
 
