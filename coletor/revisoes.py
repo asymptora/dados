@@ -5,7 +5,7 @@
   foi percebida. Um dia novo no fim da série não é revisão; um dia que faltava
   no meio dela é.
 - revisoes/cortes-por-dia.csv: cada valor que o corte de um dia de operação já
-  teve, um registro quando o valor muda. O primeiro de cada dia é a primeira
+  teve, um registro quando o valor muda, na energia não gerada e na final. O primeiro de cada dia é a primeira
   publicação vista aqui; por isso o arquivo começa em 19/12/2026, o primeiro
   dia de operação acompanhado desde a publicação.
 """
@@ -23,7 +23,7 @@ from . import series as s
 
 COLUNAS = [
     "detectada_em", "conjunto", "serie", "arquivo", "sha_antes", "sha_depois", "primeiro_dia", "ultimo_dia",
-    "dias_alterados", "grandeza", "soma_antes", "soma_depois", "maior_diferenca",
+    "dias_alterados", "grandeza", "soma_antes", "soma_depois", "maior_diferenca", "relevante",
 ]
 CABECALHO = [
     "# Asymptora, asymptora/dados: revisões da fonte em dias já coletados",
@@ -32,17 +32,20 @@ CABECALHO = [
     "# Atribuição: Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)",
     "# Método: dias_alterados conta os dias, já cobertos pela coleta anterior, em que a grandeza mudou; soma_antes e soma_depois somam as linhas só desses dias.",
     "# Método: maior_diferenca é a maior mudança, em módulo, de uma linha da série, na unidade da grandeza; uma linha que não existia conta como zero.",
+    "# Método: relevante: sim quando muda mais de 1% do total de um mês ou mais de 0,5 ponto percentual da energia armazenada, fora dos últimos 7 dias; vazio nos registros anteriores a 27/12/2026.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 
-COLUNAS_CORTES = ["data", "fonte", "coletado_em", "valor_mwh", "commit"]
+COLUNAS_CORTES = ["data", "fonte", "coletado_em", "valor_mwh", "commit", "valor_final_mwh"]
 CABECALHO_CORTES = [
     "# Asymptora, asymptora/dados: cada valor já publicado do corte eólico e solar, por dia de operação",
     "# Fonte: ONS, restrição de operação por constrained-off (series/ons/cortes-horario), em coletas sucessivas",
     "# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora",
     "# Atribuição: Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)",
-    "# Método: um registro quando o total do dia e da fonte muda. O primeiro de cada dia é a primeira publicação vista por esta coleta.",
+    "# Método: valor_mwh soma energia_nao_gerada_mwh; valor_final_mwh, energia_nao_gerada_final_mwh, vazio quando a fonte deixou uma meia hora sem o valor final.",
+    "# Método: um registro quando um dos dois totais do dia e da fonte muda. O primeiro de cada dia é a primeira publicação vista por esta coleta.",
     "# Método: commit: o commit deste repositório que trouxe o valor, nos registros refeitos a partir do histórico; vazio nos gravados pela própria coleta.",
+    "# Método: o ONS publica a energia final desde 23/12/2026; antes, valor_final_mwh fica vazio. Nos registros de antes desta coluna, ele foi calculado depois: até 26/12/2026, dos originais que cada coleta guardou na release dados-2026-12; de 27/12 em diante, das séries dela.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 #: Primeiro dia de operação acompanhado desde a primeira publicação.
@@ -87,6 +90,8 @@ def comparar(serie: s.Serie, antes: list[dict], depois: list[dict], hoje: date) 
         def soma(linhas: dict, dias) -> float:
             return sum(l[coluna.nome] or 0.0 for l in linhas.values() if _dia(l, serie) in dias)
 
+        relevantes = _relevantes(serie, coluna, a, b, {d: v for d, v in diferencas.items() if (hoje - d).days > DIAS_EM_CONSOLIDACAO})
+        motivos += relevantes
         mudancas.append(
             {
                 "serie": serie.slug,
@@ -97,9 +102,9 @@ def comparar(serie: s.Serie, antes: list[dict], depois: list[dict], hoje: date) 
                 "soma_antes": round(soma(a, diferencas), coluna.casas),
                 "soma_depois": round(soma(b, diferencas), coluna.casas),
                 "maior_diferenca": round(max(diferencas.values()), coluna.casas),
+                "relevante": "sim" if relevantes else "não",
             }
         )
-        motivos += _relevantes(serie, coluna, a, b, {d: v for d, v in diferencas.items() if (hoje - d).days > DIAS_EM_CONSOLIDACAO})
     return mudancas, motivos
 
 
@@ -164,28 +169,38 @@ def registrar(raiz: Path, novas: list[dict], detectada_em: datetime) -> Path | N
     return _gravar(caminho, CABECALHO, COLUNAS, _corpo(caminho) + [{"detectada_em": quando, **n} for n in novas])
 
 
-def totais_por_dia(linhas: list[dict]) -> dict[tuple[str, str], float]:
-    """MWh cortados por (dia, fonte), das linhas de cortes-horario."""
-    total: dict[tuple[str, str], float] = defaultdict(float)
+#: MWh cortados por (dia, fonte): a energia não gerada e a final.
+Totais = dict[tuple[str, str], tuple[float, float | None]]
+
+
+def totais_por_dia(linhas: list[dict]) -> Totais:
+    """Os totais das linhas de cortes-horario, desde INICIO_CORTES. O final fica vazio se falta em uma linha."""
+    total: dict[tuple[str, str], list[list[float | None]]] = defaultdict(lambda: [[], []])
     for l in linhas:
         if l["instante"].date() >= INICIO_CORTES:
-            total[l["instante"].date().isoformat(), l["fonte"]] += l["energia_nao_gerada_mwh"] or 0.0
-    return {k: round(v, 3) for k, v in total.items()}
+            valores, finais = total[l["instante"].date().isoformat(), l["fonte"]]
+            valores.append(l["energia_nao_gerada_mwh"] or 0.0)
+            finais.append(l["energia_nao_gerada_final_mwh"])
+    return {k: (round(sum(v), 3), None if None in f else round(sum(f), 3)) for k, (v, f) in total.items()}
 
 
-def acrescentar(historico: list[dict], totais: dict[tuple[str, str], float], coletado_em: str, commit: str = "") -> list[dict]:
+def acrescentar(historico: list[dict], totais: Totais, coletado_em: str, commit: str = "") -> list[dict]:
     """Registros novos: os totais que diferem do último registro do dia e da fonte."""
-    ultimo = {(l["data"], l["fonte"]): float(l["valor_mwh"]) for l in historico}
+
+    def numero(texto) -> float | None:
+        return None if texto in ("", None) else float(texto)
+
+    ultimo = {(l["data"], l["fonte"]): (numero(l["valor_mwh"]), numero(l["valor_final_mwh"])) for l in historico}
     return [
-        {"data": dia, "fonte": fonte, "coletado_em": coletado_em, "valor_mwh": valor, "commit": commit}
-        for (dia, fonte), valor in sorted(totais.items())
-        if ultimo.get((dia, fonte)) != valor
+        {"data": dia, "fonte": fonte, "coletado_em": coletado_em, "valor_mwh": valor, "commit": commit, "valor_final_mwh": final}
+        for (dia, fonte), (valor, final) in sorted(totais.items())
+        if ultimo.get((dia, fonte)) != (valor, final)
     ]
 
 
 def registrar_cortes(raiz: Path, coletado_em: datetime) -> Path | None:
     """Atualiza cortes-por-dia.csv com os totais das séries gravadas."""
-    totais: dict[tuple[str, str], float] = {}
+    totais: Totais = {}
     for ano in (coletado_em.year - 1, coletado_em.year):
         if ano >= INICIO_CORTES.year:
             totais |= totais_por_dia(saida.ler(raiz, s.CORTES_HORARIO, ano))

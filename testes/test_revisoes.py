@@ -196,6 +196,7 @@ class Revisoes(unittest.TestCase):
         self.assertEqual((linha["soma_antes"], linha["soma_depois"], linha["maior_diferenca"]), (str(50.0 * 4 * 31), str(52.0 * 4 * 31), "2.0"))
         self.assertNotEqual(linha["sha_antes"], linha["sha_depois"])
         self.assertTrue(any("2,00 pontos percentuais" in r for r in resultado.revisoes_relevantes))
+        self.assertEqual(linha["relevante"], "sim")
 
     def test_dia_novo_nao_e_revisao_e_buraco_preenchido_e(self):
         dias = [d for d in _dias(date(2026, 1, 1), date(2026, 12, 23)) if d != date(2026, 5, 30)]
@@ -218,6 +219,18 @@ class Revisoes(unittest.TestCase):
         self.assertEqual(min(l["data"] for l in historico), "2026-12-19", "antes de 19/12 a primeira publicação não foi vista")
         self.assertEqual([l["valor_mwh"] for l in historico if l["data"] == "2026-12-20"], ["100.0", "130.0"])
         self.assertEqual(len([l for l in historico if l["data"] == "2026-12-21"]), 1, "sem mudança, nenhum registro novo")
+        self.assertEqual([l["valor_final_mwh"] for l in historico if l["data"] == "2026-12-20"], ["100.0", "130.0"])
+
+    def test_corte_final_muda_sozinho_ou_nao_existe(self):
+        def linha(hora, valor, final):
+            return {"instante": datetime(2026, 12, 20, hora), "fonte": "solar", "energia_nao_gerada_mwh": valor, "energia_nao_gerada_final_mwh": final}
+
+        chave = ("2026-12-20", "solar")
+        antes = [{"data": chave[0], "fonte": chave[1], "coletado_em": "x", "valor_mwh": "30.0", "commit": "", "valor_final_mwh": ""}]
+        self.assertEqual(revisoes.totais_por_dia([linha(1, 10.0, 8.0), linha(2, 20.0, 15.5)]), {chave: (30.0, 23.5)})
+        self.assertEqual(revisoes.totais_por_dia([linha(1, 10.0, 8.0), linha(2, 20.0, None)]), {chave: (30.0, None)}, "sem uma parte, não há total")
+        self.assertEqual(revisoes.acrescentar(antes, {chave: (30.0, None)}, "y"), [])
+        self.assertEqual([l["valor_final_mwh"] for l in revisoes.acrescentar(antes, {chave: (30.0, 23.5)}, "y")], [23.5])
 
     def test_revisao_de_dias_recentes_nao_e_relevante(self):
         self.coletar()
@@ -225,6 +238,7 @@ class Revisoes(unittest.TestCase):
         dias[date(2026, 12, 23)] = 400
         self.fonte.publicar(f.CORTE_EOLICA, "CORTE_2026_12.parquet", _cortes(dias), self.agora + timedelta(minutes=5))
         self.assertEqual(self.coletar().revisoes_relevantes, [], "o ONS revisa os cortes dos últimos dias em toda coleta")
+        self.assertEqual({l["relevante"] for l in self.ler("revisoes/2026.csv")}, {"não"})
         dias[date(2026, 12, 5)] = 400
         self.fonte.publicar(f.CORTE_EOLICA, "CORTE_2026_12.parquet", _cortes(dias), self.agora + timedelta(minutes=5))
         motivos = self.coletar().revisoes_relevantes
