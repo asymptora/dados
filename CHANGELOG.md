@@ -3,6 +3,18 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 29/12/2026: método de `continuidade-uf`
+
+As colunas não mudam. Mudam valores de 691 das 2.349 linhas:
+
+- **Ano e 12 meses.** Cada mês pesa pelos consumidores dele, como no Prodist (Módulo 8, itens 202
+  e 204). Antes, os meses eram somados. O DEC do Brasil de 08/2025 a 07/2026 passa de 9,077 para
+  9,082 horas; a maior diferença entre estados é a de Roraima em 2021, de 26,26 para 27,75.
+- **Estado do conjunto.** Vem dos municípios dele, e não mais da distribuidora. Muda sete estados;
+  Mato Grosso do Sul passa de 8,78 para 8,60 horas em 12 meses.
+- **Conjunto sem um dos indicadores.** Entra na conta do outro. A Elektro não enviou o FEC de
+  06/2025: São Paulo e Mato Grosso do Sul ficam com `qualidade` igual a `parcial` no mês e no ano.
+
 ## 28/12/2026: qualidade e consumidores acima do limite em `continuidade-uf`
 
 - **Coluna nova, a última.** `qualidade`, em `series/aneel/continuidade-uf`: `suspeito` quando os
