@@ -133,7 +133,8 @@ histórico de cada valor é o histórico do git deste repositório.
   `qualidade/AAAA.csv` tem uma linha por dia, conjunto, grandeza e motivo, com a
   situação: `ausente` (sem dado), `parcial` (faltam horas ou o valor fica muito
   abaixo dos dias vizinhos) ou `suspeito` (valor inesperado, como geração
-  negativa, reservatório acima de 115% ou CMO acima de R$ 10.000/MWh).
+  negativa, reservatório acima de 115%, CMO acima de R$ 10.000/MWh ou valor que
+  não combina com os dias vizinhos).
   `detectado_em` é quando a coleta viu o caso, e `resolvido_em`, quando a fonte
   o corrigiu; a linha fica.
   Nas séries do ONS e da CCEE, a coluna `qualidade` traz a marca de cada linha.
@@ -223,6 +224,8 @@ está em [`docs/notas/parcela-cortada.md`](docs/notas/parcela-cortada.md).
 As contas de `indicadores/operacao.py` estão em
 [`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md), e as de
 `indicadores/distribuicao.py`, em [`docs/notas/distribuicao.md`](docs/notas/distribuicao.md).
+O que as contas de preço e hidrologia fazem com um valor suspeito está em
+[`docs/notas/valores-suspeitos.md`](docs/notas/valores-suspeitos.md).
 
 Os cálculos de `indicadores/`, e os testes deles, pedem também
 `.venv/bin/pip install --require-hashes -r requirements-indicadores.txt`.

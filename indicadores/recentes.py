@@ -160,6 +160,12 @@ def _trecho(nome: str, motivo: str, valor: float, referencia: float) -> str:
         return f"com {nome} em {_br(valor)} MWmed, contra mediana de {_br(referencia)} nos dias vizinhos"
     if motivo == "a fonte deixou o valor vazio":
         return f"com {nome} vazio em {_br(valor)} de {_br(referencia)} linhas"
+    if motivo == "fora do nível dos dias vizinhos":
+        return f"com {nome} em {_br(valor)}, contra mediana de {_br(referencia)} nos dias vizinhos"
+    if motivo == "acima do pico dos dias vizinhos":
+        return f"com {nome} em {_br(valor)} MWmed numa hora, contra pico de {_br(referencia)} nos dias vizinhos"
+    if motivo == "energia e percentual não conferem":
+        return f"com {nome} em MWmed e em % da MLT que não conferem"
     if motivo in ("valor negativo", "abaixo do mínimo", "acima do máximo"):
         lado = "acima" if motivo == "acima do máximo" else "abaixo"
         return f"com {nome} em {_br(valor)}, {lado} do limite de {_br(referencia)} da nossa conferência"
@@ -191,11 +197,17 @@ def _situacao(marcas: pd.DataFrame) -> str:
     return unicas.pop() if len(unicas) == 1 else "parcial"
 
 
-def fizemos(dia: str, situacao: str, resolvido_em: str | None, ultimo_completo: str | None) -> str:
+#: Grandezas em que as médias e as faixas trocam o valor suspeito (suspeitos.py). A geração fica fora: só a captura a troca.
+TROCADAS = ("cmo", "ear", "ena")
+
+
+def fizemos(dia: str, situacao: str, resolvido_em: str | None, ultimo_completo: str | None, grandezas: Iterable[str] = ()) -> str:
     if resolvido_em:
         return f"Usamos o dado corrigido pela fonte, desde {_dia_mes(resolvido_em)}."
     if situacao == "suspeito":
-        return "Mantivemos o valor da fonte, com a marca de suspeito."
+        trocadas = {_separa(g)[0] in TROCADAS for g in grandezas}
+        nas_contas = " Nas médias e nas faixas, usamos os valores vizinhos." if trocadas == {True} else ""
+        return f"Mantivemos o valor da fonte, com a marca de suspeito.{nas_contas}"
     if ultimo_completo and dia > ultimo_completo:
         return f"Mantivemos {_dia_mes(ultimo_completo)} como último dia completo."
     if situacao == "ausente":
@@ -222,7 +234,7 @@ def lacunas(qualidade: pd.DataFrame, conjuntos: Iterable[dict], dia: date, dias:
                 "conjunto": conjunto,
                 "situacao": situacao,
                 "aconteceu": aconteceu(c["fonte"], marcas),
-                "fizemos": fizemos(data, situacao, resolvido, c["ultimo_completo"]),
+                "fizemos": fizemos(data, situacao, resolvido, c["ultimo_completo"], marcas.grandeza),
                 "detectado_em": marcas.detectado_em.min(),
                 "resolvido_em": resolvido,
             }

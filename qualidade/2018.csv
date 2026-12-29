@@ -1,0 +1,12 @@
+# Asymptora, asymptora/dados: dias em que a fonte publicou dado ausente, parcial ou suspeito
+# Fonte: conferência das séries de series/ (ONS e CCEE), com a regra de coletor/conferencia.py e coletor/qualidade.py
+# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
+# Atribuição: Asymptora, a partir de dados do ONS e da CCEE. Fontes: ONS, Dados Abertos (dados.ons.org.br); CCEE, Dados Abertos (dadosabertos.ccee.org.br)
+# Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.
+# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor vazio na fonte, as linhas vazias da série no dia e o total delas; valor inesperado, o valor mais distante do dia e o limite.
+# Método: vizinhos são os dias com dado até sete antes e sete depois. detectado_em é quando esta conferência viu o caso; o histórico anterior a 26/12/2026 foi conferido de uma vez.
+# Horário: Brasília (UTC-03:00).
+data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_em
+2018-07-06,ear-diario-por-subsistema,ear NE,suspeito,fora do nível dos dias vizinhos,30.305,39.145,2026-12-29T11:34:16-03:00,
+2018-07-07,ear-diario-por-subsistema,ear NE,suspeito,fora do nível dos dias vizinhos,30.264,38.908,2026-12-29T11:34:16-03:00,
+2018-07-08,ear-diario-por-subsistema,ear NE,suspeito,fora do nível dos dias vizinhos,30.248,38.847,2026-12-29T11:34:16-03:00,
