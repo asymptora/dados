@@ -1,10 +1,10 @@
 {
   "coleta": {
-    "concluida_em": "2026-12-27T21:38:16-03:00",
-    "verificada_em": "2026-12-27T21:38:16-03:00",
+    "concluida_em": "2026-12-28T21:38:39-03:00",
+    "verificada_em": "2026-12-28T21:38:39-03:00",
     "novidade": true,
     "janela": "21h30",
-    "data": "2026-12-27",
+    "data": "2026-12-28",
     "tentativa": 1
   },
   "agendamento_utc": [
@@ -48,43 +48,43 @@
   },
   "conjuntos": {
     "cmo-semi-horario": {
-      "cobre_ate": "2026-12-25",
-      "esperado_ate": "2026-12-27",
-      "em_dia": false
+      "cobre_ate": "2026-12-29",
+      "esperado_ate": "2026-12-28",
+      "em_dia": true
     },
     "curva-carga": {
-      "cobre_ate": "2026-12-25",
-      "esperado_ate": "2026-12-25",
+      "cobre_ate": "2026-12-26",
+      "esperado_ate": "2026-12-26",
       "em_dia": true
     },
     "ear-diario-por-subsistema": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     },
     "ena-diario-por-subsistema": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     },
     "geracao-usina-2": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     },
     "intercambio-nacional": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     },
     "restricao_coff_eolica_usi": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     },
     "restricao_coff_fotovoltaica": {
-      "cobre_ate": "2026-12-26",
-      "esperado_ate": "2026-12-26",
+      "cobre_ate": "2026-12-27",
+      "esperado_ate": "2026-12-27",
       "em_dia": true
     }
   }
