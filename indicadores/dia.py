@@ -143,10 +143,10 @@ def _indicadores(s: Series, dia: date) -> dict:
     completos = sum(v is not None for v in amostra)
     cortes = cortes_por_dia(s, dia).sum(axis=1, skipna=False) / 1000
     return {
-        "pld_medio": indicador(_media(pld), "R$/MWh", d, "publicado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
-        "horas_no_piso": indicador(no_piso, "horas", d, "publicado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
+        "pld_medio": indicador(_media(pld), "R$/MWh", d, "calculado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
+        "horas_no_piso": indicador(no_piso, "horas", d, "calculado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
         "carga_media": indicador(
-            None if carga is None else carga / 1000, "GW", d, "publicado", "ONS", "carga-liquida", recorte="SIN",
+            None if carga is None else carga / 1000, "GW", d, "calculado", "ONS", "carga-liquida", recorte="SIN",
             referencia=referencia(f"{completos or DIAS_IGUAIS} {SEMANA[dia.weekday()]} anteriores", None if carga is None else carga / 1000, amostra),
         ),
         "corte_eolico_solar": indicador(cortes.iloc[-1], "GWh", d, "preliminar", "ONS", "cortes-de-geracao", recorte="SIN", referencia=referencia(f"{JANELA} dias até a data", cortes.iloc[-1], cortes, AVISO_DO_CORTE)),

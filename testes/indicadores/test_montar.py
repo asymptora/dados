@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import leitura, montar, pagina, preco
+from indicadores import dia, leitura, montar, pagina, preco, recentes
 from testes.test_esquemas import ESQUEMAS, desencontros, erros
 
 
@@ -35,13 +35,29 @@ class Paineis(unittest.TestCase):
     def test_arquivos_dentro_do_formato(self):
         real = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-26T22:30:00-03:00")
         # Hoje; a virada do ano, com dois pisos; e 29/02, com anos sem esse dia.
-        for dia in (None, date(2026, 1, 10), date(2024, 2, 29)):
-            c = pagina.Contexto(real.raiz, real.commit, real.gerado_em, real.conjuntos, real.verificacao, dia)
+        for quando in (None, date(2026, 1, 10), date(2024, 2, 29)):
+            c = pagina.Contexto(real.raiz, real.commit, real.gerado_em, real.conjuntos, real.verificacao, quando)
             for nome, funcao in montar.PAGINAS.items():
-                with self.subTest(nome, dia=dia):
+                with self.subTest(nome, dia=quando):
                     o = funcao(c)
                     self.assertEqual(erros(ESQUEMAS[nome], o), [])
                     self.assertEqual(desencontros(o), [])
+
+    def test_media_mediana_e_parcela_sao_conta_da_asymptora(self):
+        """Publicado é o valor da fonte, sem cálculo nosso (esquemas/comum.schema.json)."""
+        c = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-26T22:30:00-03:00")
+        visto = {}
+        for nome, o in {"preco": preco.montar(c), "dia": dia.montar(c, dia.carregar(c.raiz), date(2026, 12, 26))}.items():
+            visto |= {(nome, item): b["etiqueta"] for grupo in ("indicadores", "graficos") for item, b in o[grupo].items()}
+        visto |= {("recentes", s["id"]): s["etiqueta"] for s in recentes.montar(c)["series"]}
+        nossas = [
+            *(("preco", n) for n in ("pld_medio", "horas_no_piso", "cmo-por-hora", "horas-no-piso-por-mes", "cmo-submercado-n", "cmo-12-meses-n")),
+            *(("dia", n) for n in ("pld_medio", "horas_no_piso", "carga_media")),
+            *(("recentes", n) for n in ("pld_medio_se_co", "cmo_medio_se_co", "cmo_medio_n", "carga_media_sin")),
+        ]
+        self.assertEqual({n: visto[n] for n in nossas}, dict.fromkeys(nossas, "calculado"))
+        # A hora como a fonte publicou.
+        self.assertEqual((visto["preco", "mapa-de-calor-n"], visto["dia", "cmo-e-pld"]), ("publicado", "publicado"))
 
     def test_uma_falha_nao_derruba_as_outras(self):
         def quebra(_):

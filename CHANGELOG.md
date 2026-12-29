@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 29/12/2026: médias e parcelas com a etiqueta "calculado"
+
+- **Etiqueta.** Média, mediana e parcela das horas são conta da Asymptora e saem como `calculado` em
+  `preco.json`, `recentes.json` e no arquivo de cada dia. Antes, parte delas saía como `publicado`,
+  que é o valor da fonte sem cálculo. Nenhum número muda.
+- **Dias fechados.** Os arquivos já gravados guardam a etiqueta antiga no PLD médio, nas horas no piso
+  e na carga média até a versão seguinte de cada dia.
+
 ## 29/12/2026: valor suspeito fora das médias e das faixas
 
 - **Marca nova.** `suspeito` também para o reservatório, a afluência e a hora eólica ou solar que

@@ -81,12 +81,12 @@ def _series(ctx: pagina.Contexto) -> list[dict]:
         return None if media is None else media / 1000
 
     return [
-        item("pld_medio_se_co", "PLD médio, SE/CO", "R$/MWh", "publicado", ("pld_horario",), preco("ccee/pld-horario", "pld_rs_mwh", "SE")),
-        item("cmo_medio_se_co", "CMO médio, SE/CO", "R$/MWh", "publicado", ("cmo-semi-horario",), preco("ons/cmo-horario", "cmo_rs_mwh", "SE")),
-        item("cmo_medio_n", "CMO médio, N", "R$/MWh", "publicado", ("cmo-semi-horario",), preco("ons/cmo-horario", "cmo_rs_mwh", "N")),
+        item("pld_medio_se_co", "PLD médio, SE/CO", "R$/MWh", "calculado", ("pld_horario",), preco("ccee/pld-horario", "pld_rs_mwh", "SE")),
+        item("cmo_medio_se_co", "CMO médio, SE/CO", "R$/MWh", "calculado", ("cmo-semi-horario",), preco("ons/cmo-horario", "cmo_rs_mwh", "SE")),
+        item("cmo_medio_n", "CMO médio, N", "R$/MWh", "calculado", ("cmo-semi-horario",), preco("ons/cmo-horario", "cmo_rs_mwh", "N")),
         item("energia_armazenada_sin", "Energia armazenada, SIN", "%", "calculado", ("ear-diario-por-subsistema",), armazenada),
         item("corte_eolico_solar", "Corte eólico e solar", "GWh", "preliminar", (EOLICA, SOLAR), lambda dia: corte_do_dia(do_mes("ons/cortes-horario", dia), date.fromisoformat(dia))),
-        item("carga_media_sin", "Carga média, SIN", "GW", "publicado", ("curva-carga",), carga),
+        item("carga_media_sin", "Carga média, SIN", "GW", "calculado", ("curva-carga",), carga),
         item("dec_brasil", "DEC do Brasil, 12 meses", "horas", "calculado", (DEC,), lambda mes: dec_do_brasil(do_mes("aneel/continuidade-uf", mes), mes)),
     ]
 

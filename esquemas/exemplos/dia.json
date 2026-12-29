@@ -104,7 +104,7 @@
         "inicio": "2026-12-23",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "CCEE",
       "metodo": "cmo-e-pld",
       "recorte": "SE/CO"
@@ -116,7 +116,7 @@
         "inicio": "2026-12-23",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "CCEE",
       "metodo": "cmo-e-pld",
       "recorte": "SE/CO"
@@ -128,7 +128,7 @@
         "inicio": "2026-12-23",
         "fim": "2026-12-23"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "ONS",
       "metodo": "carga-liquida",
       "recorte": "SIN",
