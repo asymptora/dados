@@ -10,18 +10,24 @@ de publicar e o que a Asymptora fez. A janela é a dos painéis, de 30 dias.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from datetime import date, timedelta
+from pathlib import Path
 
 import pandas as pd
 
 from indicadores import hidrologia, leitura, pagina
 
 JANELA = 30
+#: Desde a 1.1, a hora em que o último arquivo de cada série chegou.
+VERSAO = "1.1"
 EOLICA, SOLAR = "restricao_coff_eolica_usi", "restricao_coff_fotovoltaica"
 DEC = "indicadores-coletivos-de-continuidade-dec-e-fec"
 SUBMERCADOS = tuple(pagina.SUBMERCADOS)
 SEM_VALOR = "a fonte deixou o valor do dia vazio"
+#: Começo do nome do arquivo de DEC e FEC em estado/distribuicao.json.
+ARQUIVO_DO_DEC = "indicadores-continuidade-coletivos-20"
 
 
 # ---------------------------------------------------------------- séries
@@ -49,6 +55,22 @@ def dec_do_brasil(continuidade: pd.DataFrame, ate: str) -> float | None:
     return float((estados.dec_horas * estados.consumidores).sum() / estados.consumidores.sum())
 
 
+def atualizado_em(raiz: Path, fonte: str, conjunto: str) -> str:
+    """Quando a coleta recebeu o arquivo da fonte com o último dado do conjunto.
+
+    A hora só muda quando a fonte publica um arquivo diferente: uma verificação sem
+    novidade, ou sem resposta, não a altera.
+    """
+    if fonte == "ONS":
+        arquivos = json.loads((raiz / "manifesto" / "ons" / f"{conjunto}.json").read_text(encoding="utf-8"))["arquivos"].values()
+        return max(arquivos, key=lambda a: (a.get("cobre_ate") or "", a["coletado_em"]))["coletado_em"]
+    if fonte == "CCEE":
+        estado = json.loads((raiz / "estado" / "ccee.json").read_text(encoding="utf-8"))
+        return estado["arquivos"][f"{conjunto}_{estado['cobre_ate'][:4]}"]["coletado_em"]
+    arquivos = json.loads((raiz / "estado" / "distribuicao.json").read_text(encoding="utf-8"))["arquivos"]
+    return max(a["coletado_em"] for nome, a in arquivos.items() if nome.startswith(ARQUIVO_DO_DEC))
+
+
 def _mais_atrasado(situacoes: list[dict]) -> dict:
     """O conjunto que segura um valor feito de vários; no empate, o que não está em dia."""
     return min(situacoes, key=lambda s: (s["ultimo_completo"], s["situacao"] == "em_dia"))
@@ -63,6 +85,7 @@ def _series(ctx: pagina.Contexto) -> list[dict]:
         valor = pagina.numero(conta(ate))
         bloco = {"id": nome, "rotulo": rotulo, "valor": valor, "unidade": unidade, "etiqueta": etiqueta, "fonte": s["fonte"], "conjunto": s["conjunto"]}
         bloco |= {"dado_ate": ate, "esperado_ate": s["esperado_ate"], "situacao": s["situacao"]}
+        bloco["atualizado_em"] = atualizado_em(ctx.raiz, s["fonte"], s["conjunto"])
         return bloco | ({"motivo": SEM_VALOR} if valor is None else {})
 
     def do_mes(serie: str, dia: str) -> pd.DataFrame:
@@ -253,4 +276,4 @@ def montar(ctx: pagina.Contexto) -> dict:
     marcas = leitura.qualidade(ctx.raiz)
     # A situação traz todos os conjuntos que a coleta acompanha, e não só os da tabela.
     todos = [c["conjunto"] for c in ctx.conjuntos]
-    return pagina.arquivo("recentes", ctx, dia, todos, {}, {}) | {"series": series, "lacunas": lacunas(marcas, ctx.conjuntos, dia)}
+    return pagina.arquivo("recentes", ctx, dia, todos, {}, {}) | {"versao_do_esquema": VERSAO, "series": series, "lacunas": lacunas(marcas, ctx.conjuntos, dia)}

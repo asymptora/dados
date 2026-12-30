@@ -3,6 +3,11 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 30/12/2026: `recentes.json` na versão 1.1
+
+- **Só acrescenta.** Cada série traz `atualizado_em`: quando a coleta recebeu o arquivo da fonte com o
+  último dado. Verificação sem novidade não muda a hora.
+
 ## 29/12/2026: `distribuicao.json` na versão 1.1
 
 - **Só acrescenta.** Tabelas `continuidade-por-regiao`, `continuidade-por-ano` e

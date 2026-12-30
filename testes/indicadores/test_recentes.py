@@ -1,8 +1,11 @@
 """Valores mais recentes: contas do dia, conjunto que segura o valor e textos das lacunas."""
 
+import json
 import math
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 from unittest import mock
 
 import pandas as pd
@@ -139,6 +142,30 @@ class Lacunas(unittest.TestCase):
         for g in leitura.qualidade().grandeza.unique():
             if not g.startswith(recentes.DA_ASYMPTORA):
                 self.assertIn(recentes._separa(g)[0], recentes.GRANDEZAS)
+
+
+class Atualizacao(unittest.TestCase):
+    def gravar(self, raiz: Path, nome: str, **campos):
+        (raiz / nome).parent.mkdir(parents=True, exist_ok=True)
+        (raiz / nome).write_text(json.dumps(campos), encoding="utf-8")
+
+    def test_hora_do_arquivo_que_traz_o_ultimo_dado(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            # O arquivo de 2018 foi republicado depois, mas não é ele que traz o último dado.
+            self.gravar(raiz, "manifesto/ons/curva-carga.json", arquivos={"2018": {"cobre_ate": "2018-12-31", "coletado_em": "2026-12-30T13:07:00-03:00"}, "2026": {"cobre_ate": "2026-12-28", "coletado_em": "2026-12-29T21:38:00-03:00"}, "vazio": {"cobre_ate": None, "coletado_em": "2026-12-30T13:08:00-03:00"}})
+            # Na virada do ano, o PLD de amanhã já está no arquivo novo.
+            self.gravar(raiz, "estado/ccee.json", cobre_ate="2027-01-01", arquivos={"pld_horario_2026": {"coletado_em": "2026-12-31T13:07:00-03:00"}, "pld_horario_2027": {"coletado_em": "2026-12-31T21:39:00-03:00"}})
+            self.gravar(raiz, "estado/distribuicao.json", arquivos={"empreendimento-geracao-distribuida.parquet": {"coletado_em": "2026-12-27T13:30:00-03:00"}, "indicadores-continuidade-coletivos-2020-2029.parquet": {"coletado_em": "2026-12-20T09:00:00-03:00"}, "indicadores-continuidade-coletivos-limite.csv": {"coletado_em": "2026-12-28T13:30:00-03:00"}})
+            horas = [recentes.atualizado_em(raiz, *c) for c in (("ONS", "curva-carga"), ("CCEE", "pld_horario"), ("ANEEL", recentes.DEC))]
+        self.assertEqual(horas, ["2026-12-29T21:38:00-03:00", "2026-12-31T21:39:00-03:00", "2026-12-20T09:00:00-03:00"])
+
+    def test_toda_serie_do_repositorio_tem_hora(self):
+        ctx = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-30T12:00:00-03:00")
+        o = recentes.montar(ctx)
+        self.assertEqual(o["versao_do_esquema"], "1.1")
+        for s in o["series"]:
+            self.assertLessEqual(s["atualizado_em"], ctx.verificacao["ultima"], s["id"])
 
 
 class Arquivo(unittest.TestCase):
