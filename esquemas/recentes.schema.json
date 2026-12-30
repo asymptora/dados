@@ -91,6 +91,10 @@
           },
           "motivo": {
             "$ref": "comum.schema.json#/$defs/texto"
+          },
+          "atualizado_em": {
+            "description": "Quando a coleta recebeu o arquivo da fonte com o último dado; desde a 1.1",
+            "$ref": "comum.schema.json#/$defs/instante"
           }
         },
         "if": {
