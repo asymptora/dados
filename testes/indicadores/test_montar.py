@@ -43,6 +43,17 @@ class Paineis(unittest.TestCase):
                     self.assertEqual(erros(ESQUEMAS[nome], o), [])
                     self.assertEqual(desencontros(o), [])
 
+    def test_a_montagem_so_le_as_pastas_que_o_site_baixa(self):
+        """Pasta nova nesta lista pede a mesma mudança em scripts/fetch-dados.sh, no asymptora/site, antes do merge aqui."""
+        do_site = ("dias", "esquemas", "estado", "manifesto/ons", "qualidade", "referencias", "revisoes", "series")
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz, destino = Path(pasta, "dados"), Path(pasta, "destino")
+            for nome in do_site:
+                (raiz / nome).parent.mkdir(parents=True, exist_ok=True)
+                (raiz / nome).symlink_to(leitura.RAIZ / nome, target_is_directory=True)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(montar.montar(destino, raiz, commit="abcdef1"), [])
+
     def test_media_mediana_e_parcela_sao_conta_da_asymptora(self):
         """Publicado é o valor da fonte, sem cálculo nosso (esquemas/comum.schema.json)."""
         c = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-26T22:30:00-03:00")
