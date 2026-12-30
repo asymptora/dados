@@ -3,6 +3,7 @@
 import math
 import unittest
 from datetime import date
+from unittest import mock
 
 import pandas as pd
 
@@ -141,6 +142,13 @@ class Lacunas(unittest.TestCase):
 
 
 class Arquivo(unittest.TestCase):
+    def test_ano_sem_nenhuma_falha_nao_tem_tabela_e_a_pagina_sai(self):
+        ctx = pagina.contexto(leitura.RAIZ, "abcdef1", "2027-03-02T13:08:00-03:00")
+        adiante = [s | {"dado_ate": "2027-03-01"} if len(s["dado_ate"]) == 10 else s for s in recentes._series(ctx)]
+        with mock.patch.object(recentes, "_series", return_value=adiante):
+            o = recentes.montar(ctx)
+        self.assertEqual((o["dia"], o["lacunas"]), ("2027-03-01", []))
+
     def test_series_do_repositorio(self):
         ctx = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-27T10:00:00-03:00", date(2024, 2, 29))
         o = recentes.montar(ctx)
