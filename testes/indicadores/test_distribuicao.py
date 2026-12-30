@@ -13,11 +13,11 @@ VAZIO = float("nan")
 JANELA = "2025-08/2026-07"
 
 
-def estado(periodo: str, uf: str, consumidores=100, dec=10.0, limite=12.0, fec=5.0, limite_fec=8.0, acima=VAZIO, acima_fec=VAZIO, meses=12) -> tuple:
-    return (periodo, uf, REGIAO[uf], meses, consumidores, dec, fec, limite, limite_fec, acima, acima_fec)
+def estado(periodo: str, uf: str, consumidores=100, dec=10.0, limite=12.0, fec=5.0, limite_fec=8.0, acima=VAZIO, acima_fec=VAZIO, meses=12, qualidade="completo") -> tuple:
+    return (periodo, uf, REGIAO[uf], meses, consumidores, dec, fec, limite, limite_fec, acima, acima_fec, qualidade)
 
 
-COLUNAS = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec"]
+COLUNAS = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec_interrupcoes", "dec_limite_horas", "fec_limite_interrupcoes", "consumidores_acima_dec", "consumidores_acima_fec", "qualidade"]
 
 
 def pais(periodo: str, **trocas) -> list[tuple]:
@@ -32,7 +32,7 @@ def tabela(*linhas) -> pd.DataFrame:
 
 def geracao(*linhas) -> pd.DataFrame:
     """(periodo, uf, fonte, empreendimentos, potencia_kw)"""
-    return pd.DataFrame(linhas, columns=["periodo", "uf", "fonte", "empreendimentos", "potencia_kw"])
+    return pd.DataFrame(linhas, columns=["periodo", "uf", "fonte", "empreendimentos", "potencia_kw"]).assign(regiao=lambda g: g.uf.map(REGIAO))
 
 
 def exatos(valores) -> list:
@@ -167,7 +167,7 @@ class Montagem(unittest.TestCase):
     def blocos(self, **trocas):
         em_curso = [estado("2026", uf, meses=7) for uf in REGIAO]
         t = tabela(pais("2024", SP={"acima": 50}), pais("2025", SP={"acima": 27, "dec": 37}), em_curso, pais("2026-01/2026-12", **trocas))
-        return distribuicao._indicadores(t), distribuicao._graficos(t), distribuicao._tabelas(distribuicao.Series(t, geracao(("2026-12", "SP", "solar", 10, 5000.0))))
+        return distribuicao._indicadores(t), distribuicao._graficos(t), distribuicao._tabelas(distribuicao.Series(t, geracao(("2026-12", "SP", "solar", 10, 5000.0), ("2026-12", "RJ", "termica", 2, 1500.0), ("2026-12", "BA", "eolica", 1, 250.0))))
 
     def test_doze_meses_e_ano_completo_nao_se_misturam(self):
         i, g, t = self.blocos(SP={"dec": 11.4})
@@ -177,22 +177,50 @@ class Montagem(unittest.TestCase):
         self.assertEqual((g["dec-e-limite-por-ano"]["eixo"], g["dec-e-limite-por-ano"]["series"][0]["valores"]), (["2024", "2025"], [10, 11]))
         self.assertEqual(g["consumidores-acima-por-ano"]["series"][0]["valores"], [1.851852, 1])
         linhas = t["continuidade-por-estado"]
-        self.assertEqual(linhas["linhas"][-2], ["SP", 100, 11.4, 12, 5, 8, 27])
-        self.assertIn("em 2025", linhas["colunas"][-1]["rotulo"])
+        self.assertEqual(linhas["linhas"][-2], ["SP", 100, 11.4, 12, 5, 8, 27, 0, "Sudeste", "completo"])
+        self.assertEqual([c["rotulo"][-7:] for c in linhas["colunas"] if c["id"].startswith("acima")], ["em 2025"] * 2)
 
     def test_estado_incompleto_tem_motivo_e_nenhum_zero(self):
         i, g, t = self.blocos(SC={"meses": 11})
         for nome in ("dec", "fec"):
             self.assertEqual((i[nome]["valor"], i[nome]["motivo"], "limite" in i[nome]), (None, distribuicao.SEM_OS_12_MESES, False))
         self.assertEqual((g["dec-por-estado"]["eixo"][-1], g["dec-por-estado"]["series"][0]["valores"][-1]), ("SC", None))
-        self.assertEqual([x for x in t["continuidade-por-estado"]["linhas"] if x[0] == "SC"], [["SC", None, None, None, None, None, 0]])
+        self.assertEqual([x for x in t["continuidade-por-estado"]["linhas"] if x[0] == "SC"], [["SC", None, None, None, None, None, 0, 0, "Sul", "completo"]])
+        por_regiao = {x[0]: x[1:] for x in t["continuidade-por-regiao"]["linhas"]}
+        self.assertEqual((por_regiao["Sul"], por_regiao["Brasil"]), ([None] * 5, [None] * 5))
+        self.assertEqual(por_regiao["Norte"], [700, 10, 12, 5, 8])
+
+    def test_a_marca_da_fonte_e_a_dos_doze_meses(self):
+        # A do ano civil não vale para a janela: cada linha da tabela é a dos 12 meses.
+        t = self.blocos(SC={"qualidade": "suspeito"})[2]["continuidade-por-estado"]["linhas"]
+        self.assertEqual({x[0] for x in t if x[-1] != "completo"}, {"SC"})
+
+    def test_regioes_em_ordem_com_o_brasil_no_fim(self):
+        t = self.blocos(SP={"consumidores": 400, "dec": 5})[2]["continuidade-por-regiao"]["linhas"]
+        self.assertEqual([x[0] for x in t], [*distribuicao.REGIOES, "Brasil"])
+        # Sudeste: (400 x 5 + 300 x 10) / 700. Brasil: (400 x 5 + 2.600 x 10) / 3.000.
+        self.assertEqual([(x[1], x[2]) for x in t if x[0] in ("Sudeste", "Brasil")], [(700, 7.142857), (3000, 9.333333)])
+
+    def test_anos_com_dec_fec_e_as_duas_parcelas_acima_do_limite(self):
+        t = self.blocos()[2]["continuidade-por-ano"]
+        self.assertEqual(t["linhas"], [["2024", 10, 12, 5, 8, 1.851852, 0], ["2025", 11, 12, 5, 8, 1, 0]])
+        self.assertEqual(t["periodo"], {"inicio": "2024-01-01", "fim": "2025-12-31"})
+        self.assertEqual([c["id"] for c in t["colunas"]], ["ano", "dec", "limite_dec", "fec", "limite_fec", "acima_do_limite_dec", "acima_do_limite_fec"])
+
+    def test_geracao_por_regiao_soma_os_estados(self):
+        t = self.blocos()[2]
+        self.assertEqual([x[-1] for x in t["geracao-distribuida"]["linhas"]], ["Nordeste", "Sudeste", "Sudeste"])
+        linhas = {x[0]: x[1:] for x in t["geracao-distribuida-por-regiao"]["linhas"]}
+        self.assertEqual(linhas["Sudeste"], [12, 5, 1.5, 0, 0, 0, 6.5])
+        self.assertEqual(linhas["Brasil"], [13, 5, 1.5, 0, 0.25, 0, 6.75])
+        self.assertEqual(list(linhas), [*distribuicao.REGIOES, "Brasil"])
 
     def test_o_dia_e_o_ultimo_que_os_dois_conjuntos_cobrem(self):
         real = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-28T12:00:00-03:00")
         s = distribuicao.carregar()
         o = distribuicao.montar(real)
         meses = (distribuicao.janela(s.continuidade)[-7:], s.geracao.periodo.max())
-        self.assertEqual(o["dia"][:7], min(meses))
+        self.assertEqual((o["dia"][:7], o["versao_do_esquema"]), (min(meses), "1.1"))
         self.assertGreater((date.fromisoformat(o["dia"]) - date.fromisoformat(o["dia"][:7] + "-01")).days, 26)
         # A fonte é ODbL, e a licença vai dentro do arquivo.
         self.assertIn("ODbL", o["licencas"][0]["licenca"])

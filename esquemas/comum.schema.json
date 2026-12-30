@@ -700,7 +700,7 @@
       ],
       "properties": {
         "versao_do_esquema": {
-          "const": "1.0"
+          "enum": ["1.0", "1.1"]
         },
         "pagina": {
           "enum": [

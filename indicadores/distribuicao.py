@@ -37,6 +37,8 @@ CONJUNTOS = (CONTINUIDADE, GERACAO)
 BRASIL = "Brasil"
 REGIOES = ("Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul")
 ESTADOS = 27
+#: Desde a 1.1, as tabelas por região e por ano, a parcela acima do limite de FEC e a qualidade.
+VERSAO = "1.1"
 MESES = 12
 #: Fonte da geração distribuída e nome para a tela, na ordem da tabela.
 FONTES = {"solar": "solar", "termica": "térmica", "hidraulica": "hidráulica", "eolica": "eólica", "outras": "outras"}
@@ -231,22 +233,58 @@ def _inteiro(v: float) -> int | None:
     return None if pd.isna(v) else round(v)
 
 
+#: DEC, FEC e limites, na ordem das tabelas.
+_COLUNAS = [("dec", "DEC", "horas"), ("limite_dec", "limite de DEC", "horas"), ("fec", "FEC", "interrupções"), ("limite_fec", "limite de FEC", "interrupções")]
+
+
+def _acima(quando: str = "") -> list[tuple]:
+    return [(f"acima_do_limite_{i.lower()}", f"em conjuntos acima do limite de {i}{quando}", "% dos consumidores") for i in ("DEC", "FEC")]
+
+
+def _valores(medidas, *nomes: str) -> list:
+    return [pagina.numero(medidas[n]) for n in nomes]
+
+
 def _tabelas(s: Series) -> dict:
-    periodo, ano = janela(s.continuidade), anos_da_serie(s.continuidade)[-1]
+    periodo, anos = janela(s.continuidade), anos_da_serie(s.continuidade)
+    doze_meses, ano = _dias(*periodo.split("/")), anos[-1]
+    medias = [c for c, *_ in _COLUNAS]
+    consumidores = ("consumidores", "consumidores", "consumidores")
+    do_periodo = _linhas(s.continuidade, periodo).set_index("uf")
     estados = por_estado(s.continuidade, periodo)
-    acima = por_estado(s.continuidade, ano).acima_dec.reindex(estados.index)
+    acima = por_estado(s.continuidade, ano).reindex(estados.index)
+    brasil = do_brasil(s.continuidade, periodo)
+    regioes = [*por_regiao(s.continuidade, periodo).iterrows(), (BRASIL, brasil)]
+    por_ano = [(a, do_brasil(s.continuidade, a)) for a in anos]
+
     mes, geracao = geracao_por_estado(s.geracao)
+    regiao = s.geracao.drop_duplicates("uf").set_index("uf").regiao
+    somas = geracao.groupby(regiao).sum().reindex(REGIOES)
+    das_regioes = [*somas.iterrows(), (BRASIL, geracao.sum())]
+    da_geracao = [("empreendimentos", "empreendimentos", "empreendimentos"), *((fonte, nome, "MW") for fonte, nome in FONTES.items()), ("total", "total", "MW")]
+
+    def potencias(g) -> list:
+        return [_inteiro(g.empreendimentos), *_valores(g, *FONTES, "total")]
+
     return {
-        "continuidade-por-estado": _tabela(_dias(*periodo.split("/")), "calculado", DEC_E_FEC, [
-            ("uf", "estado", None), ("consumidores", "consumidores", "consumidores"),
-            ("dec", "DEC", "horas"), ("limite_dec", "limite de DEC", "horas"),
-            ("fec", "FEC", "interrupções"), ("limite_fec", "limite de FEC", "interrupções"),
-            ("acima_do_limite_dec", f"em conjuntos acima do limite de DEC, em {ano}", "% dos consumidores"),
-        ], [[uf, _inteiro(e.consumidores), *(pagina.numero(e[c]) for c in ("dec", "limite_dec", "fec", "limite_fec")), pagina.numero(acima[uf])] for uf, e in estados.iterrows()]),
-        "geracao-distribuida": _tabela(_dias(mes, mes), "publicado", "geracao-distribuida", [
-            ("uf", "estado", None), ("empreendimentos", "empreendimentos", "empreendimentos"),
-            *((fonte, nome, "MW") for fonte, nome in FONTES.items()), ("total", "total", "MW"),
-        ], [[uf, _inteiro(g.empreendimentos), *(pagina.numero(g[c]) for c in (*FONTES, "total"))] for uf, g in geracao.iterrows()]),
+        "continuidade-por-estado": _tabela(doze_meses, "calculado", DEC_E_FEC, [
+            ("uf", "estado", None), consumidores, *_COLUNAS, *_acima(f", em {ano}"), ("regiao", "região", None), ("qualidade", "qualidade do dado", None),
+        ], [
+            [uf, _inteiro(e.consumidores), *_valores(e, *medias), *_valores(acima.loc[uf], *_ACIMA.values()), do_periodo.regiao[uf], do_periodo.qualidade[uf]]
+            for uf, e in estados.iterrows()
+        ]),
+        "continuidade-por-regiao": _tabela(doze_meses, "calculado", DEC_E_FEC, [("regiao", "região", None), consumidores, *_COLUNAS], [
+            [nome, _inteiro(r["consumidores"]), *_valores(r, *medias)] for nome, r in regioes
+        ]),
+        "continuidade-por-ano": _tabela(_dias(f"{anos[0]}-01", f"{ano}-12"), "calculado", DEC_E_FEC, [("ano", "ano", None), *_COLUNAS, *_acima()], [
+            [a, *_valores(b, *medias, *_ACIMA.values())] for a, b in por_ano
+        ]),
+        "geracao-distribuida": _tabela(_dias(mes, mes), "publicado", "geracao-distribuida", [("uf", "estado", None), *da_geracao, ("regiao", "região", None)], [
+            [uf, *potencias(g), regiao[uf]] for uf, g in geracao.iterrows()
+        ]),
+        "geracao-distribuida-por-regiao": _tabela(_dias(mes, mes), "calculado", "geracao-distribuida", [("regiao", "região", None), *da_geracao], [
+            [nome, *potencias(g)] for nome, g in das_regioes
+        ]),
     }
 
 
@@ -259,4 +297,4 @@ def montar(ctx: pagina.Contexto) -> dict:
     s = carregar(ctx.raiz)
     # O último dia que os dois conjuntos cobrem.
     fins = (_dias(m, m)["fim"] for m in (janela(s.continuidade).split("/")[1], s.geracao.periodo.max()))
-    return pagina.arquivo("distribuicao", ctx, date.fromisoformat(min(fins)), CONJUNTOS, _indicadores(s.continuidade), _graficos(s.continuidade), _tabelas(s))
+    return pagina.arquivo("distribuicao", ctx, date.fromisoformat(min(fins)), CONJUNTOS, _indicadores(s.continuidade), _graficos(s.continuidade), _tabelas(s)) | {"versao_do_esquema": VERSAO}

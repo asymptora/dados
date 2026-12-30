@@ -89,8 +89,7 @@ O valor da fonte não é alterado. A série marca as duas na coluna `qualidade`.
 - **Elektro, 06/2025.** Os 130 conjuntos têm DEC e consumidores, mas não FEC. Entram na conta do DEC, e o
   estado fica como `parcial`.
 
-O arquivo da página ainda não traz essa marca: a tabela dos estados tem as colunas fixadas no
-contrato.
+A tabela dos estados do arquivo da página traz a marca da linha dos 12 meses, em `qualidade`.
 
 ## Conferência
 
@@ -115,7 +114,7 @@ contrato.
   efeito é em Mato Grosso do Sul: 8,60 horas, e não 8,78, em 12 meses.
 - **DEC comparável ao limite:** o DEC da ANEEL é a soma das duas parcelas do item 186 nas 179.981
   linhas de 2022 em diante; em 2020 e 2021, 2.863 das 75.001 não fecham.
-- **Testes:** 24, em `testes/indicadores/test_distribuicao.py`. Na troca para a linha do período, as 12
+- **Testes:** 28, em `testes/indicadores/test_distribuicao.py`. Na troca para a linha do período, as 12
   regras trocadas de propósito foram acusadas.
 
 Higor Cazuza refez os valores pelo item 204 e propôs o uso da linha do período. Não foram conferidas
