@@ -249,7 +249,8 @@ def montar(ctx: pagina.Contexto) -> dict:
     """O arquivo da página Valores mais recentes."""
     series = _series(ctx)
     dia = max(date.fromisoformat(s["dado_ate"]) for s in series if len(s["dado_ate"]) == 10)
-    marcas = leitura.qualidade(ctx.raiz, desde=(dia - timedelta(days=JANELA - 1)).year)
+    # A tabela inteira: um ano sem nenhuma falha não tem arquivo, e lacunas() já corta pela data.
+    marcas = leitura.qualidade(ctx.raiz)
     # A situação traz todos os conjuntos que a coleta acompanha, e não só os da tabela.
     todos = [c["conjunto"] for c in ctx.conjuntos]
     return pagina.arquivo("recentes", ctx, dia, todos, {}, {}) | {"series": series, "lacunas": lacunas(marcas, ctx.conjuntos, dia)}
