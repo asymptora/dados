@@ -54,19 +54,19 @@
     },
     "INTERCAMBIO_NACIONAL_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2026.parquet",
-      "sha256": "9bec75abd75e9c43723f6d02083b311c30638e723b30dcf678cc6374fe9142f0",
-      "bytes": 749359,
-      "linhas": 34752,
-      "dias": 362,
-      "coletado_em": "2026-12-29T13:07:34-03:00",
-      "cobre_ate": "2026-12-28",
+      "sha256": "53e810bb4c9297097735e83a8a8ac265dd20ef6c65fa22ae45d7e96ddce18f29",
+      "bytes": 751465,
+      "linhas": 34848,
+      "dias": 363,
+      "coletado_em": "2026-12-30T13:07:37-03:00",
+      "cobre_ate": "2026-12-29",
       "release": "dados-2026-12",
-      "anexo": "INTERCAMBIO_NACIONAL_2026.9bec75abd75e.parquet",
+      "anexo": "INTERCAMBIO_NACIONAL_2026.53e810bb4c92.parquet",
       "series": [
         "intercambio-horario"
       ],
-      "etag": "55f226c128d52a396f1764f1323a31d9",
-      "modificado_na_fonte": "2026-12-29T12:05:03-03:00"
+      "etag": "d920efd54b4cb31c14459391ab22e3a8",
+      "modificado_na_fonte": "2026-12-30T12:05:02-03:00"
     }
   }
 }

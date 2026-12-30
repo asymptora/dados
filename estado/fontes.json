@@ -1,159 +1,135 @@
 {
-  "verificado_em": "2026-12-30T00:38:54-03:00",
-  "janela": "21h30",
-  "data": "2026-12-29",
+  "verificado_em": "2026-12-30T13:09:37-03:00",
+  "janela": "13h",
+  "data": "2026-12-30",
   "conjuntos": [
     {
       "fonte": "ONS",
       "conjunto": "cmo-semi-horario",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-29",
+      "esperado_ate": "2026-12-30",
       "cobre_ate": "2026-12-30",
       "ultimo_completo": "2026-12-30",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "curva-carga",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-27",
+      "esperado_ate": "2026-12-28",
       "cobre_ate": "2026-12-28",
       "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "geracao-usina-2",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "restricao_coff_eolica_usi",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "restricao_coff_fotovoltaica",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "ear-diario-por-subsistema",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "ena-diario-por-subsistema",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ONS",
       "conjunto": "intercambio-nacional",
       "situacao": "em_dia",
       "motivo": null,
-      "esperado_ate": "2026-12-28",
-      "cobre_ate": "2026-12-28",
-      "ultimo_completo": "2026-12-28",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "CCEE",
@@ -163,16 +139,13 @@
       "esperado_ate": "2026-12-30",
       "cobre_ate": "2026-12-30",
       "ultimo_completo": "2026-12-30",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ANEEL",
@@ -182,16 +155,13 @@
       "esperado_ate": null,
       "cobre_ate": "2026-07",
       "ultimo_completo": "2026-07",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     },
     {
       "fonte": "ANEEL",
@@ -201,16 +171,13 @@
       "esperado_ate": null,
       "cobre_ate": "2026-12",
       "ultimo_completo": "2026-12",
-      "verificado_em": "2026-12-30T00:38:54-03:00",
-      "tentativas": 4,
+      "verificado_em": "2026-12-30T13:09:37-03:00",
+      "tentativas": 1,
       "tentativas_em": [
-        "2026-12-29T21:40:16-03:00",
-        "2026-12-29T22:38:59-03:00",
-        "2026-12-29T23:38:54-03:00",
-        "2026-12-30T00:38:54-03:00"
+        "2026-12-30T13:09:37-03:00"
       ],
-      "respostas": 4,
-      "proxima_tentativa": "2026-12-30T13:07:00-03:00"
+      "respostas": 1,
+      "proxima_tentativa": "2026-12-30T14:07:00-03:00"
     }
   ]
 }
