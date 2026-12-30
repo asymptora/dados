@@ -317,7 +317,9 @@ def _contra_outros_anos(valores: dict[int, float | None], dia: date, aviso: str 
     antes = [a for a in valores if a < dia.year]
     if not antes:
         return None
-    return pagina.referencia(f"mesma janela, {min(antes)} a {max(antes)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
+    # O nome da faixa diz só os anos que têm valor: em janeiro, a janela de 2023 começa antes da geração por fonte.
+    com_valor = [a for a in antes if valores[a] is not None] or antes
+    return pagina.referencia(f"mesma janela, {min(com_valor)} a {max(com_valor)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
 
 
 def _cada_ano(conta, precos: pd.DataFrame, dia: date) -> dict[int, float | None]:

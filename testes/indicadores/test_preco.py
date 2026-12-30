@@ -80,6 +80,12 @@ class Nivel(unittest.TestCase):
         g = dias("2025-12-02", [1] * 400)
         self.assertEqual(preco.mesma_janela(g, date(2026, 12, 3), 3).index.tolist(), [2026])
 
+    def test_a_faixa_diz_so_os_anos_com_valor(self):
+        r = preco._contra_outros_anos({2023: None, 2024: 0.9, 2025: 0.8, 2026: 1.0, 2027: 0.85}, date(2027, 1, 2))
+        self.assertEqual((r["descricao"], r["amostra"]), ("mesma janela, 2024 a 2026", 3))
+        vazia = preco._contra_outros_anos({2025: None, 2026: None, 2027: 0.85}, date(2027, 1, 2))
+        self.assertEqual((vazia["descricao"], vazia["amostra"]), ("mesma janela, 2025 a 2026", None))
+
     def test_faixa_central_de_cada_hora(self):
         h = preco.por_hora(dias("2026-12-01", list(range(11))))
         self.assertEqual(h.iloc[0].to_dict(), {"media": 5, "inferior": 1, "mediana": 5, "superior": 9})
