@@ -244,6 +244,11 @@ class Versoes(unittest.TestCase):
 class Mudou(unittest.TestCase):
     def test_so_o_que_o_leitor_ve(self):
         a = json.loads(DIAS[0].read_text(encoding="utf-8"))
+        # O arquivo do dia ganha versões novas: os valores do caso são fixos.
+        for nome, valor in (("carga_media", 86.3), ("pld_medio", 57.31), ("horas_no_piso", 24)):
+            a["indicadores"][nome]["valor"] = valor
+        a["indicadores"]["energia_armazenada"]["referencia"]["mediana"] = 31.38
+        a["graficos"]["cmo-e-pld"]["series"][0]["valores"][3] = 0.5
         b = copy.deepcopy(a)
         self.assertEqual(dia.mudou(a, b), [])
         b["indicadores"]["carga_media"]["valor"] += 0.0001
@@ -252,10 +257,9 @@ class Mudou(unittest.TestCase):
         b["indicadores"]["horas_no_piso"]["valor"] = 20
         b["indicadores"]["energia_armazenada"]["referencia"]["mediana"] = 1234.5
         b["graficos"]["cmo-e-pld"]["series"][0]["valores"][3] = None
-        antiga = f"{a['indicadores']['energia_armazenada']['referencia']['mediana']:.2f}".replace(".", ",")
         self.assertEqual(
             dia.mudou(a, b),
-            ["PLD médio: de 57,31 para sem valor.", "Horas no piso: de 24 para 20 horas.", f"Energia armazenada, a mediana da faixa: de {antiga} para 1.234,50%.", "CMO e PLD, hora a hora: 1 hora mudou."],
+            ["PLD médio: de 57,31 para sem valor.", "Horas no piso: de 24 para 20 horas.", "Energia armazenada, a mediana da faixa: de 31,38 para 1.234,50%.", "CMO e PLD, hora a hora: 1 hora mudou."],
         )
 
 
