@@ -54,7 +54,7 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
   refeitos com esse peso, os que ficarem mais perto. A linha do mês mantém os consumidores
   publicados. Santa Catarina passa de 8,08 para 8,29 horas em 12 meses. Veja
   [`docs/notas/continuidade.md`](docs/notas/continuidade.md).
-- **Conjunto sem um dos indicadores.** Entra na conta do outro. A Elektro não enviou o FEC de
+- **Conjunto sem um dos indicadores.** Entra na conta do outro. Uma distribuidora não enviou o FEC de
   06/2025: São Paulo e Mato Grosso do Sul ficam com `qualidade` igual a `parcial` no mês e no ano.
 
 ## 29/12/2026: médias e parcelas com a etiqueta "calculado"
@@ -80,7 +80,7 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
 - **Coluna nova, a última.** `qualidade`, em `series/aneel/continuidade-uf`: `suspeito` quando os
   consumidores do estado no mês ficam abaixo de metade da mediana dos meses vizinhos, e nos
   períodos que têm um mês assim. Hoje, só Santa Catarina em 03/2026: a ANEEL publicou um
-  consumidor em cada um dos 121 conjuntos da Celesc. O valor da fonte não muda.
+  consumidor em cada um dos 121 conjuntos de uma distribuidora. O valor da fonte não muda.
 - **Correção.** Seis conjuntos com DEC ou FEC igual ao limite contavam como acima dele, por
   arredondamento. No Brasil, a parcela acima do limite de DEC em 2025 passa de 22,65% para 22,61%.
 

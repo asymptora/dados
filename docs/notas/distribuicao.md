@@ -83,11 +83,11 @@ para 178 mil no ano.
 
 O valor da fonte não é alterado. A série marca as duas na coluna `qualidade`.
 
-- **Santa Catarina, 03/2026.** Os 121 conjuntos da Celesc têm um consumidor cada nesse mês; em
+- **Santa Catarina, 03/2026.** Os 121 conjuntos de uma distribuidora têm um consumidor cada nesse mês; em
   fevereiro somavam 3,48 milhões. A série troca o peso do mês pela mediana dos vizinhos, e o DEC
   de 12 meses sai em 8,29 horas.
-- **Elektro, 06/2025.** Os 130 conjuntos têm DEC e consumidores, mas não FEC. Entram na conta do DEC, e o
-  estado fica como `parcial`.
+- **São Paulo e Mato Grosso do Sul, 06/2025.** Os 130 conjuntos de uma distribuidora têm DEC e
+  consumidores, mas não FEC. Entram na conta do DEC, e os dois estados ficam como `parcial`.
 
 A tabela dos estados do arquivo da página traz a marca da linha dos 12 meses, em `qualidade`.
 
@@ -98,17 +98,16 @@ A tabela dos estados do arquivo da página traz a marca da linha dos 12 meses, e
 - **Agregação do Prodist:** as 2.349 linhas da série refeitas do original da ANEEL, por conjunto, em
   código próprio, sem diferença. Os valores de estado, região e Brasil da linha do período, contra os
   meses juntados pelo item 204, ficam a até 0,0012 hora fora o caso de Santa Catarina.
-- **Limites contra as resoluções:** iguais nos 555 conjuntos da Cemig
-  ([REA 14.533/2023](https://www2.aneel.gov.br/cedoc/rea202314533ti.pdf)), da Enel São Paulo
-  ([REA 14.758/2023](https://www2.aneel.gov.br/cedoc/rea202314758ti.pdf)) e da Equatorial Goiás
-  ([REA 14.932/2023](https://www2.aneel.gov.br/cedoc/rea202314932ti.pdf)), em todos os anos de cada
-  resolução.
+- **Limites contra as resoluções:** iguais nos 555 conjuntos de três distribuidoras, em todos os anos das
+  resoluções [REA 14.533/2023](https://www2.aneel.gov.br/cedoc/rea202314533ti.pdf),
+  [REA 14.758/2023](https://www2.aneel.gov.br/cedoc/rea202314758ti.pdf) e
+  [REA 14.932/2023](https://www2.aneel.gov.br/cedoc/rea202314932ti.pdf).
 - **Limites e apurados contra o ranking da ANEEL:** o índice de desempenho global de cada
   concessionária, a média das razões entre apurado e limite, refeito para os
   [rankings](https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2025)
-  de 2021 a 2025. São 232 valores: 214 iguais com duas casas e 219 a até 0,01. Dos 13 restantes, o da
-  Elektro em 2025 vem da falha acima. A causa dos outros não foi achada; o maior é o da
-  Equatorial Goiás em 2022, com 1,54 contra 1,10.
+  de 2021 a 2025. São 232 valores: 214 iguais com duas casas e 219 a até 0,01. Dos 13 restantes, um,
+  de 2025, vem da falha de 06/2025, acima. A causa dos outros 12 não foi achada; a maior diferença é de
+  1,54 contra 1,10, em 2022.
 - **Estado de cada conjunto:** a série usa a maioria dos municípios do conjunto na base
   [IndQual Município](https://dadosabertos.aneel.gov.br/dataset/indqual-municipio), da ANEEL. O maior
   efeito é em Mato Grosso do Sul: 8,60 horas, e não 8,78, em 12 meses.
