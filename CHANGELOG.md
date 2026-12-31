@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 31/12/2026: citação, versão com DOI e glossário
+
+- **Citação.** `CITATION.cff` com os dois autores, a versão e um resumo em inglês.
+- **Versão com DOI.** Uma por mês, no formato `AAAA.MM`, em depósito no Zenodo. A lista fica em
+  `deposito/versoes.json`.
+- **Glossário.** `referencias/glossario/`, com termo, sigla, tradução, definição, coluna e a fonte da
+  tradução. Nenhum número muda.
+
 ## 30/12/2026: somas e médias com a etiqueta "calculado"
 
 - **Etiqueta.** Em `operacao.json`, a geração por fonte, os cortes em 12 meses e por estado e mês e o
