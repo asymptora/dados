@@ -1,4 +1,12 @@
 {
-  "conjunto": null,
-  "versoes": []
+  "conjunto": "10.5281/zenodo.25853507",
+  "versoes": [
+    {
+      "versao": "2026.12",
+      "deposito": 25853508,
+      "doi": "10.5281/zenodo.25853508",
+      "commit": "33110cb8aab919588f31a78cc20c1435f6371765",
+      "publicado_em": "2026-12-31"
+    }
+  ]
 }
