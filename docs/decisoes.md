@@ -54,9 +54,20 @@ documento traz o que interessa a quem usa os dados.
   perde o README, mas não perde o próprio cabeçalho.
 - **Custo.** Quem precisa do detalhe por conjunto vai ao original.
 
+### 6. Os metadados seguem o padrão aberto da área de energia
+
+- **Decisão.** As séries são descritas no Open Energy Metadata 2.0, e o glossário, em SKOS, com ligação para a Open
+  Energy Ontology. Os dois arquivos são gerados das fichas e do glossário.
+- **Por quê.** A ficha em texto serve a uma pessoa. Para juntar esta base com outra, um programa precisa do tipo, da
+  unidade e do assunto de cada coluna, em um formato que outros já usam.
+- **Alternativas.** O Frictionless Data Package descreve tabelas de qualquer área. O padrão escolhido parte dele e
+  acrescenta o que a pesquisa em energia usa: a unidade, o assunto e os valores de cada coluna, com termos da
+  ontologia. O DCAT serve para catálogos, e não detalha as colunas.
+- **Custo.** Um esquema de terceiros guardado no repositório, que precisa ser trocado quando o padrão mudar.
+
 ## Cálculo
 
-### 6. O corte usa a energia não gerada final do ONS
+### 7. O corte usa a energia não gerada final do ONS
 
 - **Decisão.** O volume e a parcela cortada usam a energia não gerada final, e não o campo anterior.
 - **Por quê.** O campo anterior conta como corte o que a usina não tinha máquina para gerar e o que ela
@@ -66,7 +77,7 @@ documento traz o que interessa a quem usa os dados.
 - **Custo.** A regra da fonte mudou em 01/08/2025. Para comparar anos, a Asymptora calcula a regra atual no
   período anterior, em uma coluna separada, com outro nome.
 
-### 7. DEC e FEC são juntados pela regra do Prodist, com uma proteção
+### 8. DEC e FEC são juntados pela regra do Prodist, com uma proteção
 
 - **Decisão.** Os estados e os meses são juntados com o peso dos consumidores, como manda o Prodist, Módulo
   8. Quando o número de consumidores de um conjunto é um erro evidente, o peso vem dos meses vizinhos.
@@ -76,7 +87,7 @@ documento traz o que interessa a quem usa os dados.
   [`notas/continuidade.md`](notas/continuidade.md).
 - **Custo.** A proteção é nossa, e não da ANEEL. A linha do mês mantém o número publicado por ela.
 
-### 8. O cálculo fica aqui, e não no site
+### 9. O cálculo fica aqui, e não no site
 
 - **Decisão.** Os indicadores são calculados em Python, neste repositório. O site só formata e desenha.
 - **Por quê.** O cálculo estava no código do site, que é fechado. Quem queria conferir um número não achava a
@@ -84,7 +95,7 @@ documento traz o que interessa a quem usa os dados.
 - **Custo.** Um arquivo a mais entre o dado e a página. O formato dele é fixado por esquema, em
   [`esquemas/`](../esquemas/), e testado dos dois lados.
 
-### 9. Um dia fechado só muda com versão nova
+### 10. Um dia fechado só muda com versão nova
 
 - **Decisão.** Cada dia completo vira um arquivo em `dias/`, com tudo o que a página mostra. Ele muda no
   sétimo dia, no trigésimo e quando há revisão relevante, e diz o que mudou.
@@ -96,7 +107,7 @@ documento traz o que interessa a quem usa os dados.
 
 ## Engenharia
 
-### 10. A falha de uma fonte não para as outras
+### 11. A falha de uma fonte não para as outras
 
 - **Decisão.** Cada conjunto é validado e gravado sozinho. O que não passa fica como estava, e abre-se uma
   issue, que se fecha quando ele volta a passar.
@@ -105,7 +116,7 @@ documento traz o que interessa a quem usa os dados.
 - **Custo.** Em um mesmo dia, as séries podem ir até datas diferentes. `estado/fontes.json` diz até onde vai
   cada uma, e de quem é a falha.
 
-### 11. O agendamento vem de fora do GitHub
+### 12. O agendamento vem de fora do GitHub
 
 - **Decisão.** Um Worker da Cloudflare dispara a coleta às 13h07 e às 21h37, com até três novas tentativas.
 - **Por quê.** Em 19/12/2026, o agendamento do GitHub não disparou às 13h, e o das 21h30 saiu cinco horas
@@ -113,14 +124,14 @@ documento traz o que interessa a quem usa os dados.
 - **Custo.** Uma peça a mais para manter. Outro workflow, no agendamento do próprio GitHub, vigia o Worker e
   abre uma issue se ele parar.
 
-### 12. Cada automação tem só a permissão de que precisa
+### 13. Cada automação tem só a permissão de que precisa
 
 - **Decisão.** Dois GitHub Apps, cada um instalado em um repositório e com uma permissão. As chaves geram
   acessos de uma hora. A `main` só aceita pull request com os testes aprovados, salvo os commits da coleta.
 - **Por quê.** Uma chave vazada não pode dar acesso ao resto.
 - **Custo.** Chaves para trocar, com o procedimento em [`runbooks/github-apps.md`](runbooks/github-apps.md).
 
-### 13. Dependências com versão exata e hash
+### 14. Dependências com versão exata e hash
 
 - **Decisão.** Toda biblioteca é instalada pela versão e pelo hash. A coleta só depende do `pyarrow`; o
   `pandas` entra só nos cálculos.

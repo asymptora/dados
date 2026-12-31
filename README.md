@@ -181,6 +181,7 @@ Os testes não usam a rede. Os demais comandos, inclusive os da coleta, estão e
 | [`dias/`](dias/) | Um arquivo por dia fechado, com versões |
 | [`manifesto/`](manifesto/), [`estado/`](estado/) | Origem de cada arquivo e situação da coleta |
 | [`referencias/`](referencias/) | Limites do PLD, com o ato da ANEEL, e o glossário |
+| [`metadados/`](metadados/) | A descrição das séries para programas, no padrão Open Energy Metadata, e o glossário como vocabulário SKOS |
 | `coletor/` | Baixa, valida, agrega e grava |
 | `indicadores/` | Calcula o que os painéis mostram |
 | [`esquemas/`](esquemas/) | O formato dos arquivos de página, em JSON Schema |
@@ -211,6 +212,8 @@ do CSV, metadados chave-valor no Parquet).
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
 | `manifesto/`, `estado/` | Registro dos arquivos da fonte e estado da coleta | CC BY 4.0, Asymptora |
 | `referencias/` | Limites do PLD por ano, com o ato da ANEEL, e glossário em português e inglês | CC BY 4.0, Asymptora |
+| `metadados/` | Descrição das séries e vocabulário, gerados das fichas e do glossário | CC0 1.0 (`oemetadata.json`) e CC BY 4.0, Asymptora (`glossario.jsonld`) |
+| `esquemas/externos/` | Esquema do Open Energy Metadata, sem mudança | MIT, do projeto de origem |
 | `revisoes/` | O que a fonte mudou depois de publicado | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `qualidade/` | Dias em que a fonte publicou dado ausente, parcial ou suspeito | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |
 | `dias/` | Um arquivo por dia fechado, com versões | CC BY 4.0, Asymptora, com atribuição ao ONS e à CCEE |

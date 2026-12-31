@@ -8,6 +8,7 @@ Por onde começar, conforme o que você procura.
 | Entender uma série: colunas, unidade, conta e limites | A ficha na pasta da série, em [`series/`](../series/) |
 | Saber por que as coisas são como são | [Decisões e motivos](decisoes.md) |
 | Refazer ou manter a coleta | [Como a coleta funciona](coleta.md) |
+| Ler a descrição das séries por programa | [`metadados/`](../metadados/) |
 | O que quer dizer um termo, em português ou inglês | [Glossário](../referencias/glossario/) |
 | A licença dos arquivos originais | [Licenças dos originais](LICENCAS-DOS-ORIGINAIS.md) |
 
