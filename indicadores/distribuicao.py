@@ -279,7 +279,7 @@ def _tabelas(s: Series) -> dict:
         "continuidade-por-ano": _tabela(_dias(f"{anos[0]}-01", f"{ano}-12"), "calculado", DEC_E_FEC, [("ano", "ano", None), *_COLUNAS, *_acima()], [
             [a, *_valores(b, *medias, *_ACIMA.values())] for a, b in por_ano
         ]),
-        "geracao-distribuida": _tabela(_dias(mes, mes), "publicado", "geracao-distribuida", [("uf", "estado", None), *da_geracao, ("regiao", "região", None)], [
+        "geracao-distribuida": _tabela(_dias(mes, mes), "calculado", "geracao-distribuida", [("uf", "estado", None), *da_geracao, ("regiao", "região", None)], [
             [uf, *potencias(g), regiao[uf]] for uf, g in geracao.iterrows()
         ]),
         "geracao-distribuida-por-regiao": _tabela(_dias(mes, mes), "calculado", "geracao-distribuida", [("regiao", "região", None), *da_geracao], [

@@ -563,8 +563,8 @@ def _graficos(s: Series, dia: date) -> dict:
     geracao = geracao_do_dia(s, dia)
     for f in FONTES:
         valores = [None] * len(HORAS) if geracao is None else geracao[f] / 1000
-        # A MMGD não é medida: o ONS a estima.
-        rotulo, etiqueta = ("MMGD, estimada pelo ONS", "estimado") if f == "mmgd" else (NOMES_DAS_FONTES[f], "publicado")
+        # A soma das usinas é conta nossa. A MMGD não é medida: o ONS a estima.
+        rotulo, etiqueta = ("MMGD, estimada pelo ONS", "estimado") if f == "mmgd" else (NOMES_DAS_FONTES[f], "calculado")
         g[f"geracao-{f}"] = grafico("GW", hoje, etiqueta, "ONS", "geracao-por-fonte", horas, [serie("geracao", rotulo, valores, INCOMPLETO)], recorte=SIN)
 
     trimestre = pagina.periodo(dia, 7 * SEMANAS)
@@ -577,7 +577,7 @@ def _graficos(s: Series, dia: date) -> dict:
     eixo = [str(d.date()) for d in dias]
     medias, cortes = media_por_dia(s, dia) / 1000, corte_por_dia(s, dia) / 1000
     g["carga-12-meses"] = grafico("GW", ano, "calculado", "ONS", "carga-liquida", eixo, [serie("carga", "carga média do dia", medias.carga), serie("carga_liquida", "carga líquida média do dia", medias.carga_liquida)])
-    g["corte-12-meses"] = grafico("GWh por dia", ano, etiqueta_do_corte(ano, "publicado"), "ONS", "cortes-de-geracao", eixo, [serie(f, NOMES_DAS_FONTES[f], cortes[f], SEM_CORTE) for f in FONTES_CORTADAS])
+    g["corte-12-meses"] = grafico("GWh por dia", ano, "calculado", "ONS", "cortes-de-geracao", eixo, [serie(f, NOMES_DAS_FONTES[f], cortes[f], SEM_CORTE) for f in FONTES_CORTADAS])
     g["janela-12-meses"] = grafico("R$/MWh", ano, "calculado", "ONS", "janela-para-armazenamento", eixo, [serie("diferenca", "hora mais cara menos a mais barata", diferenca_no_dia(s.cmo["SE"]).reindex(dias))], recorte="SE/CO")
     return g
 
@@ -604,9 +604,9 @@ def _tabelas(s: Series, dia: date) -> dict:
             [[str(d.date()), f"{h}h", v] for d, linha in sete.iterrows() for h, v in linha.items()]),
         "corte-por-estado": _tabela(trinta, etiqueta_do_corte(trinta, "preliminar"), "cortes-de-geracao", [("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh"), ("total", "total", "GWh")],
             [[uf, l.eolica / 1000, l.solar / 1000, (l.eolica + l.solar) / 1000] for uf, l in estados.iterrows()], SEM_CORTE),
-        "corte-por-estado-e-mes": _tabela(doze_meses, etiqueta_do_corte(doze_meses, "publicado"), "cortes-de-geracao", [("mes", "mês", None), ("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh")],
+        "corte-por-estado-e-mes": _tabela(doze_meses, "calculado", "cortes-de-geracao", [("mes", "mês", None), ("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh")],
             [[mes, uf if isinstance(uf, str) else None, l.eolica / 1000, l.solar / 1000] for (mes, uf), l in meses.iterrows()], SEM_CORTE),
-        "intercambio": _tabela(hoje, "publicado", None, [("de", "de", None), ("para", "para", None), ("verificado", "verificado, média do dia", "GW"), ("programado", "programado, média do dia", "GW")],
+        "intercambio": _tabela(hoje, "calculado", None, [("de", "de", None), ("para", "para", None), ("verificado", "verificado, média do dia", "GW"), ("programado", "programado, média do dia", "GW")],
             [[nome[f.de], nome[f.para], f.verificado / 1000, None if f.programado is None else f.programado / 1000] for f in fluxos]),
         "janela-para-armazenamento": _tabela(hoje, "calculado", "janela-para-armazenamento", [
             ("submercado", "submercado", None), ("diferenca", "hora mais cara menos a mais barata", "R$/MWh"), ("hora_mais_cara", "hora mais cara", None), ("hora_mais_barata", "hora mais barata", None),

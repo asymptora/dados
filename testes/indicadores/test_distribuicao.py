@@ -210,6 +210,8 @@ class Montagem(unittest.TestCase):
     def test_geracao_por_regiao_soma_os_estados(self):
         t = self.blocos()[2]
         self.assertEqual([x[-1] for x in t["geracao-distribuida"]["linhas"]], ["Nordeste", "Sudeste", "Sudeste"])
+        # A soma dos empreendimentos de cada estado é conta da Asymptora.
+        self.assertEqual(t["geracao-distribuida"]["etiqueta"], "calculado")
         linhas = {x[0]: x[1:] for x in t["geracao-distribuida-por-regiao"]["linhas"]}
         self.assertEqual(linhas["Sudeste"], [12, 5, 1.5, 0, 0, 0, 6.5])
         self.assertEqual(linhas["Brasil"], [13, 5, 1.5, 0, 0.25, 0, 6.75])

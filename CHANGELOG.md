@@ -3,6 +3,12 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 30/12/2026: somas e médias com a etiqueta "calculado"
+
+- **Etiqueta.** Em `operacao.json`, a geração por fonte, os cortes em 12 meses e por estado e mês e o
+  intercâmbio; em `distribuicao.json`, a geração distribuída por estado. São somas de usinas e de
+  empreendimentos ou médias do dia. A MMGD continua `estimado`. Nenhum número muda.
+
 ## 30/12/2026: 18/12/2026 em `qualidade/`
 
 - **Duas linhas novas em `qualidade/2026.csv`.** O ONS publicou 18/12 sem a geração nuclear e com parte da
