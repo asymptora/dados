@@ -21,7 +21,7 @@ class Metadados(unittest.TestCase):
         self.dados = d.metadados(self.citacao, COMMIT)
 
     def test_os_dois_autores_com_orcid(self):
-        self.assertEqual([a["name"] for a in self.dados["creators"]], ["Cazuza, Higor Martins", "Cazuza, Janaína Padilha Ferreira Martins"])
+        self.assertEqual([a["name"] for a in self.dados["creators"]], ["Cazuza, Higor", "Cazuza, Janaína"])
         for autor in self.dados["creators"]:
             self.assertRegex(autor["orcid"], r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 
