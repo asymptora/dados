@@ -1,0 +1,52 @@
+name: deposito
+
+# Prepara no Zenodo o rascunho de uma versão dos dados, a pedido, uma vez por
+# mês (docs/runbooks/deposito-no-zenodo.md). Não publica: a publicação é feita
+# por uma pessoa, na tela do Zenodo, porque um DOI publicado não se apaga.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit dos dados desta versão, com 40 dígitos"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: deposito
+  cancel-in-progress: false
+
+jobs:
+  rascunho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: deposito
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Commit está na main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: git merge-base --is-ancestor "$COMMIT" origin/main
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Dependência
+        run: pip install --require-hashes -r deposito/requirements.txt
+
+      - name: Criar o rascunho
+        shell: bash # com pipefail: a falha do rascunho não se perde no tee
+        env:
+          COMMIT: ${{ inputs.commit }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: python -m deposito --commit "$COMMIT" --enviar | tee -a "$GITHUB_STEP_SUMMARY"

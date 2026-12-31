@@ -32,6 +32,10 @@ jobs:
       - name: Dependências dos indicadores
         run: pip install --require-hashes -r requirements-indicadores.txt
 
+      # O depósito no Zenodo lê o CITATION.cff.
+      - name: Dependência do depósito
+        run: pip install --require-hashes -r deposito/requirements.txt
+
       - name: Testes
         run: python -m unittest discover -s testes -t . -v
 
