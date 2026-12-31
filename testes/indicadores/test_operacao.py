@@ -428,6 +428,9 @@ class Montagem(unittest.TestCase):
         self.assertAlmostEqual(i["parcela_cortada"]["valor"], 21.73913, 5)
         self.assertEqual([v and round(v, 5) for v in g["parcela-cortada-por-submercado"]["series"][0]["valores"]], [12.19512, None, 29.41176, None])
         self.assertEqual([x["etiqueta"] for x in (i["corte_30_dias"], i["parcela_cortada"], g["corte-por-razao"], g["corte-12-meses"])], ["preliminar", "calculado", "preliminar", "calculado"])
+        # Soma de usinas e média do dia são conta da Asymptora; a MMGD é estimada pelo ONS.
+        self.assertEqual({f: g[f"geracao-{f}"]["etiqueta"] for f in operacao.FONTES}, dict.fromkeys(operacao.FONTES, "calculado") | {"mmgd": "estimado"})
+        self.assertNotIn("publicado", {b["etiqueta"] for b in (*i.values(), *g.values())})
         self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
         self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
 
