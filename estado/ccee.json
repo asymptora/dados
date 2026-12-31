@@ -41,15 +41,15 @@
       "url": "https://pda-download.ccee.org.br/korJMXwpSLGyVlpRMQWduA/content"
     },
     "pld_horario_2026": {
-      "anexo": "pld_horario_2026.477d69bf7e7c.csv.gz",
-      "bytes": 1026694,
-      "coletado_em": "2026-12-29T21:39:45-03:00",
+      "anexo": "pld_horario_2026.d06f691147a1.csv.gz",
+      "bytes": 1029510,
+      "coletado_em": "2026-12-30T22:38:28-03:00",
       "release": "dados-2026-12",
-      "sha256": "477d69bf7e7c2eb429cc7b1639532cb5bea3e59ee38b60fbc87a698b24cdabb4",
+      "sha256": "d06f691147a1a212d410c4b308bef3ef123591c3ac833bd9e02b23c33121ba18",
       "url": "https://pda-download.ccee.org.br/6A5wq97KTCWv_bvs3CqsQQ/content"
     }
   },
-  "cobre_ate": "2026-12-30",
+  "cobre_ate": "2026-12-31",
   "fonte": "https://dadosabertos.ccee.org.br/dataset/pld_horario",
   "licenca": "CC BY 4.0"
 }
