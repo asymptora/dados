@@ -14,7 +14,7 @@ do CSV, metadados chave-valor no Parquet).
 
 | Pasta | Conteúdo | Licença |
 |---|---|---|
-| `coletor/`, `indicadores/`, `testes/`, `.github/` | Código dos coletores, dos cálculos e da automação | MIT (`LICENSE`) |
+| `coletor/`, `indicadores/`, `deposito/`, `testes/`, `.github/` | Código dos coletores, dos cálculos, do depósito e da automação | MIT (`LICENSE`) |
 | `series/ons/` (exceto `carga-liquida-horaria/`) | Séries do ONS agregadas por subsistema e hora (ou dia) e cortes por usina e dia | A da fonte: Creative Commons Atribuição (CC BY), ONS |
 | `series/ons/carga-liquida-horaria/` | Série própria, calculada a partir de dados do ONS | CC BY 4.0, Asymptora, com atribuição ao ONS |
 | `series/ccee/pld-horario/` | PLD horário por submercado, sem transformação | A da fonte: CC BY 4.0, CCEE |
@@ -29,6 +29,16 @@ As séries derivadas de dados da ANEEL (`series/aneel/`) são publicadas sob a
 Open Database License (ODbL) 1.0, com atribuição à ANEEL; a licença está no topo
 de cada arquivo. Só agregados por estado: nenhuma distribuidora, pessoa ou
 empreendimento é identificado.
+
+## Citar
+
+Os autores, o título e a versão estão em [`CITATION.cff`](CITATION.cff), que o GitHub lê em
+"Cite this repository". Cada versão (`AAAA.MM`) é um depósito no Zenodo, na comunidade
+[Asymptora](https://zenodo.org/communities/asymptora), com DOI próprio; as publicadas estão em
+[`deposito/versoes.json`](deposito/versoes.json). Cite também a fonte original de cada série.
+
+Entre uma versão e outra, o commit identifica os dados: é ele que as páginas do site e os
+[notebooks](https://github.com/asymptora/metodos) declaram.
 
 ## Dados pessoais e pedido de retirada
 

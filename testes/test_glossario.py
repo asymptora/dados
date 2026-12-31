@@ -10,6 +10,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "referencias" / "glossario"
 SERIES = RAIZ / "series"
+LIMITES = RAIZ / "referencias" / "limites-pld.csv"
 CABECALHO = ["termo", "sigla", "traducao", "definicao", "coluna", "fonte_da_traducao"]
 
 
@@ -41,6 +42,7 @@ class Glossario(unittest.TestCase):
 
     def test_coluna_citada_existe_nas_series(self):
         existentes = {c for ficha in SERIES.glob("*/*/README.md") for c in re.findall(r"^\| `(\w+)` \|", ficha.read_text(encoding="utf-8"), re.M)}
+        existentes |= set(next(l for l in LIMITES.read_text(encoding="utf-8").splitlines() if not l.startswith("#")).split(","))
         for arquivo, linha in self.linhas:
             for coluna in filter(None, linha["coluna"].split(";")):
                 with self.subTest(arquivo=arquivo, termo=linha["termo"]):
