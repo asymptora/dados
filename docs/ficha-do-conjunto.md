@@ -77,14 +77,19 @@ reusado. A avaliação abaixo é nossa.
 
 | Princípio | Situação | Como |
 |---|---|---|
-| F1 a F4, achar | Atendido nas versões com DOI | Depósito no Zenodo, com metadados e busca. Entre versões, o commit identifica os dados |
+| F1 a F4, achar | Atendido em cada versão com DOI | Depósito no Zenodo, com metadados e busca. Entre versões, o commit identifica os dados |
 | A1, acessar | Atendido | HTTPS e git, sem cadastro |
-| A2, metadado que fica | Atendido nas versões com DOI | O registro do Zenodo continua mesmo se o arquivo sair |
-| I1, formato comum | Em parte | CSV, Parquet e JSON Schema. Os metadados das séries são texto, e não um vocabulário formal como o DCAT |
-| I2 e I3, vocabulário e ligações | Em parte | Há ligação entre série, original e revisão. O [glossário](../referencias/glossario/) é nosso, e não um vocabulário do setor |
-| R1.1, licença | Atendido | Dentro de cada arquivo |
+| A2, metadado que fica | Atendido em cada versão com DOI | O registro do Zenodo continua mesmo se o arquivo sair |
+| I1, linguagem formal | Atendido | [`metadados/oemetadata.json`](../metadados/oemetadata.json) descreve cada coluna, com tipo, unidade e chave, em formato que um programa lê |
+| I2, vocabulário | Atendido com um limite | O glossário é um vocabulário SKOS, em [`metadados/glossario.jsonld`](../metadados/glossario.jsonld), e aponta para a Open Energy Ontology onde há termo próximo. O endereço de cada termo é o deste repositório, e só vira permanente dentro de uma versão com DOI |
+| I3, ligações | Atendido | Cada coluna aponta para o termo que a define, e cada série, para a fonte |
+| R1.1, licença | Atendido, com uma ressalva da fonte | Dentro de cada arquivo e nos metadados. O portal do ONS diz "Creative Commons Atribuição", sem a versão, e repetimos assim |
 | R1.2, origem | Atendido | Manifesto com endereço, SHA-256 e hora |
-| R1.3, padrão da área | Em parte | Data e hora no formato ISO 8601 e unidade no nome da coluna. Não adotamos um padrão de metadados do setor elétrico |
+| R1.3, padrão da área | Atendido | [Open Energy Metadata](https://github.com/OpenEnergyPlatform/oemetadata) 2.0, o padrão aberto da pesquisa em energia. Um teste valida o arquivo contra o esquema oficial |
+
+**O que a ligação com a ontologia não diz.** "É sobre *curtailment*" não quer dizer que a definição seja idêntica. A
+do ONS, com as razões e a geração de referência, está na ficha da série. Para carga líquida, DEC, FEC e
+afluência, não achamos termo equivalente na versão 2.15.0 da ontologia, e elas apontam só para o nosso glossário.
 
 ## Referências
 

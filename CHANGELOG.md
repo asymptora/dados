@@ -3,6 +3,11 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 31/12/2026: metadados no padrão da área de energia
+
+- **Dois arquivos novos.** `metadados/oemetadata.json`, com as 13 séries no Open Energy Metadata 2.0, e
+  `metadados/glossario.jsonld`, com o glossário em SKOS. Nenhum número, coluna ou endereço muda.
+
 ## 31/12/2026: citação, versão com DOI e glossário
 
 - **Citação.** `CITATION.cff` com os dois autores, a versão e um resumo em inglês.
