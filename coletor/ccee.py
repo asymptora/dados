@@ -19,7 +19,9 @@ falha: não dá para dizer que a fonte não atualizou.
 O original de cada versão vai para a release do mês (originais.py). Um ano cujo
 original ainda não foi guardado é baixado de novo, uma vez. Por essa regra, o
 arquivo de um ano novo entra assim que aparece na página: o PLD de 1º de
-janeiro sai em 31 de dezembro.
+janeiro sai em 31 de dezembro. A CCEE cria esse arquivo antes, só com o
+cabeçalho; até o primeiro dado, ele não é falha nem impede a coleta do ano
+corrente.
 """
 
 from __future__ import annotations
@@ -48,6 +50,8 @@ AGENTE = "Asymptora-dados/1.0 (+https://www.asymptora.com; higor@asymptora.com)"
 INTERVALO = 10.0
 PRIMEIRO_ANO = 2021
 SUBMERCADO = {"SUDESTE": "SE", "SUL": "S", "NORDESTE": "NE", "NORTE": "N"}
+
+COLUNAS_DA_FONTE = ["MES_REFERENCIA", "SUBMERCADO", "PERIODO_COMERCIALIZACAO", "DIA", "HORA", "PLD_HORA"]
 
 CABECALHO = [
     "# Asymptora, asymptora/dados: PLD horário por submercado",
@@ -83,6 +87,11 @@ def arquivos(pagina: str) -> dict[int, str]:
         if titulo and link:
             achados[int(titulo.group(1))] = html.unescape(link.group(1))
     return achados
+
+
+def so_cabecalho(conteudo: bytes) -> bool:
+    """O arquivo tem o cabeçalho da fonte e nenhuma linha de dado."""
+    return list(csv.reader(io.StringIO(conteudo.decode("iso-8859-2")), delimiter=";")) == [COLUNAS_DA_FONTE]
 
 
 def linhas(conteudo: bytes) -> list[list[str]]:
@@ -183,12 +192,17 @@ def coletar(
     # Todos são conferidos antes de gravar o primeiro.
     novos: list[tuple[int, str, list[list[str]]]] = []
     anexos: dict[int, dict] = {}
+    sem_dado: list[int] = []
     for ano in sorted({*anos, *sem_original}):
         esperar(INTERVALO)
         conteudo = obter(links[ano])
         sha = hashlib.sha256(conteudo).hexdigest()
         igual = estado["arquivos"].get(f"pld_horario_{ano}", {}).get("sha256") == sha
         if igual and ano not in sem_original:
+            continue
+        # Só vale para um ano que nunca teve dado: um arquivo que perdeu as linhas é falha.
+        if ano >= local.year and f"pld_horario_{ano}" not in estado["arquivos"] and so_cabecalho(conteudo):
+            sem_dado.append(ano)
             continue
         if not igual:
             dados = linhas(conteudo)
@@ -210,4 +224,4 @@ def coletar(
         estado["licenca"] = "CC BY 4.0"
         (raiz / "estado").mkdir(exist_ok=True)
         (raiz / "estado" / "ccee.json").write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"mudou": bool(mudou), "anos": mudou, "cobre_ate": estado.get("cobre_ate"), "originais": [a["anexo"] for a in anexos.values()]}
+    return {"mudou": bool(mudou), "anos": mudou, "sem_dado": sem_dado, "cobre_ate": estado.get("cobre_ate"), "originais": [a["anexo"] for a in anexos.values()]}

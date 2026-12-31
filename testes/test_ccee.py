@@ -150,6 +150,39 @@ class Ccee(unittest.TestCase):
         resumo = ccee.coletar(self.raiz, noite, obter=obter, esperar=self.esperas.append)
         self.assertEqual((resumo["anos"], resumo["cobre_ate"]), ([2026, 2027], "2027-01-01"))
 
+    def com_o_ano_seguinte(self, em_2027, agora=datetime(2026, 12, 30, 21, 39, tzinfo=estado.BRASILIA)):
+        pagina = PAGINA + PAGINA.replace("2026", "2027").replace("AAA", "CCC")
+        respostas = {ccee.PAGINA: pagina.encode(), "https://pda-download.ccee.org.br/CCC/content": em_2027}
+        return ccee.coletar(self.raiz, agora, obter=lambda url: respostas.get(url, self.csv), esperar=self.esperas.append)
+
+    def test_ano_seguinte_so_com_o_cabecalho_nao_impede_o_ano_corrente(self):
+        # O arquivo de 2027 como a CCEE o criou em 30/12/2026: 68 bytes, sem aspas.
+        vazio = b"MES_REFERENCIA;SUBMERCADO;PERIODO_COMERCIALIZACAO;DIA;HORA;PLD_HORA\n"
+        self.assertEqual(len(vazio), 68)
+        for so_titulos in (vazio, CABECALHO.encode()):
+            resumo = self.com_o_ano_seguinte(so_titulos)
+            self.assertEqual((resumo["sem_dado"], resumo["cobre_ate"]), ([2027], "2026-12-20"))
+        self.assertEqual(list(ccee.carregar(self.raiz)["arquivos"]), ["pld_horario_2026"])
+        self.assertFalse((self.raiz / ccee.PASTA / "2027").exists())
+        # Em 1º de janeiro, ainda vazio, também não é falha; com o primeiro dia, entra.
+        em_janeiro = datetime(2027, 1, 1, 13, 7, tzinfo=estado.BRASILIA)
+        self.assertEqual(self.com_o_ano_seguinte(vazio, em_janeiro)["sem_dado"], [2027])
+        resumo = self.com_o_ano_seguinte(arquivo(mes="202701", dia="01"), em_janeiro)
+        self.assertEqual((resumo["anos"], resumo["sem_dado"], resumo["cobre_ate"]), ([2027], [], "2027-01-01"))
+        # Depois do primeiro dado, o arquivo que perde as linhas é recusado.
+        with self.assertRaisesRegex(ErroDeEsquema, "PLD de 2027: arquivo sem linhas"):
+            self.com_o_ano_seguinte(vazio, em_janeiro)
+
+    def test_ano_seguinte_com_outro_cabecalho_ou_vazio_e_recusado(self):
+        for conteudo in (b"", b"<html>erro</html>", b"MES_REFERENCIA;SUBMERCADO;DIA;HORA;PLD_HORA\n"):
+            with self.assertRaisesRegex(ErroDeEsquema, "PLD de 2027: arquivo sem linhas"):
+                self.com_o_ano_seguinte(conteudo)
+
+    def test_ano_corrente_que_perde_as_linhas_e_recusado(self):
+        self.coletar()
+        self.csv = CABECALHO.encode()
+        self.recusa("PLD de 2026: arquivo sem linhas")
+
     def test_nunca_usa_a_api(self):
         self.coletar()
         self.assertFalse(any("/api/" in u for u in self.pedidos))
