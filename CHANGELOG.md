@@ -3,6 +3,13 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 30/12/2026: 18/12/2026 em `qualidade/`
+
+- **Duas linhas novas em `qualidade/2026.csv`.** O ONS publicou 18/12 sem a geração nuclear e com parte da
+  térmica, e corrigiu em 21/12. A tabela começou em 26/12, com o dia já corrigido. As linhas foram refeitas
+  das coletas de 19 a 21/12 guardadas no git, com a mesma regra. Nenhum outro dia corrigido
+  antes de 26/12 estava fora da tabela. Nenhum valor das séries muda.
+
 ## 30/12/2026: `recentes.json` na versão 1.1
 
 - **Só acrescenta.** Cada série traz `atualizado_em`: quando a coleta recebeu o arquivo da fonte com o

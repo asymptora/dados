@@ -28,6 +28,8 @@ data,conjunto,grandeza,situacao,motivo,valor,referencia,detectado_em,resolvido_e
 2026-12-06,cmo-semi-horario,cmo NE,ausente,sem dados,,9.47,2026-12-26T16:44:06-03:00,
 2026-12-06,cmo-semi-horario,cmo S,ausente,sem dados,,7.972,2026-12-26T16:44:06-03:00,
 2026-12-06,cmo-semi-horario,cmo SE,ausente,sem dados,,8.278,2026-12-26T16:44:06-03:00,
+2026-12-18,geracao-usina-2,geracao nuclear,ausente,sem dados,,1705.919,2026-12-19T19:23:13-03:00,2026-12-21T13:07:34-03:00
+2026-12-18,geracao-usina-2,geracao termica,parcial,valor baixo,1969.704,8211.722,2026-12-19T19:23:13-03:00,2026-12-21T13:07:34-03:00
 2026-12-24,geracao-usina-2,geracao nuclear,ausente,sem dados,,1993.231,2026-12-26T16:44:06-03:00,2026-12-28T21:40:02-03:00
 2026-12-24,geracao-usina-2,geracao termica,parcial,valor baixo,1957.456,8619.606,2026-12-26T16:44:06-03:00,2026-12-28T21:40:02-03:00
 2026-12-25,geracao-usina-2,geracao hidraulica,ausente,sem dados,,49104.261,2026-12-26T16:44:06-03:00,2026-12-28T13:09:39-03:00
