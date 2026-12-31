@@ -204,7 +204,7 @@ def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
     g = {}
     for area, (nome, final) in NOMES.items():
         faixa = contra_a_faixa(s.armazenamento[area], dia, anteriores=s.comparavel[area])
-        g[f"armazenamento-{final}"] = grafico("% da energia máxima", ano, "calculado" if area == SIN else "publicado", "ONS", "energia-armazenada", eixo, [
+        g[f"armazenamento-{final}"] = grafico("% da energia máxima", ano, "calculado", "ONS", "energia-armazenada", eixo, [
             serie("atual", "energia armazenada", faixa["atual"]),
             serie("minimo", "mínima da data em dez anos", faixa["minimo"]),
             serie("mediana", "mediana da data em dez anos", faixa["mediana"]),

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import dia, leitura, montar, pagina, preco, recentes
+from indicadores import dia, hidrologia, leitura, montar, pagina, preco, recentes
 from testes.test_esquemas import ESQUEMAS, desencontros, erros
 
 
@@ -58,17 +58,21 @@ class Paineis(unittest.TestCase):
         """Publicado é o valor da fonte, sem cálculo nosso (esquemas/comum.schema.json)."""
         c = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-26T22:30:00-03:00")
         visto = {}
-        for nome, o in {"preco": preco.montar(c), "dia": dia.montar(c, dia.carregar(c.raiz), date(2026, 12, 26))}.items():
+        for nome, o in {"preco": preco.montar(c), "hidrologia": hidrologia.montar(c), "dia": dia.montar(c, dia.carregar(c.raiz), date(2026, 12, 26))}.items():
             visto |= {(nome, item): b["etiqueta"] for grupo in ("indicadores", "graficos") for item, b in o[grupo].items()}
         visto |= {("recentes", s["id"]): s["etiqueta"] for s in recentes.montar(c)["series"]}
         nossas = [
-            *(("preco", n) for n in ("pld_medio", "horas_no_piso", "cmo-por-hora", "horas-no-piso-por-mes", "cmo-submercado-n", "cmo-12-meses-n")),
-            *(("dia", n) for n in ("pld_medio", "horas_no_piso", "carga_media")),
+            *(("preco", n) for n in ("pld_medio", "horas_no_piso", "cmo-por-hora", "horas-no-piso-por-mes", "cmo-submercado-n", "cmo-12-meses-n", "mapa-de-calor-n")),
+            *(("hidrologia", n) for n in ("armazenamento-sin", "armazenamento-ne")),
+            *(("dia", n) for n in ("pld_medio", "horas_no_piso", "carga_media", "cmo-e-pld")),
             *(("recentes", n) for n in ("pld_medio_se_co", "cmo_medio_se_co", "cmo_medio_n", "carga_media_sin")),
         ]
         self.assertEqual({n: visto[n] for n in nossas}, dict.fromkeys(nossas, "calculado"))
-        # A hora como a fonte publicou.
-        self.assertEqual((visto["preco", "mapa-de-calor-n"], visto["dia", "cmo-e-pld"]), ("publicado", "publicado"))
+        # Só o percentual que o ONS publica por dia sai sem conta.
+        self.assertEqual({n for n, e in visto.items() if e == "publicado"}, {
+            *(("preco", f"armazenamento-12-meses-{s}") for s in ("se-co", "s", "ne", "n")),
+            *(("hidrologia", f"afluencia-diaria-{s}") for s in ("se-co", "s", "ne", "n")),
+        })
 
     def test_uma_falha_nao_derruba_as_outras(self):
         def quebra(_):

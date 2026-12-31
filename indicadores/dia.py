@@ -174,7 +174,7 @@ def _graficos(s: Series, dia: date) -> dict:
             serie("eolica", "eólica", por_hora["eolica"]),
             serie("solar", "solar", por_hora["solar"]),
         ]),
-        "cmo-e-pld": grafico("R$/MWh", d, "publicado", "CCEE e ONS", "cmo-e-pld", HORAS, [
+        "cmo-e-pld": grafico("R$/MWh", d, "calculado", "CCEE e ONS", "cmo-e-pld", HORAS, [
             serie("cmo_se_co", "CMO SE/CO", _na_hora(o.cmo["SE"], dia)),
             serie("cmo_n", "CMO N", _na_hora(o.cmo["N"], dia)),
             serie("pld_se_co", "PLD SE/CO", _na_hora(s.pld, dia)),

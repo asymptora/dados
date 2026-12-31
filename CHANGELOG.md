@@ -8,6 +8,10 @@ As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 - **Etiqueta.** Em `operacao.json`, a geração por fonte, os cortes em 12 meses e por estado e mês e o
   intercâmbio; em `distribuicao.json`, a geração distribuída por estado. São somas de usinas e de
   empreendimentos ou médias do dia. A MMGD continua `estimado`. Nenhum número muda.
+- **CMO e faixas.** Também o CMO por hora, que é a média de duas meias horas, no mapa de calor e no
+  arquivo de cada dia, e a energia armazenada dos submercados, desenhada com a faixa de dez anos.
+- **Dias fechados.** Os arquivos já gravados guardam `publicado` em `cmo-e-pld` até a versão seguinte
+  de cada dia.
 
 ## 30/12/2026: 18/12/2026 em `qualidade/`
 

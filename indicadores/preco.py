@@ -392,7 +392,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
         cmo = s.cmo[sub]
         recente, publicado = janela(cmo, dia), janela(s.cmo_publicado[sub], dia)
         g[f"cmo-submercado-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-e-pld", _EIXO_DE_HORAS, [serie("cmo", "CMO médio da hora", por_hora(recente)["media"])], recorte=nome, linhas=piso)
-        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "publicado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", publicado[h]) for h in HORAS], recorte=nome, linhas=piso)
+        g[f"mapa-de-calor-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "mapa-de-calor", eixo_de_30, [serie(f"h{h:02d}", f"{h}h", publicado[h]) for h in HORAS], recorte=nome, linhas=piso)
         g[f"ponta-e-vale-{final}"] = grafico("R$/MWh", trinta, "calculado", "ONS", "ponta-vale", eixo_de_30, [serie("diferenca", "hora mais cara menos a mais barata", ponta_menos_vale(recente))], recorte=nome)
         g[f"permanencia-{final}"] = grafico("R$/MWh", ano, "calculado", "ONS", "curva-de-permanencia", [f"{p}%" for p in range(101)], [serie("cmo", "CMO superado em cada parcela das horas", permanencia(janela(cmo, dia, 365)))], recorte=nome)
         if sub != "SE":
