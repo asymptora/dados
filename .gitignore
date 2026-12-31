@@ -6,3 +6,5 @@ __pycache__/
 .bruto/
 .bruto-erro.txt
 /paginas/
+# Arquivo do depósito no Zenodo, montado a partir do git.
+/.deposito/

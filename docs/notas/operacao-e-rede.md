@@ -80,11 +80,13 @@ onde a tabela diz outra coisa.
   contrato, com diferença de até 0,000001. Os que o exemplo não trazia foram refeitos
   por outro caminho, a partir das séries: faixa da menor carga líquida, faixa por hora,
   carga líquida menos o corte, corte por hora e por submercado, perfis de três anos e
-  corte por estado e mês. Falta a conferência de Higor Cazuza.
+  corte por estado e mês. Higor Cazuza conferiu 1.510 valores
+  em cinco datas, com código próprio, em 27/12/2026: diferença de até 0,0000005.
 - **Campo final e parcela cortada:** 4.582 valores em 60 datas, de 2024 a 2026, refeitos
   dos CSV com código sem `indicadores/`: parcela, corte por razão, hora, submercado e
   estado. Diferença só de arredondamento. De 24/11 a 23/12/2026, os 2.526,7 GWh e os
-  15,21% da nota da parcela. Falta a conferência de Higor Cazuza.
+  15,21% da nota da parcela. Higor Cazuza conferiu os volumes, as parcelas e as razões dessa janela em
+  27/12/2026, com código próprio.
 - **Testes:** 49, em `testes/indicadores/test_operacao.py`.
 
 A comparação com o painel atual prova que o porte está certo, e não que cada método

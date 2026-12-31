@@ -360,7 +360,7 @@
         "inicio": "2026-12-01",
         "fim": "2026-12-31"
       },
-      "etiqueta": "publicado",
+      "etiqueta": "calculado",
       "fonte": "ANEEL",
       "metodo": "geracao-distribuida",
       "colunas": [

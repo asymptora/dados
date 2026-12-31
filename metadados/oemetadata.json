@@ -1,0 +1,2414 @@
+{
+  "@context": "https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/production/oemetadata/v2/v20/context.json",
+  "name": "asymptora_dados",
+  "title": "Asymptora: dados. Séries públicas do setor elétrico brasileiro",
+  "description": "Open data series on the Brazilian power sector, from ONS, CCEE and ANEEL, with quality flags and a log of revisions made by the source.",
+  "@id": "https://github.com/asymptora/dados",
+  "resources": [
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/aneel/continuidade-uf",
+      "name": "continuidade_uf",
+      "topics": [
+        "grid"
+      ],
+      "title": "DEC e FEC por estado, apurados e limites, ponderados por consumidores",
+      "path": "https://github.com/asymptora/dados/tree/main/series/aneel/continuidade-uf",
+      "description": "Um CSV por ano, AAAA.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2020-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "month",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ANEEL, Indicadores coletivos de continuidade",
+          "path": "https://dadosabertos.aneel.gov.br/dataset/indicadores-coletivos-de-continuidade-dec-e-fec",
+          "sourceLicenses": [
+            {
+              "name": "ODbL-1.0",
+              "title": "Open Data Commons Open Database License 1.0",
+              "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+              "attribution": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "ODbL-1.0",
+          "title": "Open Data Commons Open Database License 1.0",
+          "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "attribution": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "periodo",
+            "description": "AAAA-MM (mês), AAAA (ano civil) ou AAAA-MM/AAAA-MM (12 meses mais recentes)",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "uf",
+            "description": "Sigla do estado",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "regiao",
+            "description": "Região do estado: Norte, Nordeste, Centro-Oeste, Sudeste ou Sul",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "meses",
+            "description": "Quantos meses entraram no período",
+            "type": "integer",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "consumidores",
+            "description": "Consumidores do estado no mês; no ano e nos 12 meses, a média mensal",
+            "type": "number",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unidade consumidora",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#unidade-consumidora"
+              }
+            ]
+          },
+          {
+            "name": "dec_horas",
+            "description": "DEC apurado, em horas por consumidor",
+            "type": "number",
+            "nullable": true,
+            "unit": "h",
+            "isAbout": [
+              {
+                "name": "duracao equivalente de interrupcao por unidade consumidora",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#duracao-equivalente-de-interrupcao-por-unidade-consumidora"
+              }
+            ]
+          },
+          {
+            "name": "fec_interrupcoes",
+            "description": "FEC apurado, em interrupções por consumidor",
+            "type": "number",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "frequencia equivalente de interrupcao por unidade consumidora",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#frequencia-equivalente-de-interrupcao-por-unidade-consumidora"
+              }
+            ]
+          },
+          {
+            "name": "dec_limite_horas",
+            "description": "Limite anual de DEC da ANEEL ponderado por consumidores; vazio no mês",
+            "type": "number",
+            "nullable": true,
+            "unit": "h",
+            "isAbout": [
+              {
+                "name": "limite de dec e de fec",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#limite-de-dec-e-de-fec"
+              }
+            ]
+          },
+          {
+            "name": "fec_limite_interrupcoes",
+            "description": "Limite anual de FEC da ANEEL ponderado por consumidores; vazio no mês",
+            "type": "number",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "limite de dec e de fec",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#limite-de-dec-e-de-fec"
+              }
+            ]
+          },
+          {
+            "name": "consumidores_acima_dec",
+            "description": "Consumidores em conjuntos acima do limite anual de DEC; só no ano civil completo",
+            "type": "number",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "consumidores_acima_fec",
+            "description": "Consumidores em conjuntos acima do limite anual de FEC; só no ano civil completo",
+            "type": "number",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; um período recebe a pior marca dos meses dele",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "periodo",
+          "uf"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/aneel/gd-uf-fonte",
+      "name": "gd_uf_fonte",
+      "topics": [
+        "supply"
+      ],
+      "title": "Geração distribuída por estado e fonte",
+      "path": "https://github.com/asymptora/dados/tree/main/series/aneel/gd-uf-fonte",
+      "description": "Um CSV por ano, AAAA.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2026-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "month",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ANEEL, Relação de empreendimentos de geração distribuída",
+          "path": "https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",
+          "sourceLicenses": [
+            {
+              "name": "ODbL-1.0",
+              "title": "Open Data Commons Open Database License 1.0",
+              "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+              "attribution": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "ODbL-1.0",
+          "title": "Open Data Commons Open Database License 1.0",
+          "path": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "attribution": "Fonte: ANEEL, Dados Abertos (dadosabertos.aneel.gov.br); agregação: Asymptora, asymptora/dados"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "periodo",
+            "description": "Mês de referência do arquivo da ANEEL, AAAA-MM",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "uf",
+            "description": "Sigla do estado",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "regiao",
+            "description": "Região do estado: Norte, Nordeste, Centro-Oeste, Sudeste ou Sul",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "fonte",
+            "description": "solar, eolica, termica, hidraulica ou outras (os demais tipos de geração)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "valueReference": [
+              {
+                "value": "eolica",
+                "name": "wind energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000446"
+              },
+              {
+                "value": "solar",
+                "name": "solar energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000384"
+              },
+              {
+                "value": "hidraulica",
+                "name": "hydro energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000218"
+              }
+            ]
+          },
+          {
+            "name": "empreendimentos",
+            "description": "Número de empreendimentos ativos",
+            "type": "integer",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "potencia_kw",
+            "description": "Potência instalada, em kW",
+            "type": "number",
+            "nullable": true,
+            "unit": "kW",
+            "isAbout": [
+              {
+                "name": "nameplate capacity",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00230003"
+              },
+              {
+                "name": "potencia instalada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#potencia-instalada"
+              }
+            ]
+          },
+          {
+            "name": "ucs_recebem_credito",
+            "description": "Unidades consumidoras que recebem os créditos",
+            "type": "integer",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unidade consumidora",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#unidade-consumidora"
+              }
+            ]
+          }
+        ],
+        "primaryKey": [
+          "periodo",
+          "uf",
+          "fonte"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ccee/pld-horario",
+      "name": "pld_horario",
+      "topics": [
+        "economy"
+      ],
+      "title": "PLD horário por submercado",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ccee/pld-horario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2021-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CCEE, PLD horário",
+          "path": "https://dadosabertos.ccee.org.br/dataset/pld_horario",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY-4.0",
+              "title": "Creative Commons Attribution 4.0 International",
+              "path": "https://creativecommons.org/licenses/by/4.0/",
+              "attribution": "Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início da hora, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "submercado",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "submercado",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#submercado"
+              }
+            ]
+          },
+          {
+            "name": "pld_rs_mwh",
+            "description": "PLD horário, em R$/MWh",
+            "type": "number",
+            "nullable": true,
+            "unit": "BRL/MWh",
+            "isAbout": [
+              {
+                "name": "electricity price",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020117"
+              },
+              {
+                "name": "preco de liquidacao das diferencas",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#preco-de-liquidacao-das-diferencas"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "submercado"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/carga-horaria",
+      "name": "carga_horaria",
+      "topics": [
+        "demand"
+      ],
+      "title": "Carga horária por subsistema",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/carga-horaria",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2020-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Curva de carga horária por subsistema",
+          "path": "https://dados.ons.org.br/dataset/curva-carga",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "carga_mwmed",
+            "description": "Carga, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "electricity demand",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00320062"
+              },
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "carga",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#carga"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/carga-liquida-horaria",
+      "name": "carga_liquida_horaria",
+      "topics": [
+        "demand"
+      ],
+      "title": "Carga líquida horária e rampa por subsistema e no SIN",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/carga-liquida-horaria",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2023-04-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Curva de carga horária por subsistema",
+          "path": "https://dados.ons.org.br/dataset/curva-carga",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/"
+            }
+          ]
+        },
+        {
+          "title": "ONS, Geração horária por usina",
+          "path": "https://dados.ons.org.br/dataset/geracao-usina-2",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Asymptora, a partir de dados do ONS (curva-carga e geracao-usina-2). Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste), N (Norte) ou SIN (soma dos quatro, só nas horas em que os quatro estão presentes)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "carga_mwmed",
+            "description": "Carga, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "electricity demand",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00320062"
+              },
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "carga",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#carga"
+              }
+            ]
+          },
+          {
+            "name": "eolica_mwmed",
+            "description": "Geração eólica, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "wind energy transformation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020043"
+              },
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "geracao eolica",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-eolica"
+              }
+            ]
+          },
+          {
+            "name": "solar_mwmed",
+            "description": "Geração solar centralizada, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "solar energy transformation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020046"
+              },
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "geracao solar centralizada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-solar-centralizada"
+              }
+            ]
+          },
+          {
+            "name": "mmgd_mwmed",
+            "description": "Geração estimada de MMGD, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "micro e minigeracao distribuida",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#micro-e-minigeracao-distribuida"
+              }
+            ]
+          },
+          {
+            "name": "carga_liquida_mwmed",
+            "description": "Carga líquida, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "carga liquida",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#carga-liquida"
+              }
+            ]
+          },
+          {
+            "name": "rampa_mw_h",
+            "description": "Variação da carga líquida em relação à hora anterior, em MW/h",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW/h",
+            "isAbout": [
+              {
+                "name": "ramping",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00260001"
+              },
+              {
+                "name": "rampa",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#rampa"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/cmo-horario",
+      "name": "cmo_horario",
+      "topics": [
+        "economy"
+      ],
+      "title": "CMO horário por subsistema",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/cmo-horario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2020-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, CMO semi-horário por subsistema",
+          "path": "https://dados.ons.org.br/dataset/cmo-semi-horario",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "cmo_rs_mwh",
+            "description": "Custo marginal de operação, em R$/MWh",
+            "type": "number",
+            "nullable": true,
+            "unit": "BRL/MWh",
+            "isAbout": [
+              {
+                "name": "marginal cost",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00040008"
+              },
+              {
+                "name": "custo marginal de operacao",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#custo-marginal-de-operacao"
+              }
+            ]
+          },
+          {
+            "name": "meias_horas",
+            "description": "Quantos valores semi-horários entraram na média da hora",
+            "type": "integer",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/cortes-horario",
+      "name": "cortes_horario",
+      "topics": [
+        "supply"
+      ],
+      "title": "Cortes de geração eólica e solar por subsistema, hora e razão",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/cortes-horario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2021-10-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas eólicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_eolica_usi",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        },
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas fotovoltaicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "fonte",
+            "description": "Fonte da usina com restrição: eolica ou solar",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "valueReference": [
+              {
+                "value": "eolica",
+                "name": "wind energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000446"
+              },
+              {
+                "value": "solar",
+                "name": "solar energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000384"
+              }
+            ]
+          },
+          {
+            "name": "razao",
+            "description": "Razão da restrição: REL, CNF, ENE ou PAR",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "razao da restricao",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#razao-da-restricao"
+              }
+            ]
+          },
+          {
+            "name": "energia_nao_gerada_mwh",
+            "description": "Energia não gerada por restrição na hora, em MWh, pela geração de referência (GNRa)",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "energia_nao_gerada_final_mwh",
+            "description": "Energia não gerada por restrição na hora, em MWh, pela geração de referência final (GNRaf)",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "energia_nao_gerada_regra_atual_mwh",
+            "description": "A energia final com a regra atual em todo o período, em MWh; calculada pela Asymptora até 31/07/2025 e em 09/2026",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema",
+          "fonte",
+          "razao"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/cortes-usina-diario",
+      "name": "cortes_usina_diario",
+      "topics": [
+        "supply"
+      ],
+      "title": "Cortes de geração eólica e solar por usina e dia (constrained-off)",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/cortes-usina-diario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2021-10-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "day",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas eólicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_eolica_usi",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        },
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas fotovoltaicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "data",
+            "description": "Dia de referência",
+            "type": "date",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "fonte",
+            "description": "Fonte da usina com restrição: eolica ou solar",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "valueReference": [
+              {
+                "value": "eolica",
+                "name": "wind energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000446"
+              },
+              {
+                "value": "solar",
+                "name": "solar energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000384"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "uf",
+            "description": "Sigla do estado",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "usina",
+            "description": "Nome da usina ou do conjunto de usinas no ONS",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "id_ons",
+            "description": "Identificador da usina ou do conjunto no ONS",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "ceg",
+            "description": "Código Único do Empreendimento de Geração (ANEEL); '-' para conjuntos",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          },
+          {
+            "name": "razao",
+            "description": "Razão da restrição: REL, CNF, ENE ou PAR",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "razao da restricao",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#razao-da-restricao"
+              }
+            ]
+          },
+          {
+            "name": "origem",
+            "description": "Origem da restrição: LOC (local) ou SIS (sistêmica)",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "energia_nao_gerada_mwh",
+            "description": "Energia não gerada por restrição no dia, em MWh, pela geração de referência (GNRa)",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "energia_nao_gerada_final_mwh",
+            "description": "Energia não gerada por restrição no dia, em MWh, pela geração de referência final (GNRaf)",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "energia_nao_gerada_regra_atual_mwh",
+            "description": "A energia final com a regra atual em todo o período, em MWh; calculada pela Asymptora até 31/07/2025 e em 09/2026",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              },
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "energia nao gerada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada"
+              }
+            ]
+          },
+          {
+            "name": "minutos_restricao",
+            "description": "Minutos com restrição no dia",
+            "type": "integer",
+            "nullable": true,
+            "unit": "min",
+            "isAbout": [
+              {
+                "name": "curtailment",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "data",
+          "fonte",
+          "subsistema",
+          "uf",
+          "usina",
+          "id_ons",
+          "razao",
+          "origem"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/ear-diario",
+      "name": "ear_diario",
+      "topics": [
+        "supply"
+      ],
+      "title": "Energia armazenada (EAR) diária por subsistema",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/ear-diario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2000-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "day",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Energia armazenada (EAR) diária por subsistema",
+          "path": "https://dados.ons.org.br/dataset/ear-diario-por-subsistema",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "data",
+            "description": "Dia de referência",
+            "type": "date",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "ear_max_mwmes",
+            "description": "EAR máxima do subsistema, em MWmês",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW month",
+            "isAbout": [
+              {
+                "name": "energy storage capacity",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00230000"
+              },
+              {
+                "name": "energia armazenada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-armazenada"
+              }
+            ]
+          },
+          {
+            "name": "ear_mwmes",
+            "description": "EAR verificada, em MWmês",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW month",
+            "isAbout": [
+              {
+                "name": "energy storage content",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00330012"
+              },
+              {
+                "name": "energia armazenada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-armazenada"
+              }
+            ]
+          },
+          {
+            "name": "ear_percentual",
+            "description": "EAR verificada, em % da máxima",
+            "type": "number",
+            "nullable": true,
+            "unit": "%",
+            "isAbout": [
+              {
+                "name": "energy storage content",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00330012"
+              },
+              {
+                "name": "energia armazenada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-armazenada"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "data",
+          "subsistema"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/ena-diario",
+      "name": "ena_diario",
+      "topics": [
+        "supply"
+      ],
+      "title": "Energia natural afluente (ENA) diária por subsistema",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/ena-diario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2000-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "day",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Energia natural afluente (ENA) diária por subsistema",
+          "path": "https://dados.ons.org.br/dataset/ena-diario-por-subsistema",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "data",
+            "description": "Dia de referência",
+            "type": "date",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "ena_bruta_mwmed",
+            "description": "ENA bruta, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "energia natural afluente",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-natural-afluente"
+              }
+            ]
+          },
+          {
+            "name": "ena_bruta_percentual_mlt",
+            "description": "ENA bruta, em % da MLT",
+            "type": "number",
+            "nullable": true,
+            "unit": "% of long-term average",
+            "isAbout": [
+              {
+                "name": "energia natural afluente",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-natural-afluente"
+              },
+              {
+                "name": "media de longo termo",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#media-de-longo-termo"
+              }
+            ]
+          },
+          {
+            "name": "ena_armazenavel_mwmed",
+            "description": "ENA armazenável, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "ena armazenavel",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#ena-armazenavel"
+              }
+            ]
+          },
+          {
+            "name": "ena_armazenavel_percentual_mlt",
+            "description": "ENA armazenável, em % da MLT",
+            "type": "number",
+            "nullable": true,
+            "unit": "% of long-term average",
+            "isAbout": [
+              {
+                "name": "ena armazenavel",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#ena-armazenavel"
+              },
+              {
+                "name": "media de longo termo",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#media-de-longo-termo"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "data",
+          "subsistema"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/geracao-apurada-horaria",
+      "name": "geracao_apurada_horaria",
+      "topics": [
+        "supply"
+      ],
+      "title": "Geração verificada das usinas eólicas e solares com apuração de restrição, por subsistema e hora",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/geracao-apurada-horaria",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2021-10-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas eólicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_eolica_usi",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        },
+        {
+          "title": "ONS, Restrição de operação por constrained-off de usinas fotovoltaicas",
+          "path": "https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "fonte",
+            "description": "Fonte da usina: eolica ou solar",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "valueReference": [
+              {
+                "value": "eolica",
+                "name": "wind energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000446"
+              },
+              {
+                "value": "solar",
+                "name": "solar energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000384"
+              }
+            ]
+          },
+          {
+            "name": "geracao_verificada_mwh",
+            "description": "Geração verificada das usinas com apuração de restrição, em MWh",
+            "type": "number",
+            "nullable": true,
+            "unit": "MWh",
+            "isAbout": [
+              {
+                "name": "electrical energy amount value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020204"
+              },
+              {
+                "name": "geracao verificada",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-verificada"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema",
+          "fonte"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/geracao-horaria",
+      "name": "geracao_horaria",
+      "topics": [
+        "supply"
+      ],
+      "title": "Geração horária por subsistema e fonte",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/geracao-horaria",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2023-04-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Geração horária por usina",
+          "path": "https://dados.ons.org.br/dataset/geracao-usina-2",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "subsistema",
+            "description": "SE (Sudeste/Centro-Oeste), S (Sul), NE (Nordeste) ou N (Norte)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "subsistema",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema"
+              }
+            ]
+          },
+          {
+            "name": "fonte",
+            "description": "Fonte de geração: hidraulica, termica, nuclear, eolica, solar (centralizada) ou mmgd (estimativa do ONS)",
+            "type": "string",
+            "nullable": false,
+            "unit": null,
+            "valueReference": [
+              {
+                "value": "eolica",
+                "name": "wind energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000446"
+              },
+              {
+                "value": "solar",
+                "name": "solar energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000384"
+              },
+              {
+                "value": "hidraulica",
+                "name": "hydro energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000218"
+              },
+              {
+                "value": "nuclear",
+                "name": "nuclear fuel",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000302"
+              }
+            ]
+          },
+          {
+            "name": "geracao_mwmed",
+            "description": "Geração, em MWmed",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "subsistema",
+          "fonte"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/tree/main/series/ons/intercambio-horario",
+      "name": "intercambio_horario",
+      "topics": [
+        "grid"
+      ],
+      "title": "Intercâmbio horário entre subsistemas",
+      "path": "https://github.com/asymptora/dados/tree/main/series/ons/intercambio-horario",
+      "description": "Um CSV por mês, AAAA/AAAA-MM.csv.",
+      "languages": [
+        "pt-BR"
+      ],
+      "context": {
+        "title": "Asymptora",
+        "homepage": "https://www.asymptora.com",
+        "documentation": "https://github.com/asymptora/dados/blob/main/docs/ficha-do-conjunto.md",
+        "sourceCode": "https://github.com/asymptora/dados",
+        "contact": "contact@asymptora.com"
+      },
+      "spatial": {
+        "extent": {
+          "name": "Brazil",
+          "@id": "https://www.wikidata.org/wiki/Q155"
+        }
+      },
+      "temporal": {
+        "timeseries": [
+          {
+            "start": "2023-01-01T00:00:00-03:00",
+            "end": null,
+            "resolutionValue": "1",
+            "resolutionUnit": "hour",
+            "alignment": "left"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "ONS, Intercâmbio horário entre subsistemas",
+          "path": "https://dados.ons.org.br/dataset/intercambio-nacional",
+          "sourceLicenses": [
+            {
+              "name": "CC-BY",
+              "title": "Creative Commons Attribution, version not stated by the source",
+              "path": "https://dados.ons.org.br/",
+              "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY",
+          "title": "Creative Commons Attribution, version not stated by the source",
+          "path": "https://dados.ons.org.br/",
+          "attribution": "Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Higor Cazuza",
+          "path": "https://orcid.org/0009-0003-0728-8764",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        },
+        {
+          "title": "Janaína Cazuza",
+          "path": "https://orcid.org/0009-0003-3695-8237",
+          "organization": "Asymptora",
+          "object": "data and metadata"
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "instante",
+            "description": "Início do intervalo, em horário de Brasília (UTC-03:00)",
+            "type": "datetime",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "time stamp",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140043"
+              }
+            ]
+          },
+          {
+            "name": "origem",
+            "description": "Subsistema de origem da linha. De 2023 a 2025, cada hora tem quatro pares fixos (N → NE, N → SE, NE → SE e SE → S) e o sentido do fluxo vem do sinal de verificado_mwmed; a partir de 2026, o par segue o sentido do fluxo verificado: a origem exporta",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "destino",
+            "description": "Subsistema de destino da linha; a convenção de cada período está em origem",
+            "type": "string",
+            "nullable": false,
+            "unit": null
+          },
+          {
+            "name": "verificado_mwmed",
+            "description": "Intercâmbio verificado, em MWmed. De 2023 a 2025, com sinal: positivo no sentido origem → destino, negativo no sentido contrário; a partir de 2026, sempre positivo, no sentido origem → destino",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "intercambio",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#intercambio"
+              }
+            ]
+          },
+          {
+            "name": "programado_mwmed",
+            "description": "Intercâmbio programado, em MWmed, só a partir de 2026: positivo no sentido origem → destino da linha, negativo quando o programado era no sentido contrário ao verificado",
+            "type": "number",
+            "nullable": true,
+            "unit": "MW",
+            "isAbout": [
+              {
+                "name": "power value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010157"
+              },
+              {
+                "name": "intercambio",
+                "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#intercambio"
+              }
+            ]
+          },
+          {
+            "name": "qualidade",
+            "description": "completo, parcial ou suspeito; o motivo está em qualidade/AAAA.csv",
+            "type": "string",
+            "nullable": true,
+            "unit": null
+          }
+        ],
+        "primaryKey": [
+          "instante",
+          "origem",
+          "destino"
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      }
+    }
+  ],
+  "metaMetadata": {
+    "metadataVersion": "OEMetadata-2.0.4",
+    "metadataLicense": {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
+}

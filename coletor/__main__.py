@@ -4,6 +4,7 @@
     python -m coletor coletar --carga-inicial # baixa e confere de novo todo o histórico
     python -m coletor coletar --somente cmo-semi-horario
     python -m coletor fichas [--conferir]       # fichas de dados de cada série
+    python -m coletor metadados [--conferir]    # metadados/, no padrão aberto da área de energia
     python -m coletor aneel                     # verifica o portal da ANEEL (sempre sai com 0)
     python -m coletor ccee [--carga-inicial]    # PLD horário da CCEE (sempre sai com 0)
     python -m coletor distribuicao              # DEC, FEC e GD da ANEEL (semanal; sempre sai com 0)
@@ -28,7 +29,7 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, parquet, qualidade, refazer, situacao, verificacao
+from . import aneel, ccee, conferencia, distribuicao, estado, falhas, fichas, fontes, metadados, parquet, qualidade, refazer, situacao, verificacao
 from .coleta import coletar
 
 EM_DIA, INTERNO, ESQUEMA, REDE, ATRASADO = 0, 1, 3, 4, 10
@@ -47,6 +48,9 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="cron da tentativa, enviado pelo Worker asymptora-agenda; vazio numa execução manual",
     )
+    metadados_cmd = comandos.add_parser("metadados", help="gera metadados/, no padrão aberto da área de energia, a partir das fichas e do glossário")
+    metadados_cmd.add_argument("--raiz", type=Path, default=Path("."))
+    metadados_cmd.add_argument("--conferir", action="store_true", help="só confere; falha se algum estiver desatualizado")
     fichas_cmd = comandos.add_parser("fichas", help="gera as fichas de dados (README.md de cada série)")
     fichas_cmd.add_argument("--raiz", type=Path, default=Path("."))
     fichas_cmd.add_argument("--conferir", action="store_true", help="só confere; falha se alguma estiver desatualizada")
@@ -182,6 +186,16 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if faltam else 0
         for arquivo in fichas.gerar(args.raiz):
             print(f"Gravada: {arquivo}")
+        return 0
+
+    if args.comando == "metadados":
+        if args.conferir:
+            faltam = metadados.desatualizados(args.raiz)
+            for arquivo in faltam:
+                print(f"Desatualizado: {arquivo} (rode python -m coletor metadados)", file=sys.stderr)
+            return 1 if faltam else 0
+        for arquivo in metadados.gerar(args.raiz):
+            print(f"Gravado: {arquivo}")
         return 0
 
     try:

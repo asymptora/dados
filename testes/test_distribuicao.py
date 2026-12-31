@@ -83,7 +83,7 @@ class Distribuicao(unittest.TestCase):
         self.assertEqual(next(l for l in saida if l[0] == "2025")[9:11], [125, 0])
 
     def test_falta_so_o_fec(self):
-        # A Elektro enviou DEC e consumidores de 06/2025, sem o FEC: o DEC entra, e o mês
+        # Uma distribuidora enviou DEC e consumidores de 06/2025, sem o FEC: o DEC entra, e o mês
         # fica marcado, porque o FEC do estado sai só dos outros conjuntos.
         linhas = [x for m in range(1, 13) for x in mes(1, 10, 2025, m, 1.0, 0.5, 100) + mes(2, 10, 2025, m, 3.0, 1.0, 300) if not (x[0] == 2 and x[2] == "FEC" and m == 6)]
         saida = d.continuidade(tabela(linhas), {(c, 2025, i): 20.0 for c in (1, 2) for i in ("DEC", "FEC")}, {10: "SP"}, {})
@@ -95,7 +95,7 @@ class Distribuicao(unittest.TestCase):
         self.assertEqual(ano[9:11], [300, 0], "sem o ano inteiro de FEC, o conjunto não entra na conta do FEC")
 
     def test_queda_de_consumidores_marca_o_mes_e_os_periodos(self):
-        # Em 03/2026, os 121 conjuntos da Celesc vieram com um consumidor cada.
+        # Em 03/2026, os 121 conjuntos de uma distribuidora vieram com um consumidor cada.
         linhas = []
         for m in range(1, 13):
             linhas += mes(1, 10, 2025, m, 1.0, 0.5, 1 if m == 3 else 100)

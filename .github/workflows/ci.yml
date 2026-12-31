@@ -32,12 +32,20 @@ jobs:
       - name: Dependências dos indicadores
         run: pip install --require-hashes -r requirements-indicadores.txt
 
+      # O depósito no Zenodo lê o CITATION.cff.
+      - name: Dependência do depósito
+        run: pip install --require-hashes -r deposito/requirements.txt
+
       - name: Testes
         run: python -m unittest discover -s testes -t . -v
 
       # As fichas de dados são geradas das definições das séries.
       - name: Fichas de dados em dia
         run: python -m coletor fichas --conferir
+
+      # Os metadados saem das fichas e do glossário.
+      - name: Metadados em dia
+        run: python -m coletor metadados --conferir
 
   # Formato das mensagens (CONTRIBUTING.md). Os commits do pull request entram
   # na main como estão, então a mensagem precisa estar certa antes do merge.

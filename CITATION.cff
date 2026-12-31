@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Se usar estes dados, cite a versão que usou e a fonte original de cada série."
+type: dataset
+title: "Asymptora: dados. Séries públicas do setor elétrico brasileiro"
+version: "2026.12"
+date-released: 2026-12-31
+authors:
+  - family-names: Cazuza
+    given-names: Higor
+    affiliation: Asymptora
+    orcid: "https://orcid.org/0009-0003-0728-8764"
+  - family-names: Cazuza
+    given-names: Janaína
+    affiliation: Asymptora
+    orcid: "https://orcid.org/0009-0003-3695-8237"
+abstract: >-
+  Open data series on the Brazilian power sector, collected twice a day from the public portals of the
+  system operator (ONS), the electricity trading chamber (CCEE) and the regulator (ANEEL): hourly marginal
+  operating cost, load, generation by source, wind and solar curtailment, power exchanges between
+  subsystems, daily stored energy and natural energy inflow, the hourly settlement price (PLD), continuity
+  of supply (DEC and FEC) and distributed generation by state. Each day carries a quality flag, revisions
+  made by the source are logged, and the code that collects the series and computes the indicators shown on
+  www.asymptora.com is included. Column names and documentation are in Portuguese. Asymptora's own series and
+  records are under CC BY 4.0 and the code is under the MIT license. Series from ONS and CCEE keep the
+  Creative Commons Attribution license of the source, and series derived from ANEEL data are under the Open
+  Database License (ODbL) 1.0. The license of each file is stated in its header.
+keywords:
+  - Brazilian power sector
+  - electricity prices
+  - curtailment
+  - hydropower storage
+  - load
+  - open data
+  - setor elétrico brasileiro
+  - PLD
+  - CMO
+  - cortes de geração
+license: CC-BY-4.0
+url: "https://www.asymptora.com"
+repository-code: "https://github.com/asymptora/dados"

@@ -1,0 +1,1233 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld",
+      "@type": "skos:ConceptScheme",
+      "dct:title": [
+        {
+          "@language": "pt-BR",
+          "@value": "Glossário da Asymptora"
+        },
+        {
+          "@language": "en",
+          "@value": "Asymptora glossary of the Brazilian power sector"
+        }
+      ],
+      "dct:creator": [
+        {
+          "@id": "https://orcid.org/0009-0003-0728-8764"
+        },
+        {
+          "@id": "https://orcid.org/0009-0003-3695-8237"
+        }
+      ],
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#custo-marginal-de-operacao",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "custo marginal de operação"
+        },
+        {
+          "@language": "en",
+          "@value": "marginal operating cost"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Custo de produzir mais um MWh para atender à carga do submercado, calculado pelos modelos do ONS. O piso e os tetos da ANEEL valem para o PLD, não para o CMO."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, p. 7"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "CMO"
+      },
+      "skos:broadMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00040008"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#preco-de-liquidacao-das-diferencas",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "Preço de Liquidação das Diferenças"
+        },
+        {
+          "@language": "en",
+          "@value": "Settlement Price of Differences"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Preço da energia no mercado de curto prazo, por hora e submercado. A CCEE parte do CMO e aplica o piso e os tetos da ANEEL."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Analysis of Current Biofuels Outlook, Year 2024, em inglês, p. 39 e 40"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "PLD"
+      },
+      "skos:broadMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020117"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#piso-do-pld",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "piso do PLD"
+        },
+        {
+          "@language": "en",
+          "@value": "PLD lower limit (floor)"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Menor valor que o PLD pode ter no ano, fixado pela ANEEL."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Analysis of Current Biofuels Outlook, Year 2024, em inglês, nota 44, \"limit values for the PLD\". \"Floor\" é tradução nossa"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#teto-horario-do-pld",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "teto horário do PLD"
+        },
+        {
+          "@language": "en",
+          "@value": "PLD hourly upper limit (cap)"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Maior valor que o PLD de uma hora pode ter no ano, fixado pela ANEEL."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Analysis of Current Biofuels Outlook, Year 2024, em inglês, nota 44, \"limit values for the PLD\". \"Hourly\" e \"cap\" são tradução nossa"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#teto-estrutural-do-pld",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "teto estrutural do PLD"
+        },
+        {
+          "@language": "en",
+          "@value": "PLD structural upper limit (cap)"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Maior valor que a média diária do PLD pode ter no ano, fixado pela ANEEL."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Analysis of Current Biofuels Outlook, Year 2024, em inglês, nota 44, \"limit values for the PLD\". \"Structural\" e \"cap\" são tradução nossa"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#submercado",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "submercado"
+        },
+        {
+          "@language": "en",
+          "@value": "submarket"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Cada uma das quatro divisões do SIN com preço próprio: Sudeste/Centro-Oeste, Sul, Nordeste e Norte."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Analysis of Current Biofuels Outlook, Year 2024, em inglês, p. 39 e 40"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#mercado-de-curto-prazo",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "mercado de curto prazo"
+        },
+        {
+          "@language": "en",
+          "@value": "short-term market"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Mercado da CCEE em que se liquida, ao PLD, a diferença entre a energia contratada e a medida."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado pelo BNDES, em inglês, no Projects Hub, setor Electricity"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "MCP"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#preco-capturado",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "preço capturado"
+        },
+        {
+          "@language": "en",
+          "@value": "captured price"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Média do PLD ponderada pela geração de cada hora: o valor médio da energia no perfil de geração de uma fonte. Não é receita, que depende dos contratos."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. Sem documento do ONS, da CCEE ou da EPE em inglês com o termo"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#razao-de-captura",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "razão de captura"
+        },
+        {
+          "@language": "en",
+          "@value": "capture ratio"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Preço capturado dividido pela média simples do PLD no mesmo período. Abaixo de 1, a fonte gerou mais nas horas de preço menor."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. Sem documento do ONS, da CCEE ou da EPE em inglês com o termo"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-armazenada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "energia armazenada"
+        },
+        {
+          "@language": "en",
+          "@value": "stored energy"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Energia que a água guardada nos reservatórios pode gerar, em MWmês ou em % da capacidade máxima."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, Annual Report and Financial Statements 2015, em inglês, p. 30"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "EAR"
+      },
+      "skos:broadMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00330012"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-natural-afluente",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "energia natural afluente"
+        },
+        {
+          "@language": "en",
+          "@value": "natural energy inflow"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Energia que pode ser gerada com a água que chega às usinas hidrelétricas, em MW médios."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Hydropower and Climate Change, em inglês, p. 1"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "ENA"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#ena-armazenavel",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "ENA armazenável"
+        },
+        {
+          "@language": "en",
+          "@value": "storable natural energy inflow"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Parte da energia natural afluente que pode ser guardada nos reservatórios ou gerada, sem a que é vertida."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, Hydropower and Climate Change, em inglês, p. 1, para \"natural energy inflow\". \"Storable\" é tradução nossa"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#media-de-longo-termo",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "média de longo termo"
+        },
+        {
+          "@language": "en",
+          "@value": "long-term average (LTA)"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Média histórica da afluência para o mesmo período do ano. A ENA em % da MLT compara a água que chegou com essa média."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, Annual Report and Financial Statements 2015, em inglês, p. 29, com a sigla LTA"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "MLT"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#sistema-interligado-nacional",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "Sistema Interligado Nacional"
+        },
+        {
+          "@language": "en",
+          "@value": "Brazilian Interconnected Power System"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "O sistema de geração e transmissão que liga os quatro subsistemas. Nas séries, é a soma dos quatro."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"About\", com a sigla BIPS. A EPE mantém a sigla SIN em inglês"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "SIN"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#subsistema",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "subsistema"
+        },
+        {
+          "@language": "en",
+          "@value": "subsystem"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Cada uma das quatro partes em que o ONS divide o SIN: Sudeste/Centro-Oeste (SE), Sul (S), Nordeste (NE) e Norte (N). No mercado, as quatro se chamam submercados."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, p. 22 e 52"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#megawatt-medio",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "megawatt médio"
+        },
+        {
+          "@language": "en",
+          "@value": "average MW"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Potência média em um intervalo. Um MWmed durante uma hora é um MWh."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, p. 13; ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide sobre recursos baseados em inversores"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "MWmed"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#carga",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "carga"
+        },
+        {
+          "@language": "en",
+          "@value": "energy load"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Demanda de energia atendida pelo sistema. Desde 29/04/2023, a carga publicada pelo ONS inclui a estimativa da MMGD."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"Renewable Energy Record\""
+      },
+      "skos:relatedMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00320062"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#carga-liquida",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "carga líquida"
+        },
+        {
+          "@language": "en",
+          "@value": "net load"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Carga menos a geração eólica, a solar centralizada e a MMGD estimada. O ONS usa outra conta no plano da operação, que também desconta a geração inflexível."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slides sobre a carga líquida mínima; EPE, PDE 2031, capítulo 3, em inglês, p. 3"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#rampa",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "rampa"
+        },
+        {
+          "@language": "en",
+          "@value": "ramp"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Variação da carga líquida em um intervalo. Na série, é de uma hora para a seguinte. No painel, é a maior alta em três horas seguidas."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"Minimum Net Load Curves\"; EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, p. 14"
+      },
+      "skos:closeMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00260001"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#intercambio",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "intercâmbio"
+        },
+        {
+          "@language": "en",
+          "@value": "energy exchange"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Energia que passa de um subsistema para outro pelas linhas de transmissão. O verificado é o que passou; o programado, o que estava previsto."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide sobre medidas para reduzir o corte"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-solar-centralizada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "geração solar centralizada"
+        },
+        {
+          "@language": "en",
+          "@value": "centralized photovoltaic solar generation"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração das usinas solares ligadas ao SIN e acompanhadas pelo ONS. Não inclui a solar da MMGD."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, p. 12"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-eolica",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "geração eólica"
+        },
+        {
+          "@language": "en",
+          "@value": "wind generation"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração das usinas movidas a vento."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, p. 12"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-distribuida",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "geração distribuída"
+        },
+        {
+          "@language": "en",
+          "@value": "distributed generation (DG)"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração ligada à rede de distribuição, em geral perto do consumo. Os dados do site são os da MMGD."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"Distributed Generation in the BIPS\"; EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "GD"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#micro-e-minigeracao-distribuida",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "micro e minigeração distribuída"
+        },
+        {
+          "@language": "en",
+          "@value": "micro and mini distributed generation"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração de pequeno porte, no regime de compensação, ligada à rede de distribuição por unidades consumidoras. O valor horário é uma estimativa do ONS, e não uma medição."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2031, capítulo 3, em inglês, gráfico 3-3; EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, com a sigla MMDG"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "MMGD"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#potencia-instalada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "potência instalada"
+        },
+        {
+          "@language": "en",
+          "@value": "installed capacity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Potência das unidades de geração em operação. Não é a energia gerada, que depende do recurso e da hora."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, p. 7"
+      },
+      "skos:closeMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00230003"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#corte-de-geracao",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "corte de geração"
+        },
+        {
+          "@language": "en",
+          "@value": "curtailment"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Energia eólica ou solar que a usina poderia ter gerado e não gerou por restrição de operação imposta pelo ONS. É uma estimativa."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"Curtailment in Brazil\"; EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, p. 14, com os dois nomes"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "constrained-off"
+      },
+      "skos:closeMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#razao-da-restricao",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "razão da restrição"
+        },
+        {
+          "@language": "en",
+          "@value": "curtailment reason"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Motivo do corte, na classificação do ONS: REL, CNF, ENE ou PAR."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. Sem documento do ONS, da CCEE ou da EPE em inglês com o termo."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#razao-energetica",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "razão energética"
+        },
+        {
+          "@language": "en",
+          "@value": "energy reason"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Corte porque a geração disponível é maior do que a carga pode receber."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, chama de \"electric energy-related\". O nome \"energy reason\" é usado no Formulário de Referência de 2026 da Engie Brasil Energia, em inglês, item 1.6"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "ENE"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#confiabilidade-eletrica",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "confiabilidade elétrica"
+        },
+        {
+          "@language": "en",
+          "@value": "electrical reliability"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Corte para manter a rede dentro dos limites de segurança da operação."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, chama de \"reliability issues\". O nome \"electrical reliability\" é usado no Formulário de Referência de 2026 da Engie Brasil Energia, em inglês, item 1.6"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "CNF"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#indisponibilidade-externa",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "indisponibilidade externa"
+        },
+        {
+          "@language": "en",
+          "@value": "external unavailability"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Corte porque um equipamento de rede, fora da usina, está indisponível."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado no Formulário de Referência de 2026 da Engie Brasil Energia, em inglês, item 1.6"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "REL"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#parecer-de-acesso",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "parecer de acesso"
+        },
+        {
+          "@language": "en",
+          "@value": "grid access opinion"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Corte por limitação que já constava do parecer de acesso da usina à rede."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. Sem documento do ONS, da CCEE ou da EPE em inglês com o termo."
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "PAR"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-de-referencia",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "geração de referência"
+        },
+        {
+          "@language": "en",
+          "@value": "reference generation"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Quanto a usina poderia gerar sem a restrição, estimado pelo ONS com o vento ou a irradiância. A final também desconta a falta de máquina e o que a usina deixou de gerar abaixo do limite pedido."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado em Characterizing wind and solar curtailment in Brazil, Electric Power Systems Research (S0378779625012593), lido só no trecho público da página do artigo"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#geracao-verificada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "geração verificada"
+        },
+        {
+          "@language": "en",
+          "@value": "verified generation"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração medida da usina."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. Sem documento do ONS, da CCEE ou da EPE em inglês com o termo."
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#energia-nao-gerada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "energia não gerada"
+        },
+        {
+          "@language": "en",
+          "@value": "curtailed energy"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Geração de referência menos geração verificada, com valor negativo igual a zero, nas meias horas com restrição. O painel usa a final."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado no artigo da Electric Power Systems Research (S0378779625012593), lido só no trecho público"
+      },
+      "skos:relatedMatch": {
+        "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020107"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#parcela-cortada",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "parcela cortada"
+        },
+        {
+          "@language": "en",
+          "@value": "curtailment ratio"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Corte dividido pela soma do corte com a geração verificada das mesmas usinas."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado em Yasuda e outros, 2022, Renewable and Sustainable Energy Reviews, 160, 112212 (doi.org/10.1016/j.rser.2022.112212)"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#sistema-de-armazenamento-em-baterias",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "sistema de armazenamento em baterias"
+        },
+        {
+          "@language": "en",
+          "@value": "battery energy storage system"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Conjunto de baterias, conversores e controle que carrega em umas horas e descarrega em outras."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: ONS, apresentação de Júlio César Cândido Vieira no Foro XM, 20/08/2026, em inglês, slide \"Battery Energy Storage Systems (BESS)\""
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "BESS"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#eficiencia-de-ida-e-volta",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "eficiência de ida e volta"
+        },
+        {
+          "@language": "en",
+          "@value": "round-trip efficiency"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Energia que a bateria devolve dividida pela que ela recebeu. O painel usa 85%."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: NREL, Annual Technology Baseline 2024, Utility-Scale Battery Storage. A EPE usa \"cycle efficiency\" no caderno do PDE 2035, p. 31"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#janela-para-armazenamento",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "janela para armazenamento"
+        },
+        {
+          "@language": "en",
+          "@value": "storage price window"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Diferença, dentro do dia, entre as horas mais caras e as mais baratas do CMO. É um teto, e não uma receita."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Tradução nossa. O indicador é da Asymptora"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#duracao-equivalente-de-interrupcao-por-unidade-consumidora",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "duração equivalente de interrupção por unidade consumidora"
+        },
+        {
+          "@language": "en",
+          "@value": "equivalent interruption duration per consumer unit"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Horas que, em média, cada consumidor ficou sem energia no período."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Nome usado em notícia da ANEEL em inglês (www2.aneel.gov.br, notícia 6677), lida só no trecho da busca, porque a página não abriu. Equivale ao SAIDI"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "DEC"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#frequencia-equivalente-de-interrupcao-por-unidade-consumidora",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "frequência equivalente de interrupção por unidade consumidora"
+        },
+        {
+          "@language": "en",
+          "@value": "equivalent interruption frequency per consumer unit"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Vezes que, em média, cada consumidor ficou sem energia no período."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Nome usado em notícia da ANEEL em inglês (www2.aneel.gov.br, notícia 6677), lida só no trecho da busca, porque a página não abriu. Equivale ao SAIFI"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "FEC"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#limite-de-dec-e-de-fec",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "limite de DEC e de FEC"
+        },
+        {
+          "@language": "en",
+          "@value": "DEC and FEC limits"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Valor máximo que a ANEEL define por ano para cada conjunto. O do estado é a média dos conjuntos, ponderada pelos consumidores."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Usado em Service quality performance indicators for electricity distribution in Brazil, Utilities Policy (S095717872200145X), lido só no trecho público"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#conjunto-de-unidades-consumidoras",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "conjunto de unidades consumidoras"
+        },
+        {
+          "@language": "en",
+          "@value": "set of consumer units"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Grupo de consumidores de uma área, para o qual a ANEEL define limites e a distribuidora apura o DEC e o FEC."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: Sem documento do ONS, da CCEE ou da EPE em inglês com o termo. Nome usado em notícia da ANEEL em inglês (www2.aneel.gov.br, notícia 6677), lida só no trecho da busca, porque a página não abriu"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#unidade-consumidora",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "unidade consumidora"
+        },
+        {
+          "@language": "en",
+          "@value": "consumer unit"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Cada ponto de entrega de energia, com medição própria e um só consumidor."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, p. 18"
+      },
+      "skos:altLabel": {
+        "@language": "pt-BR",
+        "@value": "UC"
+      }
+    },
+    {
+      "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld#distribuidora",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://github.com/asymptora/dados/blob/main/metadados/glossario.jsonld"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "pt-BR",
+          "@value": "distribuidora"
+        },
+        {
+          "@language": "en",
+          "@value": "distribution utility"
+        }
+      ],
+      "skos:definition": {
+        "@language": "pt-BR",
+        "@value": "Empresa que leva a energia até o consumidor. O site não identifica nenhuma: mostra estados, regiões e Brasil."
+      },
+      "skos:note": {
+        "@language": "pt-BR",
+        "@value": "Tradução: EPE, PDE 2035, caderno de geração distribuída e baterias, em inglês, p. 22"
+      }
+    }
+  ]
+}

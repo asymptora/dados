@@ -3,6 +3,29 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 31/12/2026: metadados no padrão da área de energia
+
+- **Dois arquivos novos.** `metadados/oemetadata.json`, com as 13 séries no Open Energy Metadata 2.0, e
+  `metadados/glossario.jsonld`, com o glossário em SKOS. Nenhum número, coluna ou endereço muda.
+
+## 31/12/2026: citação, versão com DOI e glossário
+
+- **Citação.** `CITATION.cff` com os dois autores, a versão e um resumo em inglês.
+- **Versão com DOI.** Uma por mês, no formato `AAAA.MM`, em depósito no Zenodo. A lista fica em
+  `deposito/versoes.json`.
+- **Glossário.** `referencias/glossario/`, com termo, sigla, tradução, definição, coluna e a fonte da
+  tradução. Nenhum número muda.
+
+## 30/12/2026: somas e médias com a etiqueta "calculado"
+
+- **Etiqueta.** Em `operacao.json`, a geração por fonte, os cortes em 12 meses e por estado e mês e o
+  intercâmbio; em `distribuicao.json`, a geração distribuída por estado. São somas de usinas e de
+  empreendimentos ou médias do dia. A MMGD continua `estimado`. Nenhum número muda.
+- **CMO e faixas.** Também o CMO por hora, que é a média de duas meias horas, no mapa de calor e no
+  arquivo de cada dia, e a energia armazenada dos submercados, desenhada com a faixa de dez anos.
+- **Dias fechados.** Os arquivos já gravados guardam `publicado` em `cmo-e-pld` até a versão seguinte
+  de cada dia.
+
 ## 30/12/2026: 18/12/2026 em `qualidade/`
 
 - **Duas linhas novas em `qualidade/2026.csv`.** O ONS publicou 18/12 sem a geração nuclear e com parte da
@@ -36,7 +59,7 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
   refeitos com esse peso, os que ficarem mais perto. A linha do mês mantém os consumidores
   publicados. Santa Catarina passa de 8,08 para 8,29 horas em 12 meses. Veja
   [`docs/notas/continuidade.md`](docs/notas/continuidade.md).
-- **Conjunto sem um dos indicadores.** Entra na conta do outro. A Elektro não enviou o FEC de
+- **Conjunto sem um dos indicadores.** Entra na conta do outro. Uma distribuidora não enviou o FEC de
   06/2025: São Paulo e Mato Grosso do Sul ficam com `qualidade` igual a `parcial` no mês e no ano.
 
 ## 29/12/2026: médias e parcelas com a etiqueta "calculado"
@@ -62,7 +85,7 @@ As colunas não mudam. Mudam valores de 693 das 2.349 linhas:
 - **Coluna nova, a última.** `qualidade`, em `series/aneel/continuidade-uf`: `suspeito` quando os
   consumidores do estado no mês ficam abaixo de metade da mediana dos meses vizinhos, e nos
   períodos que têm um mês assim. Hoje, só Santa Catarina em 03/2026: a ANEEL publicou um
-  consumidor em cada um dos 121 conjuntos da Celesc. O valor da fonte não muda.
+  consumidor em cada um dos 121 conjuntos de uma distribuidora. O valor da fonte não muda.
 - **Correção.** Seis conjuntos com DEC ou FEC igual ao limite contavam como acima dele, por
   arredondamento. No Brasil, a parcela acima do limite de DEC em 2025 passa de 22,65% para 22,61%.
 
