@@ -105,7 +105,7 @@ Este documento é para quem vai manter, auditar ou reusar a coleta. O motivo de 
   cada conjunto (o robots.txt do portal proíbe `/api/`), com 10 segundos entre
   pedidos, e grava só agregados por estado.
 - **ANEEL.** A cada janela, a coleta também consulta a página pública dos conjuntos
-  no portal de dados abertos da ANEEL, de que dependem os coletores do par 2 (#33).
+  no portal de dados abertos da ANEEL, de onde saem as séries de distribuição.
   [`estado/aneel.json`](../estado/aneel.json) diz se o portal está no ar e desde
   quando, e só muda quando ele cai ou volta. Com 48 horas fora do ar, abre-se
   uma issue com o rótulo `fonte-aneel` e o erro; ela se fecha quando o portal
