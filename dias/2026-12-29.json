@@ -1,0 +1,351 @@
+{
+  "versao_do_esquema": "1.0",
+  "pagina": "dia",
+  "commit_dos_dados": "655c52fbd9b50cce8a59277729120bbe06da76c4",
+  "gerado_em": "2026-12-30T21:40:47-03:00",
+  "licencas": [
+    {
+      "fonte": "ONS",
+      "licenca": "Creative Commons Atribuição (CC BY), conforme os termos do portal de dados abertos do ONS; cálculos da Asymptora em CC BY 4.0",
+      "endereco": "https://creativecommons.org/licenses/by/4.0/",
+      "atribuicao": "Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)"
+    },
+    {
+      "fonte": "CCEE",
+      "licenca": "Creative Commons Atribuição 4.0 Internacional (CC BY 4.0); cálculos da Asymptora na mesma licença",
+      "endereco": "https://creativecommons.org/licenses/by/4.0/",
+      "atribuicao": "Asymptora, a partir de dados da CCEE. Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)"
+    }
+  ],
+  "dia": "2026-12-29",
+  "verificacao": {
+    "ultima": "2026-12-30T21:39:54-03:00",
+    "proxima": "2026-12-30T22:37:00-03:00"
+  },
+  "situacao": [
+    {
+      "fonte": "ONS",
+      "conjunto": "cmo-semi-horario",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-30",
+      "cobre_ate": "2026-12-31",
+      "ultimo_completo": "2026-12-31",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "curva-carga",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-28",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "geracao-usina-2",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "restricao_coff_eolica_usi",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "restricao_coff_fotovoltaica",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "ear-diario-por-subsistema",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "ONS",
+      "conjunto": "intercambio-nacional",
+      "situacao": "em_dia",
+      "motivo": null,
+      "esperado_ate": "2026-12-29",
+      "cobre_ate": "2026-12-29",
+      "ultimo_completo": "2026-12-29",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    },
+    {
+      "fonte": "CCEE",
+      "conjunto": "pld_horario",
+      "situacao": "falha_nossa",
+      "motivo": "PLD de 2027: arquivo sem linhas",
+      "esperado_ate": "2026-12-31",
+      "cobre_ate": "2026-12-30",
+      "ultimo_completo": "2026-12-30",
+      "tentativas_em": ["2026-12-30T21:40:14-03:00"]
+    }
+  ],
+  "indicadores": {
+    "pld_medio": {
+      "valor": 57.31,
+      "unidade": "R$/MWh",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "calculado",
+      "fonte": "CCEE",
+      "metodo": "cmo-e-pld",
+      "recorte": "SE/CO"
+    },
+    "horas_no_piso": {
+      "valor": 24,
+      "unidade": "horas",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "calculado",
+      "fonte": "CCEE",
+      "metodo": "cmo-e-pld",
+      "recorte": "SE/CO"
+    },
+    "carga_media": {
+      "valor": 97.952336,
+      "unidade": "GW",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "recorte": "SIN",
+      "referencia": {
+        "descricao": "13 terças-feiras anteriores",
+        "minimo": 84.40901,
+        "mediana": 90.434114,
+        "maximo": 98.608286,
+        "amostra": 13,
+        "posicao": {
+          "situacao": "dentro",
+          "percentil": 92.307692
+        }
+      }
+    },
+    "corte_eolico_solar": {
+      "valor": 97.186207,
+      "unidade": "GWh",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "preliminar",
+      "fonte": "ONS",
+      "metodo": "cortes-de-geracao",
+      "recorte": "SIN",
+      "referencia": {
+        "descricao": "30 dias até a data",
+        "minimo": 4.041688,
+        "mediana": 76.676435,
+        "maximo": 225.61771,
+        "amostra": 30,
+        "posicao": {
+          "situacao": "dentro",
+          "percentil": 63.333333
+        },
+        "aviso": "os dias da faixa estão em estágios diferentes de revisão pela fonte"
+      }
+    },
+    "energia_armazenada": {
+      "valor": 61.282077,
+      "unidade": "%",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "energia-armazenada",
+      "recorte": "SIN",
+      "referencia": {
+        "descricao": "mesma data, 2016 a 2025",
+        "minimo": 22.913097,
+        "mediana": 31.932485,
+        "maximo": 60.94574,
+        "amostra": 10,
+        "posicao": {
+          "situacao": "acima",
+          "percentil": 100.0
+        },
+        "aviso": "A capacidade de armazenamento (SIN) mudou entre os anos comparados: em 23/02/2019, de 285.296 para 285.759 MWmês (+0,2%); em 26/10/2019, de 285.759 para 286.658 MWmês (+0,3%); em 27/08/2022, de 286.658 para 287.460 MWmês (+0,3%)."
+      }
+    }
+  },
+  "graficos": {
+    "carga-e-carga-liquida": {
+      "unidade": "GW",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "calculado",
+      "fonte": "ONS",
+      "metodo": "carga-liquida",
+      "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "series": [
+        {
+          "id": "carga",
+          "rotulo": "carga",
+          "valores": [94.818476, 91.095308, 88.195717, 86.000867, 84.838965, 83.774445, 85.299741, 90.04499, 95.275575, 98.335316, 101.252645, 103.455706, 103.366014, 104.387993, 103.945856, 103.277816, 102.62602, 100.978309, 100.462852, 105.050199, 106.707849, 107.794375, 106.68266, 103.18838]
+        },
+        {
+          "id": "carga_liquida",
+          "rotulo": "carga líquida",
+          "valores": [71.309162, 67.709767, 65.37001, 63.405278, 62.382342, 59.328222, 49.90895, 45.404306, 41.948102, 39.544875, 39.460664, 39.469977, 39.726741, 41.671225, 47.220142, 52.474768, 60.761692, 72.85607, 81.614764, 85.306875, 85.525868, 85.647929, 83.816932, 79.765564]
+        }
+      ]
+    },
+    "corte-por-fonte": {
+      "unidade": "GWh por hora",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "preliminar",
+      "fonte": "ONS",
+      "metodo": "cortes-de-geracao",
+      "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "series": [
+        {
+          "id": "eolica",
+          "rotulo": "eólica",
+          "valores": [0.134931, 0.018148, 0.231005, 0.265656, 0.181304, 0.229406, 1.184233, 5.992259, 8.916107, 9.661563, 10.384217, 9.71778, 8.663067, 5.958771, 5.013228, 3.334229, 2.023836, 1.028155, 0.122242, 0.080814, 0.309442, 0.085966, 0.0, 0.0]
+        },
+        {
+          "id": "solar",
+          "rotulo": "solar",
+          "valores": [0.0, 0.0, 0.0, 0.0, 0.0, 1.3e-05, 0.241994, 3.490971, 3.62584, 3.983931, 4.203525, 3.778969, 2.455825, 1.075364, 0.675545, 0.103486, 0.014385, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    "cmo-e-pld": {
+      "unidade": "R$/MWh",
+      "periodo": {
+        "inicio": "2026-12-29",
+        "fim": "2026-12-29"
+      },
+      "etiqueta": "publicado",
+      "fonte": "CCEE e ONS",
+      "metodo": "cmo-e-pld",
+      "eixo": ["0h", "1h", "2h", "3h", "4h", "5h", "6h", "7h", "8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h", "18h", "19h", "20h", "21h", "22h", "23h"],
+      "series": [
+        {
+          "id": "cmo_se_co",
+          "rotulo": "CMO SE/CO",
+          "valores": [0.09, 0.08, 0.06, 0.05, 0.07, 0.07, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.08, 0.26, 19.53, 26.56, 31.66, 125.52, 26.66, 10.99]
+        },
+        {
+          "id": "cmo_n",
+          "rotulo": "CMO N",
+          "valores": [86.97, 84.49, 47.77, 26.27, 21.76, 17.46, 16.2, 14.16, 13.95, 14.11, 14.29, 14.66, 14.87, 15.04, 15.27, 15.39, 15.5, 22.09, 42.55, 45.49, 66.22, 93.36, 100.69, 93.58]
+        },
+        {
+          "id": "pld_se_co",
+          "rotulo": "PLD SE/CO",
+          "valores": [57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31, 57.31]
+        }
+      ],
+      "linhas": [
+        {
+          "id": "piso",
+          "rotulo": "piso do PLD",
+          "valor": 57.31
+        }
+      ]
+    }
+  },
+  "tabelas": {},
+  "revisao": {
+    "unidade": "GWh",
+    "fonte": "ONS",
+    "metodo": "cortes-de-geracao",
+    "dias": [
+      {
+        "data": "2026-12-23",
+        "primeira_coleta": 67.609448,
+        "valor_atual": 94.584195,
+        "variacao": 39.897896,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-24",
+        "primeira_coleta": 101.841944,
+        "valor_atual": 134.162069,
+        "variacao": 31.735574,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-25",
+        "primeira_coleta": 134.211944,
+        "valor_atual": 179.864618,
+        "variacao": 34.015359,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-26",
+        "primeira_coleta": 89.316557,
+        "valor_atual": 121.949885,
+        "variacao": 36.536706,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-27",
+        "primeira_coleta": 105.578962,
+        "valor_atual": 135.87959,
+        "variacao": 28.699494,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-28",
+        "primeira_coleta": 52.61796,
+        "valor_atual": 65.154302,
+        "variacao": 23.825215,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      },
+      {
+        "data": "2026-12-29",
+        "primeira_coleta": 89.672276,
+        "valor_atual": 97.186207,
+        "variacao": 8.379325,
+        "coletado_em": "2026-12-30T21:38:16-03:00"
+      }
+    ]
+  },
+  "fechamento": {
+    "versao": 1,
+    "fechado_em": "2026-12-30T21:40:47-03:00",
+    "origem": "no_fechamento",
+    "lacunas": [],
+    "anteriores": []
+  }
+}
