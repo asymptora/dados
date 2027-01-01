@@ -150,7 +150,7 @@
       "additionalProperties": false,
       "properties": {
         "versao": {
-          "description": "1 no fechamento, 2 em até sete dias, 3 aos 30 dias; as seguintes, por revisão relevante",
+          "description": "1 no fechamento, 2 em até sete dias, 3 aos 30 dias; as seguintes, por revisão relevante. Uma correção da carga usa o número seguinte, e as outras continuam dele",
           "type": "integer",
           "minimum": 1
         },
@@ -163,6 +163,10 @@
             "no_fechamento",
             "montado_depois"
           ]
+        },
+        "correcao": {
+          "description": "Só quando verdadeiro: a versão saiu porque a fonte corrigiu a carga do dia, fora das datas de sete e de 30 dias",
+          "const": true
         },
         "lacunas": {
           "description": "O que faltava, num dia que não fechou em sete dias",
@@ -188,6 +192,9 @@
               },
               "fechado_em": {
                 "$ref": "comum.schema.json#/$defs/instante"
+              },
+              "correcao": {
+                "const": true
               },
               "mudou": {
                 "type": "array",

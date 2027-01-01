@@ -21,7 +21,8 @@ fonte fora do ar, ou com falha na nossa coleta, o dia espera: não se sabe se el
 | 1 | No fechamento |
 | 2 | Em até sete dias depois do fechamento: na data, ou antes, quando o dia é reaberto |
 | 3 | 30 dias depois do fechamento |
-| 4 em diante | Quando a fonte faz uma revisão relevante que muda a página |
+| As seguintes | Quando a fonte faz uma revisão relevante que muda a página |
+| A qualquer momento | Quando a fonte corrige a carga média do dia em mais de 2% |
 
 - Os prazos contam dias, e não horas.
 - As versões 2 e 3 saem mesmo sem mudança: dizem que o dia foi conferido de novo.
@@ -30,11 +31,30 @@ fonte fora do ar, ou com falha na nossa coleta, o dia espera: não se sabe se el
   que mudou. As outras datas continuam a contar do fechamento: a versão 2 que saiu antes não sai de
   novo aos sete dias, e a 3 sai aos 30. O comando para com erro, sem gravar nada, se o dia ainda não
   fechou ou se ainda falta dado dele. Se nada muda na página, não há versão nova.
+- Em cada coleta, a carga média de cada dia fechado é comparada com a da fonte. Se a diferença
+  passa de 2%, sai uma versão nova, com `correcao` igual a `true`, sem esperar a data. Ela não
+  substitui as versões de sete e de 30 dias, que saem nas datas delas com o número seguinte ao da
+  última. Uma carga nova com falta não é correção: a página fica como está.
 - Revisão relevante é a que tem `relevante` igual a `sim` em `revisoes/AAAA.csv`: mais de 1% do
   total de um mês, ou mais de 0,5 ponto percentual da energia armazenada. Vale para o dia e para
   os períodos das faixas dele: 91 dias antes, e a mesma data em dez anos no reservatório.
 - `fechamento.anteriores` lista as versões passadas. Em cada uma, `mudou` diz o que mudou depois
   dela, com duas casas. Mudança menor que isso não é escrita.
+
+## Por que 2% da carga
+
+Em 29/12/2026, o ONS corrigiu a carga de 25/12, e a página já estava fechada com o valor errado. A
+mudança não foi dada como relevante: a regra pede 1% do total do mês e não conta os últimos sete
+dias, que a fonte ainda consolida. Nada abria versão entre a 1 e a 3.
+
+| Dias fechados, de 19 a 29/12/2026 | Mudança da carga média, do fechamento até 31/12 |
+|---|---:|
+| 25/12 | 31,9% |
+| 24/12, a maior dos outros dez | 0,6% |
+
+O limite fica mais de três vezes acima da consolidação normal. São só 11 dias: a medida precisa ser
+refeita com mais dias fechados. O corte não é gatilho, porque muda muito sem que haja erro: de 24 a
+28/12, subiu de 16% a 35% depois do fechamento, por consolidação da fonte.
 
 ## O que cada número é
 
@@ -78,4 +98,5 @@ sabe qual foi o primeiro valor final deles.
 
 - Uma revisão do PLD pela CCEE não entra em `revisoes/`: depois da versão 3, ela não gera uma
   versão nova.
-- Entre as versões 1 e 3, uma revisão espera a próxima data do calendário.
+- Até a versão de 30 dias, uma revisão que não muda a carga média em mais de 2% espera a próxima
+  data do calendário.
