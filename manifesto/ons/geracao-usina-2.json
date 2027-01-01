@@ -694,35 +694,35 @@
     },
     "GERACAO_USINA-2_2026_11.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_11.parquet",
-      "sha256": "6b33efdc45a65a9b894447e545cb925149d130a01aa40d1074fcd5ca3533cba8",
-      "bytes": 4474969,
+      "sha256": "6ffd27dd0a484b3052e39206b170e87bb6302466fa1da9a46c50892fecff0755",
+      "bytes": 4462305,
       "linhas": 497856,
       "dias": 30,
-      "coletado_em": "2026-12-31T13:07:35-03:00",
+      "coletado_em": "2026-12-31T21:38:11-03:00",
       "cobre_ate": "2026-11-30",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_11.6b33efdc45a6.parquet",
+      "anexo": "GERACAO_USINA-2_2026_11.6ffd27dd0a48.parquet",
       "series": [
         "geracao-horaria"
       ],
-      "etag": "095a57f284a2b32b8922ac21556bdcdf",
-      "modificado_na_fonte": "2026-12-31T12:06:54-03:00"
+      "etag": "01832476a3eece62c4820c0ffb0f0009",
+      "modificado_na_fonte": "2026-12-31T19:06:40-03:00"
     },
     "GERACAO_USINA-2_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
-      "sha256": "d0145cbc82e93e7c6b70b8a9cd77ba62ed5b39cf10d62af1a106f4a5d15dad5c",
-      "bytes": 4519264,
+      "sha256": "1dc9ad29348183ba3a46195b07d013c4b2052ed102003ea2a4edac2821b11353",
+      "bytes": 4518303,
       "linhas": 501480,
       "dias": 30,
-      "coletado_em": "2026-12-31T13:07:35-03:00",
+      "coletado_em": "2026-12-31T21:38:11-03:00",
       "cobre_ate": "2026-12-30",
       "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_12.d0145cbc82e9.parquet",
+      "anexo": "GERACAO_USINA-2_2026_12.1dc9ad293481.parquet",
       "series": [
         "geracao-horaria"
       ],
-      "etag": "c59969636351d3d959a771bd60813a5e",
-      "modificado_na_fonte": "2026-12-31T12:04:42-03:00"
+      "etag": "38263f22a24392eb7166639b13827eaa",
+      "modificado_na_fonte": "2026-12-31T19:04:30-03:00"
     }
   }
 }

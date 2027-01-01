@@ -5456,7 +5456,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2026-12-20,solar,NE,CE,Conj. Russas II 230 kV,CJU_CE4FRSD,-,ENE,SIS,629.943,624.933,624.933,602,completo
 2026-12-20,solar,NE,CE,Conj. Abaiara 230 kV,CJU_CEAB2,-,ENE,SIS,718.034,712.153,712.153,600,completo
 2026-12-20,solar,NE,CE,Conj. Jaguaruana II 230 kV,CJU_CEAPA,-,ENE,SIS,917.024,910.233,910.233,600,completo
-2026-12-20,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,0.242,0.000,0.000,600,completo
+2026-12-20,solar,NE,CE,Conj. Calcário,CJU_CECAL,-,ENE,SIS,513.564,507.052,507.052,600,completo
 2026-12-20,solar,NE,CE,Conj. Serra do Mato,CJU_CEFSEM,-,ENE,SIS,426.159,421.290,421.290,602,completo
 2026-12-20,solar,NE,CE,Conj. Lavras,CJU_CELAV,-,ENE,SIS,815.378,780.499,780.499,602,completo
 2026-12-20,solar,NE,CE,Conj. Lins,CJU_CELINS,-,ENE,SIS,673.711,668.327,668.327,603,completo
@@ -5484,7 +5484,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2026-12-20,solar,NE,PI,Conj. SJP,CJU_PISJP,-,ENE,SIS,834.722,825.831,825.831,600,completo
 2026-12-20,solar,NE,RN,Conj. Assu Sol,CJU_RNASO,-,ENE,SIS,0.000,0.000,0.000,601,completo
 2026-12-20,solar,NE,RN,Conj. Floresta,CJU_RNFLO,-,ENE,SIS,232.359,232.359,232.359,600,completo
-2026-12-20,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,ENE,SIS,1363.014,1313.207,1313.207,600,completo
+2026-12-20,solar,NE,RN,Conj. Açú III 230 kV,CJU_RNMEND,-,ENE,SIS,2043.780,2038.884,2038.884,600,completo
 2026-12-20,solar,NE,RN,Conj. Monte Verde Solar,CJU_RNMVS,-,ENE,SIS,950.487,910.677,910.677,602,completo
 2026-12-20,solar,NE,RN,Conj. Serra do Mel C,CJU_RNSDMC,-,ENE,SIS,2062.949,2040.809,2040.809,602,completo
 2026-12-20,solar,NE,RN,Conj. Simplice,CJU_RNSPC,-,ENE,SIS,579.725,562.558,562.558,601,completo
@@ -5506,7 +5506,7 @@ data,fonte,subsistema,uf,usina,id_ons,ceg,razao,origem,energia_nao_gerada_mwh,en
 2026-12-20,solar,SE,MG,Conj. Jaíba V,CJU_MGSDJ,-,ENE,SIS,2046.188,2016.271,2016.271,620,completo
 2026-12-20,solar,SE,MG,Conj. Lar do Sol,CJU_MGUFLS,-,ENE,SIS,1545.803,1539.419,1539.419,620,completo
 2026-12-20,solar,SE,MG,Conj. Paracatu,CJU_MGUFPU,-,ENE,SIS,1258.472,1246.763,1246.763,620,completo
-2026-12-20,solar,SE,MG,Conj. Urucuia 2 (Distribuição),CJU_MGUFUR,-,ENE,SIS,318.296,62.739,62.739,619,completo
+2026-12-20,solar,SE,MG,Conj. Urucuia 2 (Distribuição),CJU_MGUFUR,-,ENE,SIS,513.601,511.409,511.409,619,completo
 2026-12-20,solar,SE,MG,Conj. Jaíba 4 (Distribuição),CJU_MGUJAI,-,ENE,SIS,0.000,0.000,0.000,616,completo
 2026-12-20,solar,SE,MG,Conj. Vista Alegre - Janaúba,CJU_MGVST1,-,ENE,SIS,3130.905,3036.771,3036.771,620,completo
 2026-12-20,solar,SE,MG,Conj. Varzea da Palma 7,CJU_MGVZP,-,ENE,SIS,355.746,311.704,311.704,598,completo

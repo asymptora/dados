@@ -422,19 +422,19 @@
     },
     "EAR_DIARIO_SUBSISTEMA_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2026.parquet",
-      "sha256": "91e8d89c8651b05af4188febfca2052468a81cab94e7d097566d40a3525b7a21",
-      "bytes": 31104,
+      "sha256": "1536af7b676081fd6e3979fa56ea3a4fdf64e4b6f2ba1b357e5e3008f0a44048",
+      "bytes": 31091,
       "linhas": 1456,
       "dias": 364,
-      "coletado_em": "2026-12-31T13:07:35-03:00",
+      "coletado_em": "2026-12-31T21:38:11-03:00",
       "cobre_ate": "2026-12-30",
       "release": "dados-2026-12",
-      "anexo": "EAR_DIARIO_SUBSISTEMA_2026.91e8d89c8651.parquet",
+      "anexo": "EAR_DIARIO_SUBSISTEMA_2026.1536af7b6760.parquet",
       "series": [
         "ear-diario"
       ],
-      "etag": "9b7657aadfb8c7f8ae592592c4c25b03",
-      "modificado_na_fonte": "2026-12-31T12:02:03-03:00"
+      "etag": "a65c0bd8753479e57f127a6828074d51",
+      "modificado_na_fonte": "2026-12-31T19:01:48-03:00"
     }
   }
 }
