@@ -30,6 +30,26 @@ class Metadados(unittest.TestCase):
         self.assertEqual(self.dados["version"], self.citacao["version"])
         self.assertIn(COMMIT, self.dados["description"])
 
+    def test_a_nota_entra_so_na_versao_dela(self):
+        notas = {self.citacao["version"]: "Carga de 25/12: 65,06 < 85,80 GW.", "2030.01": "de outra versão"}
+        descricao = d.metadados(self.citacao, COMMIT, notas)["description"]
+        self.assertIn("<p>Carga de 25/12: 65,06 &lt; 85,80 GW.</p>", descricao)
+        self.assertNotIn("de outra versão", descricao)
+        self.assertEqual(descricao.count("<p>"), self.dados["description"].count("<p>") + 1)
+
+    def test_a_versao_de_janeiro_conta_o_erro_de_25_12(self):
+        notas = d.le_notas(d.NOTAS.read_text(encoding="utf-8"))
+        descricao = d.metadados(self.citacao | {"version": "2027.01"}, COMMIT, notas)["description"]
+        for trecho in ("25/12", "65,06 GW", "85,80 GW", "versão 2026.12"):
+            self.assertIn(trecho, descricao)
+        # O depósito 2026.12 já está publicado e não muda.
+        self.assertNotIn("2026.12", notas)
+
+    def test_nota_de_versao_fora_do_formato_e_recusada(self):
+        for texto in ('{"2027.1": "a"}', '{"2027.01": ""}', '{"2027.01": ["a"]}'):
+            with self.assertRaises(d.Recusa):
+                d.le_notas(texto)
+
     def test_versao_fora_do_formato_e_recusada(self):
         texto = d.CITACAO.read_text(encoding="utf-8").replace(f'version: "{self.citacao["version"]}"', 'version: "1.0"')
         with self.assertRaises(d.Recusa):

@@ -17,9 +17,11 @@ O token também permite publicar e fica só nesse ambiente. A rotina nunca publi
 ## A cada mês
 
 1. Escolher o commit. Se houver notebook publicado no mês, usar o commit que ele declara.
-2. Atualizar `version` e `date-released` no `CITATION.cff`, por pull request.
+2. Atualizar `version` e `date-released` no `CITATION.cff`, por pull request. Se quem usa a versão precisa
+   saber de algo, como um erro da anterior, escrever em `deposito/notas.json`: o texto entra na descrição
+   dela. O depósito já publicado não muda.
 3. Rodar o workflow `deposito`, com o commit. Ele cria o rascunho e mostra o endereço e o DOI reservado.
-4. Abrir o rascunho no Zenodo e conferir autores, título, versão, licença, resumo, comunidade e arquivo. Em
+4. Abrir o rascunho no Zenodo e conferir autores, título, versão, licença, resumo, nota, comunidade e arquivo. Em
    Licenses, acrescentar a ODbL 1.0, que vale para as séries derivadas da ANEEL: a rotina só consegue
    declarar uma licença.
 5. Com a aprovação dos dois autores, publicar na tela do Zenodo. **DOI publicado não se apaga.**

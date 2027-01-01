@@ -27,6 +27,8 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 CITACAO = RAIZ / "CITATION.cff"
 VERSOES = RAIZ / "deposito" / "versoes.json"
+#: O que quem usa uma versão precisa saber, como um erro da anterior. Vai na descrição dela.
+NOTAS = RAIZ / "deposito" / "notas.json"
 ZENODO = "https://zenodo.org"
 COMUNIDADE = "asymptora"
 VERSAO = re.compile(r"20\d\d\.(0[1-9]|1[0-2])")
@@ -44,7 +46,15 @@ def le_citacao(texto: str) -> dict:
     return citacao
 
 
-def metadados(citacao: dict, commit: str) -> dict:
+def le_notas(texto: str) -> dict[str, str]:
+    notas = json.loads(texto)
+    for versao, nota in notas.items():
+        if not VERSAO.fullmatch(versao) or not isinstance(nota, str) or not nota.strip():
+            raise Recusa(f"nota da versão {versao!r} vazia ou fora do formato em deposito/notas.json")
+    return notas
+
+
+def metadados(citacao: dict, commit: str, notas: dict[str, str] | None = None) -> dict:
     """Metadados do depósito. Autores, título, versão e resumo são os do CITATION.cff."""
     codigo = citacao["repository-code"]
     arvore = f"{codigo}/tree/{commit}"
@@ -52,6 +62,7 @@ def metadados(citacao: dict, commit: str) -> dict:
         citacao["abstract"].strip(),
         "Em português: séries públicas do ONS, da CCEE e da ANEEL, com o código da coleta e dos "
         "indicadores. A licença de cada pasta está no README.md, e a de cada série, no topo do arquivo.",
+        *([notas[str(citacao["version"])]] if notas and str(citacao["version"]) in notas else []),
         f"Commit: {commit}.",
     ]
     return {
@@ -154,7 +165,7 @@ def main(argumentos: list[str] | None = None) -> int:
         citacao = le_citacao(CITACAO.read_text(encoding="utf-8"))
         versao = str(citacao["version"])
         ultimo = anterior(json.loads(VERSOES.read_text(encoding="utf-8")), versao)
-        dados = metadados(citacao, o.commit)
+        dados = metadados(citacao, o.commit, le_notas(NOTAS.read_text(encoding="utf-8")))
         arquivo = monta_arquivo(o.commit, versao, o.destino.resolve())
         print(json.dumps(dados, ensure_ascii=False, indent=2))
         print(f"{arquivo.name}: {arquivo.stat().st_size} bytes")
