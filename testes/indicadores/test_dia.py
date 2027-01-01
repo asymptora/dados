@@ -1,6 +1,7 @@
 """Dia fechado: quando fecha, quando sai versão nova, o que mudou e o formato dos arquivos."""
 
 import copy
+import io
 import json
 import shutil
 import tempfile
@@ -13,6 +14,7 @@ import pandas as pd
 
 from coletor import revisoes as revisoes_do_coletor
 from coletor import series as series_do_coletor
+from indicadores import __main__ as comando
 from indicadores import dia, leitura, montar, pagina
 from testes.test_esquemas import ESQUEMAS, desencontros, erros
 
@@ -178,6 +180,47 @@ class Versoes(unittest.TestCase):
         self.assertEqual(self.fechar("2027-02-01T13:07"), ["2026-12-19"])
         self.assertEqual(self.ler()["versao"], 3)
         self.assertEqual(self.fechar("2027-02-01T14:07"), [])
+
+    def test_reabrir_antecipa_a_versao(self):
+        self.fechar("2026-12-28T13:10")
+        self.valor = 12.5
+        self.assertEqual(self.fechar("2027-01-01T11:00"), [], "sem o pedido, espera o calendário")
+        self.assertEqual(self.fechar("2027-01-01T11:00", reabrir=[date(2026, 12, 19)]), ["2026-12-19"])
+        f = self.ler()
+        self.assertEqual(
+            (f["versao"], f["fechado_em"], f["origem"], f["anteriores"]),
+            (2, "2027-01-01T11:00:00-03:00", "no_fechamento", [{"versao": 1, "fechado_em": "2026-12-28T13:10:00-03:00", "mudou": ["Corte eólico e solar: de 10,00 para 12,50 GWh."]}]),
+        )
+        self.assertEqual(self.fechar("2027-01-01T11:05"), [], "sem a opção, a segunda execução não grava nada")
+        self.assertEqual(self.fechar("2027-01-04T13:07"), [], "a versão 2 já saiu")
+        self.assertEqual(self.fechar("2027-01-26T21:37"), [])
+        self.assertEqual(self.fechar("2027-01-27T13:07"), ["2026-12-19"], "a versão 3 conta do fechamento, e não da reabertura")
+        self.assertEqual(self.ler()["versao"], 3)
+
+    def test_reabrir_sem_mudanca_nao_grava(self):
+        self.fechar("2026-12-28T13:10")
+        self.assertEqual(self.fechar("2027-01-01T11:00", reabrir=[date(2026, 12, 19)]), [])
+        self.assertEqual(self.ler()["versao"], 1)
+        self.assertEqual(self.fechar("2027-01-04T13:07"), ["2026-12-19"], "a conferência de sete dias continua de pé")
+
+    def test_reabrir_para_com_erro_antes_de_gravar(self):
+        self.fechar("2026-12-28T13:10")
+        self.valor = 12.5
+        with self.assertRaisesRegex(dia.PedidoInvalido, "2026-12-20 ainda não fechou"):
+            self.fechar("2027-01-01T11:00", reabrir=[date(2026, 12, 19), date(2026, 12, 20)])
+        self.assertEqual(self.ler()["versao"], 1, "nenhum dia é gravado quando um dos pedidos não vale")
+        self.faltas = {"2026-12-19": ["O ONS não publicou a carga."]}
+        with self.assertRaisesRegex(dia.PedidoInvalido, "2026-12-19 ainda tem lacuna: O ONS não publicou a carga."):
+            self.fechar("2027-01-01T11:00", reabrir=[date(2026, 12, 19)])
+        self.assertEqual(self.ler()["versao"], 1)
+
+    def test_reabrir_pela_linha_de_comando(self):
+        with mock.patch.object(dia, "fechar", return_value=[]) as f, mock.patch("builtins.print"):
+            self.assertEqual(comando.principal(["fechar", "--commit", "abcdef1", "--reabrir", "2026-12-25", "--reabrir", "2026-12-26"]), 0)
+        self.assertEqual(f.call_args.kwargs["reabrir"], [date(2026, 12, 25), date(2026, 12, 26)])
+        with mock.patch.object(dia, "fechar", side_effect=dia.PedidoInvalido("2026-12-25 ainda não fechou")), mock.patch("sys.stderr", new_callable=io.StringIO) as saida:
+            self.assertEqual(comando.principal(["fechar", "--commit", "abcdef1", "--reabrir", "2026-12-25"]), 1)
+        self.assertIn("2026-12-25 ainda não fechou", saida.getvalue())
 
     def test_revisao_relevante_depois_da_terceira(self):
         self.fechar("2026-12-21T13:07")

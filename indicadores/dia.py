@@ -4,9 +4,10 @@ Um dia fecha quando carga, geração, cortes, CMO, PLD, reservatório e intercâ
 estão publicados e completos. Se a fonte não corrige uma falta em sete dias, contados
 do próprio dia, ele fecha com a lacuna escrita.
 
-- Versão 1: no fechamento. Versão 2: sete dias depois. Versão 3: 30 dias depois.
+- Versão 1: no fechamento. Versão 2: em até sete dias. Versão 3: 30 dias depois.
 - Da 4 em diante: só quando a fonte faz uma revisão relevante (revisoes/AAAA.csv) que
   muda a página.
+- Um dia errado é reaberto à mão, com --reabrir, sem esperar a data da versão seguinte.
 
 Cada versão guarda tudo o que a página mostra, inclusive as faixas históricas. A página
 de um dia não lê nenhuma série, e só muda com uma versão nova, que diz o que mudou.
@@ -15,6 +16,7 @@ de um dia não lê nenhuma série, e só muda com uma versão nova, que diz o qu
 from __future__ import annotations
 
 import json
+from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -267,15 +269,32 @@ def proxima_versao(fechamento: dict, agora: datetime) -> int | None:
     return max(devidas, default=None)
 
 
-def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = False) -> list[Path]:
+class PedidoInvalido(ValueError):
+    """O dia pedido não pode ser reaberto."""
+
+
+def _conferir_pedidos(raiz: Path, s: Series, conjuntos: dict[str, dict], reabrir: Collection[date]) -> None:
+    """Para antes de gravar qualquer dia se um dos pedidos não pode ser reaberto."""
+    for dia in reabrir:
+        if not (raiz / "dias" / f"{dia}.json").exists():
+            raise PedidoInvalido(f"{dia} ainda não fechou: não há o que reabrir.")
+        if faltas := lacunas(s, conjuntos, dia):
+            raise PedidoInvalido(f"{dia} ainda tem lacuna: {' '.join(faltas)}")
+
+
+def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = False, reabrir: Collection[date] = ()) -> list[Path]:
     """Fecha os dias prontos e grava as versões devidas; devolve os arquivos gravados.
 
     Duas execuções seguidas sem dado novo gravam na primeira e não mudam nada na segunda.
+    Um dia de `reabrir` ganha a versão seguinte agora, se a página muda.
     """
     ctx = pagina.contexto(raiz, commit, agora.isoformat(timespec="seconds"))
     conjuntos = {c["conjunto"]: c for c in ctx.conjuntos}
     revisoes = _ler_revisoes(raiz)
     pasta, s, gravados = raiz / "dias", None, []
+    if reabrir:
+        s = carregar(raiz)
+        _conferir_pedidos(raiz, s, conjuntos, reabrir)
     for d in pd.date_range(INICIO, agora.date() - timedelta(days=1), freq="D"):
         dia, arquivo = d.date(), pasta / f"{d:%Y-%m-%d}.json"
         atual = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else None
@@ -286,7 +305,7 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
                 continue
         else:
             f = atual["fechamento"]
-            versao = proxima_versao(f, agora)
+            versao = f["versao"] + 1 if dia in reabrir else proxima_versao(f, agora)
             if versao is None and f["versao"] >= max(VERSOES) and revisao_relevante(revisoes, dia, f["fechado_em"]):
                 versao = f["versao"] + 1
             if versao is None:
@@ -303,7 +322,7 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
         if atual is not None:
             f = atual["fechamento"]
             frases = mudou(atual, novo)
-            if versao > max(VERSOES) and not frases:
+            if (versao > max(VERSOES) or dia in reabrir) and not frases:
                 continue
             # O que mudou fica com a versão antiga: foi depois dela que mudou.
             novo["fechamento"] |= {"origem": f["origem"], "anteriores": [*f["anteriores"], {"versao": f["versao"], "fechado_em": f["fechado_em"], "mudou": frases}]}
