@@ -5,8 +5,8 @@ feita por `coletor/distribuicao.py`.
 
 ## A regra e onde a série se afasta dela
 
-O [Prodist, Módulo 8](https://www2.aneel.gov.br/cedoc/aren2021956_2_7.pdf) (Anexo VIII da Resolução
-Normativa ANEEL 956/2021) manda juntar os meses assim: `Σ(valor do mês × consumidores do mês) ÷
+O [Prodist, Módulo 8, versão 14](https://git.aneel.gov.br/publico/centralconteudo/-/raw/main/procreg/prodist/modulo08/aren20251137_Prodist_modulo_8_v14.pdf)
+(Anexo VIII da Resolução Normativa ANEEL 956/2021) manda juntar os meses assim: `Σ(valor do mês × consumidores do mês) ÷
 média mensal de consumidores`. É o item 202 para o conjunto e o 204 para o conjunto de conjuntos,
 aqui o estado.
 
