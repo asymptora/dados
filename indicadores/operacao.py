@@ -606,7 +606,7 @@ def _tabelas(s: Series, dia: date) -> dict:
             [[uf, l.eolica / 1000, l.solar / 1000, (l.eolica + l.solar) / 1000] for uf, l in estados.iterrows()], SEM_CORTE),
         "corte-por-estado-e-mes": _tabela(doze_meses, "calculado", "cortes-de-geracao", [("mes", "mês", None), ("uf", "estado", None), ("eolica", "eólica", "GWh"), ("solar", "solar", "GWh")],
             [[mes, uf if isinstance(uf, str) else None, l.eolica / 1000, l.solar / 1000] for (mes, uf), l in meses.iterrows()], SEM_CORTE),
-        "intercambio": _tabela(hoje, "calculado", None, [("de", "de", None), ("para", "para", None), ("verificado", "verificado, média do dia", "GW"), ("programado", "programado, média do dia", "GW")],
+        "intercambio": _tabela(hoje, "calculado", "intercambio", [("de", "de", None), ("para", "para", None), ("verificado", "verificado, média do dia", "GW"), ("programado", "programado, média do dia", "GW")],
             [[nome[f.de], nome[f.para], f.verificado / 1000, None if f.programado is None else f.programado / 1000] for f in fluxos]),
         "janela-para-armazenamento": _tabela(hoje, "calculado", "janela-para-armazenamento", [
             ("submercado", "submercado", None), ("diferenca", "hora mais cara menos a mais barata", "R$/MWh"), ("hora_mais_cara", "hora mais cara", None), ("hora_mais_barata", "hora mais barata", None),

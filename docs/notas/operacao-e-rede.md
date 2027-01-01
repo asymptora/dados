@@ -32,7 +32,8 @@ onde a tabela diz outra coisa.
 - **Dia incompleto.** O dia que `qualidade/` marca como ausente ou parcial na
   carga ou na geração, e que a fonte não corrigiu, fica fora das contas de carga,
   carga líquida e geração. O mesmo vale se faltar alguma das 24 horas. O painel
-  procura o último dia completo até 7 dias para trás e informa os que pulou.
+  mostra o último dia em que todos os conjuntos dele estão completos, sem limite de
+  dias (`dia_da_pagina`, em `indicadores/pagina.py`).
 - **Rampa na virada do dia.** As primeiras horas usam o dia anterior. Se ele
   falta, essas horas não entram.
 - **Dias iguais da semana.** A comparação usa os 13 anteriores, sem o próprio dia.

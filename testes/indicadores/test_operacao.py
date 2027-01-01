@@ -434,6 +434,12 @@ class Montagem(unittest.TestCase):
         self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
         self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
 
+    def test_toda_tabela_leva_a_uma_ficha(self):
+        vazio = {x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS}
+        t = operacao._tabelas(series(geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo=vazio), self.dia)
+        self.assertEqual({nome: b["metodo"] for nome, b in t.items() if not b["metodo"]}, {})
+        self.assertEqual(t["intercambio"]["metodo"], "intercambio")
+
     def test_dia_incompleto_tem_motivo_e_nenhum_zero(self):
         s = series(incompletos=frozenset([pd.Timestamp(self.dia)]), geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo={x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS})
         blocos = operacao._indicadores(s, self.dia)
