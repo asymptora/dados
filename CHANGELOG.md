@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: a hora de geração suspeita sai das faixas de Operação e rede
+
+- **Método.** Em `operacao.json`, a faixa por hora da carga líquida, as referências da menor carga líquida e da
+  maior rampa, os perfis de 91 dias e a rampa por ano trocam a hora de eólica, solar ou MMGD marcada como `suspeito` pela
+  mediana da mesma hora nos 3 dias de cada lado. Os números do próprio dia não mudam.
+- **Efeito.** Nenhum valor muda nas páginas de 22 a 30/12/2026. Veja
+  [`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md).
+
 ## 01/01/2027: o corte e a parcela cortada ganham referência
 
 - **Só acrescenta.** Em `operacao.json`, `corte_30_dias` e `parcela_cortada` passam a trazer `referencia`, com

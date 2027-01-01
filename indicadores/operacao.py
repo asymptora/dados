@@ -10,6 +10,8 @@ a energética é sobra de energia, e não limite de rede.
 
 Valores em MWmed e MWh, como na fonte. Dia que a fonte publicou incompleto fica fora
 das contas de carga e geração. Dia sem corte vale zero; mês sem arquivo fica vazio.
+Hora de geração que a coleta marcou como suspeita é trocada nas contas que juntam dias
+(suspeitos.py), e não nos números do próprio dia.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import estatistica, leitura, pagina
+from indicadores import estatistica, leitura, pagina, suspeitos
 from indicadores.leitura import HORAS, faltas, grade
 from indicadores.pagina import grafico, indicador, serie
 
@@ -30,6 +32,8 @@ SUBMERCADOS = ("SE", "S", "NE", "N")
 SIN = "SIN"
 FONTES = ("hidraulica", "termica", "nuclear", "eolica", "solar", "mmgd")
 FONTES_CORTADAS = ("eolica", "solar")
+#: O que a carga líquida desconta da carga.
+FONTES_DA_LIQUIDA = ("eolica", "solar", "mmgd")
 #: REL, indisponibilidade externa; CNF, confiabilidade elétrica; ENE, razão energética; PAR, parecer de acesso.
 RAZOES = ("REL", "CNF", "ENE", "PAR")
 
@@ -83,6 +87,8 @@ class Series:
     #: SIN, MWmed, dia por hora.
     carga: pd.DataFrame
     liquida: pd.DataFrame
+    #: A carga líquida das contas que juntam dias, com a geração suspeita trocada.
+    liquida_das_contas: pd.DataFrame
     #: SIN, MWmed, por fonte.
     geracao: dict[str, pd.DataFrame]
     #: Dias com carga ou geração incompletas.
@@ -126,17 +132,35 @@ def dias_apurados(cortes: pd.DataFrame, falta: pd.DataFrame, ate: dict[str, pd.T
     return dias
 
 
+def liquida_das_contas(liquida: pd.DataFrame, geracao: pd.DataFrame) -> pd.DataFrame:
+    """A carga líquida do SIN sem o efeito das horas de geração suspeitas.
+
+    A troca é a de suspeitos.py, por fonte e submercado. Sem marca, volta a própria grade.
+    """
+    da_conta = geracao[geracao.fonte.isin(FONTES_DA_LIQUIDA)]
+    for _, t in da_conta.groupby(["fonte", "subsistema"]):
+        publicada = grade(t, "geracao_mwmed")
+        marcas = suspeitos.marcados(t, "dia", "hora", publicada)
+        if marcas.to_numpy().any():
+            # A geração a mais sai da carga líquida: a diferença volta com o sinal dela.
+            a_mais = (publicada - suspeitos.geracao(publicada, marcas)).where(marcas, 0.0)
+            liquida = liquida + a_mais.reindex(index=liquida.index, columns=liquida.columns, fill_value=0.0)
+    return liquida
+
+
 def carregar(raiz: Path = leitura.RAIZ, desde: int | None = None) -> Series:
     liquida = leitura.ler("ons/carga-liquida-horaria", desde=desde, raiz=raiz)
     liquida = liquida[liquida.subsistema == SIN]
-    geracao = leitura.ler("ons/geracao-horaria", desde=desde, raiz=raiz)
-    geracao = geracao.groupby(["fonte", "dia", "hora"], as_index=False).geracao_mwmed.sum(min_count=1)
+    por_submercado = leitura.ler("ons/geracao-horaria", desde=desde, raiz=raiz)
+    geracao = por_submercado.groupby(["fonte", "dia", "hora"], as_index=False).geracao_mwmed.sum(min_count=1)
     cortes = leitura.ler("ons/cortes-horario", desde=desde, raiz=raiz)
     cmo = leitura.ler("ons/cmo-horario", desde=desde, raiz=raiz)
     falta = faltas(raiz, desde)
+    publicada = grade(liquida, "carga_liquida_mwmed")
     return Series(
         carga=grade(liquida, "carga_mwmed"),
-        liquida=grade(liquida, "carga_liquida_mwmed"),
+        liquida=publicada,
+        liquida_das_contas=liquida_das_contas(publicada, por_submercado),
         geracao={f: grade(geracao[geracao.fonte == f], "geracao_mwmed") for f in FONTES},
         incompletos=frozenset(falta.data[falta.conjunto.isin(_CONJUNTOS_DO_DIA)]),
         cortes=cortes,
@@ -241,7 +265,7 @@ class FaixaPorHora:
 
 def faixa_por_hora(series: Series, dia: date) -> FaixaPorHora:
     """A menor e a maior carga líquida de cada hora nos dias iguais da semana, só com dias completos."""
-    valores = so_completos(series, series.liquida, dias_iguais(dia)).dropna(how="all")
+    valores = so_completos(series, series.liquida_das_contas, dias_iguais(dia)).dropna(how="all")
     return FaixaPorHora(valores.min(), valores.max(), len(valores))
 
 
@@ -252,7 +276,7 @@ def maiores_rampas(series: Series, dias: pd.DatetimeIndex, horas: int = HORAS_DA
     horas não têm rampa, e a maior do dia pode ser outra.
     """
     corridos = pd.date_range(dias.min() - pd.Timedelta(days=1), dias.max(), freq="D")
-    por_hora = rampas(series.liquida.reindex(corridos), horas).reindex(dias)
+    por_hora = rampas(series.liquida_das_contas.reindex(corridos), horas).reindex(dias)
     return so_completos(series, por_hora, dias).max(axis=1, skipna=False)
 
 
@@ -268,7 +292,7 @@ def fins_por_ano(dia: date, anos: int = ANOS_COMPARADOS) -> list[tuple[int, pd.T
 def perfil(series: Series, fim: date, dias_da_semana: tuple[int, ...], semanas: int = SEMANAS) -> pd.Series:
     """A carga líquida média de cada hora, nos dias pedidos da semana, só com dias completos."""
     d = janela(fim, 7 * semanas)
-    return so_completos(series, series.liquida, d[d.day_of_week.isin(dias_da_semana)]).mean()
+    return so_completos(series, series.liquida_das_contas, d[d.day_of_week.isin(dias_da_semana)]).mean()
 
 
 def rampa_por_ano(series: Series, dia: date) -> pd.DataFrame:
@@ -551,7 +575,7 @@ def _indicadores(s: Series, dia: date) -> dict:
     descricao = f"{_dias_iguais_na_tela(dia)} anteriores"
     menor, rampa = menor_carga_liquida(s, dia), maior_rampa(s, dia, HORAS_DA_RAMPA)
     menor_gw, rampa_gw = menor and menor.valor / 1000, rampa and rampa.valor / 1000
-    menores = so_completos(s, s.liquida, iguais).min(axis=1) / 1000
+    menores = so_completos(s, s.liquida_das_contas, iguais).min(axis=1) / 1000
 
     def corte_em(fim: date) -> float:
         return corte_por_razao(s, fim).sum(axis=1, skipna=False).sum(skipna=False) / 1000
