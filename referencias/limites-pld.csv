@@ -1,5 +1,5 @@
 # Asymptora, asymptora/dados: limites do PLD por ano, em R$/MWh
-# Fonte: atos da ANEEL citados em cada linha, lidos um a um em 26/12/2026; o endereço leva ao texto do ato. O de 2027 foi conferido na notícia da ANEEL de 16/12/2026, porque o texto ainda não estava na biblioteca dela
+# Fonte: atos da ANEEL citados em cada linha, lidos um a um em 26/12/2026, e o de 2027, em 01/01/2027; o endereço leva ao texto do ato. No de 2027, leva ao extrato no Diário Oficial da União de 16/12/2026, seção 1, p. 96, e a íntegra está em legislacao.aneel.gov.br
 # Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
 # Método: cada ano vale de 1º de janeiro a 31 de dezembro. O teto horário limita o PLD de cada hora; o estrutural limita a média do dia.
 # Método: o piso é a maior entre a TEO e a TEO de Itaipu; os tetos são corrigidos todo ano pelo IPCA (REN ANEEL 858/2019, hoje na REN 1.032/2022).
@@ -11,4 +11,4 @@ ano,piso,teto_estrutural,teto_horario,ato,endereco
 2024,61.07,716.80,1470.57,REH ANEEL 3.304/2023,https://www2.aneel.gov.br/cedoc/reh20233304ti.pdf
 2025,58.60,751.73,1542.23,DSP ANEEL 3.625/2024,https://www2.aneel.gov.br/cedoc/dsp20243625ti.pdf
 2026,57.31,785.27,1611.04,DSP ANEEL 3.850/2025,https://www2.aneel.gov.br/cedoc/dsp20253850ti.pdf
-2027,46.32,823.09,1688.63,DSP ANEEL 4.815/2026,https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-define-pld-e-tarifas-de-energia-de-otimizacao-e-de-servicos-ancilares-para-2027
+2027,46.32,823.09,1688.63,DSP ANEEL 4.815/2026,https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=16%2F12%2F2026&jornal=515&pagina=96
