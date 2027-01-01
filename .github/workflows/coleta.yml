@@ -18,8 +18,7 @@
 # write, instalado só neste repositório), a única exceção da proteção do main;
 # todo o resto entra por pull request. O rebuild do site usa o outro App,
 # asymptora-publicacao (Actions: write, só no asymptora/site). As chaves dos
-# dois ficam no ambiente "coleta", que só o main usa. Troca de chave:
-# docs/runbooks/github-apps.md.
+# dois ficam no ambiente "coleta", que só o main usa.
 name: coleta
 
 on:

@@ -132,7 +132,7 @@ documento traz o que interessa a quem usa os dados.
 - **Decisão.** Dois GitHub Apps, cada um instalado em um repositório e com uma permissão. As chaves geram
   acessos de uma hora. A `main` só aceita pull request com os testes aprovados, salvo os commits da coleta.
 - **Por quê.** Uma chave vazada não pode dar acesso ao resto.
-- **Custo.** Chaves para trocar, com o procedimento em [`runbooks/github-apps.md`](runbooks/github-apps.md).
+- **Custo.** Chaves para trocar de tempos em tempos.
 
 ### 14. Dependências com versão exata e hash
 
