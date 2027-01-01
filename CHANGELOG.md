@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: o período da geração distribuída acaba no dia em que o arquivo chegou
+
+- **Período.** Em `distribuicao.json` e no CSV do site, `geracao-distribuida` e
+  `geracao-distribuida-por-regiao` diziam o mês inteiro. Quando o arquivo da ANEEL chega antes de o mês
+  acabar, o fim passa a ser o dia em que a coleta o recebeu: em 12/2026, 27/12 no lugar de 31/12.
+- **O que não muda.** Nenhum valor, nenhuma coluna e nenhum endereço. Com o arquivo de um mês já
+  encerrado, o fim continua no último dia dele.
+
 ## 01/01/2027: um dia com valor impossível não fecha
 
 - **Regra nova.** Carga líquida negativa, parcela fora de 0 a 100% e PLD fora do piso e do teto do ano não
