@@ -434,6 +434,39 @@ class Montagem(unittest.TestCase):
         self.assertEqual([(x["id"], x["rotulo"]) for x in g["carga-liquida-domingo"]["series"]], [("atual", "2026"), ("um_ano_antes", "2025"), ("dois_anos_antes", "2024")])
         self.assertEqual([x["valores"][3] for x in g["carga-liquida-domingo"]["series"]], [10.784, 10.42, 10.056])
 
+    def test_corte_e_parcela_contra_a_mesma_janela_dos_outros_anos(self):
+        # Um corte no último dia da janela de cada ano: 1.000, 3.000 e 8.000 MWh. Em 2023, só a eólica é apurada.
+        anos = {2023: 500.0, 2024: 1000.0, 2025: 3000.0, 2026: 8000.0}
+        fins = {a: date(a, 12, 23) for a in anos}
+        cortes = tabela(CORTES, [(str(fins[a]), 10, "NE", "eolica", "ENE", v) for a, v in anos.items()])
+        janelas = [d.date() for a in anos for d in operacao.janela(fins[a], operacao.JANELA)]
+        apurada = tabela(APURADA, [(d, h, "NE", f, 10.0) for f in operacao.FONTES_CORTADAS for d in janelas for h in range(24) if f == "eolica" or d.year > 2023])
+        apurados = {"eolica": pd.date_range("2022-01-01", "2026-12-23"), "solar": pd.date_range("2024-04-01", "2026-12-23")}
+        i = operacao._indicadores(series(cortes=cortes, apurada=apurada, apurados=apurados), self.dia)
+        corte, parcela = i["corte_30_dias"]["referencia"], i["parcela_cortada"]["referencia"]
+        self.assertEqual([corte[k] for k in ("descricao", "minimo", "mediana", "maximo", "amostra")], ["mesma janela, 2024 a 2025", 1, 2, 3, 2])
+        self.assertEqual((corte["posicao"]["situacao"], parcela["posicao"]["situacao"]), ("acima", "acima"))
+        # Cada janela gerou 14.400 MWh: 1.000 / 15.400 em 2024 e 3.000 / 17.400 em 2025.
+        self.assertEqual([round(parcela[k], 5) for k in ("minimo", "maximo")], [6.49351, 17.24138])
+        for r in (corte, parcela):
+            self.assertIn("calculado pela Asymptora", r["aviso"])
+            self.assertIn("cresceu", r["aviso"])
+
+    def test_anos_comparados_comecam_quando_as_duas_fontes_sao_apuradas(self):
+        for dia, anos in (
+            (date(2025, 4, 29), []),  # a janela de 2024 começa em 31/03, antes da solar
+            (date(2025, 4, 30), [2024]),
+            (date(2026, 12, 29), [2024, 2025]),
+            (date(2027, 1, 4), [2025, 2026]),  # 06/12 a 04/01: a que acaba em 2024 começa em 2023
+            (date(2028, 2, 29), [2025, 2026, 2027]),
+        ):
+            with self.subTest(dia=dia):
+                self.assertEqual(list(operacao.anos_comparaveis(dia)), anos)
+        self.assertIsNone(operacao.contra_outros_anos(lambda fim: 1.0, 1.0, date(2025, 4, 29)))
+        r = operacao.contra_outros_anos(lambda fim: 1.0, 1.0, date(2027, 1, 4))
+        self.assertEqual(r["descricao"], "mesma janela, 2024/25 a 2025/26")
+        self.assertEqual(operacao.contra_outros_anos(lambda fim: 1.0, 1.0, date(2025, 4, 30))["descricao"], "mesma janela, 2024")
+
     def test_toda_tabela_leva_a_uma_ficha(self):
         vazio = {x: dias("2026-12-01", [1]) for x in operacao.SUBMERCADOS}
         t = operacao._tabelas(series(geracao={f: dias("2026-12-01", [1]) for f in operacao.FONTES}, cmo=vazio), self.dia)

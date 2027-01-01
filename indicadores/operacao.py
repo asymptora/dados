@@ -15,6 +15,7 @@ das contas de carga e geração. Dia sem corte vale zero; mês sem arquivo fica 
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -38,6 +39,11 @@ CORTE = "energia_nao_gerada_regra_atual_mwh"
 #: Onde a coluna é conta da Asymptora, e não valor do ONS: antes da mudança da regra, e em
 #: 09/2026, que saiu em parte sem o teto da disponibilidade.
 CORTE_CALCULADO = ((date.min, date(2025, 7, 31)), (date(2026, 9, 1), date(2026, 9, 30)))
+
+#: O ONS apura a solar desde 04/2024. Antes, a soma das duas fontes teria só a eólica.
+DUAS_FONTES = date(2024, 4, 1)
+REGRA_DA_ASYMPTORA = "Até 31/07/2025 e em 09/2026, o corte é calculado pela Asymptora, com a regra atual do ONS"
+PARQUE_CRESCEU = "O parque eólico e solar cresceu no período"
 
 JANELA = 30
 ANO = 365
@@ -365,6 +371,29 @@ def parcela_cortada(series: Series, dia: date, dias: int = JANELA) -> pd.Series:
     return 100 * corte / possivel.where(possivel > 0)
 
 
+def anos_comparaveis(dia: date) -> dict[int, date]:
+    """O fim da mesma janela em cada ano anterior, só onde a eólica e a solar já são apuradas."""
+    fins = {ano: estatistica.mesma_data(dia, ano) for ano in range(DUAS_FONTES.year, dia.year)}
+    return {ano: fim for ano, fim in fins.items() if janela(fim, JANELA)[0].date() >= DUAS_FONTES}
+
+
+def _nome_da_janela(fim: date) -> str:
+    """O ano da janela ou, quando ela cruza dois, "2026/27"."""
+    inicio = janela(fim, JANELA)[0]
+    return str(fim.year) if inicio.year == fim.year else f"{inicio.year}/{fim.year % 100:02d}"
+
+
+def contra_outros_anos(conta: Callable[[date], float], valor: float, dia: date) -> dict | None:
+    """O valor contra a mesma janela dos anos anteriores. None quando nenhum tem as duas fontes."""
+    fins = list(anos_comparaveis(dia).values())
+    if not fins:
+        return None
+    nomes = list(dict.fromkeys(_nome_da_janela(f) for f in (fins[0], fins[-1])))
+    da_asymptora = any(etiqueta_do_corte(pagina.periodo(f, JANELA), "") for f in (*fins, dia))
+    aviso = ". ".join(([REGRA_DA_ASYMPTORA] if da_asymptora else []) + [PARQUE_CRESCEU])
+    return pagina.referencia(f"mesma janela, {' a '.join(nomes)}", valor, [conta(f) for f in fins], aviso)
+
+
 def corte_por_estado(series: Series, dia: date, dias: int = JANELA) -> pd.DataFrame:
     """MWh por estado e fonte, do maior total ao menor, só dos estados com corte.
 
@@ -523,12 +552,19 @@ def _indicadores(s: Series, dia: date) -> dict:
     menor, rampa = menor_carga_liquida(s, dia), maior_rampa(s, dia, HORAS_DA_RAMPA)
     menor_gw, rampa_gw = menor and menor.valor / 1000, rampa and rampa.valor / 1000
     menores = so_completos(s, s.liquida, iguais).min(axis=1) / 1000
-    corte = corte_por_razao(s, dia).sum(axis=1, skipna=False).sum(skipna=False) / 1000
+
+    def corte_em(fim: date) -> float:
+        return corte_por_razao(s, fim).sum(axis=1, skipna=False).sum(skipna=False) / 1000
+
+    def parcela_em(fim: date) -> float:
+        return parcela_cortada(s, fim)[SIN]
+
+    corte, parcela = corte_em(dia), parcela_em(dia)
     return {
         "menor_carga_liquida": indicador(menor_gw, "GW", hoje, "calculado", "ONS", "carga-liquida", recorte=menor and na_hora(menor.hora), referencia=pagina.referencia(descricao, menor_gw, menores), motivo=INCOMPLETO),
         "maior_rampa": indicador(rampa_gw, f"GW em {HORAS_DA_RAMPA} horas", hoje, "calculado", "ONS", "carga-liquida", recorte=rampa and das_horas(rampa.hora, HORAS_DA_RAMPA), referencia=pagina.referencia(descricao, rampa_gw, maiores_rampas(s, iguais) / 1000), motivo=INCOMPLETO),
-        "corte_30_dias": indicador(corte, "GWh", trinta, etiqueta_do_corte(trinta, "preliminar"), "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_CORTE),
-        "parcela_cortada": indicador(parcela_cortada(s, dia)[SIN], "% da geração possível", trinta, "calculado", "ONS", "cortes-de-geracao", recorte=SIN, motivo=SEM_PARCELA),
+        "corte_30_dias": indicador(corte, "GWh", trinta, etiqueta_do_corte(trinta, "preliminar"), "ONS", "cortes-de-geracao", recorte=SIN, referencia=contra_outros_anos(corte_em, corte, dia), motivo=SEM_CORTE),
+        "parcela_cortada": indicador(parcela, "% da geração possível", trinta, "calculado", "ONS", "cortes-de-geracao", recorte=SIN, referencia=contra_outros_anos(parcela_em, parcela, dia), motivo=SEM_PARCELA),
     }
 
 
@@ -618,6 +654,6 @@ def _tabelas(s: Series, dia: date) -> dict:
 def montar(ctx: pagina.Contexto) -> dict:
     """O arquivo do painel Operação e rede."""
     dia = ctx.dia_da_pagina(CONJUNTOS)
-    # A janela mais antiga começa dois anos e 91 dias antes.
-    s = carregar(ctx.raiz, desde=dia.year - ANOS_COMPARADOS)
+    # A janela mais antiga da rampa começa dois anos e 91 dias antes; a do corte, em 2024.
+    s = carregar(ctx.raiz, desde=min(dia.year - ANOS_COMPARADOS, DUAS_FONTES.year))
     return pagina.arquivo("operacao", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, dia), _tabelas(s, dia))
