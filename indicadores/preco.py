@@ -11,7 +11,7 @@ coleta marcou como suspeita é trocada nas contas (suspeitos.py), e não no publ
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -124,6 +124,12 @@ def mesma_janela(precos: pd.DataFrame, dia: date, dias: int = JANELA) -> pd.Seri
     fins = {a: estatistica.mesma_data(dia, a) for a in range(precos.index.min().year, dia.year + 1)}
     cabem = {a: f for a, f in fins.items() if pd.Timestamp(f) - pd.Timedelta(days=dias - 1) >= precos.index.min()}
     return pd.Series({a: medio(janela(precos, f, dias)) for a, f in cabem.items()}, dtype=float)
+
+
+def nome_da_janela(ano: int, dia: date, dias: int = JANELA) -> str:
+    """O ano em que a janela termina ou, se ela começa no ano anterior, os dois: "2026/27"."""
+    inicio = estatistica.mesma_data(dia, ano) - timedelta(days=dias - 1)
+    return str(ano) if inicio.year == ano else f"{inicio.year}/{ano % 100:02d}"
 
 
 def por_hora(precos: pd.DataFrame, centro: float = 80) -> pd.DataFrame:
@@ -319,7 +325,7 @@ def _contra_outros_anos(valores: dict[int, float | None], dia: date, aviso: str 
         return None
     # O nome da faixa diz só os anos que têm valor: em janeiro, a janela de 2023 começa antes da geração por fonte.
     com_valor = [a for a in antes if valores[a] is not None] or antes
-    return pagina.referencia(f"mesma janela, {min(com_valor)} a {max(com_valor)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
+    return pagina.referencia(f"mesma janela, {nome_da_janela(min(com_valor), dia)} a {nome_da_janela(max(com_valor), dia)}", valores.get(dia.year), [valores[a] for a in antes], aviso)
 
 
 def _cada_ano(conta, precos: pd.DataFrame, dia: date) -> dict[int, float | None]:
@@ -380,7 +386,7 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
         "horas-no-piso-por-mes": grafico("% das horas", doze, "calculado", "CCEE", "cmo-e-pld", eixo_de_meses, [
             serie("horas_no_piso", "horas com PLD no piso", por_mes(horas_no_piso, s.pld["SE"], s.limites, dia)),
         ], recorte="SE/CO"),
-        "cmo-na-mesma-janela": grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-contra-ano-anterior", [str(a) for a in cada_ano.index], [serie("cmo", "CMO médio", cada_ano)], recorte="SE/CO"),
+        "cmo-na-mesma-janela": grafico("R$/MWh", trinta, "calculado", "ONS", "cmo-contra-ano-anterior", [nome_da_janela(a, dia) for a in cada_ano.index], [serie("cmo", "CMO médio", cada_ano)], recorte="SE/CO"),
         "volatilidade": grafico("R$/MWh", ano, "calculado", "ONS", "volatilidade", eixo_do_ano, [
             serie("atual", "volatilidade de 30 dias", desvio.reindex(faixa.index)),
             serie("minimo", "mínima da data", faixa["minimo"]),

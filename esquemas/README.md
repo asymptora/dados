@@ -38,6 +38,9 @@ cada gráfico e as tabelas. Nome a mais ou a menos é erro.
 - **`linhas`** traz as linhas fixas: piso, limite, média.
 - **Piso na virada do ano:** quando os 30 dias cruzam dois anos, `linhas` traz `piso`, do ano
   do dia da página, e `piso_AAAA`, do ano anterior. Cada dia vale pelo piso do seu ano.
+- **Mesma janela na virada do ano:** quando os 30 dias cruzam dois anos, o rótulo traz os dois,
+  `2026/27`, em `cmo-na-mesma-janela` e na `descricao` da faixa dos indicadores de Preço. Fora
+  disso, é o ano só.
 - **`dia`** é o último dia em que todos os conjuntos da página estão completos.
 - **`metodo`** é o endereço da ficha, `/metodo/<nome>/`, ou `null` se ela não
   existir.
