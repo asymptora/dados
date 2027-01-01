@@ -83,7 +83,7 @@ def _completo(estados: pd.DataFrame, quantos: int) -> bool:
 
 
 def anos_da_serie(continuidade: pd.DataFrame) -> list[str]:
-    """Do primeiro ao último ano civil com os 12 meses dos 27 estados. Ano incompleto no meio continua na lista."""
+    """Do primeiro ao último ano civil com os 12 meses dos 26 estados e do Distrito Federal. Ano incompleto no meio continua na lista."""
     anuais = continuidade[continuidade.periodo.str.fullmatch(r"\d{4}")]
     completos = [int(ano) for ano, estados in anuais.groupby("periodo") if _completo(estados, ESTADOS)]
     if not completos:
@@ -140,7 +140,7 @@ def _linhas(continuidade: pd.DataFrame, periodo: str) -> pd.DataFrame:
 
 
 def do_brasil(continuidade: pd.DataFrame, periodo: str) -> dict[str, float | None]:
-    """DEC, FEC, limites e parcelas acima do limite no Brasil. Só com os 27 estados."""
+    """DEC, FEC, limites e parcelas acima do limite no Brasil. Só com os 26 estados e o Distrito Federal."""
     return _resumo(_linhas(continuidade, periodo), ESTADOS)
 
 

@@ -21,7 +21,7 @@ COLUNAS = ["periodo", "uf", "regiao", "meses", "consumidores", "dec_horas", "fec
 
 
 def pais(periodo: str, **trocas) -> list[tuple]:
-    """Os 27 estados iguais, menos os trocados: `pais("2025", SP={"dec": 4})`."""
+    """Os 26 estados e o Distrito Federal iguais, menos os trocados: `pais("2025", SP={"dec": 4})`."""
     comum = {"acima": 0, "acima_fec": 0} if len(periodo) == 4 else {}
     return [estado(periodo, uf, **comum | trocas.get(uf, {})) for uf in sorted(REGIAO)]
 
