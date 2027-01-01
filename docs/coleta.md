@@ -164,6 +164,19 @@ Hoje são cinco, `preco.json`, `operacao.json`, `hidrologia.json`, `distribuicao
 `recentes.json`. Eles não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com
 as séries atuais; `distribuicao.json` e `recentes.json` são sempre os de hoje.
 
+Para ver as páginas antes do dia, na virada do ano ou no fim de um mês:
+
+```sh
+.venv/bin/python -m indicadores cenas
+.venv/bin/python -m indicadores estender --ate 2027-01-31 --destino /tmp/futuro
+.venv/bin/python -m indicadores montar --raiz /tmp/futuro --destino paginas --commit teste
+```
+
+`estender` copia as pastas que a montagem lê e repete, em cada dia que falta, as linhas de sete dias antes.
+`--atrasada` segura uma fonte, e `--sem-cmo` tira o CMO de um dia. Os valores são inventados: servem para
+achar erro de data, e nunca para publicar. `cenas` lista as datas e as faltas que os testes montam em cada
+pull request, aqui e no asymptora/site.
+
 Os dias fechados são a exceção: ficam em [`dias/`](../dias/), com versões, e `montar` só os copia
 para `dia/`. `python -m indicadores fechar` fecha os dias prontos e grava as versões devidas. A
 regra está em [`docs/notas/dias-fechados.md`](notas/dias-fechados.md).
