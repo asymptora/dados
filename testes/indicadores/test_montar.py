@@ -87,13 +87,13 @@ class Paineis(unittest.TestCase):
             raise RuntimeError("série com problema")
 
         with tempfile.TemporaryDirectory() as pasta, contextlib.redirect_stderr(io.StringIO()) as saida, contextlib.redirect_stdout(io.StringIO()):
-            destino = Path(pasta)
+            destino, blocos = Path(pasta), {"indicadores": {}, "graficos": {}, "tabelas": {}}
             (destino / "ruim.json").write_text("anterior", encoding="utf-8")
-            falhas = montar.montar(destino, commit="abcdef1", agora=datetime(2026, 12, 27, 1, 30, tzinfo=timezone.utc), paginas={"ruim": quebra, "boa": lambda c: {"gerado_em": c.gerado_em}})
+            falhas = montar.montar(destino, commit="abcdef1", agora=datetime(2026, 12, 27, 1, 30, tzinfo=timezone.utc), paginas={"ruim": quebra, "boa": lambda c: {"gerado_em": c.gerado_em} | blocos})
             self.assertEqual(falhas, ["ruim"])
             self.assertEqual((destino / "ruim.json").read_text(encoding="utf-8"), "anterior")
-            self.assertEqual(json.loads((destino / "boa.json").read_text(encoding="utf-8")), {"gerado_em": "2026-12-26T22:30:00-03:00"})
-            self.assertEqual(sorted(p.name for p in destino.iterdir()), ["boa.json", "ruim.json"])
+            self.assertEqual(json.loads((destino / "boa.json").read_text(encoding="utf-8")), {"gerado_em": "2026-12-26T22:30:00-03:00"} | blocos)
+            self.assertEqual(sorted(p.name for p in destino.iterdir()), ["boa.json", "falhas.tsv", "ruim.json"])
         self.assertIn("série com problema", saida.getvalue())
 
 

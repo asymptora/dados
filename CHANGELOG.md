@@ -3,6 +3,13 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: um dia com valor impossível não fecha
+
+- **Regra nova.** Carga líquida negativa, parcela fora de 0 a 100% e PLD fora do piso e do teto do ano não
+  saem em `dias/`. O dia espera a correção da fonte, mesmo depois de sete dias, e um dia já fechado não
+  ganha versão com um valor assim. Nenhum arquivo já gravado muda. Veja
+  [`docs/notas/valores-suspeitos.md`](docs/notas/valores-suspeitos.md).
+
 ## 01/01/2027: a faixa do corte de um dia deixa de incluir o próprio dia
 
 - **Faixa.** Em `dias/AAAA-MM-DD.json`, a referência de `corte_eolico_solar` passa de "30 dias até a data" para

@@ -1,6 +1,6 @@
 # Valores suspeitos nas contas de preço e hidrologia
 
-Nota de 29/12/2026. A marca é feita em [`coletor/coerencia.py`](../../coletor/coerencia.py) e
+Nota de 29/12/2026, atualizada em 01/01/2027. A marca é feita em [`coletor/coerencia.py`](../../coletor/coerencia.py) e
 [`coletor/qualidade.py`](../../coletor/qualidade.py); a troca nas contas, em
 [`indicadores/suspeitos.py`](../../indicadores/suspeitos.py).
 
@@ -40,6 +40,30 @@ Na base de 29/12/2026, as regras novas marcam três linhas: o reservatório do N
 
 Deixar o dia vazio foi testado e é pior. No CMO, a média de 30 dias erra R$ 1,93/MWh, contra
 R$ 0,01. Na faixa do reservatório, a mediana anda de 3,5 a 3,9 pontos, por ficar com nove anos.
+
+## O que não sai em página nenhuma
+
+A marca acima trata o valor estranho. Há também o impossível, conferido no arquivo pronto de cada
+página, em [`indicadores/valores.py`](../../indicadores/valores.py):
+
+| Regra | Onde olha | Na base de 01/01/2027 |
+|---|---|---|
+| Carga líquida negativa | Indicadores, gráficos e tabelas | Menor hora do SIN desde 29/04/2023: 28.345 MWmed, em 10/05/2026, às 12h |
+| Parcela fora de 0 a 100% | Horas no piso, parcela cortada, parte de cada razão no corte, consumidores acima do limite | Nenhuma |
+| PLD fora do piso e do teto horário do ano | Cada hora publicada desde 2021, nos quatro submercados, e os valores da página | Nenhuma, em 210.432 valores |
+
+- **A página que foge de uma regra não é gravada.** O site continua com o último arquivo bom dela,
+  com o aviso de erro no cálculo, e as outras páginas saem.
+- **O dia que foge não fecha nem ganha versão**, mesmo com o prazo de sete dias vencido.
+- **O motivo fica escrito** em `falhas.tsv`, ao lado dos arquivos montados: página, regra e valor. Entram
+  também o erro no cálculo e o dia em que a carga e a geração não fecham. O site abre um aviso com a lista.
+- **Ficam de fora as porcentagens que passam de 100 de verdade:** a energia armazenada, que já chegou a
+  112,5% no Norte, em 29/05/2011, a afluência em % da MLT e o DEC em % do limite.
+- **Um ano sem limites do PLD não é conferido.** O piso e os tetos entram à mão, em
+  [`referencias/limites-pld.csv`](../../referencias/limites-pld.csv).
+
+Com a carga que o ONS publicou em 28/12/2026 (`04bc85c`), as cinco páginas saem, o dia 25/12 não fecha, e
+`falhas.tsv` diz por quê: 49.187 MWmed de diferença entre a carga e a geração numa hora, com limite de 5.000.
 
 ## Quanto resiste
 
