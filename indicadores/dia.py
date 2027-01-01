@@ -5,8 +5,11 @@ estão publicados e completos. Se a fonte não corrige uma falta em sete dias, c
 do próprio dia, ele fecha com a lacuna escrita.
 
 - Versão 1: no fechamento. Versão 2: em até sete dias. Versão 3: 30 dias depois.
-- Da 4 em diante: só quando a fonte faz uma revisão relevante (revisoes/AAAA.csv) que
+- Depois da terceira: só quando a fonte faz uma revisão relevante (revisoes/AAAA.csv) que
   muda a página.
+- A qualquer momento: quando a fonte corrige a carga média do dia em mais de 2%. Essa
+  versão não conta no calendário: as de sete e de 30 dias saem do mesmo jeito, com o
+  número seguinte.
 - Um dia errado é reaberto à mão, com --reabrir, sem esperar a data da versão seguinte.
 
 Cada versão guarda tudo o que a página mostra, inclusive as faixas históricas. A página
@@ -26,12 +29,19 @@ import pandas as pd
 from indicadores import hidrologia, leitura, operacao, pagina, preco, recentes
 from indicadores.pagina import grafico, indicador, referencia, serie
 
+#: 1.1: `fechamento` pode trazer `correcao`.
+VERSAO = "1.1"
 #: O primeiro dia com página própria.
 INICIO = date(2026, 12, 19)
 #: Dias, contados do próprio dia, até ele fechar com a lacuna escrita.
 PRAZO = 7
 #: Dias depois do fechamento em que sai cada versão.
 VERSOES = {2: 7, 3: 30}
+#: Parte da carga média do dia que, mudada pela fonte, abre versão sem esperar o calendário.
+#: Medido nos dias de 19 a 29/12/2026, do fechamento até 31/12: 25/12 mudou 31,9%; os outros
+#: dez, 0,6% ou menos. O corte não serve de gatilho: de 24 a 28/12, mudou de 16% a 35% só por
+#: consolidação da fonte.
+MUDANCA_DA_CARGA = 0.02
 #: Os dias iguais da semana com que a carga é comparada, os mesmos de Operação e rede.
 DIAS_IGUAIS = operacao.DIAS_IGUAIS
 JANELA = 30
@@ -206,7 +216,7 @@ def _revisao(s: Series, dia: date) -> dict:
 
 def montar(ctx: pagina.Contexto, s: Series, dia: date) -> dict:
     """O arquivo do dia, sem o bloco de fechamento."""
-    return pagina.arquivo("dia", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, dia)) | {"revisao": _revisao(s, dia)}
+    return pagina.arquivo("dia", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, dia)) | {"versao_do_esquema": VERSAO, "revisao": _revisao(s, dia)}
 
 
 # ---------------------------------------------------------------- versões
@@ -262,11 +272,39 @@ def _ler_revisoes(raiz: Path) -> pd.DataFrame:
     return pd.concat([pd.DataFrame(columns=colunas, dtype=str), *partes], ignore_index=True)
 
 
+def _do_calendario(fechamento: dict) -> list[date]:
+    """As datas do fechamento e das versões seguintes, sem as que só trouxeram uma correção da carga."""
+    return [datetime.fromisoformat(v["fechado_em"]).date() for v in (*fechamento["anteriores"], fechamento) if not v.get("correcao")]
+
+
+def conferido_aos_30(fechamento: dict) -> bool:
+    primeira, *outras = _do_calendario(fechamento)
+    return any(d >= primeira + timedelta(days=VERSOES[3]) for d in outras)
+
+
 def proxima_versao(fechamento: dict, agora: datetime) -> int | None:
-    """A versão que já deveria ter saído pelo calendário, ou None. Conta dias, e não horas."""
-    primeira = datetime.fromisoformat((fechamento["anteriores"] or [fechamento])[0]["fechado_em"]).date()
-    devidas = [v for v, dias in VERSOES.items() if v > fechamento["versao"] and agora.date() >= primeira + timedelta(days=dias)]
-    return max(devidas, default=None)
+    """A versão que já deveria ter saído pelo calendário, ou None. Conta dias, e não horas.
+
+    O número é o do calendário ou, se uma correção já o usou, o seguinte ao da última.
+    """
+    primeira, *outras = _do_calendario(fechamento)
+    if conferido_aos_30(fechamento):
+        return None
+    devidas = [v for v, dias in VERSOES.items() if agora.date() >= primeira + timedelta(days=dias) and (v == 3 or not outras)]
+    return max(max(devidas), fechamento["versao"] + 1) if devidas else None
+
+
+def carga_por_dia(raiz: Path) -> dict[str, float]:
+    """A carga média do SIN em GW, a mesma da página, nos dias com as 24 horas."""
+    c = leitura.ler("ons/carga-liquida-horaria", desde=INICIO.year, raiz=raiz)
+    media = leitura.dias_completos(leitura.grade(c[c.subsistema == "SIN"], "carga_mwmed")).mean(axis=1).dropna() / 1000
+    return dict(zip(media.index.strftime("%Y-%m-%d"), media))
+
+
+def carga_corrigida(arquivo: dict, carga: float | None) -> bool:
+    """Se a carga média de hoje difere da que está na página do dia em mais de MUDANCA_DA_CARGA."""
+    na_pagina = arquivo["indicadores"]["carga_media"]["valor"]
+    return None not in (na_pagina, carga) and abs(carga - na_pagina) > MUDANCA_DA_CARGA * na_pagina
 
 
 class PedidoInvalido(ValueError):
@@ -290,7 +328,7 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
     """
     ctx = pagina.contexto(raiz, commit, agora.isoformat(timespec="seconds"))
     conjuntos = {c["conjunto"]: c for c in ctx.conjuntos}
-    revisoes = _ler_revisoes(raiz)
+    revisoes, cargas = _ler_revisoes(raiz), carga_por_dia(raiz)
     pasta, s, gravados = raiz / "dias", None, []
     if reabrir:
         s = carregar(raiz)
@@ -306,7 +344,9 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
         else:
             f = atual["fechamento"]
             versao = f["versao"] + 1 if dia in reabrir else proxima_versao(f, agora)
-            if versao is None and f["versao"] >= max(VERSOES) and revisao_relevante(revisoes, dia, f["fechado_em"]):
+            pelo_calendario = versao is not None and dia not in reabrir
+            corrigida = versao is None and carga_corrigida(atual, cargas.get(str(dia)))
+            if corrigida or versao is None and conferido_aos_30(f) and revisao_relevante(revisoes, dia, f["fechado_em"]):
                 versao = f["versao"] + 1
             if versao is None:
                 continue
@@ -316,16 +356,21 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
             sem_resposta = any(conjuntos[c]["situacao"] in SEM_RESPOSTA and (conjuntos[c]["cobre_ate"] or "") < str(dia) for c in CONJUNTOS)
             if sem_resposta or (agora.date() - dia).days < PRAZO:
                 continue
+        # Uma carga nova com falta não é correção: a página fica como está.
+        if atual is not None and corrigida and faltas:
+            continue
         novo = montar(ctx, s, dia)
         origem = "montado_depois" if montado_depois else "no_fechamento"
         novo["fechamento"] = {"versao": versao, "fechado_em": ctx.gerado_em, "origem": origem, "lacunas": faltas, "anteriores": []}
         if atual is not None:
             f = atual["fechamento"]
             frases = mudou(atual, novo)
-            if (versao > max(VERSOES) or dia in reabrir) and not frases:
+            if not pelo_calendario and not frases:
                 continue
             # O que mudou fica com a versão antiga: foi depois dela que mudou.
-            novo["fechamento"] |= {"origem": f["origem"], "anteriores": [*f["anteriores"], {"versao": f["versao"], "fechado_em": f["fechado_em"], "mudou": frases}]}
+            novo["fechamento"] |= {"origem": f["origem"], "anteriores": [*f["anteriores"], {"versao": f["versao"], "fechado_em": f["fechado_em"], "mudou": frases} | ({"correcao": True} if f.get("correcao") else {})]}
+            if corrigida:
+                novo["fechamento"]["correcao"] = True
         pasta.mkdir(exist_ok=True)
         parcial = arquivo.with_suffix(".parcial")
         parcial.write_text(pagina.texto(novo), encoding="utf-8")

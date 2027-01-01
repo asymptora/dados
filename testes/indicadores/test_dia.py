@@ -89,6 +89,20 @@ class Contas(unittest.TestCase):
         self.assertEqual(dia._revisao(s, date(2026, 12, 22))["dias"], [{"data": "2026-12-22", "primeira_coleta": 8.0, "valor_atual": 10.0, "variacao": 25.0, "coletado_em": "2026-12-24T13:10:00-03:00"}])
 
 
+class Correcao(unittest.TestCase):
+    """A regra dos 2% com os dias e as séries do repositório."""
+
+    def test_so_o_natal_de_2026_passa_do_limite(self):
+        cargas = dia.carga_por_dia(leitura.RAIZ)
+        fechados = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in DIAS if p.stem <= "2026-12-29"}
+        # A versão 1 de 25/12 tem a carga que o ONS corrigiu depois.
+        fechados["2026-12-25"]["indicadores"]["carga_media"]["valor"] = 65.0635
+        self.assertEqual([d for d, o in fechados.items() if dia.carga_corrigida(o, cargas.get(d))], ["2026-12-25"])
+
+    def test_media_das_24_horas(self):
+        self.assertAlmostEqual(dia.carga_por_dia(leitura.RAIZ)["2026-12-10"], dia._indicadores(dia.carregar(), date(2026, 12, 10))["carga_media"]["valor"], places=6)
+
+
 class Lacunas(unittest.TestCase):
     dia = date(2026, 12, 10)
 
@@ -127,6 +141,7 @@ class Versoes(unittest.TestCase):
         (self.raiz / "estado").mkdir()
         (self.raiz / "revisoes").mkdir()
         self.valor, self.faltas, self.cobre, self.situacao = 10.0, {}, "2026-12-19", "em_dia"
+        self.carga = 86.0
         modelo = json.loads(DIAS[0].read_text(encoding="utf-8"))
 
         def montado(ctx, s, d):
@@ -134,9 +149,10 @@ class Versoes(unittest.TestCase):
             del o["fechamento"]
             o["dia"], o["gerado_em"] = str(d), ctx.gerado_em
             o["indicadores"]["corte_eolico_solar"]["valor"] = self.valor
+            o["indicadores"]["carga_media"]["valor"] = self.carga
             return o
 
-        for alvo, troca in (("montar", montado), ("carregar", lambda *_: "séries"), ("lacunas", lambda s, c, d: self.faltas.get(str(d), []))):
+        for alvo, troca in (("montar", montado), ("carregar", lambda *_: "séries"), ("lacunas", lambda s, c, d: self.faltas.get(str(d), [])), ("carga_por_dia", lambda raiz: {"2026-12-19": self.carga})):
             p = mock.patch.object(dia, alvo, troca)
             p.start()
             self.addCleanup(p.stop)
@@ -200,6 +216,47 @@ class Versoes(unittest.TestCase):
         self.assertEqual(self.fechar("2027-01-26T21:37"), [])
         self.assertEqual(self.fechar("2027-01-27T13:07"), ["2026-12-19"], "a versão 3 conta do fechamento, e não da reabertura")
         self.assertEqual(self.ler()["versao"], 3)
+
+    def test_carga_corrigida_pela_fonte_abre_versao(self):
+        # Como em 25/12/2026: fechou com 65,06 GW, e a fonte corrigiu para 85,80 no dia seguinte.
+        self.carga = 65.06
+        self.fechar("2026-12-28T13:10")
+        self.carga = 65.06 * 1.02
+        self.assertEqual(self.fechar("2026-12-29T13:07"), [], "até 2%, espera o calendário")
+        self.carga = 85.80
+        self.assertEqual(self.fechar("2026-12-29T13:07"), ["2026-12-19"])
+        f = self.ler()
+        self.assertEqual((f["versao"], f["correcao"], f["anteriores"][0]["mudou"]), (2, True, ["Carga média: de 65,06 para 85,80 GW."]))
+        self.assertEqual(self.fechar("2026-12-29T13:08"), [], "a segunda execução não grava nada")
+
+    def test_correcao_nao_tira_as_datas_do_calendario(self):
+        self.fechar("2026-12-28T13:10")
+        self.carga = 80.0
+        self.fechar("2026-12-29T13:07")
+        self.assertEqual(self.fechar("2027-01-03T21:37"), [])
+        self.assertEqual(self.fechar("2027-01-04T13:07"), ["2026-12-19"], "a conferência de sete dias, com o número seguinte")
+        self.assertEqual(self.ler()["versao"], 3)
+        self.assertNotIn("correcao", self.ler())
+        self.assertEqual(self.fechar("2027-01-05T13:07"), [])
+        self.carga = 90.0
+        self.assertEqual(self.fechar("2027-01-10T13:07"), ["2026-12-19"])
+        self.assertEqual(self.fechar("2027-01-27T13:07"), ["2026-12-19"], "a de 30 dias")
+        f = self.ler()
+        self.assertEqual([(a["versao"], a.get("correcao", False)) for a in f["anteriores"]], [(1, False), (2, True), (3, False), (4, True)])
+        self.assertEqual(f["versao"], 5)
+        self.assertEqual(self.fechar("2027-02-20T13:07"), [])
+        self.revisar("2027-03-01T13:07")
+        self.valor = 11.0
+        self.assertEqual(self.fechar("2027-03-01T13:08"), ["2026-12-19"], "a revisão relevante continua a valer depois da de 30 dias")
+        self.carga = 86.0
+        self.assertEqual(self.fechar("2028-01-02T13:07"), ["2026-12-19"], "a carga vale qualquer que seja a versão")
+
+    def test_carga_nova_incompleta_nao_e_correcao(self):
+        self.fechar("2026-12-28T13:10")
+        self.carga, self.faltas = 30.0, {"2026-12-19": ["O ONS publicou o dia com a carga em 20 das 24 horas."]}
+        self.assertEqual(self.fechar("2026-12-29T13:07"), [])
+        self.faltas = {}
+        self.assertEqual(self.fechar("2026-12-29T21:37"), ["2026-12-19"])
 
     def test_reabrir_sem_mudanca_nao_grava(self):
         self.fechar("2026-12-28T13:10")
