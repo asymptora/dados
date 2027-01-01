@@ -1,0 +1,14 @@
+# Asymptora, asymptora/dados: revisões da fonte em dias já coletados
+# Fonte: comparação entre duas versões do mesmo arquivo do ONS (sha_antes e sha_depois, em manifesto/ons/ e nas releases dados-AAAA-MM)
+# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora
+# Atribuição: Asymptora, a partir de dados do ONS. Fonte: ONS, Dados Abertos (dados.ons.org.br)
+# Método: dias_alterados conta os dias, já cobertos pela coleta anterior, em que a grandeza mudou; soma_antes e soma_depois somam as linhas só desses dias.
+# Método: maior_diferenca é a maior mudança, em módulo, de uma linha da série, na unidade da grandeza; uma linha que não existia conta como zero.
+# Método: relevante: sim quando muda mais de 1% do total de um mês ou mais de 0,5 ponto percentual da energia armazenada, fora dos últimos 7 dias; vazio nos registros anteriores a 27/12/2026.
+# Horário: Brasília (UTC-03:00).
+detectada_em,conjunto,serie,arquivo,sha_antes,sha_depois,primeiro_dia,ultimo_dia,dias_alterados,grandeza,soma_antes,soma_depois,maior_diferenca,relevante
+2027-01-01T13:07:35-03:00,curva-carga,carga-horaria,CURVA_CARGA_2026.parquet,46e49392668cb83fbccf34de329618a4a30911ef05b2ca7d90cea9affab68289,5bc617eea5dee2f3151b0539d267e8dcab0db8410584de3e986af86710d8cd8d,2026-12-20,2026-12-29,4,carga_mwmed,8725889.453,8725803.032,50.104,não
+2027-01-01T13:07:35-03:00,ena-diario-por-subsistema,ena-diario,ENA_DIARIO_SUBSISTEMA_2026.parquet,a859ed8212d2b66f04ee14db3dda1187415a8775f5dd8a1c0b21d0b22509d427,4dd59ced97ddbe21b367eec3d0929a1b121c158cc2371b0fad94c9020820841c,2026-12-28,2026-12-30,3,ena_bruta_mwmed,224598.301,229738.911,3373.822,não
+2027-01-01T13:07:35-03:00,ena-diario-por-subsistema,ena-diario,ENA_DIARIO_SUBSISTEMA_2026.parquet,a859ed8212d2b66f04ee14db3dda1187415a8775f5dd8a1c0b21d0b22509d427,4dd59ced97ddbe21b367eec3d0929a1b121c158cc2371b0fad94c9020820841c,2026-12-28,2026-12-30,3,ena_bruta_percentual_mlt,1217.9743,1234.196,7.0948,não
+2027-01-01T13:07:35-03:00,ena-diario-por-subsistema,ena-diario,ENA_DIARIO_SUBSISTEMA_2026.parquet,a859ed8212d2b66f04ee14db3dda1187415a8775f5dd8a1c0b21d0b22509d427,4dd59ced97ddbe21b367eec3d0929a1b121c158cc2371b0fad94c9020820841c,2026-12-28,2026-12-30,3,ena_armazenavel_mwmed,159244.202,164361.28,3356.337,não
+2027-01-01T13:07:35-03:00,ena-diario-por-subsistema,ena-diario,ENA_DIARIO_SUBSISTEMA_2026.parquet,a859ed8212d2b66f04ee14db3dda1187415a8775f5dd8a1c0b21d0b22509d427,4dd59ced97ddbe21b367eec3d0929a1b121c158cc2371b0fad94c9020820841c,2026-12-28,2026-12-30,3,ena_armazenavel_percentual_mlt,975.9303,992.1756,7.058,não

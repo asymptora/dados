@@ -115,6 +115,22 @@
       ],
       "etag": "4de371d80f42a5a19f11e936d09bdc85",
       "modificado_na_fonte": "2026-12-30T19:01:11-03:00"
+    },
+    "CMO_SEMIHORARIO_2027.parquet": {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2027.parquet",
+      "sha256": "4feed4eee8864f84201c00eb782a51718800306e3bfcff6053b1f7e12fdba5e9",
+      "bytes": 3720,
+      "linhas": 192,
+      "dias": 1,
+      "coletado_em": "2027-01-01T13:07:35-03:00",
+      "cobre_ate": "2027-01-01",
+      "release": "dados-2027-01",
+      "anexo": "CMO_SEMIHORARIO_2027.4feed4eee886.parquet",
+      "series": [
+        "cmo-horario"
+      ],
+      "etag": "cbdca77bf43511290822ccbe008fe0a0",
+      "modificado_na_fonte": "2027-01-01T12:01:20-03:00"
     }
   }
 }

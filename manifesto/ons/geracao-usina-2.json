@@ -710,19 +710,19 @@
     },
     "GERACAO_USINA-2_2026_12.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_2026_12.parquet",
-      "sha256": "1dc9ad29348183ba3a46195b07d013c4b2052ed102003ea2a4edac2821b11353",
-      "bytes": 4518303,
-      "linhas": 501480,
-      "dias": 30,
-      "coletado_em": "2026-12-31T21:38:11-03:00",
-      "cobre_ate": "2026-12-30",
-      "release": "dados-2026-12",
-      "anexo": "GERACAO_USINA-2_2026_12.1dc9ad293481.parquet",
+      "sha256": "d6bcdc216058dad93ef22a5462236fba824bdcf2ab0cfddc5db930b8d898393f",
+      "bytes": 4653770,
+      "linhas": 517752,
+      "dias": 31,
+      "coletado_em": "2027-01-01T13:07:35-03:00",
+      "cobre_ate": "2026-12-31",
+      "release": "dados-2027-01",
+      "anexo": "GERACAO_USINA-2_2026_12.d6bcdc216058.parquet",
       "series": [
         "geracao-horaria"
       ],
-      "etag": "38263f22a24392eb7166639b13827eaa",
-      "modificado_na_fonte": "2026-12-31T19:04:30-03:00"
+      "etag": "62b13515f530fcd3740d0da9d943935d",
+      "modificado_na_fonte": "2027-01-01T12:04:38-03:00"
     }
   }
 }
