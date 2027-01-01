@@ -19,6 +19,10 @@ Por dia, em horário de Brasília:
 - Horas: um dia com linhas em menos de 24 horas é suspeito (o Brasil não tem
   horário de verão desde 2019; nenhum dia das séries tem outra contagem). Uma
   hora de intercâmbio conta quando tem os quatro pares.
+- Balanço: a carga e a soma da geração do SIN, com a MMGD, diferem em mais de
+  5.000 MWmed em alguma hora. Um dos dois está errado, e não se sabe qual. O dia
+  que já tem falta de carga ou de geração não ganha esta marca também. Vale desde
+  29/04/2023, quando a carga passou a incluir a MMGD.
 - Vizinhos: os dias com a grandeza presente na janela de 15 dias centrada no
   dia (até 7 antes e 7 depois, sem o próprio dia). Sem vizinhos, não há juízo.
 
@@ -46,16 +50,24 @@ HORAS_DO_DIA = 24
 PARES = 4  # ligações entre subsistemas, uma linha por hora cada
 FRACAO_NIVEL = 0.40
 FRACAO_MMGD = 0.10
+#: A diferença entre a geração e a carga do SIN é, sobretudo, a troca com os países vizinhos. Em 1.341 dias, de 29/04/2023 a 29/12/2026, a maior diferença
+#: numa hora foi de 3.291 MWmed (08/02/2024). Em 25/12/2026, com a carga errada, de 49.187.
+LIMITE_BALANCO = 5_000.0
+#: O primeiro dia em que a carga do ONS inclui a MMGD. Antes, as duas somas não são comparáveis.
+INICIO_BALANCO = date(2023, 4, 29)
 NIVEL = {"termica": FRACAO_NIVEL, "hidraulica": FRACAO_NIVEL, "mmgd": FRACAO_MMGD}
+
+#: A grandeza da marca de balanço: é das duas, e fica no conjunto da carga.
+CARGA_E_GERACAO = "carga e geracao"
 
 
 @dataclass(frozen=True)
 class Suspeita:
     dia: date
     grandeza: str  # "geracao termica", "carga N", "cmo SE"
-    motivo: str  # "ausente", "horas" ou "nivel"
-    horas: int  # horas com linha no dia
-    valor: float | None  # média do dia em MWmed (None quando ausente)
+    motivo: str  # "ausente", "horas", "nivel" ou "balanco"
+    horas: int  # horas com linha no dia; no balanço, as horas acima do limite
+    valor: float | None  # média do dia em MWmed (None quando ausente); no balanço, a maior diferença
     mediana_vizinhos: float | None
 
     def como_dict(self) -> dict:
@@ -164,6 +176,22 @@ def _por_subsistema(geracao: list[dict]) -> list[Diario]:
     return [_diario(f"geracao {f} {s}", v, None) for (f, s), v in sorted(grupos.items())]
 
 
+def balanco(l: Linhas, ignorar: set[date]) -> list[Suspeita]:
+    """Dias em que a carga e a geração do SIN não fecham, nas horas em que as duas existem."""
+    carga: dict[datetime, float] = defaultdict(float)
+    geracao: dict[datetime, float] = defaultdict(float)
+    for x in l.carga:
+        carga[x["instante"]] += x["carga_mwmed"]
+    for x in l.geracao:
+        geracao[x["instante"]] += x["geracao_mwmed"]
+    acima: dict[date, list[float]] = defaultdict(list)
+    for h in carga.keys() & geracao.keys():
+        diferenca, dia = abs(carga[h] - geracao[h]), h.date()
+        if diferenca > LIMITE_BALANCO and dia >= INICIO_BALANCO and dia not in ignorar:
+            acima[dia].append(diferenca)
+    return [Suspeita(d, CARGA_E_GERACAO, "balanco", len(v), max(v), None) for d, v in acima.items()]
+
+
 def suspeitas(l: Linhas, desde: date | None = None, ate: date | None = None) -> list[Suspeita]:
     """Todos os dias suspeitos, entre `desde` e `ate`.
 
@@ -186,6 +214,9 @@ def suspeitas(l: Linhas, desde: date | None = None, ate: date | None = None) -> 
     no_sin = {(x.dia, x.grandeza) for x in resultado if x.motivo != "nivel"}
     for d in _por_subsistema(l.geracao):
         resultado += [x for x in de(d) if (x.dia, d.grandeza.rsplit(" ", 1)[0]) not in no_sin]
+    # Com uma parcela faltando, a soma não fecha por isso, e a falta já está marcada.
+    com_falta = {x.dia for x in resultado if x.motivo in ("ausente", "horas") and x.grandeza.split()[0] in ("carga", "geracao")}
+    resultado += [x for x in balanco(l, com_falta) if (not desde or x.dia >= desde) and (not ate or x.dia <= ate)]
     return sorted(resultado, key=lambda s: (s.dia, s.grandeza))
 
 
@@ -214,7 +245,7 @@ def relatorio(raiz: Path, desde: date | None = None) -> dict:
     """Lê as séries gravadas em raiz e devolve o relatório da conferência."""
     lista = suspeitas(ler_linhas(raiz), desde)
     return {
-        "regra": {"janela_dias": 2 * RAIO + 1, "fracao_nivel": FRACAO_NIVEL, "fracao_mmgd": FRACAO_MMGD},
+        "regra": {"janela_dias": 2 * RAIO + 1, "fracao_nivel": FRACAO_NIVEL, "fracao_mmgd": FRACAO_MMGD, "limite_balanco_mwmed": LIMITE_BALANCO},
         "desde": desde.isoformat() if desde else None,
         "suspeitas": [s.como_dict() for s in lista],
     }
@@ -225,6 +256,8 @@ def descricao(s: dict) -> str:
         return f"{s['grandeza']} sem linhas"
     if s["motivo"] == "horas":
         return f"{s['grandeza']} com {s['horas']} h"
+    if s["motivo"] == "balanco":
+        return f"{s['grandeza']} com diferença de até {s['valor']:.0f} MWmed em {s['horas']} h"
     return f"{s['grandeza']} {s['valor']:.0f} contra {s['mediana_vizinhos']:.0f} ({s['valor'] / s['mediana_vizinhos']:.0%})"
 
 

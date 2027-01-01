@@ -20,7 +20,8 @@ DIAS = 15
 ALVO = date(2026, 12, 8)  # o dia do meio: 7 vizinhos de cada lado
 SUBS = ("SE", "S", "NE", "N")
 NORMAL = {"hidraulica": 40000.0, "termica": 8000.0, "nuclear": 2000.0, "eolica": 9000.0, "solar": 6000.0, "mmgd": 5000.0}
-CARGA = {"SE": 50000.0, "S": 16000.0, "NE": 17000.0, "N": 10000.0}
+#: A soma é a da geração: o dia normal fecha.
+CARGA = {"SE": 33000.0, "S": 14000.0, "NE": 14000.0, "N": 9000.0}
 
 
 def _horas(dia: date, n: int = 24):
@@ -52,7 +53,8 @@ def _dados(geracao=None, carga=None, horas=None, sem_cmo=()):
 
 
 def _suspeitas(**kw):
-    return [(s.dia, s.grandeza, s.motivo) for s in conferencia.suspeitas(conferencia.Linhas(*_dados(**kw)))]
+    """As suspeitas de falta e de nível; o balanço tem classe própria."""
+    return [(s.dia, s.grandeza, s.motivo) for s in conferencia.suspeitas(conferencia.Linhas(*_dados(**kw))) if s.motivo != "balanco"]
 
 
 class Completude(unittest.TestCase):
@@ -114,6 +116,62 @@ class Completude(unittest.TestCase):
 
     def test_desde_corta_o_inicio(self):
         self.assertEqual(conferencia.suspeitas(conferencia.Linhas(*_dados(geracao={"termica": None})), desde=ALVO + timedelta(days=1)), [])
+
+
+class Balanco(unittest.TestCase):
+    """A carga contra a soma da geração do SIN, hora a hora."""
+
+    def balanco(self, **kw):
+        return [s for s in conferencia.suspeitas(conferencia.Linhas(*_dados(**kw))) if s.motivo == "balanco"]
+
+    def test_carga_baixa_demais_para_a_regra_de_nivel(self):
+        # Como em 25/12/2026: a carga fica acima de 40% da mediana, e a geração, normal.
+        (s,) = self.balanco(carga={"SE": 20000.0})
+        self.assertEqual((s.dia, s.grandeza, s.horas, s.valor, s.mediana_vizinhos), (ALVO, "carga e geracao", 24, 13000.0, None))
+        self.assertEqual(_suspeitas(carga={"SE": 20000.0}), [], "as outras regras não veem o dia")
+        self.assertEqual(conferencia.descricao(s.como_dict()), "carga e geracao com diferença de até 13000 MWmed em 24 h")
+
+    def test_natal_de_2026(self):
+        """25/12/2026 no SIN, hora a hora: na coleta de 28/12, às 13h, a do fechamento, e com a carga corrigida."""
+        errada = [80111, 80504, 79892, 78542, 77028, 72564, 64716, 55620, 46793, 40099, 36358, 35624, 35896, 37151, 41608, 49746, 60156, 70527, 79443, 85297, 87709, 89061, 89441, 87637]
+        geracao_de_28 = [86834, 87174, 86501, 85093, 83543, 80633, 79842, 80463, 80651, 81603, 83139, 84810, 84435, 81967, 80223, 80598, 82299, 84331, 87117, 92257, 94693, 96018, 96290, 94441]
+        certa = [87036, 87405, 86767, 85394, 83816, 80919, 79823, 80550, 80661, 81600, 83204, 84927, 84565, 82144, 80438, 80797, 82577, 84615, 87295, 92401, 94845, 96172, 96472, 94662]
+        geracao_atual = [86815, 87186, 86532, 85155, 83595, 80760, 79861, 80541, 80621, 81586, 83200, 84926, 84565, 82139, 80417, 80748, 82490, 84586, 87244, 92319, 94755, 96064, 96329, 94490]
+
+        def maior(carga, geracao):
+            horas = _horas(date(2026, 12, 25))
+            c = [{"instante": h, "subsistema": "SE", "carga_mwmed": float(v)} for h, v in zip(horas, carga)]
+            g = [{"instante": h, "subsistema": "SE", "fonte": "hidraulica", "geracao_mwmed": float(v)} for h, v in zip(horas, geracao)]
+            return [round(s.valor, -2) for s in conferencia.suspeitas(conferencia.Linhas(c, g))]
+
+        self.assertEqual(maior(errada, geracao_de_28), [49200.0])
+        self.assertEqual(maior(certa, geracao_atual), [])
+
+    def test_limite(self):
+        self.assertEqual(self.balanco(carga={"SE": 33000.0 - conferencia.LIMITE_BALANCO}), [])
+        self.assertEqual(len(self.balanco(carga={"SE": 33000.0 - conferencia.LIMITE_BALANCO - 1})), 1)
+        self.assertEqual(len(self.balanco(carga={"SE": 33000.0 + conferencia.LIMITE_BALANCO + 1})), 1, "vale para os dois lados")
+
+    def test_dia_ja_marcado_por_ausencia_nao_ganha_a_segunda_marca(self):
+        self.assertEqual(self.balanco(geracao={"hidraulica": None}), [])
+        self.assertEqual(self.balanco(geracao={"hidraulica": None}, horas=23), [])
+
+    def test_antes_de_a_carga_incluir_a_mmgd_nao_vale(self):
+        c, g, m = _dados(carga={"SE": 20000.0})
+        recuo = ALVO - (conferencia.INICIO_BALANCO - timedelta(days=1))
+        for l in c + g:
+            l["instante"] -= recuo
+        self.assertEqual([s for s in conferencia.suspeitas(conferencia.Linhas(c, g)) if s.motivo == "balanco"], [])
+        for l in c + g:
+            l["instante"] += timedelta(days=1)
+        self.assertEqual([s.dia for s in conferencia.suspeitas(conferencia.Linhas(c, g)) if s.motivo == "balanco"], [conferencia.INICIO_BALANCO])
+
+    def test_historico_gravado_nao_tem_dia_marcado_so_por_esta_regra(self):
+        raiz = Path(__file__).resolve().parents[1]
+        # Só o que não muda: o dia mais novo pode estar errado na fonte.
+        todas = conferencia.suspeitas(conferencia.ler_linhas(raiz, range(2023, 2027)), ate=date(2026, 12, 29))
+        outras = {s.dia for s in todas if s.motivo != "balanco" and s.grandeza.startswith(("carga", "geracao"))}
+        self.assertEqual([s for s in todas if s.motivo == "balanco" and s.dia not in outras], [])
 
 
 class Comando(unittest.TestCase):

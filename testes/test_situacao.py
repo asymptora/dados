@@ -30,6 +30,7 @@ class Motivo(unittest.TestCase):
             conferencia.Suspeita(dia, "cmo SE", "ausente", 0, None, 8.3): "CMO do SE/CO sem dados",
             conferencia.Suspeita(dia, "carga NE", "horas", 23, 14000.0, 14100.0): "carga do NE com 23 de 24 horas",
             conferencia.Suspeita(dia, "geracao termica", "nivel", 24, 1957.5, 8763.3): "geração térmica em 22% da mediana dos dias vizinhos",
+            conferencia.Suspeita(dia, "carga e geracao", "balanco", 23, 49186.5, None): "carga e geração com diferença de até 49,2 GW",
         }.items():
             with self.subTest(suspeita.grandeza):
                 self.assertEqual(sit.motivo_para_a_tela(suspeita), texto)

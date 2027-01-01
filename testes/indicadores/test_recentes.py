@@ -32,7 +32,7 @@ def conjunto(nome, completo, fonte="ONS", situacao="em_dia") -> dict:
 
 
 CMO, GERACAO = "cmo-semi-horario", "geracao-usina-2"
-CONJUNTOS = [conjunto(CMO, "2026-12-25"), conjunto(GERACAO, "2026-12-23"), conjunto(recentes.SOLAR, "2026-12-25"), conjunto("pld_horario", "2026-12-26", "CCEE")]
+CONJUNTOS = [conjunto(CMO, "2026-12-25"), conjunto("curva-carga", "2026-12-25"), conjunto(GERACAO, "2026-12-23"), conjunto(recentes.SOLAR, "2026-12-25"), conjunto("pld_horario", "2026-12-26", "CCEE")]
 
 
 def sem_cmo(dia, subs=recentes.SUBMERCADOS, resolvido=None):
@@ -109,6 +109,7 @@ class Lacunas(unittest.TestCase):
             (CMO, "cmo N", "suspeito", "acima do máximo", 27472.44, 10000): "com o CMO no N em 27.472, acima do limite de 10.000 da nossa conferência",
             (recentes.SOLAR, "cortes finais solar NE", "parcial", "a fonte deixou o valor vazio", 8, 16): "com o corte final solar no NE vazio em 8 de 16 linhas",
             (GERACAO, "geracao solar NE", "suspeito", "acima do pico dos dias vizinhos", 65000.2, 7010.4): "com a geração solar no NE em 65.000 MWmed numa hora, contra pico de 7.010 nos dias vizinhos",
+            ("curva-carga", "carga e geracao", "parcial", "não fecham", 49186.5, 5000): "com diferença de até 49.186 MWmed numa hora entre a carga e a geração",
             (GERACAO, "geracao nuclear", "suspeito", "motivo novo", 1, 2): "com a geração nuclear: motivo novo",
         }.items():
             with self.subTest(linha):

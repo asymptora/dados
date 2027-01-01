@@ -7,12 +7,15 @@ O balanço do ONS foi baixado em 20/12/2026 (arquivos de 2024 a 2026).
 Atualização de 26/12/2026: a regra passou a cobrir também o PLD, a energia
 armazenada, a afluência, o intercâmbio e a fonte de geração que falta em um só
 subsistema. A coleta a usa em `estado/fontes.json`, na tabela `qualidade/` e na
-carga líquida. As contagens abaixo são as de 20/12/2026; a lista em dia está em
+carga líquida.
+
+Atualização de 01/01/2027: entrou a conferência da carga contra a geração do SIN,
+na seção [O balanço do SIN](#o-balanço-do-sin-5-gw). As contagens abaixo são as de 20/12/2026; a lista em dia está em
 `qualidade/AAAA.csv`.
 
 ## O que entrou no repositório
 
-Só a regra de completude (`coletor/conferencia.py`). O comando
+A regra de completude (`coletor/conferencia.py`), com o balanço do SIN desde 01/01/2027. O comando
 `python -m coletor conferencia` lê as séries gravadas, não grava nada no
 repositório, não usa a rede e sai sempre com 0.
 
@@ -66,7 +69,38 @@ No 18/12/2026, a carga do N (6.961 MWmed, 69% da mediana) e a do SE/CO
 (44.547) caíram junto com a geração, mas ficaram acima do limiar. O dia
 aparece pela térmica e pela nuclear.
 
-## O resíduo não entrou no repositório, e por quê
+## O balanço do SIN: 5 GW
+
+O dia é marcado quando a carga e a soma da geração do SIN, com a MMGD, diferem em
+mais de 5.000 MWmed em alguma hora. A marca diz que uma das duas está errada, e não
+qual: por isso a carga e a carga líquida do dia ficam `parcial` nos quatro
+subsistemas, e o dia não fecha enquanto a fonte não corrige.
+
+**O que levou à regra.** Em 27 e 28/12/2026, o ONS publicou a carga de 25/12 muito
+abaixo da real. Os quatro subsistemas ficaram acima de 40% da mediana dos vizinhos, e
+a regra de nível não marcou o dia. Ele fechou em 28/12, às 13h10, com carga líquida
+negativa. O ONS corrigiu a carga em 29/12.
+
+| Coleta | Maior diferença em 25/12 | A regra de completude marcava? |
+|---|---:|---|
+| 27/12, 13h | 60,4 GW | Sim: faltavam a hidráulica e a MMGD |
+| 28/12, 13h, a do fechamento | 49,2 GW | Não |
+| 28/12, 21h30 | 49,2 GW | Não |
+| 29/12, 13h | menos de 5 GW | Não, e o dado já estava certo |
+
+**O limite.** De 29/04/2023, quando a carga passou a incluir a MMGD, a 29/12/2026, são
+1.341 dias. A maior diferença numa hora é de 3.291 MWmed, em 08/02/2024, e nenhum dia
+passa de 5.000. Antes de 29/04/2023, as duas somas não são comparáveis, e a regra não
+vale.
+
+**O que ela não vê.** O dia em que a geração falta e a carga cai junto, como 18/12/2026:
+quem o marca é a regra de completude. O dia que já tem falta de carga ou de geração não
+ganha a marca de balanço, porque a soma não fecha por essa falta.
+
+## O resíduo por subsistema não entrou, e por quê
+
+Os motivos abaixo valem para a conta de cada subsistema, que depende do intercâmbio e
+da atribuição de usinas. A soma do SIN não depende de nenhum dos dois.
 
 A ideia era conferir cada subsistema com
 `resíduo = geração + importação líquida - carga`. As fontes do ONS mostram que

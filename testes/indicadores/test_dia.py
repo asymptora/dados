@@ -112,6 +112,10 @@ class Lacunas(unittest.TestCase):
         self.assertEqual(self.falta([(*nuclear[:3], "suspeito", "valor negativo", -1.0, 0.0, None)]), [])
         self.assertEqual(self.falta([("2026-12-09", *nuclear[1:])]), [])
 
+    def test_carga_que_nao_fecha_com_a_geracao_segura_o_dia(self):
+        marca = ("2026-12-10", "curva-carga", "carga e geracao", "parcial", "não fecham", 49186.5, 5000.0, None)
+        self.assertEqual(self.falta([marca]), ["O ONS publicou o dia com diferença de até 49.186 MWmed numa hora entre a carga e a geração."])
+
 
 class Versoes(unittest.TestCase):
     """O calendário, com as contas trocadas por um valor que o teste controla."""

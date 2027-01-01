@@ -125,6 +125,7 @@ GRANDEZAS = {
     "geracao solar": "a geração solar",
     "geracao mmgd": "a MMGD",
     "carga": "a carga",
+    "carga e geracao": "a carga e a geração",
     "cmo": "o CMO",
     "pld": "o PLD",
     "ear": "a energia armazenada",
@@ -181,6 +182,8 @@ def _trecho(nome: str, motivo: str, valor: float, referencia: float) -> str:
         return f"com {nome} em {_br(valor)} das {_br(referencia)} horas"
     if motivo == "valor baixo":
         return f"com {nome} em {_br(valor)} MWmed, contra mediana de {_br(referencia)} nos dias vizinhos"
+    if motivo == "não fecham":
+        return f"com diferença de até {_br(valor)} MWmed numa hora entre {nome}"
     if motivo == "a fonte deixou o valor vazio":
         return f"com {nome} vazio em {_br(valor)} de {_br(referencia)} linhas"
     if motivo == "fora do nível dos dias vizinhos":

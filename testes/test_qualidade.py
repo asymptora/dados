@@ -42,6 +42,10 @@ def carga():
     return [{"instante": i, "subsistema": sub, "carga_mwmed": 20000.0} for dia in DIAS for sub in SUBSISTEMAS for i in horas(dia)]
 
 
+#: A hidráulica que fecha a geração de geracao(), de 26.000 MWmed, com a carga de carga(), de 80.000.
+RESTO = [{"instante": i, "subsistema": "SE", "fonte": "hidraulica", "geracao_mwmed": 54000.0} for d in DIAS for i in horas(d)]
+
+
 def liquida(linhas):
     faltas = conferencia.faltas_da_geracao(linhas, ag.PARCELAS)
     return {(l["instante"], l["subsistema"]): l for l in ag.carga_liquida(carga(), linhas, faltas)}
@@ -167,8 +171,27 @@ class Tabela(unittest.TestCase):
         self.assertEqual([k for k, v in marcas.items() if v == "suspeito"], [(datetime(2026, 12, 3, 19), "NE", "solar")])
         self.assertEqual(qualidade.marcar_series(self.raiz, [2026]), [], "sem mudança, nada é regravado")
 
+    def test_carga_que_nao_fecha_com_a_geracao_e_parcial(self):
+        linhas = geracao() + RESTO
+        errada = [l | {"carga_mwmed": 10000.0} if l["instante"].date() == ALVO and l["subsistema"] == "N" else l for l in carga()]
+        saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
+        saida.gravar(self.raiz, s.CARGA_HORARIA, 2026, errada)
+        saida.gravar(self.raiz, s.CARGA_LIQUIDA_HORARIA, 2026, ag.carga_liquida(errada, linhas, {}))
+        (linha,) = self.atualizar()
+        self.assertEqual(
+            [linha[c] for c in ("data", "conjunto", "grandeza", "situacao", "motivo", "valor", "referencia")],
+            ["2026-12-08", "curva-carga", "carga e geracao", "parcial", "não fecham", "10000", "5000"],
+        )
+        do_dia = {(i, sub) for i in horas(ALVO) for sub in SUBSISTEMAS}
+        self.assertEqual({k[:2] for k, v in self.marcas(s.CARGA_HORARIA).items() if v == "parcial"}, do_dia, "não se sabe em que submercado está o erro")
+        self.assertEqual({k[:2] for k, v in self.marcas(s.CARGA_LIQUIDA_HORARIA).items() if v == "parcial"}, do_dia | {(i, "SIN") for i in horas(ALVO)})
+        self.assertEqual(set(self.marcas(s.GERACAO_HORARIA).values()), {"completo"})
+        # A fonte corrige, e a linha fica com a data.
+        saida.gravar(self.raiz, s.CARGA_HORARIA, 2026, carga())
+        self.assertTrue(self.atualizar()[0]["resolvido_em"])
+
     def test_coluna_da_carga_liquida_segue_as_parcelas(self):
-        linhas = geracao(sem=[("solar", "S")])
+        linhas = geracao(sem=[("solar", "S")]) + RESTO
         next(l for l in linhas if l["instante"] == datetime(2026, 12, 3, 19) and (l["fonte"], l["subsistema"]) == ("solar", "NE"))["geracao_mwmed"] = -0.156
         saida.gravar(self.raiz, s.CARGA_HORARIA, 2026, carga())
         saida.gravar(self.raiz, s.GERACAO_HORARIA, 2026, linhas)
