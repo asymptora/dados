@@ -3,6 +3,17 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: carga errada no arquivo de 25/12/2026
+
+- **Um arquivo errado na versão 2026.12.** `dias/2026-12-25.json` traz carga média de 65,06 GW. O valor certo
+  é 85,80 GW, na versão 2 do arquivo, de 01/01/2027. A carga líquida por hora e o corte dele também mudam, e
+  `fechamento.anteriores` lista cada mudança.
+- **Por quê.** Em 27 e 28/12, o ONS publicou a carga desse dia abaixo da real. O dia fechou em 28/12, e a
+  correção veio em 29/12.
+- **As séries estão certas.** `series/ons/carga-horaria/` traz 85,76 GW para o dia na versão 2026.12, e 85,80
+  desde a coleta de 31/12/2026, 13h07. O depósito 2026.12 não muda. A descrição da versão 2027.01 conta
+  o erro.
+
 ## 31/12/2026: metadados no padrão da área de energia
 
 - **Dois arquivos novos.** `metadados/oemetadata.json`, com as 13 séries no Open Energy Metadata 2.0, e
