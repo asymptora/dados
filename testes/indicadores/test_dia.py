@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import date, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import pandas as pd
@@ -15,7 +16,7 @@ import pandas as pd
 from coletor import revisoes as revisoes_do_coletor
 from coletor import series as series_do_coletor
 from indicadores import __main__ as comando
-from indicadores import dia, leitura, montar, pagina
+from indicadores import dia, leitura, montar, pagina, preco
 from testes.test_esquemas import ESQUEMAS, desencontros, erros
 
 DIAS = sorted((leitura.RAIZ / "dias").glob("*.json"))
@@ -163,7 +164,7 @@ class Versoes(unittest.TestCase):
             o["indicadores"]["carga_media"]["valor"] = self.carga
             return o
 
-        for alvo, troca in (("montar", montado), ("carregar", lambda *_: "séries"), ("lacunas", lambda s, c, d: self.faltas.get(str(d), [])), ("carga_por_dia", lambda raiz: {"2026-12-19": self.carga})):
+        for alvo, troca in (("montar", montado), ("carregar", lambda *_: SimpleNamespace(limites=preco.limites_do_pld())), ("lacunas", lambda s, c, d: self.faltas.get(str(d), [])), ("carga_por_dia", lambda raiz: {"2026-12-19": self.carga})):
             p = mock.patch.object(dia, alvo, troca)
             p.start()
             self.addCleanup(p.stop)

@@ -10,6 +10,8 @@ do próprio dia, ele fecha com a lacuna escrita.
 - A qualquer momento: quando a fonte corrige a carga média do dia em mais de 2%. Essa
   versão não conta no calendário: as de sete e de 30 dias saem do mesmo jeito, com o
   número seguinte.
+- Um dia com valor impossível (valores.py) não fecha nem ganha versão, mesmo com o prazo
+  vencido: fica como está até a fonte corrigir.
 - Um dia errado é reaberto à mão, com --reabrir, sem esperar a data da versão seguinte.
 
 Cada versão guarda tudo o que a página mostra, inclusive as faixas históricas. A página
@@ -19,6 +21,7 @@ de um dia não lê nenhuma série, e só muda com uma versão nova, que diz o qu
 from __future__ import annotations
 
 import json
+import sys
 from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -26,7 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import hidrologia, leitura, operacao, pagina, preco, recentes
+from indicadores import hidrologia, leitura, operacao, pagina, preco, recentes, valores
 from indicadores.pagina import grafico, indicador, referencia, serie
 
 #: 1.1: `fechamento` pode trazer `correcao`.
@@ -362,6 +365,9 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
         if atual is not None and corrigida and faltas:
             continue
         novo = montar(ctx, s, dia)
+        if impossiveis := valores.conferir(novo, s.limites):
+            print(f"{dia} {'não fecha' if atual is None else 'não ganha versão'}: {valores.ForaDaRegra(impossiveis)}", file=sys.stderr)
+            continue
         origem = "montado_depois" if montado_depois else "no_fechamento"
         novo["fechamento"] = {"versao": versao, "fechado_em": ctx.gerado_em, "origem": origem, "lacunas": faltas, "anteriores": []}
         if atual is not None:
@@ -379,3 +385,25 @@ def fechar(raiz: Path, commit: str, agora: datetime, montado_depois: bool = Fals
         parcial.replace(arquivo)
         gravados.append(arquivo)
     return gravados
+
+
+def segurados(ctx: pagina.Contexto) -> list[tuple[str, str, str]]:
+    """Os dias que não fecharam por causa do valor, e não por falta de dado: página, regra e valor.
+
+    São dois casos: a carga e a geração não fecham, ou um valor é impossível. O dia que
+    espera a publicação da fonte não entra, porque é o normal de toda manhã.
+    """
+    conjuntos = {c["conjunto"]: c for c in ctx.conjuntos}
+    ate = min(c["cobre_ate"] or "" for n, c in conjuntos.items() if n in CONJUNTOS)
+    abertos = [d.date() for d in pd.date_range(INICIO, ate, freq="D") if not (ctx.raiz / "dias" / f"{d:%Y-%m-%d}.json").exists()] if ate else []
+    if not abertos:
+        return []
+    s, casos = carregar(ctx.raiz, desde=min(abertos)), []
+    for dia in abertos:
+        nome = f"SIN em {dia:%d/%m/%Y}"
+        q = s.qualidade[(s.qualidade.data == pd.Timestamp(dia)) & s.qualidade.resolvido_em.isna()]
+        for m in q[q.motivo == "não fecham"].itertuples():
+            casos.append((nome, "carga e geração não fecham", f"{valores.br(m.valor, 0)} MWmed numa hora, com limite de {valores.br(m.referencia, 0)}"))
+        if not lacunas(s, conjuntos, dia):
+            casos += [(nome, a.regra, f"{a.item}: {a.valor}") for a in valores.conferir(montar(ctx, s, dia), s.limites)]
+    return casos

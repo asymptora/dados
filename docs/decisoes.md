@@ -114,6 +114,8 @@ documento traz o que interessa a quem usa os dados.
   issue, que se fecha quando ele volta a passar.
 - **Por quê.** As três fontes falham por motivos e em horas diferentes. Uma coleta que só grava com tudo
   certo deixaria o repositório parado por causa de uma delas.
+- **Nas páginas, a mesma regra.** A que dá erro no cálculo, ou tem valor impossível, não é gravada: o site
+  fica com o último arquivo bom dela, avisa, e as outras saem.
 - **Custo.** Em um mesmo dia, as séries podem ir até datas diferentes. `estado/fontes.json` diz até onde vai
   cada uma, e de quem é a falha.
 

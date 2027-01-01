@@ -13,6 +13,8 @@ Um dia fecha quando carga, geração, cortes, CMO, PLD, reservatório e intercâ
 publicados e completos, pela regra de `qualidade/`. Se a fonte não corrige uma falta em sete
 dias, contados do próprio dia, ele fecha com a lacuna escrita em `fechamento.lacunas`. Com a
 fonte fora do ar, ou com falha na nossa coleta, o dia espera: não se sabe se ela publicou.
+Um dia com valor impossível também espera, sem prazo: as regras estão em
+[`valores-suspeitos.md`](valores-suspeitos.md#o-que-não-sai-em-página-nenhuma).
 
 ## Versões
 

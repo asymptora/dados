@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from indicadores import estatistica, hidrologia, leitura, pagina, suspeitos
+from indicadores import estatistica, hidrologia, leitura, pagina, suspeitos, valores
 from indicadores.leitura import HORAS, dias_completos, grade
 from indicadores.pagina import SUBMERCADOS as NOMES
 from indicadores.pagina import grafico, indicador, linha, serie
@@ -413,5 +413,6 @@ def montar(ctx: pagina.Contexto) -> dict:
     """O arquivo do painel Preço."""
     dia = ctx.dia_da_pagina(CONJUNTOS)
     s = carregar(ctx.raiz)
+    valores.exigir(valores.pld_por_hora(s.pld, s.limites))
     ear, _ = hidrologia.armazenamento(leitura.ler("ons/ear-diario", desde=dia.year - 1, raiz=ctx.raiz))
     return pagina.arquivo("preco", ctx, dia, CONJUNTOS, _indicadores(s, dia), _graficos(s, ear, dia))

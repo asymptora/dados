@@ -161,7 +161,7 @@ Para gerar os arquivos das páginas, no formato de [`esquemas/`](../esquemas/):
 ```
 
 Hoje são cinco, `preco.json`, `operacao.json`, `hidrologia.json`, `distribuicao.json` e
-`recentes.json`. Eles não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com
+`recentes.json`. Ao lado deles vai `falhas.tsv`, com a página, a regra e o valor do que não saiu. Eles não ficam no git. `--dia AAAA-MM-DD` refaz a página de outro dia, com
 as séries atuais; `distribuicao.json` e `recentes.json` são sempre os de hoje.
 
 Para ver as páginas antes do dia, na virada do ano ou no fim de um mês:
