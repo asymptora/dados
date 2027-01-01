@@ -34,6 +34,12 @@ onde a tabela diz outra coisa.
   carga líquida e geração. O mesmo vale se faltar alguma das 24 horas. O painel
   mostra o último dia em que todos os conjuntos dele estão completos, sem limite de
   dias (`dia_da_pagina`, em `indicadores/pagina.py`).
+- **Geração suspeita.** A hora de eólica, solar ou MMGD que a coleta marcou como suspeita é
+  trocada pela mediana da mesma hora nos 3 dias de cada lado, por submercado, nas contas que
+  juntam dias: faixa por hora, referência da menor carga líquida e da maior rampa, perfil de 91
+  dias e rampa por ano. Os números do próprio dia e a média de cada dia ficam como a fonte
+  publicou. A marca e a troca são as de [`valores-suspeitos.md`](valores-suspeitos.md). O CMO
+  desta página não junta dias, e por isso não tem troca. Função `liquida_das_contas`.
 - **Rampa na virada do dia.** As primeiras horas usam o dia anterior. Se ele
   falta, essas horas não entram.
 - **Dias iguais da semana.** A comparação usa os 13 anteriores, sem o próprio dia.
@@ -74,6 +80,29 @@ onde a tabela diz outra coisa.
 - **Bateria.** Para vender 1 MWh, a bateria compra 1/0,85 MWh. A eficiência de
   ida e volta de 85% é a do NREL, Annual Technology Baseline 2024.
 
+## Quanto resiste a uma hora errada
+
+Uma hora de eólica ou solar multiplicada por 10 ou por 100, num dos 13 dias iguais antes de
+30/12/2026, em 400 sorteios por linha. O número é a distância, em GW, até a conta sem o erro:
+média e, entre parênteses, a maior.
+
+| Conta | Erro | Sem ler a marca | Agora | Marcados |
+|---|---|---:|---:|---:|
+| Faixa por hora | 10 vezes | 33,1 (204) | 0,79 (53,2) | 81,5% |
+| | 100 vezes | 424 (2.252) | 0,12 (16,4) | 99,0% |
+| Maior rampa dos 13 dias | 10 vezes | 22,8 (159) | 0,49 (49,5) | 81,5% |
+| | 100 vezes | 367 (2.127) | 0,00 (0,01) | 99,0% |
+| Perfil de 91 dias, segunda a sexta | 10 vezes | 0,52 (3,2) | 0,03 (0,9) | 81,5% |
+| | 100 vezes | 6,1 (34,7) | 0,01 (0,4) | 99,0% |
+
+O que sobra é, quase todo, o erro que a coleta não marca: uma hora 10 vezes maior, de madrugada
+ou em submercado pequeno, ainda cabe no limite de 3 vezes o pico dos dias vizinhos.
+
+Nos dados de verdade, só uma hora de eólica, solar ou MMGD está marcada desde 04/2023: a solar do NE em 22/09/2026, às
+19h, com -0,156 MWmed. A troca muda a carga líquida dela em 1,4 MWmed. Em seis datas de página,
+de 29/09 a 30/12/2026, com cerca de 2.850 valores em cada uma, um valor muda em duas delas, em
+0,00002 GW. De 22 a 30/12, nenhum.
+
 ## Limites
 
 - A MMGD é estimada pelo ONS. A carga líquida e a rampa herdam essa incerteza.
@@ -102,7 +131,7 @@ onde a tabela diz outra coisa.
   estado. Diferença só de arredondamento. De 24/11 a 23/12/2026, os 2.526,7 GWh e os
   15,21% da nota da parcela. Higor Cazuza conferiu os volumes, as parcelas e as razões dessa janela em
   27/12/2026, com código próprio.
-- **Testes:** 52, em `testes/indicadores/test_operacao.py`.
+- **Testes:** 56, em `testes/indicadores/test_operacao.py`.
 
 A comparação com o painel atual prova que o porte está certo, e não que cada método
 seja o melhor. Ela é de antes da troca do campo do corte: o painel atual usa o GNRa, e os

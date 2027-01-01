@@ -42,6 +42,7 @@ def series(**partes) -> operacao.Series:
     todas = {
         "carga": partes.get("liquida", vazia),
         "liquida": vazia,
+        "liquida_das_contas": partes.get("liquida", vazia),
         "geracao": {},
         "incompletos": frozenset(),
         "cortes": cortes,
@@ -190,6 +191,52 @@ class TresAnos(unittest.TestCase):
         self.assertEqual(t.iloc[2][["media", "limite_inferior", "limite_superior"]].tolist(), [30, 30, 30])
         self.assertEqual(t.iloc[5].media, 60)
         self.assertTrue(t.iloc[0][["media", "limite_inferior", "limite_superior"]].isna().all())
+
+
+class ValorSuspeito(unittest.TestCase):
+    """Uma hora de solar 100 vezes maior, numa quarta-feira da comparação, com a marca da coleta."""
+
+    dia, erro = date(2026, 12, 23), pd.Timestamp("2026-12-09")
+
+    def setUp(self):
+        d = pd.date_range(end=self.dia, periods=100, freq="D")
+        linhas = [(x, h, s, f, 200.0, "completo") for x in d for h in range(24) for s in ("NE", "S") for f in ("solar", "eolica", "hidraulica")]
+        self.geracao = pd.DataFrame(linhas, columns=["dia", "hora", "subsistema", "fonte", "geracao_mwmed", "qualidade"])
+        self.liquida = pd.DataFrame(50000.0, index=d, columns=range(24))
+
+    def com_erro(self, fonte="solar", marca="suspeito"):
+        g = self.geracao
+        g.loc[(g.dia == self.erro) & (g.hora == 12) & (g.subsistema == "NE") & (g.fonte == fonte), ["geracao_mwmed", "qualidade"]] = [20000.0, marca]
+        if fonte in operacao.FONTES_DA_LIQUIDA:
+            self.liquida.loc[self.erro, 12] -= 19800
+        return series(liquida=self.liquida, liquida_das_contas=operacao.liquida_das_contas(self.liquida, g))
+
+    def test_a_faixa_a_rampa_e_o_perfil_usam_a_hora_trocada(self):
+        s = self.com_erro()
+        f = operacao.faixa_por_hora(s, self.dia)
+        self.assertEqual((f.minimo[12], f.maximo[12], f.amostra), (50000, 50000, 13))
+        self.assertEqual(operacao.maiores_rampas(s, operacao.dias_iguais(self.dia)).tolist(), [0.0] * 13)
+        self.assertEqual(operacao.perfil(s, self.dia, operacao.TIPOS_DE_DIA["segunda a sexta"]).tolist(), [50000] * 24)
+        self.assertEqual(operacao.rampa_por_ano(s, self.dia).iloc[2].media, 0)
+
+    def test_o_proprio_dia_continua_como_a_fonte_publicou(self):
+        s = self.com_erro()
+        m = operacao.menor_carga_liquida(s, self.erro.date())
+        self.assertEqual((m.valor, m.hora), (30200, 12))
+        self.assertEqual(operacao.maior_rampa(s, self.erro.date(), 1).valor, 19800)
+        self.assertEqual(operacao.carga_liquida_dos_ultimos_dias(s, self.erro.date(), 1).loc[self.erro, 12], 30200)
+        self.assertEqual(operacao.media_por_dia(s, self.erro.date(), 1).carga_liquida.iloc[0], 50000 - 19800 / 24)
+
+    def test_so_a_marca_de_suspeito_e_as_fontes_da_conta_trocam(self):
+        for caso in ({"marca": "completo"}, {"marca": "parcial"}, {"fonte": "hidraulica"}):
+            with self.subTest(caso):
+                self.setUp()
+                s = self.com_erro(**caso)
+                self.assertIs(s.liquida_das_contas, self.liquida)
+
+    def test_a_hora_sem_carga_liquida_continua_vazia(self):
+        self.liquida.loc[self.erro, 12] = math.nan
+        self.assertTrue(math.isnan(self.com_erro().liquida_das_contas.loc[self.erro, 12]))
 
 
 class Geracao(unittest.TestCase):
