@@ -1,0 +1,107 @@
+# Asymptora, asymptora/dados: PLD horário por submercado
+# Fonte: CCEE, PLD horário (https://dadosabertos.ccee.org.br/dataset/pld_horario)
+# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), conforme o portal de dados abertos da CCEE
+# Atribuição: Fonte: CCEE, Dados Abertos (dadosabertos.ccee.org.br)
+# Método: valores da fonte, sem transformação: um PLD por hora e submercado (SUDESTE = SE, que inclui o Centro-Oeste; SUL = S; NORDESTE = NE; NORTE = N).
+# Método: o PLD é calculado pela CCEE a partir do CMO e limitado pelo piso e pelos tetos definidos pela ANEEL para cada ano.
+# Qualidade: completo; parcial (faltam horas ou parte das usinas no dia, ou falta uma parcela do cálculo) ou suspeito (valor inesperado). O motivo está em qualidade/AAAA.csv, que também lista os dias sem dado.
+# Valores sujeitos a revisão pela fonte.
+# Estado: estado/ccee.json (arquivo da fonte, URL, SHA-256 e data e hora da coleta)
+# Horário: Brasília (UTC-03:00); cada instante marca o início da hora.
+instante,submercado,pld_rs_mwh,qualidade
+2027-01-01T00:00-03:00,N,46.32,completo
+2027-01-01T00:00-03:00,NE,46.32,completo
+2027-01-01T00:00-03:00,S,46.32,completo
+2027-01-01T00:00-03:00,SE,46.32,completo
+2027-01-01T01:00-03:00,N,46.32,completo
+2027-01-01T01:00-03:00,NE,46.32,completo
+2027-01-01T01:00-03:00,S,46.32,completo
+2027-01-01T01:00-03:00,SE,46.32,completo
+2027-01-01T02:00-03:00,N,46.32,completo
+2027-01-01T02:00-03:00,NE,46.32,completo
+2027-01-01T02:00-03:00,S,46.32,completo
+2027-01-01T02:00-03:00,SE,46.32,completo
+2027-01-01T03:00-03:00,N,46.32,completo
+2027-01-01T03:00-03:00,NE,46.32,completo
+2027-01-01T03:00-03:00,S,46.32,completo
+2027-01-01T03:00-03:00,SE,46.32,completo
+2027-01-01T04:00-03:00,N,46.32,completo
+2027-01-01T04:00-03:00,NE,46.32,completo
+2027-01-01T04:00-03:00,S,46.32,completo
+2027-01-01T04:00-03:00,SE,46.32,completo
+2027-01-01T05:00-03:00,N,46.32,completo
+2027-01-01T05:00-03:00,NE,46.32,completo
+2027-01-01T05:00-03:00,S,46.32,completo
+2027-01-01T05:00-03:00,SE,46.32,completo
+2027-01-01T06:00-03:00,N,46.32,completo
+2027-01-01T06:00-03:00,NE,46.32,completo
+2027-01-01T06:00-03:00,S,46.32,completo
+2027-01-01T06:00-03:00,SE,46.32,completo
+2027-01-01T07:00-03:00,N,46.32,completo
+2027-01-01T07:00-03:00,NE,46.32,completo
+2027-01-01T07:00-03:00,S,46.32,completo
+2027-01-01T07:00-03:00,SE,46.32,completo
+2027-01-01T08:00-03:00,N,46.32,completo
+2027-01-01T08:00-03:00,NE,46.32,completo
+2027-01-01T08:00-03:00,S,46.32,completo
+2027-01-01T08:00-03:00,SE,46.32,completo
+2027-01-01T09:00-03:00,N,46.32,completo
+2027-01-01T09:00-03:00,NE,46.32,completo
+2027-01-01T09:00-03:00,S,46.32,completo
+2027-01-01T09:00-03:00,SE,46.32,completo
+2027-01-01T10:00-03:00,N,46.32,completo
+2027-01-01T10:00-03:00,NE,46.32,completo
+2027-01-01T10:00-03:00,S,46.32,completo
+2027-01-01T10:00-03:00,SE,46.32,completo
+2027-01-01T11:00-03:00,N,46.32,completo
+2027-01-01T11:00-03:00,NE,46.32,completo
+2027-01-01T11:00-03:00,S,46.32,completo
+2027-01-01T11:00-03:00,SE,46.32,completo
+2027-01-01T12:00-03:00,N,46.32,completo
+2027-01-01T12:00-03:00,NE,46.32,completo
+2027-01-01T12:00-03:00,S,46.32,completo
+2027-01-01T12:00-03:00,SE,46.32,completo
+2027-01-01T13:00-03:00,N,46.32,completo
+2027-01-01T13:00-03:00,NE,46.32,completo
+2027-01-01T13:00-03:00,S,46.32,completo
+2027-01-01T13:00-03:00,SE,46.32,completo
+2027-01-01T14:00-03:00,N,46.32,completo
+2027-01-01T14:00-03:00,NE,46.32,completo
+2027-01-01T14:00-03:00,S,46.32,completo
+2027-01-01T14:00-03:00,SE,46.32,completo
+2027-01-01T15:00-03:00,N,46.32,completo
+2027-01-01T15:00-03:00,NE,46.32,completo
+2027-01-01T15:00-03:00,S,46.32,completo
+2027-01-01T15:00-03:00,SE,46.32,completo
+2027-01-01T16:00-03:00,N,46.32,completo
+2027-01-01T16:00-03:00,NE,46.32,completo
+2027-01-01T16:00-03:00,S,46.32,completo
+2027-01-01T16:00-03:00,SE,46.32,completo
+2027-01-01T17:00-03:00,N,46.32,completo
+2027-01-01T17:00-03:00,NE,46.32,completo
+2027-01-01T17:00-03:00,S,46.32,completo
+2027-01-01T17:00-03:00,SE,46.32,completo
+2027-01-01T18:00-03:00,N,46.32,completo
+2027-01-01T18:00-03:00,NE,46.32,completo
+2027-01-01T18:00-03:00,S,46.32,completo
+2027-01-01T18:00-03:00,SE,46.32,completo
+2027-01-01T19:00-03:00,N,46.32,completo
+2027-01-01T19:00-03:00,NE,46.32,completo
+2027-01-01T19:00-03:00,S,46.32,completo
+2027-01-01T19:00-03:00,SE,46.32,completo
+2027-01-01T20:00-03:00,N,46.32,completo
+2027-01-01T20:00-03:00,NE,46.32,completo
+2027-01-01T20:00-03:00,S,46.32,completo
+2027-01-01T20:00-03:00,SE,46.32,completo
+2027-01-01T21:00-03:00,N,46.32,completo
+2027-01-01T21:00-03:00,NE,46.32,completo
+2027-01-01T21:00-03:00,S,46.32,completo
+2027-01-01T21:00-03:00,SE,46.32,completo
+2027-01-01T22:00-03:00,N,46.32,completo
+2027-01-01T22:00-03:00,NE,46.32,completo
+2027-01-01T22:00-03:00,S,46.32,completo
+2027-01-01T22:00-03:00,SE,46.32,completo
+2027-01-01T23:00-03:00,N,46.32,completo
+2027-01-01T23:00-03:00,NE,46.32,completo
+2027-01-01T23:00-03:00,S,46.32,completo
+2027-01-01T23:00-03:00,SE,46.32,completo
