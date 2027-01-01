@@ -44,6 +44,10 @@ Anexo VIII da Resolução Normativa ANEEL 956/2021, com a redação da 1.137/202
   continua no eixo, sem valor.
 - **Geração distribuída zero.** A relação da ANEEL traz todos os empreendimentos ativos:
   fonte sem linha no estado é zero, e não falta de dado.
+- **Período da geração distribuída.** O mês é o de referência do arquivo da ANEEL. Quando o arquivo
+  chega antes de o mês acabar, o período vai até o dia em que a coleta o recebeu (`coletado_em`, em
+  `estado/distribuicao.json`). O arquivo de 12/2026 chegou em 27/12, e dizer "até 31/12" prometia
+  quatro dias que ele não cobre. Função `ate_o_arquivo`.
 - **Código novo.** Fonte que o cálculo não conhece interrompe a conta.
 - **Sempre o mais recente.** A série guarda uma janela de 12 meses. `--dia` não vale aqui.
 
@@ -113,7 +117,7 @@ A tabela dos estados do arquivo da página traz a marca da linha dos 12 meses, e
   efeito é em Mato Grosso do Sul: 8,60 horas, e não 8,78, em 12 meses.
 - **DEC comparável ao limite:** o DEC da ANEEL é a soma das duas parcelas do item 186 nas 179.981
   linhas de 2022 em diante; em 2020 e 2021, 2.863 das 75.001 não fecham.
-- **Testes:** 28, em `testes/indicadores/test_distribuicao.py`. Na troca para a linha do período, as 12
+- **Testes:** 30, em `testes/indicadores/test_distribuicao.py`. Na troca para a linha do período, as 12
   regras trocadas de propósito foram acusadas.
 
 Higor Cazuza refez os valores pelo item 204 e propôs o uso da linha do período. Não foram conferidas

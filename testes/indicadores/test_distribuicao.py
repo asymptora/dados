@@ -167,7 +167,7 @@ class Montagem(unittest.TestCase):
     def blocos(self, **trocas):
         em_curso = [estado("2026", uf, meses=7) for uf in REGIAO]
         t = tabela(pais("2024", SP={"acima": 50}), pais("2025", SP={"acima": 27, "dec": 37}), em_curso, pais("2026-01/2026-12", **trocas))
-        return distribuicao._indicadores(t), distribuicao._graficos(t), distribuicao._tabelas(distribuicao.Series(t, geracao(("2026-12", "SP", "solar", 10, 5000.0), ("2026-12", "RJ", "termica", 2, 1500.0), ("2026-12", "BA", "eolica", 1, 250.0))))
+        return distribuicao._indicadores(t), distribuicao._graficos(t), distribuicao._tabelas(distribuicao.Series(t, geracao(("2026-12", "SP", "solar", 10, 5000.0), ("2026-12", "RJ", "termica", 2, 1500.0), ("2026-12", "BA", "eolica", 1, 250.0)), date(2026, 12, 27)))
 
     def test_doze_meses_e_ano_completo_nao_se_misturam(self):
         i, g, t = self.blocos(SP={"dec": 11.4})
@@ -216,6 +216,16 @@ class Montagem(unittest.TestCase):
         self.assertEqual(linhas["Sudeste"], [12, 5, 1.5, 0, 0, 0, 6.5])
         self.assertEqual(linhas["Brasil"], [13, 5, 1.5, 0, 0.25, 0, 6.75])
         self.assertEqual(list(linhas), [*distribuicao.REGIOES, "Brasil"])
+
+    def test_periodo_da_geracao_acaba_no_dia_em_que_o_arquivo_chegou(self):
+        for recebido, fim in ((date(2026, 12, 27), "2026-12-27"), (date(2026, 12, 31), "2026-12-31"), (date(2027, 1, 3), "2026-12-31")):
+            with self.subTest(recebido=recebido):
+                self.assertEqual(distribuicao.ate_o_arquivo("2026-12", recebido), {"inicio": "2026-12-01", "fim": fim})
+        s = distribuicao.carregar()
+        t = distribuicao._tabelas(s)
+        for nome in ("geracao-distribuida", "geracao-distribuida-por-regiao"):
+            with self.subTest(nome):
+                self.assertEqual(t[nome]["periodo"]["fim"], min(t[nome]["periodo"]["fim"], str(s.recebido)))
 
     def test_o_dia_e_o_ultimo_que_os_dois_conjuntos_cobrem(self):
         real = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-28T12:00:00-03:00")

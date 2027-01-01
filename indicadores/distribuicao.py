@@ -21,6 +21,7 @@ docs/notas/distribuicao.md.
 from __future__ import annotations
 
 import calendar
+import json
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -33,6 +34,7 @@ from indicadores.pagina import grafico, indicador, linha, serie
 CONTINUIDADE = "indicadores-coletivos-de-continuidade-dec-e-fec"
 GERACAO = "relacao-de-empreendimentos-de-geracao-distribuida"
 CONJUNTOS = (CONTINUIDADE, GERACAO)
+ARQUIVO_DA_GERACAO = "empreendimento-geracao-distribuida.parquet"
 
 BRASIL = "Brasil"
 REGIOES = ("Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul")
@@ -55,10 +57,14 @@ class Series:
     continuidade: pd.DataFrame
     #: Uma linha por mês, estado e fonte.
     geracao: pd.DataFrame
+    #: O dia em que a coleta recebeu o arquivo da geração distribuída.
+    recebido: date
 
 
 def carregar(raiz: Path = leitura.RAIZ) -> Series:
-    return Series(leitura.ler("aneel/continuidade-uf", raiz=raiz), leitura.ler("aneel/gd-uf-fonte", raiz=raiz))
+    arquivos = json.loads((raiz / "estado" / "distribuicao.json").read_text(encoding="utf-8"))["arquivos"]
+    recebido = date.fromisoformat(arquivos[ARQUIVO_DA_GERACAO]["coletado_em"][:10])
+    return Series(leitura.ler("aneel/continuidade-uf", raiz=raiz), leitura.ler("aneel/gd-uf-fonte", raiz=raiz), recebido)
 
 
 # ---------------------------------------------------------------- períodos
@@ -89,6 +95,15 @@ def _dias(inicio: str, fim: str) -> dict:
     """Do primeiro dia do mês `inicio` ao último do mês `fim`, os dois AAAA-MM."""
     ano, mes = map(int, fim.split("-"))
     return {"inicio": f"{inicio}-01", "fim": str(date(ano, mes, calendar.monthrange(ano, mes)[1]))}
+
+
+def ate_o_arquivo(mes: str, recebido: date) -> dict:
+    """O mês da geração distribuída, até o dia em que o arquivo chegou quando ele ainda não tinha acabado.
+
+    O arquivo só tem o que a ANEEL tinha publicado até ali.
+    """
+    dias = _dias(mes, mes)
+    return dias | {"fim": min(dias["fim"], str(recebido))}
 
 
 # ---------------------------------------------------------------- DEC e FEC
@@ -258,6 +273,7 @@ def _tabelas(s: Series) -> dict:
     por_ano = [(a, do_brasil(s.continuidade, a)) for a in anos]
 
     mes, geracao = geracao_por_estado(s.geracao)
+    do_arquivo = ate_o_arquivo(mes, s.recebido)
     regiao = s.geracao.drop_duplicates("uf").set_index("uf").regiao
     somas = geracao.groupby(regiao).sum().reindex(REGIOES)
     das_regioes = [*somas.iterrows(), (BRASIL, geracao.sum())]
@@ -279,10 +295,10 @@ def _tabelas(s: Series) -> dict:
         "continuidade-por-ano": _tabela(_dias(f"{anos[0]}-01", f"{ano}-12"), "calculado", DEC_E_FEC, [("ano", "ano", None), *_COLUNAS, *_acima()], [
             [a, *_valores(b, *medias, *_ACIMA.values())] for a, b in por_ano
         ]),
-        "geracao-distribuida": _tabela(_dias(mes, mes), "calculado", "geracao-distribuida", [("uf", "estado", None), *da_geracao, ("regiao", "região", None)], [
+        "geracao-distribuida": _tabela(do_arquivo, "calculado", "geracao-distribuida", [("uf", "estado", None), *da_geracao, ("regiao", "região", None)], [
             [uf, *potencias(g), regiao[uf]] for uf, g in geracao.iterrows()
         ]),
-        "geracao-distribuida-por-regiao": _tabela(_dias(mes, mes), "calculado", "geracao-distribuida", [("regiao", "região", None), *da_geracao], [
+        "geracao-distribuida-por-regiao": _tabela(do_arquivo, "calculado", "geracao-distribuida", [("regiao", "região", None), *da_geracao], [
             [nome, *potencias(g)] for nome, g in das_regioes
         ]),
     }
@@ -296,5 +312,6 @@ def montar(ctx: pagina.Contexto) -> dict:
     """
     s = carregar(ctx.raiz)
     # O último dia que os dois conjuntos cobrem.
-    fins = (_dias(m, m)["fim"] for m in (janela(s.continuidade).split("/")[1], s.geracao.periodo.max()))
+    da_continuidade = janela(s.continuidade).split("/")[1]
+    fins = (_dias(da_continuidade, da_continuidade)["fim"], ate_o_arquivo(s.geracao.periodo.max(), s.recebido)["fim"])
     return pagina.arquivo("distribuicao", ctx, date.fromisoformat(min(fins)), CONJUNTOS, _indicadores(s.continuidade), _graficos(s.continuidade), _tabelas(s)) | {"versao_do_esquema": VERSAO}
