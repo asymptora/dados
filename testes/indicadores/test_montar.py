@@ -43,6 +43,14 @@ class Paineis(unittest.TestCase):
                     self.assertEqual(erros(ESQUEMAS[nome], o), [])
                     self.assertEqual(desencontros(o), [])
 
+    def test_a_afluencia_tem_12_meses_tambem_na_virada_do_ano(self):
+        real = pagina.contexto(leitura.RAIZ, "abcdef1", "2026-12-26T22:30:00-03:00")
+        for quando, inicio in ((date(2026, 1, 1), "2025-01-02"), (date(2026, 12, 25), "2025-12-26")):
+            g = hidrologia.montar(pagina.Contexto(real.raiz, real.commit, real.gerado_em, real.conjuntos, real.verificacao, quando))["graficos"]["afluencia-no-ano"]
+            self.assertEqual((g["periodo"], len(g["eixo"])), ({"inicio": inicio, "fim": str(quando)}, 365))
+            for s in g["series"]:
+                self.assertTrue(all(v is not None for v in s["valores"]), s["id"])
+
     def test_a_montagem_so_le_as_pastas_que_o_site_baixa(self):
         """Pasta nova nesta lista pede a mesma mudança em scripts/fetch-dados.sh, no asymptora/site, antes do merge aqui."""
         do_site = ("dias", "esquemas", "estado", "manifesto/ons", "qualidade", "referencias", "revisoes", "series")
