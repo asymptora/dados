@@ -3,6 +3,15 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: a carga que não fecha com a geração é marcada
+
+- **Regra nova.** O dia em que a carga e a soma da geração do SIN, com a MMGD, diferem em mais de
+  5.000 MWmed em alguma hora recebe `parcial` na carga e na carga líquida. Em `qualidade/`, a grandeza é
+  `carga e geracao`, e o motivo, `não fecham`. Vale desde 29/04/2023. Veja
+  [`docs/notas/conferencia-e-balanco.md`](docs/notas/conferencia-e-balanco.md).
+- **Uma linha nova em `qualidade/2026.csv`.** A carga de 25/12/2026, publicada errada em 28/12 e
+  corrigida em 29/12. Nenhum valor das séries muda, e nenhum outro dia é marcado.
+
 ## 01/01/2027: o ano da janela que cruza dois anos
 
 - **Rótulos.** Em `preco.json`, os 30 dias que começam em um ano e terminam no outro levam os dois: `2026/27`

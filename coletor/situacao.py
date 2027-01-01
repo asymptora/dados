@@ -7,8 +7,8 @@ uma entrada por conjunto, para o site dizer o que aconteceu e de quem é:
 - aguardando: o dia não chegou, e ainda há tentativa prevista na janela;
 - nao_publicou: a fonte respondeu, e o dia não está lá depois da última
   tentativa;
-- incompleto: o último dia veio com falta de horas, de parcelas ou com valor
-  muito baixo, pela regra de conferencia.py;
+- incompleto: o último dia veio com falta de horas ou de parcelas, com valor
+  muito baixo ou com a carga longe da geração, pela regra de conferencia.py;
 - fora_do_ar: nenhuma tentativa da janela teve resposta;
 - falha_nossa: a fonte respondeu e o nosso processo parou, ou recusou o arquivo.
 
@@ -67,6 +67,8 @@ NOME_DO_SUBMERCADO = {"SE": "SE/CO", "S": "S", "NE": "NE", "N": "N"}
 
 def motivo_para_a_tela(x: conferencia.Suspeita) -> str:
     """O que falta num dia, em português corrente."""
+    if x.motivo == "balanco":
+        return f"carga e geração com diferença de até {x.valor / 1000:.1f} GW".replace(".", ",")
     chave, _, resto = x.grandeza.rpartition(" ")
     if resto in NOME_DO_SUBMERCADO:
         nome = f"{NOME_DA_GRANDEZA.get(chave, chave)} {'no' if chave.startswith('geracao') else 'do'} {NOME_DO_SUBMERCADO[resto]}"

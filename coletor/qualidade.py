@@ -4,8 +4,9 @@
 Uma linha por dia, grandeza e motivo. A situação é uma de três:
 
 - ausente: a fonte não publicou a grandeza no dia (ou o arquivo do mês);
-- parcial: publicou com horas faltando, ou com valor tão baixo que parte das
-  usinas ficou de fora (regra de conferencia.py);
+- parcial: publicou com horas faltando, com valor tão baixo que parte das
+  usinas ficou de fora, ou com uma carga que não fecha com a geração (regra de
+  conferencia.py);
 - suspeito: publicou um valor que não se espera (as regras de VALORES e as de
   coerencia.py, que comparam o dia com os vizinhos).
 
@@ -41,14 +42,14 @@ CABECALHO = [
     "# Fonte: conferência das séries de series/ (ONS e CCEE), com a regra de coletor/conferencia.py e coletor/qualidade.py",
     "# Licença: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), Asymptora",
     "# Atribuição: Asymptora, a partir de dados do ONS e da CCEE. Fontes: ONS, Dados Abertos (dados.ons.org.br); CCEE, Dados Abertos (dadosabertos.ccee.org.br)",
-    "# Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.",
-    "# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; valor vazio na fonte, as linhas vazias da série no dia e o total delas; valor inesperado, o valor mais distante do dia e o limite.",
+    "# Método: situacao: ausente (sem dado), parcial (faltam horas ou parte das usinas, ou a carga não fecha com a geração) ou suspeito (valor inesperado). O valor da fonte é publicado sem alteração.",
+    "# Método: valor e referencia, conforme o motivo: sem dados, a mediana dos dias vizinhos em referencia; faltam horas, as horas com dado e as esperadas; valor baixo, a média do dia e a mediana dos vizinhos; não fecham, a maior diferença numa hora entre a carga e a geração do SIN e o limite, em MWmed; valor vazio na fonte, as linhas vazias da série no dia e o total delas; valor inesperado, o valor mais distante do dia e o limite.",
     "# Método: vizinhos são os dias com dado até sete antes e sete depois. detectado_em é quando esta conferência viu o caso; o histórico anterior a 26/12/2026 foi conferido de uma vez.",
     "# Horário: Brasília (UTC-03:00).",
 ]
 
-SEM_DADOS, FALTAM_HORAS, VALOR_BAIXO = "sem dados", "faltam horas", "valor baixo"
-_DA_REGRA = {"ausente": (AUSENTE, SEM_DADOS), "horas": (PARCIAL, FALTAM_HORAS), "nivel": (PARCIAL, VALOR_BAIXO)}
+SEM_DADOS, FALTAM_HORAS, VALOR_BAIXO, NAO_FECHAM = "sem dados", "faltam horas", "valor baixo", "não fecham"
+_DA_REGRA = {"ausente": (AUSENTE, SEM_DADOS), "horas": (PARCIAL, FALTAM_HORAS), "nivel": (PARCIAL, VALOR_BAIXO), "balanco": (PARCIAL, NAO_FECHAM)}
 
 #: Reservatório acima deste percentual da capacidade é suspeito. O Norte passa
 #: de 105% em 1.252 dias (2005 a 2013, 2022 e 2023), até 112,5%, sempre
@@ -114,6 +115,8 @@ def _da_conferencia(x: conferencia.Suspeita) -> Marca:
     valor, referencia = x.valor, x.mediana_vizinhos
     if x.motivo == "horas":
         valor, referencia = x.horas, conferencia.HORAS_DO_DIA
+    elif x.motivo == "balanco":
+        referencia = conferencia.LIMITE_BALANCO
     return Marca(x.dia.isoformat(), CONJUNTO_DA_GRANDEZA[x.grandeza.split()[0]], x.grandeza, situacao, motivo, valor, referencia)
 
 
@@ -224,6 +227,8 @@ def _da_linha(serie: s.Serie, linha: dict, parciais: set[tuple[date, str]], inco
         grandezas = [f"geracao {linha['fonte']}", f"geracao {linha['fonte']} {linha['subsistema']}"]
     else:
         grandezas = [nome if serie is s.INTERCAMBIO_HORARIO else f"{nome} {linha['subsistema']}"]
+    if serie is s.CARGA_HORARIA:  # não se sabe em que submercado está o erro: o dia inteiro é marcado
+        grandezas.append(conferencia.CARGA_E_GERACAO)
     return PARCIAL if any((dia, g) in parciais for g in grandezas) else COMPLETO
 
 

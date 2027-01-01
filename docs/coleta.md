@@ -54,8 +54,9 @@ Este documento é para quem vai manter, auditar ou reusar a coleta. O motivo de 
   contam, porque o ONS os consolida em toda coleta.
 - **Qualidade.** Dado suspeito é publicado e marcado, nunca apagado.
   `qualidade/AAAA.csv` tem uma linha por dia, conjunto, grandeza e motivo, com a
-  situação: `ausente` (sem dado), `parcial` (faltam horas ou o valor fica muito
-  abaixo dos dias vizinhos) ou `suspeito` (valor inesperado, como geração
+  situação: `ausente` (sem dado), `parcial` (faltam horas, o valor fica muito
+  abaixo dos dias vizinhos ou a carga e a geração do SIN diferem em mais de 5 GW
+  numa hora) ou `suspeito` (valor inesperado, como geração
   negativa, reservatório acima de 115%, CMO acima de R$ 10.000/MWh ou valor que
   não combina com os dias vizinhos).
   `detectado_em` é quando a coleta viu o caso, e `resolvido_em`, quando a fonte
