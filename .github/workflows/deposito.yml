@@ -1,8 +1,8 @@
 name: deposito
 
 # Prepara no Zenodo o rascunho de uma versão dos dados, a pedido, uma vez por
-# mês (docs/runbooks/deposito-no-zenodo.md). Não publica: a publicação é feita
-# por uma pessoa, na tela do Zenodo, porque um DOI publicado não se apaga.
+# mês. Não publica: a publicação é feita por uma pessoa, na tela do Zenodo,
+# porque um DOI publicado não se apaga.
 on:
   workflow_dispatch:
     inputs:

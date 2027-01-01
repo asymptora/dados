@@ -116,8 +116,8 @@ Este documento é para quem vai manter, auditar ou reusar a coleta. O motivo de 
   `main` do site e lê os dados deste repositório. Duas horas depois de cada
   janela, outro workflow confere se o site mostra a última verificação e abre
   uma issue quando não mostra.
-- **Credenciais.** Os dois Apps e a troca das chaves estão descritos em
-  [`docs/runbooks/github-apps.md`](runbooks/github-apps.md).
+- **Credenciais.** São dois Apps, cada um com uma permissão. O motivo está em
+  [`decisoes.md`](decisoes.md).
 
 ## Comandos
 

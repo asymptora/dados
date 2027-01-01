@@ -26,10 +26,3 @@ quem conferiu. Uma nota tem data e vale para os dados dela.
 | [Valores suspeitos](notas/valores-suspeitos.md) | O que uma conta de preço ou de hidrologia faz com um valor impossível? |
 | [Dias fechados](notas/dias-fechados.md) | Quando a página de um dia pode mudar? |
 | [Conferência das séries e balanço](notas/conferencia-e-balanco.md) | O que os dados do ONS mostram quando se tenta fechar o balanço de energia? |
-
-## Procedimentos
-
-| Procedimento | Quando |
-|---|---|
-| [GitHub Apps](runbooks/github-apps.md) | Criar ou trocar as chaves da automação |
-| [Depósito no Zenodo](runbooks/deposito-no-zenodo.md) | Uma vez por mês, na versão com DOI |
