@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: o arquivo de cada dia na versão 1.1
+
+- **Só acrescenta.** Em `dias/AAAA-MM-DD.json`, `fechamento` pode trazer `correcao` igual a `true`. Nenhum
+  arquivo já gravado muda.
+- **Regra nova.** Quando a fonte corrige a carga média de um dia fechado em mais de 2%, sai uma versão nova
+  na mesma coleta, sem esperar a data da seguinte. As versões de sete e de 30 dias continuam nas datas
+  delas. Veja [`docs/notas/dias-fechados.md`](docs/notas/dias-fechados.md).
+
 ## 01/01/2027: a carga que não fecha com a geração é marcada
 
 - **Regra nova.** O dia em que a carga e a soma da geração do SIN, com a MMGD, diferem em mais de

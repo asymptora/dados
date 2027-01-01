@@ -98,7 +98,8 @@ documento traz o que interessa a quem usa os dados.
 ### 10. Um dia fechado só muda com versão nova
 
 - **Decisão.** Cada dia completo vira um arquivo em `dias/`, com tudo o que a página mostra. Ele muda no
-  sétimo dia, no trigésimo e quando há revisão relevante, e diz o que mudou.
+  sétimo dia, no trigésimo, quando a fonte corrige a carga média em mais de 2% e quando há revisão
+  relevante, e diz o que mudou. Um dia errado pode ser reaberto antes da data.
 - **Por quê.** Quem cita a página de um dia precisa encontrar depois o que citou.
 - **Alternativa.** Montar a página de novo a cada publicação. Era assim, e uma revisão mudava a página de um
   dia antigo sem registro.
