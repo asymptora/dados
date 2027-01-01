@@ -61,8 +61,10 @@ fechamento, por consolidação da fonte.
 
 - **Carga média:** a média das 24 horas do SIN, contra os 13 dias iguais da semana anteriores,
   só com dias completos. Feriado conta como o dia da semana que é.
-- **Corte eólico e solar:** a energia não gerada final do ONS (GNRaf), contra os 30 dias até a
-  data. Os dias da faixa estão em estágios diferentes de revisão, e o arquivo avisa.
+- **Corte eólico e solar:** a energia não gerada final do ONS (GNRaf), contra os 30 dias
+  anteriores. O próprio dia fica de fora, como na carga, para um recorde aparecer acima do máximo. Os
+  dias da faixa estão em estágios diferentes de revisão, e o arquivo avisa. Nos dias
+  fechados antes desta regra, a faixa inclui o dia: a descrição no arquivo diz qual das duas vale.
 - **Energia armazenada:** a do SIN, contra a mesma data nos dez anos anteriores.
 - **Quadro de revisões:** a primeira publicação do corte contra o valor na data da versão, nos
   sete dias até o dia. Só entra o dia cuja primeira publicação foi vista com o valor final.

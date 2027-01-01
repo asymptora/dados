@@ -64,6 +64,17 @@ class Contas(unittest.TestCase):
         horas = dia._graficos(self.s, d)["corte-por-fonte"]["series"]
         self.assertAlmostEqual(sum(sum(x["valores"]) for x in horas), dia._indicadores(self.s, d)["corte_eolico_solar"]["valor"], places=4)
 
+    def test_o_dia_nao_entra_na_faixa_do_corte(self):
+        """O maior corte da série precisa aparecer acima do máximo, e não como o próprio máximo."""
+        d = date(2026, 12, 20)
+        dias = pd.date_range(end=pd.Timestamp(d), periods=dia.JANELA + 1, freq="D")
+        cortes = pd.DataFrame({"eolica": [1000.0 * (i + 1) for i in range(len(dias))], "solar": 0.0}, index=dias)
+        with mock.patch.object(dia, "cortes_por_dia", lambda s, ate, n=dia.JANELA: cortes.tail(n)):
+            b = dia._indicadores(self.s, d)["corte_eolico_solar"]
+        r = b["referencia"]
+        self.assertEqual((b["valor"], r["minimo"], r["maximo"], r["amostra"]), (31, 1, 30, 30))
+        self.assertEqual((r["descricao"], r["posicao"]), ("30 dias anteriores", {"situacao": "acima", "percentil": 100}))
+
     def test_dias_iguais_da_semana(self):
         r = dia._indicadores(self.s, date(2026, 12, 23))["carga_media"]["referencia"]
         self.assertEqual((r["descricao"], r["amostra"]), ("13 quartas-feiras anteriores", 13))

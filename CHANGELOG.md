@@ -3,6 +3,13 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: a faixa do corte de um dia deixa de incluir o próprio dia
+
+- **Faixa.** Em `dias/AAAA-MM-DD.json`, a referência de `corte_eolico_solar` passa de "30 dias até a data" para
+  "30 dias anteriores". Com o dia na faixa, um recorde era igual ao máximo e nunca ficava acima dele.
+- **Quando.** Vale nos dias que fecharem depois desta mudança. Os já fechados mudam quando saírem em versão
+  nova, e `fechamento.anteriores` diz o que mudou. O corte de cada dia não muda.
+
 ## 01/01/2027: o arquivo de cada dia na versão 1.1
 
 - **Só acrescenta.** Em `dias/AAAA-MM-DD.json`, `fechamento` pode trazer `correcao` igual a `true`. Nenhum
