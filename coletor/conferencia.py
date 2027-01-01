@@ -50,8 +50,10 @@ HORAS_DO_DIA = 24
 PARES = 4  # ligações entre subsistemas, uma linha por hora cada
 FRACAO_NIVEL = 0.40
 FRACAO_MMGD = 0.10
-#: A diferença entre a geração e a carga do SIN é, sobretudo, a troca com os países vizinhos. Em 1.341 dias, de 29/04/2023 a 29/12/2026, a maior diferença
-#: numa hora foi de 3.291 MWmed (08/02/2024). Em 25/12/2026, com a carga errada, de 49.187.
+#: No balanço do próprio ONS (`balanco-energia-subsistema`), a geração menos a carga do SIN é o
+#: intercâmbio internacional: ver docs/notas/conferencia-e-balanco.md. Em 1.341 dias, de 29/04/2023 a
+#: 29/12/2026, a maior diferença numa hora foi de 3.291 MWmed (08/02/2024). Em 25/12/2026, com a carga
+#: errada, de 49.187.
 LIMITE_BALANCO = 5_000.0
 #: O primeiro dia em que a carga do ONS inclui a MMGD. Antes, as duas somas não são comparáveis.
 INICIO_BALANCO = date(2023, 4, 29)
