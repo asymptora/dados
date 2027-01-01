@@ -523,7 +523,7 @@
           "$ref": "#/$defs/metodo"
         },
         "eixo": {
-          "description": "Rótulos do eixo horizontal: horas (\"0h\"), dias, meses (AAAA-MM), anos ou nomes",
+          "description": "Rótulos do eixo horizontal: horas (\"0h\"), dias, meses (AAAA-MM), anos (AAAA, ou AAAA/AA quando a janela cruza dois) ou nomes",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

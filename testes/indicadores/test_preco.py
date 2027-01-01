@@ -82,9 +82,21 @@ class Nivel(unittest.TestCase):
 
     def test_a_faixa_diz_so_os_anos_com_valor(self):
         r = preco._contra_outros_anos({2023: None, 2024: 0.9, 2025: 0.8, 2026: 1.0, 2027: 0.85}, date(2027, 1, 2))
-        self.assertEqual((r["descricao"], r["amostra"]), ("mesma janela, 2024 a 2026", 3))
+        self.assertEqual((r["descricao"], r["amostra"]), ("mesma janela, 2023/24 a 2025/26", 3))
         vazia = preco._contra_outros_anos({2025: None, 2026: None, 2027: 0.85}, date(2027, 1, 2))
-        self.assertEqual((vazia["descricao"], vazia["amostra"]), ("mesma janela, 2025 a 2026", None))
+        self.assertEqual((vazia["descricao"], vazia["amostra"]), ("mesma janela, 2024/25 a 2025/26", None))
+
+    def test_a_janela_que_cruza_o_ano_leva_os_dois(self):
+        # A janela de 30 dias até 29/12 cabe em um ano; até 04/01, começa em 06/12; até 30/01, em 01/01.
+        for dia, rotulo in ((date(2026, 12, 29), "2026"), (date(2027, 1, 4), "2026/27"), (date(2027, 1, 29), "2026/27"), (date(2027, 1, 30), "2027"), (date(2027, 1, 31), "2027")):
+            self.assertEqual(preco.nome_da_janela(dia.year, dia), rotulo, dia)
+        self.assertEqual(preco.nome_da_janela(2025, date(2027, 1, 4)), "2024/25")
+        self.assertEqual(preco.nome_da_janela(2000, date(2027, 1, 4)), "1999/00")
+
+    def test_a_faixa_e_as_barras_usam_o_mesmo_nome(self):
+        valores = {2025: 0.8, 2026: 1.0, 2027: 0.85}
+        for dia, faixa in ((date(2027, 1, 4), "mesma janela, 2024/25 a 2025/26"), (date(2027, 1, 31), "mesma janela, 2025 a 2026")):
+            self.assertEqual(preco._contra_outros_anos(valores, dia)["descricao"], faixa)
 
     def test_faixa_central_de_cada_hora(self):
         h = preco.por_hora(dias("2026-12-01", list(range(11))))

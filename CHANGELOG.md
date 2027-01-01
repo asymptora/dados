@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: o ano da janela que cruza dois anos
+
+- **Rótulos.** Em `preco.json`, os 30 dias que começam em um ano e terminam no outro levam os dois: `2026/27`
+  no lugar de `2027`. Vale para os itens de `cmo-na-mesma-janela` e para a descrição da faixa dos
+  indicadores. Acontece de 1º a 29 de janeiro, e nos outros dias o rótulo é o ano.
+- **CSV do site.** Na coluna `item` de `cmo-na-mesma-janela.csv`, os mesmos rótulos. O nome da coluna e os
+  valores não mudam.
+
 ## 01/01/2027: `afluencia-no-ano` passa a ter 12 meses
 
 - **Período.** Em `hidrologia.json` e no CSV do site, o gráfico `afluencia-no-ano` traz os 365 dias até o dia
