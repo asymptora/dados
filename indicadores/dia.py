@@ -153,7 +153,9 @@ def _indicadores(s: Series, dia: date) -> dict:
     iguais = operacao.so_completos(o, o.carga, operacao.dias_iguais(dia))
     amostra = [None if v is None else v / 1000 for v in (_media(iguais.loc[i]) for i in iguais.index)]
     completos = sum(v is not None for v in amostra)
-    cortes = cortes_por_dia(s, dia).sum(axis=1, skipna=False) / 1000
+    # O dia e os 30 anteriores. Com ele na faixa, um recorde seria o próprio máximo, e nunca apareceria acima.
+    cortes = cortes_por_dia(s, dia, JANELA + 1).sum(axis=1, skipna=False) / 1000
+    corte, anteriores = cortes.iloc[-1], cortes.iloc[:-1]
     return {
         "pld_medio": indicador(_media(pld), "R$/MWh", d, "calculado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
         "horas_no_piso": indicador(no_piso, "horas", d, "calculado", "CCEE", "cmo-e-pld", recorte="SE/CO"),
@@ -161,7 +163,7 @@ def _indicadores(s: Series, dia: date) -> dict:
             None if carga is None else carga / 1000, "GW", d, "calculado", "ONS", "carga-liquida", recorte="SIN",
             referencia=referencia(f"{completos or DIAS_IGUAIS} {SEMANA[dia.weekday()]} anteriores", None if carga is None else carga / 1000, amostra),
         ),
-        "corte_eolico_solar": indicador(cortes.iloc[-1], "GWh", d, "preliminar", "ONS", "cortes-de-geracao", recorte="SIN", referencia=referencia(f"{JANELA} dias até a data", cortes.iloc[-1], cortes, AVISO_DO_CORTE)),
+        "corte_eolico_solar": indicador(corte, "GWh", d, "preliminar", "ONS", "cortes-de-geracao", recorte="SIN", referencia=referencia(f"{JANELA} dias anteriores", corte, anteriores, AVISO_DO_CORTE)),
         "energia_armazenada": hidrologia._indicadores(s.hidrologia, dia)["armazenamento_sin"],
     }
 
