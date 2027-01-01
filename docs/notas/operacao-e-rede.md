@@ -54,6 +54,20 @@ onde a tabela diz outra coisa.
   ou um dia de corte de qualquer das duas fontes.
 - **Código novo.** Razão, submercado ou hora que o cálculo não conhece interrompe
   a conta, para não sair da soma sem aviso.
+- **Corte e parcela contra outros anos.** A mesma janela de 30 dias em cada ano anterior, desde
+  que a janela inteira tenha as duas fontes. O ONS apura a solar desde 04/2024, e antes disso a
+  soma teria só a eólica (ver [`parcela-cortada.md`](parcela-cortada.md)). Em dezembro de 2026, são
+  2024 e 2025. A conta usa `energia_nao_gerada_regra_atual_mwh`, a única coluna com a mesma regra em
+  todos os anos. O aviso diz o que é calculado pela Asymptora e que o parque cresceu: o volume
+  maior não diz, sozinho, que a restrição piorou. Funções `anos_comparaveis` e `contra_outros_anos`.
+
+  | 30 dias até 29/12 | Corte, GWh | Parcela | Na referência |
+  |---|---:|---:|---|
+  | 2022 | 22 | | Não: só eólica |
+  | 2023 | 177 | | Não: só eólica |
+  | 2024 | 659 | 5,4% | Sim |
+  | 2025 | 1.523 | 11,9% | Sim |
+  | 2026 | 2.643 | 15,7% | O valor do painel |
 - **Intercâmbio.** Até 2025, o par de submercados é fixo e o sinal dá o sentido;
   desde 2026, o par segue o fluxo. O cálculo põe cada ligação em uma ordem só,
   com sinal, antes da média.
@@ -88,7 +102,7 @@ onde a tabela diz outra coisa.
   estado. Diferença só de arredondamento. De 24/11 a 23/12/2026, os 2.526,7 GWh e os
   15,21% da nota da parcela. Higor Cazuza conferiu os volumes, as parcelas e as razões dessa janela em
   27/12/2026, com código próprio.
-- **Testes:** 49, em `testes/indicadores/test_operacao.py`.
+- **Testes:** 52, em `testes/indicadores/test_operacao.py`.
 
 A comparação com o painel atual prova que o porte está certo, e não que cada método
 seja o melhor. Ela é de antes da troca do campo do corte: o painel atual usa o GNRa, e os

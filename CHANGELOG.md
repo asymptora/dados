@@ -3,6 +3,14 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: o corte e a parcela cortada ganham referência
+
+- **Só acrescenta.** Em `operacao.json`, `corte_30_dias` e `parcela_cortada` passam a trazer `referencia`, com
+  a mesma janela de 30 dias dos anos anteriores. Os valores dos dois não mudam.
+- **Desde quando.** Só entram anos em que a janela inteira tem eólica e solar. O ONS apura a solar desde
+  04/2024, e em dezembro de 2026 a faixa tem 2024 e 2025. Veja
+  [`docs/notas/operacao-e-rede.md`](docs/notas/operacao-e-rede.md).
+
 ## 01/01/2027: a tabela de intercâmbio leva à ficha dela
 
 - **Método.** Em `operacao.json`, `tabelas.intercambio.metodo` passa de nulo para `intercambio`, o nome da
