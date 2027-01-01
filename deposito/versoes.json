@@ -7,6 +7,13 @@
       "doi": "10.5281/zenodo.25853508",
       "commit": "33110cb8aab919588f31a78cc20c1435f6371765",
       "publicado_em": "2026-12-31"
+    },
+    {
+      "versao": "2027.01",
+      "deposito": 25877490,
+      "doi": "10.5281/zenodo.25877490",
+      "commit": "2edc87b26bdbe80196e417257288b5761fc46c85",
+      "publicado_em": "2027-01-01"
     }
   ]
 }
