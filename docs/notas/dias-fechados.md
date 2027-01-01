@@ -1,6 +1,6 @@
 # Dias fechados
 
-Nota de 27/12/2026, atualizada em 29/12. Código em [`indicadores/dia.py`](../../indicadores/dia.py), formato em
+Nota de 27/12/2026, atualizada em 01/01/2027. Código em [`indicadores/dia.py`](../../indicadores/dia.py), formato em
 [`esquemas/dia.schema.json`](../../esquemas/dia.schema.json).
 
 A página de um dia não muda sozinha. Cada dia tem um arquivo em `dias/AAAA-MM-DD.json`, com
@@ -19,12 +19,17 @@ fonte fora do ar, ou com falha na nossa coleta, o dia espera: não se sabe se el
 | Versão | Quando |
 |---|---|
 | 1 | No fechamento |
-| 2 | Sete dias depois do fechamento |
+| 2 | Em até sete dias depois do fechamento: na data, ou antes, quando o dia é reaberto |
 | 3 | 30 dias depois do fechamento |
 | 4 em diante | Quando a fonte faz uma revisão relevante que muda a página |
 
 - Os prazos contam dias, e não horas.
 - As versões 2 e 3 saem mesmo sem mudança: dizem que o dia foi conferido de novo.
+- Quando a página de um dia está errada e a fonte já corrigiu o dado, o dia é reaberto sem esperar
+  a data: `python -m indicadores fechar --reabrir AAAA-MM-DD`. Sai a versão seguinte, com a lista do
+  que mudou. As outras datas continuam a contar do fechamento: a versão 2 que saiu antes não sai de
+  novo aos sete dias, e a 3 sai aos 30. O comando para com erro, sem gravar nada, se o dia ainda não
+  fechou ou se ainda falta dado dele. Se nada muda na página, não há versão nova.
 - Revisão relevante é a que tem `relevante` igual a `sim` em `revisoes/AAAA.csv`: mais de 1% do
   total de um mês, ou mais de 0,5 ponto percentual da energia armazenada. Vale para o dia e para
   os períodos das faixas dele: 91 dias antes, e a mesma data em dez anos no reservatório.

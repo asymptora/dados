@@ -150,7 +150,7 @@
       "additionalProperties": false,
       "properties": {
         "versao": {
-          "description": "1 no fechamento, 2 sete dias depois, 3 aos 30 dias; as seguintes, por revisão relevante",
+          "description": "1 no fechamento, 2 em até sete dias, 3 aos 30 dias; as seguintes, por revisão relevante",
           "type": "integer",
           "minimum": 1
         },
