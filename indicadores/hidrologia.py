@@ -167,9 +167,9 @@ def afluencia_movel(energia: pd.Series, mlt: pd.Series) -> pd.Series:
     return 100 * estatistica.janela_movel(energia.where(existe), JANELA, MINIMO) / estatistica.janela_movel(mlt.where(existe), JANELA, MINIMO)
 
 
-def no_ano(serie: pd.Series, dia: date) -> pd.Series:
-    """Os dias de 1º de janeiro até o dia."""
-    return serie.reindex(pd.date_range(date(dia.year, 1, 1), dia, freq="D"))
+def em_12_meses(serie: pd.Series, dia: date) -> pd.Series:
+    """Os 365 dias até o dia, os mesmos dos outros gráficos de 12 meses."""
+    return serie.reindex(pd.date_range(end=pd.Timestamp(dia), periods=365, freq="D"))
 
 
 # ---------------------------------------------------------------- a página
@@ -213,9 +213,9 @@ def _graficos(s: Series, cmo: dict[str, pd.Series], dia: date) -> dict:
     g["afluencia-30-dias"] = grafico("% da MLT", pagina.periodo(dia, JANELA), "calculado", "ONS", "energia-natural-afluente", [NOMES[sub][0] for sub in SUBMERCADOS], [
         serie("afluencia", "energia natural afluente bruta, soma de 30 dias", [valor_no_dia(movel[sub], dia) for sub in SUBMERCADOS]),
     ], linhas=mlt)
-    desde_janeiro = {sub: no_ano(movel[sub], dia) for sub in ("SE", "NE")}
-    g["afluencia-no-ano"] = grafico("% da MLT, soma móvel de 30 dias", {"inicio": f"{dia.year}-01-01", "fim": str(dia)}, "calculado", "ONS", "energia-natural-afluente", [str(d.date()) for d in desde_janeiro["SE"].index], [
-        serie("se_co", "SE/CO", desde_janeiro["SE"]), serie("ne", "NE", desde_janeiro["NE"]),
+    # O nome é endereço público, da época em que o gráfico começava em 1º de janeiro.
+    g["afluencia-no-ano"] = grafico("% da MLT, soma móvel de 30 dias", ano, "calculado", "ONS", "energia-natural-afluente", eixo, [
+        serie("se_co", "SE/CO", em_12_meses(movel["SE"], dia)), serie("ne", "NE", em_12_meses(movel["NE"], dia)),
     ], linhas=mlt)
     for sub, (nome, final) in pagina.SUBMERCADOS.items():
         g[f"cmo-12-meses-{final}"] = grafico("R$/MWh", ano, "calculado", "ONS", "cmo-diario", eixo, [serie("cmo", "CMO médio do dia", cmo[sub].reindex(dias))], recorte=nome)

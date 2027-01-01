@@ -3,6 +3,13 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: `afluencia-no-ano` passa a ter 12 meses
+
+- **Período.** Em `hidrologia.json` e no CSV do site, o gráfico `afluencia-no-ano` traz os 365 dias até o dia
+  da página. Antes, começava em 1º de janeiro, e em 01/01/2027 teria um ponto só.
+- **O que não muda.** O nome do gráfico, as colunas e o valor de cada dia. Os dias que já estavam no arquivo
+  têm os mesmos números.
+
 ## 01/01/2027: carga errada no arquivo de 25/12/2026
 
 - **Um arquivo errado na versão 2026.12.** `dias/2026-12-25.json` traz carga média de 65,06 GW. O valor certo

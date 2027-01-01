@@ -148,9 +148,13 @@ class Afluencia(unittest.TestCase):
             s = h.carregar(raiz)
         self.assertEqual([t.loc["2026-12-01", "NE"] for t in (s.afluencia, s.energia_afluente, s.mlt)], [150, 300, 200])
 
-    def test_no_ano(self):
-        s = pd.Series(range(10), index=pd.date_range("2025-12-30", periods=10, freq="D"), dtype=float)
-        self.assertEqual(h.no_ano(s, date(2026, 1, 3)).tolist(), [2, 3, 4])
+    def test_em_12_meses_na_virada_do_ano(self):
+        dias = pd.date_range("2025-06-01", "2027-01-01", freq="D")
+        r = h.em_12_meses(pd.Series(range(len(dias)), index=dias, dtype=float), date(2027, 1, 1))
+        self.assertEqual((len(r), str(r.index[0].date()), str(r.index[-1].date())), (365, "2026-01-02", "2027-01-01"))
+        self.assertEqual(r.iloc[-1], len(dias) - 1)
+        # Dia sem valor continua no eixo, vazio.
+        self.assertTrue(pd.isna(h.em_12_meses(pd.Series([1.0], index=dias[-1:]), date(2027, 1, 1)).iloc[0]))
 
 
 if __name__ == "__main__":
