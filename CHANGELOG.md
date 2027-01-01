@@ -3,6 +3,11 @@
 Mudanças de endereço, de formato ou de método que afetam quem usa os arquivos.
 As mudanças de valor feitas pela fonte ficam em [`revisoes/`](revisoes/).
 
+## 01/01/2027: a tabela de intercâmbio leva à ficha dela
+
+- **Método.** Em `operacao.json`, `tabelas.intercambio.metodo` passa de nulo para `intercambio`, o nome da
+  ficha em `www.asymptora.com/metodo/`. Nenhum valor muda.
+
 ## 01/01/2027: o período da geração distribuída acaba no dia em que o arquivo chegou
 
 - **Período.** Em `distribuicao.json` e no CSV do site, `geracao-distribuida` e
