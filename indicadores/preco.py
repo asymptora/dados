@@ -376,8 +376,8 @@ def _graficos(s: Series, armazenamento: pd.DataFrame, dia: date) -> dict:
     g = {
         "cmo-por-hora": grafico("R$/MWh", trinta, "calculado", "CCEE e ONS", "cmo-e-pld", _EIXO_DE_HORAS, [
             serie("mediana", "CMO, mediana da hora", hora["mediana"]),
-            serie("faixa_minima", "10% das horas abaixo", hora["inferior"]),
-            serie("faixa_maxima", "10% das horas acima", hora["superior"]),
+            serie("faixa_minima", "10% dos dias abaixo", hora["inferior"]),
+            serie("faixa_maxima", "10% dos dias acima", hora["superior"]),
             serie("pld", "PLD, mediana da hora", hora_do_pld["mediana"]),
         ], recorte="SE/CO", linhas=piso),
         "razao-de-captura-por-mes": grafico("preço capturado sobre o PLD médio", doze, "calculado", "CCEE e ONS", "preco-capturado", eixo_de_meses, [

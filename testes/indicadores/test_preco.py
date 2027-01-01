@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from indicadores import leitura, preco
+from indicadores import hidrologia, leitura, preco
 
 LIMITES = pd.DataFrame({"piso": {2025: 58.60, 2026: 57.31}, "teto_horario": {2025: 1542.23, 2026: 1611.04}})
 
@@ -255,6 +255,13 @@ class Repositorio(unittest.TestCase):
         # Percentual e razão não têm moeda.
         for nome in ("horas_no_piso", "razao_de_captura_solar", "razao_de_captura_eolica"):
             self.assertNotIn("aviso", blocos[nome]["referencia"], nome)
+
+    def test_a_faixa_do_cmo_por_hora_conta_dias(self):
+        # Em cada hora, a faixa é o quantil entre os 30 dias da janela, e não entre as horas.
+        dia = date(2026, 12, 27)
+        ear, _ = hidrologia.armazenamento(leitura.ler("ons/ear-diario", desde=2025))
+        rotulos = {s["id"]: s["rotulo"] for s in preco._graficos(preco.carregar(), ear, dia)["cmo-por-hora"]["series"]}
+        self.assertEqual((rotulos["faixa_minima"], rotulos["faixa_maxima"]), ("10% dos dias abaixo", "10% dos dias acima"))
 
     def test_carregar_le_as_tres_series(self):
         with tempfile.TemporaryDirectory() as pasta:
