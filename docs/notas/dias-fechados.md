@@ -50,11 +50,12 @@ dias, que a fonte ainda consolida. Nada abria versão entre a 1 e a 3.
 | Dias fechados, de 19 a 29/12/2026 | Mudança da carga média, do fechamento até 31/12 |
 |---|---:|
 | 25/12 | 31,9% |
-| 24/12, a maior dos outros dez | 0,6% |
+| 24/12, a maior dos outros dez | 0,5% |
 
-O limite fica mais de três vezes acima da consolidação normal. São só 11 dias: a medida precisa ser
-refeita com mais dias fechados. O corte não é gatilho, porque muda muito sem que haja erro: de 24 a
-28/12, subiu de 16% a 35% depois do fechamento, por consolidação da fonte.
+Em nenhuma coleta a mudança dos outros dez passou de 0,6%, a de 24/12 em 30/12. O limite fica mais de
+três vezes acima disso. São só 11 dias: a medida precisa ser refeita com mais dias fechados. O corte
+não é gatilho, porque muda muito sem que haja erro: de 24 a 28/12, subiu de 16% a 35% depois do
+fechamento, por consolidação da fonte.
 
 ## O que cada número é
 
