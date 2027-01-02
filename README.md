@@ -12,7 +12,8 @@ curtailment, reservoirs, continuity of supply), collected twice a day from the s
 the trading chamber (CCEE), and once a week from the regulator (ANEEL). Every source file is identified by
 its SHA-256, every day carries a quality flag and every later revision by the source is logged. The code
 that computes each published indicator is included. Documentation and column names are in Portuguese; there
-is a [bilingual glossary](referencias/glossario/).
+is a [bilingual glossary](referencias/glossario/). To use the data, start with the
+[guide in English](README.en.md).
 
 Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 
