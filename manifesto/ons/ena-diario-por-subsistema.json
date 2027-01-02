@@ -422,19 +422,19 @@
     },
     "ENA_DIARIO_SUBSISTEMA_2026.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ena_subsistema_di/ENA_DIARIO_SUBSISTEMA_2026.parquet",
-      "sha256": "4dd59ced97ddbe21b367eec3d0929a1b121c158cc2371b0fad94c9020820841c",
-      "bytes": 56913,
+      "sha256": "fad47d4878b49b08d6496c140191cbc60e9bb2650f1d4fcf3739bac22e295073",
+      "bytes": 56948,
       "linhas": 1460,
       "dias": 365,
-      "coletado_em": "2027-01-01T13:07:35-03:00",
+      "coletado_em": "2027-01-01T21:38:11-03:00",
       "cobre_ate": "2026-12-31",
       "release": "dados-2027-01",
-      "anexo": "ENA_DIARIO_SUBSISTEMA_2026.4dd59ced97dd.parquet",
+      "anexo": "ENA_DIARIO_SUBSISTEMA_2026.fad47d4878b4.parquet",
       "series": [
         "ena-diario"
       ],
-      "etag": "73d66d7c41984aa73aae3075b8d67b11",
-      "modificado_na_fonte": "2027-01-01T12:02:23-03:00"
+      "etag": "2249521fb5aace7f7827e1df09c8db67",
+      "modificado_na_fonte": "2027-01-01T19:02:11-03:00"
     }
   }
 }

@@ -118,19 +118,19 @@
     },
     "CMO_SEMIHORARIO_2027.parquet": {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/cmo_tm/CMO_SEMIHORARIO_2027.parquet",
-      "sha256": "4feed4eee8864f84201c00eb782a51718800306e3bfcff6053b1f7e12fdba5e9",
-      "bytes": 3720,
-      "linhas": 192,
-      "dias": 1,
-      "coletado_em": "2027-01-01T13:07:35-03:00",
-      "cobre_ate": "2027-01-01",
+      "sha256": "dc53c996f5d537159a5f95a2e531307801b9ecd5946a10972e47c04d01cf8462",
+      "bytes": 4434,
+      "linhas": 384,
+      "dias": 2,
+      "coletado_em": "2027-01-01T21:38:11-03:00",
+      "cobre_ate": "2027-01-02",
       "release": "dados-2027-01",
-      "anexo": "CMO_SEMIHORARIO_2027.4feed4eee886.parquet",
+      "anexo": "CMO_SEMIHORARIO_2027.dc53c996f5d5.parquet",
       "series": [
         "cmo-horario"
       ],
-      "etag": "cbdca77bf43511290822ccbe008fe0a0",
-      "modificado_na_fonte": "2027-01-01T12:01:20-03:00"
+      "etag": "57ebd1b19111bf5fd7a4ab159e721687",
+      "modificado_na_fonte": "2027-01-01T19:01:07-03:00"
     }
   }
 }

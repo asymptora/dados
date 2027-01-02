@@ -1,9 +1,9 @@
 {
   "coleta": {
-    "concluida_em": "2027-01-01T13:07:35-03:00",
-    "verificada_em": "2027-01-01T13:07:35-03:00",
+    "concluida_em": "2027-01-01T21:38:11-03:00",
+    "verificada_em": "2027-01-01T21:38:11-03:00",
     "novidade": true,
-    "janela": "13h",
+    "janela": "21h30",
     "data": "2027-01-01",
     "tentativa": 1
   },
@@ -48,7 +48,7 @@
   },
   "conjuntos": {
     "cmo-semi-horario": {
-      "cobre_ate": "2027-01-01",
+      "cobre_ate": "2027-01-02",
       "esperado_ate": "2027-01-01",
       "em_dia": true
     },

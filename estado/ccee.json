@@ -49,15 +49,15 @@
       "url": "https://pda-download.ccee.org.br/6A5wq97KTCWv_bvs3CqsQQ/content"
     },
     "pld_horario_2027": {
-      "anexo": "pld_horario_2027.aaa76cdce0de.csv.gz",
-      "bytes": 2656,
-      "coletado_em": "2026-12-31T22:40:25-03:00",
-      "release": "dados-2026-12",
-      "sha256": "aaa76cdce0deabfaeb2c4ac0ca2ca5835f831a08f89fd32d54078660e0911d3b",
+      "anexo": "pld_horario_2027.fd38401015ee.csv.gz",
+      "bytes": 5280,
+      "coletado_em": "2027-01-01T21:41:30-03:00",
+      "release": "dados-2027-01",
+      "sha256": "fd38401015eeed2f86be1fc3049d38995f348e1b21cc2b9220cbb62054a76e9d",
       "url": "https://pda-download.ccee.org.br/0pkehlmDTua_hc-gXgImfg/content"
     }
   },
-  "cobre_ate": "2027-01-01",
+  "cobre_ate": "2027-01-02",
   "fonte": "https://dadosabertos.ccee.org.br/dataset/pld_horario",
   "licenca": "CC BY 4.0"
 }
