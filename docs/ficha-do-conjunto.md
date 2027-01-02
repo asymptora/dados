@@ -25,9 +25,9 @@ estão na ficha da série, em [`series/`](../series/).
 
 - **Como.** Programas baixam os arquivos públicos de cada portal, com o intervalo que ele pede entre um
   acesso e outro. Nada é digitado.
-- **Quando.** Duas vezes por dia. Os dias de operação são acompanhados desde a primeira publicação a partir
-  de 19/12/2026. O histórico anterior foi baixado de uma vez: é o que a fonte mostrava naquele momento, e não
-  o que ela publicou na época.
+- **Quando.** As séries do ONS e da CCEE, duas vezes por dia; as da ANEEL, uma vez por semana. Os dias de
+  operação são acompanhados desde a primeira publicação a partir de 19/12/2026. O histórico anterior foi
+  baixado de uma vez: é o que a fonte mostrava naquele momento, e não o que ela publicou na época.
 - **Como o original é identificado.** Endereço, SHA-256 e hora da coleta.
 
 ## 4. Tratamento
