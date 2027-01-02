@@ -2,16 +2,17 @@
 
 [![ci](https://github.com/asymptora/dados/actions/workflows/ci.yml/badge.svg)](https://github.com/asymptora/dados/actions/workflows/ci.yml)
 
-Séries públicas do setor elétrico brasileiro, coletadas do ONS, da CCEE e da ANEEL duas vezes por dia, com
-a origem, a qualidade e as revisões de cada valor registradas. Aqui estão também o código que as coleta e
-os cálculos que aparecem no [www.asymptora.com](https://www.asymptora.com).
+Séries públicas do setor elétrico brasileiro, com a origem, a qualidade e as revisões de cada valor
+registradas. As do ONS e da CCEE são coletadas duas vezes por dia; as da ANEEL, uma vez por semana. Aqui
+estão também o código que as coleta e os cálculos que aparecem no
+[www.asymptora.com](https://www.asymptora.com).
 
 **In English.** Open data series on the Brazilian power sector (prices, load, generation, wind and solar
-curtailment, reservoirs, continuity of supply), collected twice a day from the system operator (ONS), the
-trading chamber (CCEE) and the regulator (ANEEL). Every source file is identified by its SHA-256, every day
-carries a quality flag and every later revision by the source is logged. The code that computes each
-published indicator is included. Documentation and column names are in Portuguese; there is a
-[bilingual glossary](referencias/glossario/).
+curtailment, reservoirs, continuity of supply), collected twice a day from the system operator (ONS) and
+the trading chamber (CCEE), and once a week from the regulator (ANEEL). Every source file is identified by
+its SHA-256, every day carries a quality flag and every later revision by the source is logged. The code
+that computes each published indicator is included. Documentation and column names are in Portuguese; there
+is a [bilingual glossary](referencias/glossario/).
 
 Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 
@@ -102,7 +103,7 @@ novo.
 
 ```mermaid
 flowchart LR
-    F["ONS, CCEE e ANEEL"] --> C["Coleta<br/>duas vezes por dia"]
+    F["ONS, CCEE e ANEEL"] --> C["Coleta<br/>ONS e CCEE, duas vezes por dia<br/>ANEEL, uma vez por semana"]
     C --> O["Originais<br/>anexos mensais, com SHA-256"]
     C --> V{"Validação<br/>do esquema"}
     V -- "não passa" --> I["Issue aberta<br/>a série fica como estava"]
