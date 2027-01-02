@@ -105,7 +105,11 @@ de 29/09 a 30/12/2026, com cerca de 2.850 valores em cada uma, um valor muda em 
 
 ## Limites
 
-- A MMGD é estimada pelo ONS. A carga líquida e a rampa herdam essa incerteza.
+- A MMGD é estimada pelo ONS. Ela entra na carga e sai na subtração, e o erro quase se
+  cancela na carga líquida e na rampa. Em 365 dias até 29/12/2026, a carga líquida difere da
+  soma de hidráulica, térmica e nuclear em 0,25 GW na mediana das horas, e a diferença não
+  cresce com a MMGD. O erro fica na carga total. A conta está na seção 7.2 do notebook
+  [Operação e rede](https://github.com/asymptora/metodos/blob/main/notebooks/operacao-e-rede.ipynb).
 - A geração de referência, de onde sai o corte, é uma estimativa do ONS. O método e o
   erro medido estão em [`parcela-cortada.md`](parcela-cortada.md).
 - O corte por estado cresce com o parque do estado. Não diz quem perdeu a maior
